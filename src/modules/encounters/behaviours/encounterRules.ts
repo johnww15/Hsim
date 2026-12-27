@@ -43,7 +43,11 @@ function scheduleManaRegen(context: Context<CombatState>): void {
 
 /** Turns an encounter definition into rules the simulation can run. */
 export function createEncounterRules(encounter: Encounter): Rules<CombatState, FightAction> {
-  const abilities = new Map(encounter.abilities.map((ability) => [ability.id, ability]));
+  const casting = {
+    abilities: new Map(encounter.abilities.map((ability) => [ability.id, ability])),
+    gcdMs: encounter.gcdMs,
+    queueWindowMs: encounter.queueWindowMs,
+  };
 
   return {
     createState: () => ({
@@ -56,7 +60,7 @@ export function createEncounterRules(encounter: Encounter): Rules<CombatState, F
     },
     applyAction(context, action) {
       const request = { ...action, sourceId: encounter.healerId };
-      startCast(context, request, abilities, encounter.gcdMs);
+      startCast(context, request, casting);
       checkOutcome(context, encounter);
     },
   };

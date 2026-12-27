@@ -3,6 +3,7 @@ import { parseEncounter } from './schema';
 /** Placeholder numbers, to be tuned by playing. */
 export const firstFight = parseEncounter({
   gcdMs: 1500,
+  queueWindowMs: 300,
   healerId: 'healer',
   mustSurvive: ['tank', 'healer'],
   units: [
@@ -17,7 +18,26 @@ export const firstFight = parseEncounter({
       target: 'ally',
       manaCost: 50,
       castMs: 2500,
+      cooldownMs: 0,
       effects: [{ type: 'heal', amount: 300 }],
+    },
+    {
+      id: 'quickHeal',
+      name: 'Quick Heal',
+      target: 'ally',
+      manaCost: 80,
+      castMs: 1500,
+      cooldownMs: 0,
+      effects: [{ type: 'heal', amount: 200 }],
+    },
+    {
+      id: 'mend',
+      name: 'Mend',
+      target: 'ally',
+      manaCost: 40,
+      castMs: 0,
+      cooldownMs: 8000,
+      effects: [{ type: 'heal', amount: 150 }],
     },
   ],
   attacks: [

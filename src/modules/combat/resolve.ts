@@ -32,11 +32,15 @@ export function heal(
   events.push({ type: 'healing', time: context.now, sourceId, targetId, ...result });
 }
 
-/** A death cancels the dead unit's own cast. */
+/** A death cancels the dead unit's own cast and anything it had queued. */
 function die(context: Context<CombatState>, unitId: string): void {
   const { units, events } = context.state;
   events.push({ type: 'death', time: context.now, targetId: unitId });
   const unit = units[unitId];
+  if (unit?.queued) {
+    context.cancel(unit.queued.eventId);
+    unit.queued = null;
+  }
   if (!unit?.casting) return;
   context.cancel(unit.casting.eventId);
   events.push({

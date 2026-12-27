@@ -129,3 +129,8 @@ body {
   text-align: center;
   color: var(--colorNeutralForeground3);
 }
+
+.ability-unusable {
+  border-style: dashed;
+  color: var(--colorNeutralForeground3);
+}

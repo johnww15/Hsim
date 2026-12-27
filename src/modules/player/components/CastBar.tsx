@@ -10,6 +10,7 @@ const MESSAGES: Record<RejectionReason, string> = {
   casterDead: 'You are dead',
   alreadyCasting: 'Already casting',
   onGlobalCooldown: 'Not ready yet',
+  onCooldown: 'Still on cooldown',
   invalidTarget: 'Select a target',
   notEnoughMana: 'Not enough mana',
 };

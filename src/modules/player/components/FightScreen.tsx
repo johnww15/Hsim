@@ -3,7 +3,7 @@ import { useMemo, useState } from 'react';
 import { useKeybinds } from '../../input';
 import type { FightController } from '../controller/fightController';
 import { useFight } from '../hooks/useFight';
-import { AbilityButton } from './AbilityButton';
+import { AbilityBar } from './AbilityBar';
 import { Bar } from './Bar';
 import { CastBar } from './CastBar';
 import { FightControls } from './FightControls';
@@ -19,7 +19,6 @@ export function FightScreen({ controller }: { controller: FightController }) {
   const party = Object.values(units).filter((unit) => unit.team === 'party' && unit !== healer);
   const enemies = Object.values(units).filter((unit) => unit.team === 'enemy');
   const inProgress = status === 'running' || status === 'paused';
-  const gcdLeft = Math.max(0, healer.gcdEndsAt - now) / (encounter.gcdMs || 1);
 
   const bindings = useMemo(() => {
     const keys: Record<string, () => void> = { p: () => controller.togglePause() };
@@ -66,18 +65,14 @@ export function FightScreen({ controller }: { controller: FightController }) {
       />
       <Bar label="Mana" value={healer.mana} max={healer.maxMana} kind="mana" />
 
-      <div className="row">
-        {encounter.abilities.map((ability, index) => (
-          <AbilityButton
-            key={ability.id}
-            ability={ability}
-            hotkey={String(index + 1)}
-            cooldown={inProgress ? gcdLeft : 0}
-            affordable={healer.mana >= ability.manaCost}
-            onUse={() => controller.cast(ability.id, targetId)}
-          />
-        ))}
-      </div>
+      <AbilityBar
+        abilities={encounter.abilities}
+        caster={healer}
+        now={now}
+        gcdMs={encounter.gcdMs}
+        inProgress={inProgress}
+        onUse={(abilityId) => controller.cast(abilityId, targetId)}
+      />
 
       <FightControls controller={controller} snapshot={snapshot} />
       <SkippedCasts skipped={snapshot.skipped} abilityName={abilityName} />

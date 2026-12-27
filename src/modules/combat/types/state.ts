@@ -5,6 +5,7 @@ export type RejectionReason =
   | 'casterDead'
   | 'alreadyCasting'
   | 'onGlobalCooldown'
+  | 'onCooldown'
   | 'invalidTarget'
   | 'notEnoughMana';
 

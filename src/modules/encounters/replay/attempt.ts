@@ -16,6 +16,7 @@ const refusalSchema = z.strictObject({
     'casterDead',
     'alreadyCasting',
     'onGlobalCooldown',
+    'onCooldown',
     'invalidTarget',
     'notEnoughMana',
   ]),

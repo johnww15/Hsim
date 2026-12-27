@@ -37,9 +37,18 @@ describe('FightScreen', () => {
   it('casts from the button too', () => {
     setup();
     fireEvent.click(tankFrame());
-    fireEvent.click(screen.getByRole('button', { name: /Heal/ }));
+    fireEvent.click(screen.getByRole('button', { name: /^Heal, key 1/ }));
 
     expect(screen.getByRole('meter', { name: 'Cast' })).toBeInTheDocument();
+  });
+
+  it('shows the cooldown after an instant heal', () => {
+    const { runFor } = setup();
+    fireEvent.click(tankFrame());
+    fireEvent.keyDown(window, { key: '3' });
+    runFor(100);
+
+    expect(screen.getByRole('button', { name: 'Mend, key 3, 8s' })).toBeInTheDocument();
   });
 
   it('asks for a target when none is selected', () => {

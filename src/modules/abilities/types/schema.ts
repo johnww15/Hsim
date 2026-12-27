@@ -12,6 +12,8 @@ export const abilitySchema = z.strictObject({
   manaCost: z.int().nonnegative(),
   /** Zero means instant. */
   castMs: z.int().nonnegative(),
+  /** The ability's own cooldown, apart from the global one. Zero means none. */
+  cooldownMs: z.int().nonnegative(),
   effects: z.array(effectSchema).min(1),
 });
 

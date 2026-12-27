@@ -23,6 +23,7 @@ const attackSchema = z.strictObject({
 export const encounterSchema = z
   .strictObject({
     gcdMs: z.int().nonnegative(),
+    queueWindowMs: z.int().nonnegative(),
     healerId: id,
     /** The fight is lost when any of these units dies. */
     mustSurvive: z.array(id).min(1),

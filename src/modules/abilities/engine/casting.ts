@@ -3,6 +3,14 @@ import { isAlive, type Unit } from '../../entities';
 import type { Context } from '../../simulation';
 import type { Ability } from '../types/schema';
 
+/** What an encounter decides about casting. */
+export interface CastingRules {
+  abilities: ReadonlyMap<string, Ability>;
+  gcdMs: number;
+  /** How long before being free a press is remembered. */
+  queueWindowMs: number;
+}
+
 export interface CastRequest {
   sourceId: string;
   targetId: string;
@@ -23,6 +31,7 @@ function rejectionFor(
   if (!isAlive(source)) return 'casterDead';
   if (source.casting) return 'alreadyCasting';
   if (now < source.gcdEndsAt) return 'onGlobalCooldown';
+  if (now < (source.cooldowns[ability.id] ?? 0)) return 'onCooldown';
   if (!isValidTarget(source, target, ability)) return 'invalidTarget';
   if (source.mana < ability.manaCost) return 'notEnoughMana';
   return null;
@@ -41,6 +50,7 @@ function land(context: Context<CombatState>, request: CastRequest, ability: Abil
     return;
   }
   source.mana -= ability.manaCost;
+  if (ability.cooldownMs > 0) source.cooldowns[abilityId] = context.now + ability.cooldownMs;
   events.push({ type: 'castFinished', time: context.now, sourceId, targetId, abilityId });
   for (const effect of ability.effects) {
     const resolve = effect.type === 'heal' ? heal : damage;
@@ -48,28 +58,63 @@ function land(context: Context<CombatState>, request: CastRequest, ability: Abil
   }
 }
 
-/** Starts a cast if it is allowed, and records why not if it is refused. */
+/**
+ * Remembers a press that arrives just before the caster is free. Returns false
+ * if it is too early, or could not work even then. A newer press replaces it.
+ */
+function queueCast(
+  context: Context<CombatState>,
+  request: CastRequest,
+  ability: Ability,
+  rules: CastingRules,
+): boolean {
+  const { units } = context.state;
+  const source = units[request.sourceId]!;
+  const freeAt = Math.max(source.casting?.endsAt ?? 0, source.gcdEndsAt);
+  const wait = freeAt - context.now;
+  if (wait > rules.queueWindowMs) return false;
+  if ((source.cooldowns[ability.id] ?? 0) > freeAt) return false;
+  if (!isValidTarget(source, units[request.targetId], ability)) return false;
+
+  if (source.queued) context.cancel(source.queued.eventId);
+  const eventId = context.schedule(wait, () => {
+    source.queued = null;
+    startCast(context, request, rules);
+  });
+  source.queued = { abilityId: request.abilityId, targetId: request.targetId, eventId };
+  return true;
+}
+
+/**
+ * Starts a cast, or queues it if the caster is about to be free. Records why
+ * if it is refused.
+ */
 export function startCast(
   context: Context<CombatState>,
   request: CastRequest,
-  abilities: ReadonlyMap<string, Ability>,
-  gcdMs: number,
-): boolean {
+  rules: CastingRules,
+): void {
   const { units, events } = context.state;
   const { sourceId, targetId, abilityId } = request;
   const source = units[sourceId];
-  const ability = abilities.get(abilityId);
+  const ability = rules.abilities.get(abilityId);
   const time = context.now;
+  const refuse = (reason: RejectionReason) =>
+    events.push({ type: 'castRejected', time, sourceId, abilityId, reason });
 
-  const reason =
-    !ability || !source ? 'unknownAbility' : rejectionFor(time, source, units[targetId], ability);
-  if (!ability || !source || reason) {
-    const why = reason ?? 'unknownAbility';
-    events.push({ type: 'castRejected', time, sourceId, abilityId, reason: why });
-    return false;
+  if (!source || !ability) {
+    refuse('unknownAbility');
+    return;
+  }
+  const reason = rejectionFor(time, source, units[targetId], ability);
+  const busy = reason === 'alreadyCasting' || reason === 'onGlobalCooldown';
+  if (busy && queueCast(context, request, ability, rules)) return;
+  if (reason) {
+    refuse(reason);
+    return;
   }
 
-  source.gcdEndsAt = time + gcdMs;
+  source.gcdEndsAt = time + rules.gcdMs;
   events.push({ type: 'castStarted', time, sourceId, targetId, abilityId });
   if (ability.castMs === 0) {
     land(context, request, ability);
@@ -78,5 +123,4 @@ export function startCast(
     const endsAt = time + ability.castMs;
     source.casting = { abilityId, targetId, startedAt: time, endsAt, eventId };
   }
-  return true;
 }
