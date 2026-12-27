@@ -1,13 +1,16 @@
 import type { Unit } from '../../entities';
 
-export type RejectionReason =
-  | 'unknownAbility'
-  | 'casterDead'
-  | 'alreadyCasting'
-  | 'onGlobalCooldown'
-  | 'onCooldown'
-  | 'invalidTarget'
-  | 'notEnoughMana';
+export const REJECTION_REASONS = [
+  'unknownAbility',
+  'casterDead',
+  'alreadyCasting',
+  'onGlobalCooldown',
+  'onCooldown',
+  'invalidTarget',
+  'notEnoughMana',
+] as const;
+
+export type RejectionReason = (typeof REJECTION_REASONS)[number];
 
 type CombatEventData =
   | { type: 'castStarted'; sourceId: string; targetId: string; abilityId: string }

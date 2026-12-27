@@ -81,7 +81,7 @@ function queueCast(
     source.queued = null;
     startCast(context, request, rules);
   });
-  source.queued = { abilityId: request.abilityId, targetId: request.targetId, eventId };
+  source.queued = { abilityId: request.abilityId, eventId };
   return true;
 }
 
@@ -121,6 +121,6 @@ export function startCast(
   } else {
     const eventId = context.schedule(ability.castMs, () => land(context, request, ability));
     const endsAt = time + ability.castMs;
-    source.casting = { abilityId, targetId, startedAt: time, endsAt, eventId };
+    source.casting = { abilityId, startedAt: time, endsAt, eventId };
   }
 }
