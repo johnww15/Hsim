@@ -16,7 +16,7 @@ export function FightScreen({ controller }: { controller: FightController }) {
   const { encounter, status, units, now, replaying } = snapshot;
 
   const healer = units[encounter.healerId]!;
-  const party = Object.values(units).filter((unit) => unit.team === 'party' && unit !== healer);
+  const party = Object.values(units).filter((unit) => unit.team === 'party');
   const enemies = Object.values(units).filter((unit) => unit.team === 'enemy');
   const inProgress = status === 'running' || status === 'paused';
 
@@ -41,7 +41,7 @@ export function FightScreen({ controller }: { controller: FightController }) {
       ))}
 
       <Subtitle1 as="h2" align="center">
-        {status === 'ready' && 'Keep the tank alive'}
+        {status === 'ready' && 'Keep your party alive'}
         {status === 'running' && `${(now / 1000).toFixed(0)}s`}
         {status === 'paused' && 'Paused'}
         {status === 'completed' && 'Victory'}
@@ -49,14 +49,16 @@ export function FightScreen({ controller }: { controller: FightController }) {
       </Subtitle1>
       {replaying && <p className="replay-note">Replay of your last attempt</p>}
 
-      {party.map((unit) => (
-        <PartyFrame
-          key={unit.id}
-          unit={unit}
-          selected={unit.id === targetId}
-          onSelect={setTargetId}
-        />
-      ))}
+      <div className="party">
+        {party.map((unit) => (
+          <PartyFrame
+            key={unit.id}
+            unit={unit}
+            selected={unit.id === targetId}
+            onSelect={setTargetId}
+          />
+        ))}
+      </div>
 
       <CastBar
         snapshot={snapshot}

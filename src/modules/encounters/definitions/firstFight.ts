@@ -8,8 +8,11 @@ export const firstFight = parseEncounter({
   mustSurvive: ['tank', 'healer'],
   units: [
     { id: 'tank', name: 'Tank', team: 'party', maxHealth: 1000, maxMana: 0, manaPerSecond: 0 },
-    { id: 'healer', name: 'You', team: 'party', maxHealth: 600, maxMana: 500, manaPerSecond: 8 },
-    { id: 'boss', name: 'Boss', team: 'enemy', maxHealth: 3600, maxMana: 0, manaPerSecond: 0 },
+    { id: 'archer', name: 'Archer', team: 'party', maxHealth: 600, maxMana: 0, manaPerSecond: 0 },
+    { id: 'mage', name: 'Mage', team: 'party', maxHealth: 600, maxMana: 0, manaPerSecond: 0 },
+    { id: 'rogue', name: 'Rogue', team: 'party', maxHealth: 600, maxMana: 0, manaPerSecond: 0 },
+    { id: 'healer', name: 'You', team: 'party', maxHealth: 600, maxMana: 500, manaPerSecond: 10 },
+    { id: 'boss', name: 'Boss', team: 'enemy', maxHealth: 7200, maxMana: 0, manaPerSecond: 0 },
   ],
   abilities: [
     {
@@ -44,7 +47,14 @@ export const firstFight = parseEncounter({
     },
   ],
   attacks: [
-    { sourceId: 'boss', targetId: 'tank', everyMs: 1500, amount: 150 },
-    { sourceId: 'tank', targetId: 'boss', everyMs: 1000, amount: 60 },
+    { sourceId: 'boss', targetId: 'tank', everyMs: 1500, amount: 120 },
+    { sourceId: 'boss', targetId: 'archer', everyMs: 4000, amount: 60 },
+    { sourceId: 'boss', targetId: 'rogue', everyMs: 4500, amount: 70 },
+    { sourceId: 'boss', targetId: 'mage', everyMs: 5500, amount: 80 },
+    { sourceId: 'boss', targetId: 'healer', everyMs: 6000, amount: 40 },
+    { sourceId: 'tank', targetId: 'boss', everyMs: 1000, amount: 30 },
+    { sourceId: 'archer', targetId: 'boss', everyMs: 1000, amount: 30 },
+    { sourceId: 'mage', targetId: 'boss', everyMs: 1000, amount: 30 },
+    { sourceId: 'rogue', targetId: 'boss', everyMs: 1000, amount: 30 },
   ],
 });

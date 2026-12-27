@@ -1,4 +1,4 @@
-import type { Unit } from '../../entities';
+import { isAlive, type Unit } from '../../entities';
 import { Bar } from './Bar';
 
 interface PartyFrameProps {
@@ -8,10 +8,12 @@ interface PartyFrameProps {
 }
 
 export function PartyFrame({ unit, selected, onSelect }: PartyFrameProps) {
+  const alive = isAlive(unit);
+
   return (
     <button
       type="button"
-      className="party-frame"
+      className={`party-frame${alive ? '' : ' party-frame-dead'}`}
       aria-pressed={selected}
       onClick={() => onSelect(unit.id)}
     >
@@ -19,7 +21,13 @@ export function PartyFrame({ unit, selected, onSelect }: PartyFrameProps) {
         {unit.name}
         {selected && ' (target)'}
       </span>
-      <Bar label={`${unit.name} health`} value={unit.health} max={unit.maxHealth} kind="health" />
+      <Bar
+        label={`${unit.name} health`}
+        value={unit.health}
+        max={unit.maxHealth}
+        text={alive ? undefined : 'Dead'}
+        kind="health"
+      />
     </button>
   );
 }

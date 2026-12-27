@@ -30,7 +30,7 @@ export function AbilityBar(props: AbilityBarProps) {
             waiting={inProgress ? waiting : 0}
             cooldownMs={cooldownMs}
             affordable={caster.mana >= ability.manaCost}
-            queued={caster.queued?.abilityId === ability.id}
+            queued={inProgress && caster.queued?.abilityId === ability.id}
             onUse={() => onUse(ability.id)}
           />
         );
