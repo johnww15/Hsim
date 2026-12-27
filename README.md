@@ -1,0 +1,35 @@
+# Healing Simulator
+
+A browser-based combat simulator, starting with healing.
+
+## Requirements
+
+- Node 24 or newer
+- pnpm 11 (`npm i -g pnpm@11`)
+
+pnpm 12 is a native program that Windows Smart App Control may block. Use pnpm 11 on such machines.
+
+## Run
+
+```
+pnpm install
+pnpm dev
+```
+
+Then open the address Vite prints.
+
+## Checks
+
+| Command | What it does |
+|---|---|
+| `pnpm check` | Type check, lint and tests |
+| `pnpm test:watch` | Tests, re-run on change |
+| `pnpm build` | Type check and production build |
+
+## Rules the tooling enforces
+
+The `simulation`, `combat`, `entities`, `abilities`, `encounters` and `analytics` modules run without a screen.
+Lint and type check fail if they use React, Redux, Fluent UI or browser APIs.
+Lint also rejects `Math.random` and `Date.now` there, so fights can be replayed exactly.
+
+Lint warns when a source file passes 250 lines. Test and style files are exempt.
