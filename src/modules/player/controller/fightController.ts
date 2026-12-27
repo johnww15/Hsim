@@ -9,7 +9,7 @@ import {
   type Refusal,
 } from '../../encounters';
 import type { Unit } from '../../entities';
-import { Simulation, type LifecycleState } from '../../simulation';
+import { isFinished, Simulation, type LifecycleState } from '../../simulation';
 import { createMemoryAttemptStore, type AttemptStore } from '../storage/attemptStore';
 
 /** A copy of the fight for the screen to draw. It never changes once made. */
@@ -29,6 +29,9 @@ export interface FightSnapshot {
 
 export type FightController = ReturnType<typeof createFightController>;
 
+/** Fights have no random parts yet, so every attempt uses the same seed. */
+const SEED = 1;
+
 /** Longest step for one frame, so a tab left in the background does not jump ahead. */
 const MAX_FRAME_MS = 100;
 
@@ -39,12 +42,11 @@ const MAX_FRAME_MS = 100;
 export function createFightController(
   encounter: Encounter,
   store: AttemptStore = createMemoryAttemptStore(),
-  seed = 1,
 ) {
   const createSimulation = (from: Encounter, withSeed: number) =>
     new Simulation(createEncounterRules(from), withSeed);
 
-  let simulation = createSimulation(encounter, seed);
+  let simulation = createSimulation(encounter, SEED);
   let shown = encounter;
   let replayed: Attempt | null = null;
   let lastAttempt = store.load();
@@ -73,11 +75,10 @@ export function createFightController(
 
   /** Saves a fight the player has just finished. Replays are not saved again. */
   function saveIfFinished(): void {
-    const finished = simulation.status === 'completed' || simulation.status === 'failed';
-    if (!finished || replayed) return;
+    if (!isFinished(simulation.status) || replayed) return;
     lastAttempt = {
       version: 1,
-      seed,
+      seed: SEED,
       encounter: shown,
       actions: [...simulation.recording],
       refused: refusalsIn(simulation.state.events),
@@ -87,7 +88,7 @@ export function createFightController(
 
   /** Publishes after a change that may have ended the fight. */
   function update(change: () => void): void {
-    const wasOver = simulation.status === 'completed' || simulation.status === 'failed';
+    const wasOver = isFinished(simulation.status);
     change();
     if (!wasOver) saveIfFinished();
     publish();
@@ -121,7 +122,7 @@ export function createFightController(
     restart() {
       replayed = null;
       shown = encounter;
-      simulation = createSimulation(encounter, seed);
+      simulation = createSimulation(encounter, SEED);
       update(() => simulation.start());
     },
     watchReplay() {

@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import type { CombatEvent } from '../../combat';
+import { REJECTION_REASONS, type CombatEvent } from '../../combat';
 import { encounterSchema } from '../definitions/schema';
 
 const actionSchema = z.strictObject({
@@ -11,15 +11,7 @@ const actionSchema = z.strictObject({
 const refusalSchema = z.strictObject({
   time: z.int().nonnegative(),
   abilityId: z.string(),
-  reason: z.enum([
-    'unknownAbility',
-    'casterDead',
-    'alreadyCasting',
-    'onGlobalCooldown',
-    'onCooldown',
-    'invalidTarget',
-    'notEnoughMana',
-  ]),
+  reason: z.enum(REJECTION_REASONS),
 });
 
 /** A finished fight with everything needed to run it again. */
