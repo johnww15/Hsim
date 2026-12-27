@@ -1,0 +1,18 @@
+import { z } from 'zod';
+
+const effectSchema = z.strictObject({
+  type: z.enum(['damage', 'heal']),
+  amount: z.int().positive(),
+});
+
+export const abilitySchema = z.strictObject({
+  id: z.string().min(1),
+  name: z.string().min(1),
+  target: z.enum(['ally', 'enemy']),
+  manaCost: z.int().nonnegative(),
+  /** Zero means instant. */
+  castMs: z.int().nonnegative(),
+  effects: z.array(effectSchema).min(1),
+});
+
+export type Ability = z.infer<typeof abilitySchema>;

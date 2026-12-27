@@ -1,0 +1,26 @@
+import type { Unit } from '../../entities';
+
+export type RejectionReason =
+  | 'unknownAbility'
+  | 'casterDead'
+  | 'alreadyCasting'
+  | 'onGlobalCooldown'
+  | 'invalidTarget'
+  | 'notEnoughMana';
+
+type CombatEventData =
+  | { type: 'castStarted'; sourceId: string; targetId: string; abilityId: string }
+  | { type: 'castFinished'; sourceId: string; targetId: string; abilityId: string }
+  | { type: 'castCancelled'; sourceId: string; abilityId: string }
+  | { type: 'castRejected'; sourceId: string; abilityId: string; reason: RejectionReason }
+  | { type: 'damage'; sourceId: string; targetId: string; amount: number }
+  | { type: 'healing'; sourceId: string; targetId: string; effective: number; overheal: number }
+  | { type: 'death'; targetId: string };
+
+export type CombatEvent = CombatEventData & { time: number };
+
+export interface CombatState {
+  units: Record<string, Unit>;
+  /** Everything that has happened, oldest first. */
+  events: CombatEvent[];
+}

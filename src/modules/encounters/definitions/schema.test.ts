@@ -1,0 +1,24 @@
+import { describe, expect, it } from 'vitest';
+import { testEncounter } from '../behaviours/testEncounter';
+import { parseEncounter } from './schema';
+
+describe('parseEncounter', () => {
+  it('accepts a valid encounter', () => {
+    expect(parseEncounter(testEncounter)).toEqual(testEncounter);
+  });
+
+  it.each([
+    ['an unknown field', { extra: true }, /extra/],
+    ['a negative number', { gcdMs: -1 }, /gcdMs/],
+    ['a missing unit', { healerId: 'ghost' }, /No unit has the id "ghost"/],
+    ['no enemy', { units: testEncounter.units.slice(0, 2), attacks: [] }, /at least one enemy/],
+  ])('rejects %s with a readable message', (_, change, message) => {
+    expect(() => parseEncounter({ ...testEncounter, ...change })).toThrow(message);
+  });
+
+  it('rejects duplicate ids', () => {
+    const units = [...testEncounter.units, testEncounter.units[0]];
+
+    expect(() => parseEncounter({ ...testEncounter, units })).toThrow(/Duplicate unit id "tank"/);
+  });
+});

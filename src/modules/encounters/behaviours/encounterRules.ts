@@ -1,0 +1,53 @@
+import { startCast } from '../../abilities';
+import { damage, type CombatState } from '../../combat';
+import { createUnit, isAlive } from '../../entities';
+import type { Context, Rules } from '../../simulation';
+import type { Encounter } from '../definitions/schema';
+
+export interface FightAction {
+  type: 'cast';
+  abilityId: string;
+  targetId: string;
+}
+
+/** Ends the fight if this moment decided it. A loss takes precedence over a win. */
+function checkOutcome(context: Context<CombatState>, encounter: Encounter): void {
+  const units = Object.values(context.state.units);
+  const lost = encounter.mustSurvive.some((id) => context.state.units[id]?.health === 0);
+  if (lost) context.end('failed');
+  else if (units.every((unit) => unit.team !== 'enemy' || !isAlive(unit))) context.end('completed');
+}
+
+function scheduleAttack(
+  context: Context<CombatState>,
+  encounter: Encounter,
+  attack: Encounter['attacks'][number],
+): void {
+  context.schedule(attack.everyMs, () => {
+    const source = context.state.units[attack.sourceId];
+    if (!source || !isAlive(source)) return;
+    damage(context, attack.sourceId, attack.targetId, attack.amount);
+    scheduleAttack(context, encounter, attack);
+    checkOutcome(context, encounter);
+  });
+}
+
+/** Turns an encounter definition into rules the simulation can run. */
+export function createEncounterRules(encounter: Encounter): Rules<CombatState, FightAction> {
+  const abilities = new Map(encounter.abilities.map((ability) => [ability.id, ability]));
+
+  return {
+    createState: () => ({
+      units: Object.fromEntries(encounter.units.map((unit) => [unit.id, createUnit(unit)])),
+      events: [],
+    }),
+    start(context) {
+      for (const attack of encounter.attacks) scheduleAttack(context, encounter, attack);
+    },
+    applyAction(context, action) {
+      const request = { ...action, sourceId: encounter.healerId };
+      startCast(context, request, abilities, encounter.gcdMs);
+      checkOutcome(context, encounter);
+    },
+  };
+}
