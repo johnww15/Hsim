@@ -1,12 +1,12 @@
 import { createSlice, type PayloadAction } from '@reduxjs/toolkit';
 
-export type Screen = 'home';
+export type Screen = 'fight';
 
 interface AppState {
   screen: Screen;
 }
 
-const initialState: AppState = { screen: 'home' };
+const initialState: AppState = { screen: 'fight' };
 
 export const appSlice = createSlice({
   name: 'app',

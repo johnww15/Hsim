@@ -32,6 +32,15 @@ function scheduleAttack(
   });
 }
 
+function scheduleManaRegen(context: Context<CombatState>): void {
+  context.schedule(1000, () => {
+    for (const unit of Object.values(context.state.units)) {
+      if (isAlive(unit)) unit.mana = Math.min(unit.maxMana, unit.mana + unit.manaPerSecond);
+    }
+    scheduleManaRegen(context);
+  });
+}
+
 /** Turns an encounter definition into rules the simulation can run. */
 export function createEncounterRules(encounter: Encounter): Rules<CombatState, FightAction> {
   const abilities = new Map(encounter.abilities.map((ability) => [ability.id, ability]));
@@ -42,6 +51,7 @@ export function createEncounterRules(encounter: Encounter): Rules<CombatState, F
       events: [],
     }),
     start(context) {
+      scheduleManaRegen(context);
       for (const attack of encounter.attacks) scheduleAttack(context, encounter, attack);
     },
     applyAction(context, action) {

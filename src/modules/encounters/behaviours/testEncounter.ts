@@ -6,9 +6,9 @@ export const testEncounter: Encounter = {
   healerId: 'healer',
   mustSurvive: ['tank', 'healer'],
   units: [
-    { id: 'tank', name: 'Tank', team: 'party', maxHealth: 1000, maxMana: 0 },
-    { id: 'healer', name: 'Healer', team: 'party', maxHealth: 500, maxMana: 300 },
-    { id: 'boss', name: 'Boss', team: 'enemy', maxHealth: 2000, maxMana: 0 },
+    { id: 'tank', name: 'Tank', team: 'party', maxHealth: 1000, maxMana: 0, manaPerSecond: 0 },
+    { id: 'healer', name: 'Healer', team: 'party', maxHealth: 500, maxMana: 300, manaPerSecond: 0 },
+    { id: 'boss', name: 'Boss', team: 'enemy', maxHealth: 2000, maxMana: 0, manaPerSecond: 0 },
   ],
   abilities: [
     {

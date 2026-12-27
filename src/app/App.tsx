@@ -1,13 +1,17 @@
-import { Body1, Title1 } from '@fluentui/react-components';
+import { Title1 } from '@fluentui/react-components';
+import { useState } from 'react';
+import { firstFight } from '../modules/encounters';
+import { createFightController, FightScreen } from '../modules/player';
 import { useAppSelector } from '../store/hooks';
 
 export function App() {
   const screen = useAppSelector((state) => state.app.screen);
+  const [controller] = useState(() => createFightController(firstFight));
 
   return (
     <main className="app">
       <Title1 as="h1">Healing Simulator</Title1>
-      {screen === 'home' && <Body1>No encounter is available yet.</Body1>}
+      {screen === 'fight' && <FightScreen controller={controller} />}
     </main>
   );
 }

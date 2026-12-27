@@ -17,6 +17,7 @@ export interface Unit {
   maxHealth: number;
   mana: number;
   maxMana: number;
+  manaPerSecond: number;
   casting: Cast | null;
   /** Simulation time at which the global cooldown ends. */
   gcdEndsAt: number;
@@ -28,6 +29,7 @@ export interface UnitSetup {
   team: Team;
   maxHealth: number;
   maxMana: number;
+  manaPerSecond: number;
 }
 
 export function createUnit(setup: UnitSetup): Unit {

@@ -9,6 +9,7 @@ const unitSchema = z.strictObject({
   team: z.enum(['party', 'enemy']),
   maxHealth: z.int().positive(),
   maxMana: z.int().nonnegative(),
+  manaPerSecond: z.int().nonnegative(),
 });
 
 /** Damage one unit deals to another at a fixed interval. */
