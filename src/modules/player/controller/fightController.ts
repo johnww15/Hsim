@@ -1,11 +1,16 @@
+import type { RejectionReason } from '../../combat';
 import {
   createEncounterRules,
+  refusalsIn,
+  skippedCasts,
+  type Attempt,
   type Encounter,
   type FightAction,
+  type Refusal,
 } from '../../encounters';
-import type { RejectionReason } from '../../combat';
 import type { Unit } from '../../entities';
 import { Simulation, type LifecycleState } from '../../simulation';
+import { createMemoryAttemptStore, type AttemptStore } from '../storage/attemptStore';
 
 /** A copy of the fight for the screen to draw. It never changes once made. */
 export interface FightSnapshot {
@@ -14,6 +19,12 @@ export interface FightSnapshot {
   units: Record<string, Unit>;
   /** The latest refused cast, so the screen can say why. */
   rejection: { time: number; reason: RejectionReason } | null;
+  /** The encounter being shown, which during a replay is the saved one. */
+  encounter: Encounter;
+  replaying: boolean;
+  canReplay: boolean;
+  /** Casts from the replayed attempt that were no longer possible. */
+  skipped: Refusal[];
 }
 
 export type FightController = ReturnType<typeof createFightController>;
@@ -25,8 +36,18 @@ const MAX_FRAME_MS = 100;
  * Sits between the simulation and the screen. The simulation can produce many
  * events in a frame; subscribers hear about them once.
  */
-export function createFightController(encounter: Encounter, seed = 1) {
-  const simulation = new Simulation(createEncounterRules(encounter), seed);
+export function createFightController(
+  encounter: Encounter,
+  store: AttemptStore = createMemoryAttemptStore(),
+  seed = 1,
+) {
+  const createSimulation = (from: Encounter, withSeed: number) =>
+    new Simulation(createEncounterRules(from), withSeed);
+
+  let simulation = createSimulation(encounter, seed);
+  let shown = encounter;
+  let replayed: Attempt | null = null;
+  let lastAttempt = store.load();
   const listeners = new Set<() => void>();
   let snapshot = takeSnapshot();
 
@@ -38,6 +59,10 @@ export function createFightController(encounter: Encounter, seed = 1) {
       now: simulation.now,
       units: Object.fromEntries(Object.entries(units).map(([id, unit]) => [id, { ...unit }])),
       rejection: refused ? { time: refused.time, reason: refused.reason } : null,
+      encounter: shown,
+      replaying: replayed !== null,
+      canReplay: lastAttempt !== null,
+      skipped: replayed ? skippedCasts(replayed, events) : [],
     };
   }
 
@@ -46,8 +71,29 @@ export function createFightController(encounter: Encounter, seed = 1) {
     for (const listener of listeners) listener();
   }
 
+  /** Saves a fight the player has just finished. Replays are not saved again. */
+  function saveIfFinished(): void {
+    const finished = simulation.status === 'completed' || simulation.status === 'failed';
+    if (!finished || replayed) return;
+    lastAttempt = {
+      version: 1,
+      seed,
+      encounter: shown,
+      actions: [...simulation.recording],
+      refused: refusalsIn(simulation.state.events),
+    };
+    store.save(lastAttempt);
+  }
+
+  /** Publishes after a change that may have ended the fight. */
+  function update(change: () => void): void {
+    const wasOver = simulation.status === 'completed' || simulation.status === 'failed';
+    change();
+    if (!wasOver) saveIfFinished();
+    publish();
+  }
+
   return {
-    encounter,
     subscribe(listener: () => void) {
       listeners.add(listener);
       return () => {
@@ -57,25 +103,34 @@ export function createFightController(encounter: Encounter, seed = 1) {
     getSnapshot: () => snapshot,
     frame(realMs: number) {
       if (simulation.status !== 'running') return;
-      simulation.tick(Math.min(realMs, MAX_FRAME_MS));
-      publish();
+      update(() => simulation.tick(Math.min(realMs, MAX_FRAME_MS)));
     },
     start() {
-      simulation.start();
-      publish();
+      update(() => simulation.start());
     },
     cast(abilityId: string, targetId: string) {
       const action: FightAction = { type: 'cast', abilityId, targetId };
-      if (simulation.dispatch(action)) publish();
+      update(() => simulation.dispatch(action));
     },
     togglePause() {
       if (simulation.status === 'paused') simulation.resume();
       else simulation.pause();
       publish();
     },
+    /** Starts a new attempt that the player controls. */
     restart() {
-      simulation.reset();
-      simulation.start();
+      replayed = null;
+      shown = encounter;
+      simulation = createSimulation(encounter, seed);
+      update(() => simulation.start());
+    },
+    watchReplay() {
+      const attempt = lastAttempt;
+      if (!attempt) return;
+      replayed = attempt;
+      shown = attempt.encounter;
+      simulation = createSimulation(attempt.encounter, attempt.seed);
+      simulation.startReplay(attempt.actions);
       publish();
     },
   };

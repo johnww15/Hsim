@@ -13,6 +13,8 @@ export class Simulation<State, Action> {
   private random!: Random;
   private context!: Context<State>;
   private actions: RecordedAction<Action>[] = [];
+  /** Actions still to be played back. Null outside a replay. */
+  private queued: RecordedAction<Action>[] | null = null;
   private currentStatus: LifecycleState = 'initialised';
   private time = 0;
   private currentSpeed = 1;
@@ -88,24 +90,51 @@ export class Simulation<State, Action> {
     if (!Number.isInteger(ms) || ms < 0) throw new RangeError('Advance by whole milliseconds.');
     if (this.currentStatus !== 'running') return;
     const target = this.time + ms;
+    this.playQueued(target);
     this.runDueEvents(target);
     if (this.currentStatus === 'running') this.time = target;
   }
 
   /** Records and applies a player action. Ignored unless the fight is running. */
   dispatch(action: Action): boolean {
-    if (this.currentStatus !== 'running') return false;
+    if (this.currentStatus !== 'running' || this.queued) return false;
+    this.apply(action);
+    return true;
+  }
+
+  /**
+   * Starts the fight again and applies recorded actions at their recorded
+   * times. New actions are ignored until the next reset.
+   */
+  startReplay(recording: readonly RecordedAction<Action>[]): void {
+    this.reset();
+    this.start();
+    this.queued = [...recording];
+    this.playQueued(this.time);
+  }
+
+  private playQueued(until: number): void {
+    while (this.queued?.[0] && this.queued[0].time <= until) {
+      this.runDueEvents(this.queued[0].time);
+      if (this.currentStatus !== 'running') return;
+      const { time, action } = this.queued.shift()!;
+      this.time = time;
+      this.apply(action);
+    }
+  }
+
+  private apply(action: Action): void {
     this.actions.push({ time: this.time, action });
     this.rules.applyAction(this.context, action);
-    // Anything the action made due now runs before the next action, as in a replay.
+    // Anything the action made due now runs before the next action.
     this.runDueEvents(this.time);
-    return true;
   }
 
   private prepare(): void {
     this.scheduler.clear();
     this.random = createRandom(this.seed);
     this.actions = [];
+    this.queued = null;
     this.time = 0;
     this.partialMs = 0;
     this.context = this.createContext(this.rules.createState());

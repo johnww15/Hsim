@@ -51,6 +51,28 @@ describe('determinism', () => {
   });
 });
 
+describe('startReplay', () => {
+  it('plays the recorded actions at their times, however time is sliced', () => {
+    const original = play(started(), 16);
+    const replay = new Simulation(testRules, 1);
+    replay.startReplay(original.recording);
+    while (replay.status === 'running') replay.advance(37);
+
+    expect(replay.state).toEqual(original.state);
+    expect(replay.recording).toEqual(original.recording);
+  });
+
+  it('ignores new actions until reset', () => {
+    const replay = new Simulation(testRules, 1);
+    replay.startReplay([]);
+    expect(replay.dispatch({ type: 'heal' })).toBe(false);
+
+    replay.reset();
+    replay.start();
+    expect(replay.dispatch({ type: 'heal' })).toBe(true);
+  });
+});
+
 describe('lifecycle', () => {
   it('does nothing before the start or while paused', () => {
     const simulation = new Simulation(testRules, 1);

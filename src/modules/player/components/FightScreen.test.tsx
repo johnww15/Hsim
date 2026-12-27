@@ -49,6 +49,22 @@ describe('FightScreen', () => {
     expect(screen.getByRole('status')).toHaveTextContent('Select a target');
   });
 
+  it('replays a finished attempt', () => {
+    const { runFor, meter } = setup();
+    expect(screen.queryByRole('button', { name: 'Watch replay' })).not.toBeInTheDocument();
+    fireEvent.click(tankFrame());
+    fireEvent.keyDown(window, { key: '1' });
+    runFor(20_000);
+    const bossHealth = meter('Boss health');
+
+    fireEvent.click(screen.getByRole('button', { name: 'Watch replay' }));
+    expect(screen.getByText('Replay of your last attempt')).toBeInTheDocument();
+    runFor(20_000);
+
+    expect(screen.getByRole('heading', { name: 'Defeat' })).toBeInTheDocument();
+    expect(meter('Boss health')).toBe(bossHealth);
+  });
+
   it('shows defeat when the tank dies and can restart', () => {
     const { runFor, meter } = setup();
     runFor(12_000);
