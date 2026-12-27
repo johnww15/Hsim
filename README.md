@@ -33,3 +33,8 @@ Lint and type check fail if they use React, Redux, Fluent UI or browser APIs.
 Lint also rejects `Math.random` and `Date.now` there, so fights can be replayed exactly.
 
 Lint warns when a source file passes 250 lines. Test and style files are exempt.
+
+## Changing `main`
+
+Work on a branch and open a pull request. The `checks` job runs the type check, lint, tests and build.
+Merge only when it passes.
