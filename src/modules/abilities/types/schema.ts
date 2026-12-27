@@ -8,6 +8,8 @@ const effectSchema = z.strictObject({
 export const abilitySchema = z.strictObject({
   id: z.string().min(1),
   name: z.string().min(1),
+  /** When to use it. Numbers are added by the screen, so they stay correct. */
+  description: z.string().optional(),
   target: z.enum(['ally', 'enemy']),
   manaCost: z.int().nonnegative(),
   /** Zero means instant. */

@@ -51,6 +51,14 @@ describe('FightScreen', () => {
     expect(screen.getByRole('button', { name: 'Mend, key 3, 8s' })).toBeInTheDocument();
   });
 
+  it('explains an ability on hover', async () => {
+    setup();
+    fireEvent.pointerEnter(screen.getByRole('button', { name: /^Mend, key 3/ }));
+
+    const tooltip = await screen.findByRole('tooltip');
+    expect(tooltip).toHaveTextContent('Heals 150 · 40 mana · Instant · 8 s cooldown');
+  });
+
   it('asks for a target when none is selected', () => {
     setup();
     fireEvent.keyDown(window, { key: '1' });

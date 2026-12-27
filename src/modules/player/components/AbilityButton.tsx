@@ -1,4 +1,6 @@
+import { Tooltip } from '@fluentui/react-components';
 import type { Ability } from '../../abilities';
+import { AbilityTooltip } from './AbilityTooltip';
 
 interface AbilityButtonProps {
   ability: Ability;
@@ -22,16 +24,18 @@ export function AbilityButton(props: AbilityButtonProps) {
   if (queued) detail = 'Queued';
 
   return (
-    <button
-      type="button"
-      className={`ability${unusable ? ' ability-unusable' : ''}`}
-      aria-label={`${ability.name}, key ${hotkey}, ${detail}`}
-      onClick={onUse}
-    >
-      <span className="ability-cooldown" style={{ height: `${waiting * 100}%` }} />
-      <span className="ability-key">{hotkey}</span>
-      <span>{ability.name}</span>
-      <span className="ability-cost">{detail}</span>
-    </button>
+    <Tooltip content={<AbilityTooltip ability={ability} />} relationship="description">
+      <button
+        type="button"
+        className={`ability${unusable ? ' ability-unusable' : ''}`}
+        aria-label={`${ability.name}, key ${hotkey}, ${detail}`}
+        onClick={onUse}
+      >
+        <span className="ability-cooldown" style={{ height: `${waiting * 100}%` }} />
+        <span className="ability-key">{hotkey}</span>
+        <span>{ability.name}</span>
+        <span className="ability-cost">{detail}</span>
+      </button>
+    </Tooltip>
   );
 }
