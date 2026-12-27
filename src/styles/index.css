@@ -129,3 +129,15 @@ body {
   text-align: center;
   color: var(--colorNeutralForeground3);
 }
+
+.ability-unusable {
+  border-style: dashed;
+  color: var(--colorNeutralForeground3);
+}
+
+.ability-tooltip {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacingVerticalXXS);
+  max-width: 240px;
+}

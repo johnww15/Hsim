@@ -37,9 +37,26 @@ describe('FightScreen', () => {
   it('casts from the button too', () => {
     setup();
     fireEvent.click(tankFrame());
-    fireEvent.click(screen.getByRole('button', { name: /Heal/ }));
+    fireEvent.click(screen.getByRole('button', { name: /^Heal, key 1/ }));
 
     expect(screen.getByRole('meter', { name: 'Cast' })).toBeInTheDocument();
+  });
+
+  it('shows the cooldown after an instant heal', () => {
+    const { runFor } = setup();
+    fireEvent.click(tankFrame());
+    fireEvent.keyDown(window, { key: '3' });
+    runFor(100);
+
+    expect(screen.getByRole('button', { name: 'Mend, key 3, 8s' })).toBeInTheDocument();
+  });
+
+  it('explains an ability on hover', async () => {
+    setup();
+    fireEvent.pointerEnter(screen.getByRole('button', { name: /^Mend, key 3/ }));
+
+    const tooltip = await screen.findByRole('tooltip');
+    expect(tooltip).toHaveTextContent('Heals 150 · 40 mana · Instant · 8 s cooldown');
   });
 
   it('asks for a target when none is selected', () => {

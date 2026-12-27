@@ -3,6 +3,7 @@ import type { Encounter } from '../definitions/schema';
 /** A small fight for tests: a tank and a healer against one boss. */
 export const testEncounter: Encounter = {
   gcdMs: 1500,
+  queueWindowMs: 300,
   healerId: 'healer',
   mustSurvive: ['tank', 'healer'],
   units: [
@@ -17,6 +18,7 @@ export const testEncounter: Encounter = {
       target: 'ally',
       manaCost: 100,
       castMs: 2000,
+      cooldownMs: 0,
       effects: [{ type: 'heal', amount: 300 }],
     },
     {
@@ -25,6 +27,7 @@ export const testEncounter: Encounter = {
       target: 'ally',
       manaCost: 50,
       castMs: 0,
+      cooldownMs: 0,
       effects: [{ type: 'heal', amount: 100 }],
     },
   ],
