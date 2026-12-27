@@ -22,8 +22,9 @@ interface CastBarProps {
 }
 
 export function CastBar({ snapshot, healer, abilityName }: CastBarProps) {
-  const { casting } = healer;
-  const { rejection, now } = snapshot;
+  const { rejection, now, status } = snapshot;
+  // A cast still in progress when the fight ends never lands, so it is not shown.
+  const casting = status === 'running' || status === 'paused' ? healer.casting : null;
   const message = rejection && now - rejection.time < MESSAGE_MS ? MESSAGES[rejection.reason] : '';
 
   return (

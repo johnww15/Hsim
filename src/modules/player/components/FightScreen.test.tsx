@@ -59,6 +59,33 @@ describe('FightScreen', () => {
     expect(tooltip).toHaveTextContent('Heals 150 · 40 mana · Instant · 8 s cooldown');
   });
 
+  it('shows five party members and heals the one clicked', () => {
+    const { runFor, meter } = setup();
+    for (const name of ['Tank', 'Archer', 'Mage', 'Rogue', 'You']) {
+      expect(screen.getByRole('meter', { name: `${name} health` })).toBeInTheDocument();
+    }
+    runFor(6000);
+    const before = meter('Mage health');
+    fireEvent.click(screen.getByRole('button', { name: /^Mage/ }));
+    fireEvent.keyDown(window, { key: '3' });
+    runFor(100);
+
+    expect(meter('Mage health')).toBeGreaterThan(before);
+  });
+
+  it('clears the cast bar when the fight ends mid-cast', () => {
+    const { runFor } = setup();
+    runFor(12_000);
+    fireEvent.click(tankFrame());
+    fireEvent.keyDown(window, { key: '1' });
+    expect(screen.getByRole('meter', { name: 'Cast' })).toBeInTheDocument();
+
+    runFor(2000);
+
+    expect(screen.getByRole('heading', { name: 'Defeat' })).toBeInTheDocument();
+    expect(screen.queryByRole('meter', { name: 'Cast' })).not.toBeInTheDocument();
+  });
+
   it('asks for a target when none is selected', () => {
     setup();
     fireEvent.keyDown(window, { key: '1' });
@@ -84,7 +111,7 @@ describe('FightScreen', () => {
 
   it('shows defeat when the tank dies and can restart', () => {
     const { runFor, meter } = setup();
-    runFor(12_000);
+    runFor(14_000);
     expect(screen.getByRole('heading', { name: 'Defeat' })).toBeInTheDocument();
 
     fireEvent.click(screen.getByRole('button', { name: 'Restart' }));

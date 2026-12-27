@@ -141,3 +141,14 @@ body {
   gap: var(--spacingVerticalXXS);
   max-width: 240px;
 }
+
+.party {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--spacingHorizontalS);
+}
+
+.party-frame-dead {
+  border-style: dashed;
+  color: var(--colorNeutralForeground3);
+}

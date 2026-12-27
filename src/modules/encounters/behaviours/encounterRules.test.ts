@@ -125,6 +125,19 @@ describe('death', () => {
     expect(unit(simulation, 'healer').mana).toBe(300);
   });
 
+  it('goes on when someone dies who does not have to survive', () => {
+    const units = [
+      ...testEncounter.units,
+      { id: 'mage', name: 'Mage', team: 'party' as const, maxHealth: 100, maxMana: 0, manaPerSecond: 0 },
+    ];
+    const attacks = [{ sourceId: 'boss', targetId: 'mage', everyMs: 500, amount: 100 }];
+    const simulation = fight({ units, attacks });
+    simulation.advance(1000);
+
+    expect(simulation.status).toBe('running');
+    expect(unit(simulation, 'mage').health).toBe(0);
+  });
+
   it('wins when every enemy is dead', () => {
     const simulation = fight({
       attacks: [{ sourceId: 'tank', targetId: 'boss', everyMs: 1000, amount: 2000 }],
