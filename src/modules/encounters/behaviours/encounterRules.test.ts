@@ -1,0 +1,135 @@
+import { describe, expect, it } from 'vitest';
+import { Simulation } from '../../simulation';
+import type { Encounter } from '../definitions/schema';
+import { createEncounterRules, type FightAction } from './encounterRules';
+import { testEncounter } from './testEncounter';
+
+function fight(changes: Partial<Encounter> = {}) {
+  const simulation = new Simulation(createEncounterRules({ ...testEncounter, ...changes }), 1);
+  simulation.start();
+  return simulation;
+}
+
+const heal: FightAction = { type: 'cast', abilityId: 'heal', targetId: 'tank' };
+const quick: FightAction = { type: 'cast', abilityId: 'quick', targetId: 'tank' };
+
+type Fight = ReturnType<typeof fight>;
+const unit = (simulation: Fight, id: string) => simulation.state.units[id]!;
+const eventsOf = (simulation: Fight, type: string) =>
+  simulation.state.events.filter((event) => event.type === type);
+
+describe('casting', () => {
+  it('lands after the cast time and only then costs mana', () => {
+    const simulation = fight();
+    simulation.advance(1000);
+    simulation.dispatch(heal);
+    simulation.advance(1999);
+    expect(unit(simulation, 'healer').mana).toBe(300);
+    expect(unit(simulation, 'healer').casting?.endsAt).toBe(3000);
+
+    simulation.advance(1);
+    expect(unit(simulation, 'healer').mana).toBe(200);
+    expect(unit(simulation, 'healer').casting).toBeNull();
+    expect(eventsOf(simulation, 'healing')).toEqual([
+      expect.objectContaining({ time: 3000, effective: 300, overheal: 0 }),
+    ]);
+  });
+
+  it('reports overheal', () => {
+    const simulation = fight();
+    simulation.advance(1000);
+    simulation.dispatch({ ...heal, targetId: 'healer' });
+    simulation.advance(2000);
+
+    expect(eventsOf(simulation, 'healing')).toEqual([
+      expect.objectContaining({ effective: 0, overheal: 300 }),
+    ]);
+  });
+
+  it.each([
+    ['unknownAbility', { ...heal, abilityId: 'nothing' }],
+    ['invalidTarget', { ...heal, targetId: 'boss' }],
+    ['invalidTarget', { ...heal, targetId: 'nobody' }],
+  ] as const)('is refused with %s', (reason, action) => {
+    const simulation = fight();
+    simulation.dispatch(action);
+
+    expect(eventsOf(simulation, 'castRejected')).toEqual([expect.objectContaining({ reason })]);
+  });
+
+  it('is refused while casting, during the global cooldown and without mana', () => {
+    const simulation = fight({ attacks: [] });
+    const castAt = (time: number, action: FightAction) => {
+      simulation.advance(time - simulation.now);
+      simulation.dispatch(action);
+    };
+
+    castAt(0, heal); // mana 300, lands at 2000 and leaves 200
+    castAt(100, quick); // refused: still casting
+    castAt(2000, quick); // leaves 150
+    castAt(2100, quick); // refused: global cooldown
+    castAt(3500, heal); // lands at 5500 and leaves 50
+    castAt(5500, heal); // refused: needs 100 mana
+
+    const reasons = simulation.state.events.flatMap((event) =>
+      event.type === 'castRejected' ? [[event.time, event.reason]] : [],
+    );
+    expect(reasons).toEqual([
+      [100, 'alreadyCasting'],
+      [2100, 'onGlobalCooldown'],
+      [5500, 'notEnoughMana'],
+    ]);
+  });
+});
+
+describe('death', () => {
+  const lethal = { sourceId: 'boss', targetId: 'healer', everyMs: 500, amount: 500 };
+
+  it("cancels the dead unit's cast and loses the fight", () => {
+    const simulation = fight({ attacks: [lethal] });
+    simulation.dispatch(heal);
+    simulation.advance(5000);
+
+    expect(simulation.status).toBe('failed');
+    expect(unit(simulation, 'healer').casting).toBeNull();
+    expect(unit(simulation, 'healer').mana).toBe(300);
+    expect(eventsOf(simulation, 'castCancelled')).toHaveLength(1);
+    expect(eventsOf(simulation, 'healing')).toHaveLength(0);
+  });
+
+  it('cancels a cast whose target dies before it lands', () => {
+    const simulation = fight({
+      mustSurvive: ['healer'],
+      attacks: [{ ...lethal, targetId: 'tank', amount: 1000 }],
+    });
+    simulation.dispatch(heal);
+    simulation.advance(2000);
+
+    expect(eventsOf(simulation, 'castCancelled')).toHaveLength(1);
+    expect(unit(simulation, 'tank').health).toBe(0);
+    expect(unit(simulation, 'healer').mana).toBe(300);
+  });
+
+  it('wins when every enemy is dead', () => {
+    const simulation = fight({
+      attacks: [{ sourceId: 'tank', targetId: 'boss', everyMs: 1000, amount: 2000 }],
+    });
+    simulation.advance(1000);
+
+    expect(simulation.status).toBe('completed');
+  });
+});
+
+it('gives the same fight for the same actions', () => {
+  const run = () => {
+    const simulation = fight();
+    simulation.advance(1200);
+    simulation.dispatch(heal);
+    simulation.advance(2500);
+    simulation.dispatch(quick);
+    simulation.advance(60_000);
+    return simulation.state;
+  };
+
+  expect(run()).toEqual(run());
+});
