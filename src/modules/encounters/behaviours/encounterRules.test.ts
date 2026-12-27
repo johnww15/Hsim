@@ -82,6 +82,21 @@ describe('casting', () => {
   });
 });
 
+describe('mana regeneration', () => {
+  it('restores mana every second up to the maximum', () => {
+    const units = testEncounter.units.map((unit) =>
+      unit.id === 'healer' ? { ...unit, manaPerSecond: 30 } : unit,
+    );
+    const simulation = fight({ units, attacks: [] });
+    simulation.dispatch(quick);
+    simulation.advance(1000);
+    expect(unit(simulation, 'healer').mana).toBe(280);
+
+    simulation.advance(5000);
+    expect(unit(simulation, 'healer').mana).toBe(300);
+  });
+});
+
 describe('death', () => {
   const lethal = { sourceId: 'boss', targetId: 'healer', everyMs: 500, amount: 500 };
 

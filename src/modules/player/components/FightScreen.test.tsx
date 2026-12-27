@@ -1,0 +1,61 @@
+// @vitest-environment jsdom
+import { act, fireEvent, render, screen } from '@testing-library/react';
+import { describe, expect, it } from 'vitest';
+import { firstFight } from '../../encounters';
+import { createFightController } from '../controller/fightController';
+import { FightScreen } from './FightScreen';
+
+function setup() {
+  const controller = createFightController(firstFight);
+  render(<FightScreen controller={controller} />);
+  fireEvent.click(screen.getByRole('button', { name: 'Start' }));
+  const runFor = (ms: number) =>
+    act(() => {
+      for (let passed = 0; passed < ms; passed += 100) controller.frame(100);
+    });
+  const meter = (name: string) =>
+    Number(screen.getByRole('meter', { name }).getAttribute('aria-valuenow'));
+  return { controller, runFor, meter };
+}
+
+const tankFrame = () => screen.getByRole('button', { name: /Tank/ });
+
+describe('FightScreen', () => {
+  it('heals the clicked tank with the key', () => {
+    const { runFor, meter } = setup();
+    runFor(3000);
+    fireEvent.click(tankFrame());
+    fireEvent.keyDown(window, { key: '1' });
+    expect(screen.getByRole('meter', { name: 'Cast' })).toBeInTheDocument();
+
+    runFor(2500);
+
+    expect(meter('Mana')).toBeLessThan(500);
+    expect(meter('Tank health')).toBeGreaterThan(550);
+  });
+
+  it('casts from the button too', () => {
+    setup();
+    fireEvent.click(tankFrame());
+    fireEvent.click(screen.getByRole('button', { name: /Heal/ }));
+
+    expect(screen.getByRole('meter', { name: 'Cast' })).toBeInTheDocument();
+  });
+
+  it('asks for a target when none is selected', () => {
+    setup();
+    fireEvent.keyDown(window, { key: '1' });
+
+    expect(screen.getByRole('status')).toHaveTextContent('Select a target');
+  });
+
+  it('shows defeat when the tank dies and can restart', () => {
+    const { runFor, meter } = setup();
+    runFor(12_000);
+    expect(screen.getByRole('heading', { name: 'Defeat' })).toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole('button', { name: 'Restart' }));
+
+    expect(meter('Tank health')).toBe(1000);
+  });
+});

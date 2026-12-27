@@ -1,0 +1,44 @@
+import type { RejectionReason } from '../../combat';
+import type { Unit } from '../../entities';
+import type { FightSnapshot } from '../controller/fightController';
+import { Bar } from './Bar';
+
+const MESSAGE_MS = 1500;
+
+const MESSAGES: Record<RejectionReason, string> = {
+  unknownAbility: 'Unknown ability',
+  casterDead: 'You are dead',
+  alreadyCasting: 'Already casting',
+  onGlobalCooldown: 'Not ready yet',
+  invalidTarget: 'Select a target',
+  notEnoughMana: 'Not enough mana',
+};
+
+interface CastBarProps {
+  snapshot: FightSnapshot;
+  healer: Unit;
+  abilityName: (abilityId: string) => string;
+}
+
+export function CastBar({ snapshot, healer, abilityName }: CastBarProps) {
+  const { casting } = healer;
+  const { rejection, now } = snapshot;
+  const message = rejection && now - rejection.time < MESSAGE_MS ? MESSAGES[rejection.reason] : '';
+
+  return (
+    <div className="cast-area">
+      <p className="cast-message" role="status">
+        {message}
+      </p>
+      {casting && (
+        <Bar
+          label="Cast"
+          kind="cast"
+          value={now - casting.startedAt}
+          max={casting.endsAt - casting.startedAt}
+          text={`${abilityName(casting.abilityId)} ${((casting.endsAt - now) / 1000).toFixed(1)}s`}
+        />
+      )}
+    </div>
+  );
+}
