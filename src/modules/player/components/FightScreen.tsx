@@ -1,4 +1,4 @@
-import { Button, Subtitle1 } from '@fluentui/react-components';
+import { Subtitle1 } from '@fluentui/react-components';
 import { useMemo, useState } from 'react';
 import { useKeybinds } from '../../input';
 import type { FightController } from '../controller/fightController';
@@ -6,13 +6,14 @@ import { useFight } from '../hooks/useFight';
 import { AbilityButton } from './AbilityButton';
 import { Bar } from './Bar';
 import { CastBar } from './CastBar';
+import { FightControls } from './FightControls';
 import { PartyFrame } from './PartyFrame';
+import { SkippedCasts } from './SkippedCasts';
 
 export function FightScreen({ controller }: { controller: FightController }) {
   const snapshot = useFight(controller);
   const [targetId, setTargetId] = useState('');
-  const { encounter } = controller;
-  const { status, units, now } = snapshot;
+  const { encounter, status, units, now, replaying } = snapshot;
 
   const healer = units[encounter.healerId]!;
   const party = Object.values(units).filter((unit) => unit.team === 'party' && unit !== healer);
@@ -28,6 +29,8 @@ export function FightScreen({ controller }: { controller: FightController }) {
     return keys;
   }, [controller, encounter, targetId]);
   useKeybinds(bindings);
+  const abilityName = (id: string) =>
+    encounter.abilities.find((ability) => ability.id === id)?.name ?? id;
 
   return (
     <div className="fight">
@@ -45,6 +48,7 @@ export function FightScreen({ controller }: { controller: FightController }) {
         {status === 'completed' && 'Victory'}
         {status === 'failed' && 'Defeat'}
       </Subtitle1>
+      {replaying && <p className="replay-note">Replay of your last attempt</p>}
 
       {party.map((unit) => (
         <PartyFrame
@@ -58,7 +62,7 @@ export function FightScreen({ controller }: { controller: FightController }) {
       <CastBar
         snapshot={snapshot}
         healer={healer}
-        abilityName={(id) => encounter.abilities.find((ability) => ability.id === id)?.name ?? id}
+        abilityName={abilityName}
       />
       <Bar label="Mana" value={healer.mana} max={healer.maxMana} kind="mana" />
 
@@ -75,19 +79,8 @@ export function FightScreen({ controller }: { controller: FightController }) {
         ))}
       </div>
 
-      <div className="row">
-        {status === 'ready' && (
-          <Button appearance="primary" onClick={() => controller.start()}>
-            Start
-          </Button>
-        )}
-        {inProgress && (
-          <Button onClick={() => controller.togglePause()}>
-            {status === 'paused' ? 'Resume (P)' : 'Pause (P)'}
-          </Button>
-        )}
-        {status !== 'ready' && <Button onClick={() => controller.restart()}>Restart</Button>}
-      </div>
+      <FightControls controller={controller} snapshot={snapshot} />
+      <SkippedCasts skipped={snapshot.skipped} abilityName={abilityName} />
     </div>
   );
 }

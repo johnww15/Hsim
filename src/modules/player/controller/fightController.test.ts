@@ -1,6 +1,7 @@
 import { describe, expect, it, vi } from 'vitest';
 import { firstFight } from '../../encounters';
-import { createFightController } from './fightController';
+import { createMemoryAttemptStore } from '../storage/attemptStore';
+import { createFightController, type FightController } from './fightController';
 
 describe('fight controller', () => {
   it('tells the screen once per frame, however many events happened', () => {
@@ -46,5 +47,56 @@ describe('fight controller', () => {
 
     controller.restart();
     expect(controller.getSnapshot()).toMatchObject({ status: 'running', now: 0 });
+  });
+});
+
+/** Heals a few times at uneven moments, then lets the tank die. */
+function playToTheEnd(controller: FightController) {
+  controller.start();
+  for (let frame = 0; controller.getSnapshot().status === 'running'; frame++) {
+    if (frame === 31 || frame === 33 || frame === 70) controller.cast('heal', 'tank');
+    controller.frame(16.7);
+  }
+  return controller.getSnapshot();
+}
+
+describe('replay', () => {
+  it('ends exactly as the attempt did, even at another frame rate', () => {
+    const controller = createFightController(firstFight);
+    const original = playToTheEnd(controller);
+    expect(original).toMatchObject({ status: 'failed', canReplay: true, replaying: false });
+
+    controller.watchReplay();
+    while (controller.getSnapshot().status === 'running') controller.frame(33.3);
+    const replay = controller.getSnapshot();
+
+    expect(replay).toMatchObject({ status: 'failed', replaying: true, skipped: [] });
+    expect(replay.now).toBe(original.now);
+    expect(replay.units).toEqual(original.units);
+  });
+
+  it('ignores casts made while watching', () => {
+    const controller = createFightController(firstFight);
+    playToTheEnd(controller);
+    controller.watchReplay();
+    controller.cast('heal', 'tank');
+
+    expect(controller.getSnapshot().units.healer!.casting).toBeNull();
+  });
+
+  it('is available after reloading the page', () => {
+    const store = createMemoryAttemptStore();
+    playToTheEnd(createFightController(firstFight, store));
+
+    expect(createFightController(firstFight, store).getSnapshot().canReplay).toBe(true);
+  });
+
+  it('is not offered for an unfinished attempt', () => {
+    const controller = createFightController(firstFight);
+    controller.start();
+    controller.frame(100);
+    controller.restart();
+
+    expect(controller.getSnapshot().canReplay).toBe(false);
   });
 });
