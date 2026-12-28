@@ -1,6 +1,7 @@
 import type { StatusEffect, Unit } from '../../entities';
 import type { Context } from '../../simulation';
 import type { CombatState } from '../types/state';
+import { STATUS_KINDS } from './statusKinds';
 
 export interface EffectSetup {
   id: string;
@@ -85,7 +86,7 @@ export function applyEffect(
 /** Uses up shields, oldest first, and returns the damage that gets through. */
 export function absorb(context: Context<CombatState>, unit: Unit, amount: number): number {
   let left = amount;
-  for (const shield of unit.effects.filter((effect) => effect.kind === 'shield')) {
+  for (const shield of unit.effects.filter((effect) => STATUS_KINDS[effect.kind].absorbs)) {
     if (left === 0) break;
     const used = Math.min(left, shield.remaining);
     shield.remaining -= used;

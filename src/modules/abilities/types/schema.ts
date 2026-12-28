@@ -1,24 +1,5 @@
 import { z } from 'zod';
-
-const amount = z.int().positive();
-
-const effectSchema = z.discriminatedUnion('type', [
-  z.strictObject({ type: z.literal('damage'), amount }),
-  z.strictObject({ type: z.literal('heal'), amount }),
-  z.strictObject({ type: z.literal('shield'), amount, durationMs: z.int().positive() }),
-  z
-    .strictObject({
-      type: z.literal('healOverTime'),
-      /** Healed by each tick. */
-      amount,
-      everyMs: z.int().positive(),
-      durationMs: z.int().positive(),
-    })
-    .refine((effect) => effect.durationMs % effect.everyMs === 0, {
-      message: 'durationMs must be a whole number of ticks',
-      path: ['durationMs'],
-    }),
-]);
+import { effectSchema } from '../effects';
 
 export const abilitySchema = z.strictObject({
   id: z.string().min(1),
