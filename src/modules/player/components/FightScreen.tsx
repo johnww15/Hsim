@@ -67,6 +67,7 @@ export function FightScreen({ controller }: { controller: FightController }) {
           <PartyFrame
             key={unit.id}
             unit={unit}
+            now={now}
             selected={unit.id === targetId}
             onSelect={setTargetId}
             onHover={setHoveredId}

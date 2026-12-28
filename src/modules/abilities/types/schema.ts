@@ -1,9 +1,12 @@
 import { z } from 'zod';
 
-const effectSchema = z.strictObject({
-  type: z.enum(['damage', 'heal']),
-  amount: z.int().positive(),
-});
+const amount = z.int().positive();
+
+const effectSchema = z.discriminatedUnion('type', [
+  z.strictObject({ type: z.literal('damage'), amount }),
+  z.strictObject({ type: z.literal('heal'), amount }),
+  z.strictObject({ type: z.literal('shield'), amount, durationMs: z.int().positive() }),
+]);
 
 export const abilitySchema = z.strictObject({
   id: z.string().min(1),

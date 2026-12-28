@@ -111,8 +111,20 @@ body {
   display: flex;
   flex-direction: column;
   align-items: center;
-  width: 96px;
   padding: var(--spacingVerticalS);
+}
+
+/* Three across, so keys 1 to 3 sit above 4 to 6. */
+.abilities {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--spacingHorizontalS);
+}
+
+.party-effects {
+  min-height: 1lh;
+  font-size: var(--fontSizeBase200);
+  color: var(--colorBrandForeground1);
 }
 
 .ability-cooldown {

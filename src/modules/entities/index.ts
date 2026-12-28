@@ -1,1 +1,1 @@
-export { createUnit, isAlive, type Unit } from './models/unit';
+export { createUnit, isAlive, type StatusEffect, type Unit } from './models/unit';

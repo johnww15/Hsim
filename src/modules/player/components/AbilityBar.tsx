@@ -16,7 +16,7 @@ export function AbilityBar(props: AbilityBarProps) {
   const gcdLeft = Math.max(0, caster.gcdEndsAt - now);
 
   return (
-    <div className="row">
+    <div className="abilities">
       {abilities.map((ability, index) => {
         const cooldownMs = inProgress ? Math.max(0, (caster.cooldowns[ability.id] ?? 0) - now) : 0;
         // Show whichever wait ends last.

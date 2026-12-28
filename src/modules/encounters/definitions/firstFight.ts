@@ -55,6 +55,16 @@ export const firstFight = parseEncounter({
       cooldownMs: 0,
       effects: [{ type: 'heal', amount: 120 }],
     },
+    {
+      id: 'shield',
+      name: 'Shield',
+      description: 'Takes damage in place of health. Cast it before a hit lands.',
+      target: 'ally',
+      manaCost: 60,
+      castMs: 0,
+      cooldownMs: 0,
+      effects: [{ type: 'shield', amount: 150, durationMs: 8000 }],
+    },
   ],
   attacks: [
     { sourceId: 'boss', targetId: 'tank', everyMs: 1500, amount: 120 },

@@ -185,3 +185,64 @@ describe('target death', () => {
   });
 });
 
+describe('shield', () => {
+  const shield: Encounter['abilities'][number] = {
+    id: 'shield',
+    name: 'Shield',
+    target: 'ally',
+    manaCost: 50,
+    castMs: 0,
+    cooldownMs: 0,
+    effects: [{ type: 'shield', amount: 150, durationMs: 5000 }],
+  };
+  const cast: FightAction = { type: 'cast', abilityId: 'shield', targetId: 'tank' };
+  const hit = (everyMs: number, amount: number) => [
+    { sourceId: 'boss', targetId: 'tank', everyMs, amount },
+  ];
+  const run = (attacks: Encounter['attacks'] = []) => {
+    const setup = fight({ abilities: [shield], attacks });
+    const tank = () => setup.simulation.state.units['tank']!;
+    const amounts = (type: 'absorbed' | 'damage') =>
+      setup.simulation.state.events.flatMap((e) => (e.type === type ? [e.amount] : []));
+    const removed = () =>
+      setup.simulation.state.events.flatMap((e) =>
+        e.type === 'effectRemoved' ? [[e.time, e.reason, e.remaining]] : [],
+      );
+    return { ...setup, tank, amounts, removed };
+  };
+
+  it('absorbs damage before health is lost', () => {
+    const { simulation, castAt, tank, amounts, removed } = run(hit(1000, 100));
+    castAt(0, cast);
+    simulation.advance(2000);
+
+    expect(amounts('absorbed')).toEqual([100, 50]);
+    expect(amounts('damage')).toEqual([50]);
+    expect(tank().health).toBe(950);
+    expect(removed()).toEqual([[2000, 'consumed', 0]]);
+  });
+
+  it('expires after its duration', () => {
+    const { simulation, castAt, tank, removed } = run();
+    castAt(0, cast);
+    simulation.advance(5000);
+
+    expect(tank().effects).toEqual([]);
+    expect(removed()).toEqual([[5000, 'expired', 150]]);
+  });
+
+  it('is replaced, not stacked, when applied again', () => {
+    const { simulation, castAt, tank, removed } = run(hit(1000, 100));
+    castAt(0, cast);
+    castAt(1500, cast);
+
+    expect(tank().effects).toMatchObject([{ remaining: 150, expiresAt: 6500 }]);
+    expect(removed()).toEqual([[1500, 'refreshed', 50]]);
+
+    // The first shield's expiry must not remove the second.
+    simulation.state.units['tank']!.effects[0]!.remaining = 10_000;
+    simulation.advance(3600);
+    expect(tank().effects).toHaveLength(1);
+  });
+});
+

@@ -19,6 +19,17 @@ type CombatEventData =
   | { type: 'castRejected'; sourceId: string; abilityId: string; reason: RejectionReason }
   | { type: 'damage'; sourceId: string; targetId: string; amount: number }
   | { type: 'healing'; sourceId: string; targetId: string; effective: number; overheal: number }
+  | { type: 'effectApplied'; sourceId: string; targetId: string; effectId: string; amount: number }
+  | {
+      type: 'effectRemoved';
+      targetId: string;
+      effectId: string;
+      reason: 'expired' | 'consumed' | 'refreshed';
+      /** Left unused, which for a shield is wasted protection. */
+      remaining: number;
+    }
+  /** Damage a shield took instead of health. Kept apart from healing. */
+  | { type: 'absorbed'; sourceId: string; targetId: string; effectId: string; amount: number }
   | { type: 'death'; targetId: string };
 
 export type CombatEvent = CombatEventData & { time: number };

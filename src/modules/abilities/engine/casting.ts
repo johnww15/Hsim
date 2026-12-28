@@ -1,4 +1,4 @@
-import { damage, heal, type CombatState, type RejectionReason } from '../../combat';
+import { applyEffect, damage, heal, type CombatState, type RejectionReason } from '../../combat';
 import { isAlive, type Unit } from '../../entities';
 import type { Context } from '../../simulation';
 import type { Ability } from '../types/schema';
@@ -60,8 +60,16 @@ function land(context: Context<CombatState>, request: CastRequest, ability: Abil
       ? Object.values(units).filter((unit) => unit.team === source.team && isAlive(unit))
       : [units[targetId]!];
   for (const effect of ability.effects) {
-    const resolve = effect.type === 'heal' ? heal : damage;
-    for (const unit of hit) resolve(context, sourceId, unit.id, effect.amount);
+    for (const unit of hit) {
+      if (effect.type === 'shield') {
+        const { amount, durationMs } = effect;
+        const setup = { id: abilityId, kind: effect.type, sourceId, amount, durationMs };
+        applyEffect(context, unit.id, setup);
+      } else {
+        const resolve = effect.type === 'heal' ? heal : damage;
+        resolve(context, sourceId, unit.id, effect.amount);
+      }
+    }
   }
 }
 

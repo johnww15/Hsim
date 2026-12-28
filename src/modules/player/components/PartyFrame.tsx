@@ -3,13 +3,15 @@ import { Bar } from './Bar';
 
 interface PartyFrameProps {
   unit: Unit;
+  /** Simulation time, to count effects down. */
+  now: number;
   selected: boolean;
   onSelect: (unitId: string) => void;
   /** Called with the unit under the pointer, or an empty string when it leaves. */
   onHover: (unitId: string) => void;
 }
 
-export function PartyFrame({ unit, selected, onSelect, onHover }: PartyFrameProps) {
+export function PartyFrame({ unit, now, selected, onSelect, onHover }: PartyFrameProps) {
   const alive = isAlive(unit);
 
   return (
@@ -32,6 +34,12 @@ export function PartyFrame({ unit, selected, onSelect, onHover }: PartyFrameProp
         text={alive ? undefined : 'Dead'}
         kind="health"
       />
+      {/* Always present, so frames do not move under the pointer. */}
+      <span className="party-effects">
+        {unit.effects
+          .map((effect) => `Shield ${effect.remaining} · ${Math.ceil((effect.expiresAt - now) / 1000)}s`)
+          .join(', ')}
+      </span>
     </button>
   );
 }

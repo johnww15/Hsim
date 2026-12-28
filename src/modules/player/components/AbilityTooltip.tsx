@@ -5,11 +5,11 @@ const seconds = (ms: number) => `${ms / 1000} s`;
 /** The numbers come from the definition, so edited settings show correctly. */
 function statsOf(ability: Ability): string {
   const each = ability.target === 'party' ? ' to each party member' : '';
-  const effects = ability.effects.map((effect) =>
-    effect.type === 'heal'
-      ? `Heals ${effect.amount}${each && ' each party member'}`
-      : `Deals ${effect.amount} damage${each}`,
-  );
+  const effects = ability.effects.map((effect) => {
+    if (effect.type === 'heal') return `Heals ${effect.amount}${each && ' each party member'}`;
+    if (effect.type === 'damage') return `Deals ${effect.amount} damage${each}`;
+    return `Absorbs ${effect.amount}${each} for ${seconds(effect.durationMs)}`;
+  });
   const cast = ability.castMs === 0 ? 'Instant' : `${seconds(ability.castMs)} cast`;
   const cooldown = ability.cooldownMs === 0 ? [] : [`${seconds(ability.cooldownMs)} cooldown`];
 

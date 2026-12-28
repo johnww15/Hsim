@@ -1,6 +1,7 @@
-import type { Unit } from '../entities';
+import { isAlive, type Unit } from '../entities';
 import type { Context } from '../simulation';
 import { applyDamage } from './damage/applyDamage';
+import { absorb } from './effects/statusEffects';
 import { applyHealing } from './healing/applyHealing';
 import type { CombatState } from './types/state';
 
@@ -12,8 +13,8 @@ export function damage(
 ): void {
   const { units, events } = context.state;
   const target = units[targetId];
-  if (!target) return;
-  const result = applyDamage(target, amount);
+  if (!target || !isAlive(target)) return;
+  const result = applyDamage(target, absorb(context, target, amount));
   if (result.amount === 0) return;
   events.push({ type: 'damage', time: context.now, sourceId, targetId, amount: result.amount });
   if (result.killed) die(context, targetId);
