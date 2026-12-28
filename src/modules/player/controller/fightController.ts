@@ -24,6 +24,8 @@ export interface FightSnapshot {
   encounter: Encounter;
   replaying: boolean;
   canReplay: boolean;
+  /** Abilities picked for the next round the player starts. */
+  chosen: string[];
   /** Casts from the replayed attempt that were no longer possible. */
   skipped: Refusal[];
 }
@@ -47,6 +49,13 @@ export function createFightController(
   const createSimulation = (from: Encounter, withSeed: number) =>
     new Simulation(createEncounterRules(from), withSeed);
 
+  let chosen = encounter.abilities.map((ability) => ability.id);
+  /** The encounter with only the picked abilities, in their usual order. */
+  const withChosen = (): Encounter => ({
+    ...encounter,
+    abilities: encounter.abilities.filter((ability) => chosen.includes(ability.id)),
+  });
+
   let simulation = createSimulation(encounter, SEED);
   let shown = encounter;
   let replayed: Attempt | null = null;
@@ -66,6 +75,7 @@ export function createFightController(
       encounter: shown,
       replaying: replayed !== null,
       canReplay: lastAttempt !== null,
+      chosen,
       skipped: replayed ? skippedCasts(replayed, events) : [],
     };
   }
@@ -104,6 +114,18 @@ export function createFightController(
       };
     },
     getSnapshot: () => snapshot,
+    /** Every ability on offer, whatever is picked. Its order gives the keys. */
+    abilities: encounter.abilities,
+    /** A round already under way keeps the abilities it started with. */
+    chooseAbilities(abilityIds: string[]) {
+      if (abilityIds.length === 0) return;
+      chosen = abilityIds;
+      if (simulation.status === 'ready') {
+        shown = withChosen();
+        simulation = createSimulation(shown, SEED);
+      }
+      publish();
+    },
     frame(realMs: number) {
       if (simulation.status !== 'running') return;
       update(() => simulation.tick(Math.min(realMs, MAX_FRAME_MS)));
@@ -123,8 +145,8 @@ export function createFightController(
     /** Starts a new attempt that the player controls. */
     restart() {
       replayed = null;
-      shown = encounter;
-      simulation = createSimulation(encounter, SEED);
+      shown = withChosen();
+      simulation = createSimulation(shown, SEED);
       update(() => simulation.start());
     },
     watchReplay() {

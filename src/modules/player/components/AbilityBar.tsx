@@ -4,6 +4,7 @@ import { AbilityButton } from './AbilityButton';
 
 interface AbilityBarProps {
   abilities: Ability[];
+  hotkey: (abilityId: string) => string;
   caster: Unit;
   now: number;
   gcdMs: number;
@@ -12,12 +13,12 @@ interface AbilityBarProps {
 }
 
 export function AbilityBar(props: AbilityBarProps) {
-  const { abilities, caster, now, gcdMs, inProgress, onUse } = props;
+  const { abilities, hotkey, caster, now, gcdMs, inProgress, onUse } = props;
   const gcdLeft = Math.max(0, caster.gcdEndsAt - now);
 
   return (
     <div className="abilities">
-      {abilities.map((ability, index) => {
+      {abilities.map((ability) => {
         const cooldownMs = inProgress ? Math.max(0, (caster.cooldowns[ability.id] ?? 0) - now) : 0;
         // Show whichever wait ends last.
         const waiting =
@@ -26,7 +27,7 @@ export function AbilityBar(props: AbilityBarProps) {
           <AbilityButton
             key={ability.id}
             ability={ability}
-            hotkey={String(index + 1)}
+            hotkey={hotkey(ability.id)}
             waiting={inProgress ? waiting : 0}
             cooldownMs={cooldownMs}
             affordable={caster.mana >= ability.manaCost}
