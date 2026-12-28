@@ -48,7 +48,9 @@ describe('FightScreen', () => {
     fireEvent.keyDown(window, { key: '3' });
     runFor(100);
 
-    expect(screen.getByRole('button', { name: 'Mend, key 3, 8s' })).toBeInTheDocument();
+    const mend = screen.getByRole('button', { name: 'Mend, key 3, 8s' });
+    expect(mend.querySelector('.ability-countdown')).toHaveTextContent('8');
+    expect(mend).toHaveTextContent('40 mana');
   });
 
   it('explains an ability on hover', async () => {
@@ -195,6 +197,20 @@ describe('FightScreen', () => {
 
     expect(screen.queryByRole('button', { name: /^Shield, key/ })).not.toBeInTheDocument();
     expect(screen.getByRole('button', { name: /^Soothe, key 6/ })).toBeInTheDocument();
+  });
+
+  it('keeps showing the cost, marked, when mana runs short', () => {
+    const { runFor } = setup();
+    fireEvent.click(tankFrame());
+    // Shields cost 60, so ten of them use up most of the mana, even as it regenerates.
+    for (let i = 0; i < 10; i++) {
+      fireEvent.keyDown(window, { key: '5' });
+      runFor(1500);
+    }
+
+    const group = screen.getByRole('button', { name: 'Group Heal, key 4, 120 mana, not enough' });
+    expect(group.querySelector('.ability-cost-short')).toHaveTextContent('120 mana');
+    expect(group).not.toHaveClass('ability-cooling');
   });
 
   it('clears the cast bar when the fight ends mid-cast', () => {
