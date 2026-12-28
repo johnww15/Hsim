@@ -3,11 +3,15 @@ interface BarProps {
   value: number;
   max: number;
   text?: string;
+  /** Damage a shield can still take, drawn on the same scale as the value. */
+  shield?: number;
   kind: 'health' | 'mana' | 'cast' | 'enemy';
 }
 
-export function Bar({ label, value, max, text, kind }: BarProps) {
-  const percent = max === 0 ? 0 : (value / max) * 100;
+export function Bar({ label, value, max, text, shield = 0, kind }: BarProps) {
+  const toPercent = (amount: number) => (max === 0 ? 0 : (amount / max) * 100);
+  const percent = toPercent(value);
+  const shieldPercent = Math.min(toPercent(shield), 100);
 
   return (
     <div
@@ -17,8 +21,16 @@ export function Bar({ label, value, max, text, kind }: BarProps) {
       aria-valuemin={0}
       aria-valuemax={max}
       aria-valuenow={Math.round(value)}
+      aria-valuetext={shield > 0 ? `${Math.round(value)}, shielded` : undefined}
     >
       <div className="bar-fill" style={{ width: `${percent}%` }} />
+      {shield > 0 && (
+        // Follows on from the health, and overlaps it when there is no room left.
+        <div
+          className="bar-shield"
+          style={{ left: `${Math.min(percent, 100 - shieldPercent)}%`, width: `${shieldPercent}%` }}
+        />
+      )}
       <span className="bar-text">{text ?? `${Math.round(value)} / ${max}`}</span>
     </div>
   );

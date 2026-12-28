@@ -32,12 +32,16 @@ export function PartyFrame({ unit, now, selected, onSelect, onHover }: PartyFram
         value={unit.health}
         max={unit.maxHealth}
         text={alive ? undefined : 'Dead'}
+        shield={unit.effects.reduce(
+          (total, effect) => total + (effect.kind === 'shield' ? effect.remaining : 0),
+          0,
+        )}
         kind="health"
       />
       {/* Always present, so frames do not move under the pointer. */}
       <span className="party-effects">
         {unit.effects
-          .map((effect) => `Shield ${effect.remaining} · ${Math.ceil((effect.expiresAt - now) / 1000)}s`)
+          .map((effect) => `Shield ${Math.ceil((effect.expiresAt - now) / 1000)}s`)
           .join(', ')}
       </span>
     </button>
