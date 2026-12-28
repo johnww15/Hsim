@@ -5,9 +5,11 @@ interface PartyFrameProps {
   unit: Unit;
   selected: boolean;
   onSelect: (unitId: string) => void;
+  /** Called with the unit under the pointer, or an empty string when it leaves. */
+  onHover: (unitId: string) => void;
 }
 
-export function PartyFrame({ unit, selected, onSelect }: PartyFrameProps) {
+export function PartyFrame({ unit, selected, onSelect, onHover }: PartyFrameProps) {
   const alive = isAlive(unit);
 
   return (
@@ -16,6 +18,8 @@ export function PartyFrame({ unit, selected, onSelect }: PartyFrameProps) {
       className={`party-frame${alive ? '' : ' party-frame-dead'}`}
       aria-pressed={selected}
       onClick={() => onSelect(unit.id)}
+      onPointerEnter={() => onHover(unit.id)}
+      onPointerLeave={() => onHover('')}
     >
       <span>
         {unit.name}

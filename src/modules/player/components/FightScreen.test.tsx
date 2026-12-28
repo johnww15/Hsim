@@ -73,6 +73,39 @@ describe('FightScreen', () => {
     expect(meter('Mage health')).toBeGreaterThan(before);
   });
 
+  it('casts on the hovered frame without changing the target', () => {
+    const { runFor, meter } = setup();
+    runFor(6000);
+    fireEvent.click(tankFrame());
+    const mage = screen.getByRole('button', { name: /^Mage/ });
+    const before = meter('Mage health');
+
+    fireEvent.pointerEnter(mage);
+    fireEvent.keyDown(window, { key: '3' });
+    runFor(100);
+
+    expect(meter('Mage health')).toBeGreaterThan(before);
+    expect(tankFrame()).toHaveAttribute('aria-pressed', 'true');
+    expect(mage).toHaveAttribute('aria-pressed', 'false');
+  });
+
+  it('casts on the target once the pointer leaves the frame', () => {
+    const { runFor, meter } = setup();
+    runFor(6000);
+    fireEvent.click(tankFrame());
+    const mage = screen.getByRole('button', { name: /^Mage/ });
+    const mageBefore = meter('Mage health');
+    const tankBefore = meter('Tank health');
+
+    fireEvent.pointerEnter(mage);
+    fireEvent.pointerLeave(mage);
+    fireEvent.keyDown(window, { key: '3' });
+    runFor(100);
+
+    expect(meter('Tank health')).toBeGreaterThan(tankBefore);
+    expect(meter('Mage health')).toBe(mageBefore);
+  });
+
   it('clears the cast bar when the fight ends mid-cast', () => {
     const { runFor } = setup();
     runFor(12_000);

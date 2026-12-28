@@ -13,6 +13,7 @@ import { SkippedCasts } from './SkippedCasts';
 export function FightScreen({ controller }: { controller: FightController }) {
   const snapshot = useFight(controller);
   const [targetId, setTargetId] = useState('');
+  const [hoveredId, setHoveredId] = useState('');
   const { encounter, status, units, now, replaying } = snapshot;
 
   const healer = units[encounter.healerId]!;
@@ -20,13 +21,15 @@ export function FightScreen({ controller }: { controller: FightController }) {
   const enemies = Object.values(units).filter((unit) => unit.team === 'enemy');
   const inProgress = status === 'running' || status === 'paused';
 
+  // Keys go to the frame under the pointer first, without changing the target.
+  const keyTargetId = hoveredId || targetId;
   const bindings = useMemo(() => {
     const keys: Record<string, () => void> = { p: () => controller.togglePause() };
     encounter.abilities.forEach((ability, index) => {
-      keys[String(index + 1)] = () => controller.cast(ability.id, targetId);
+      keys[String(index + 1)] = () => controller.cast(ability.id, keyTargetId);
     });
     return keys;
-  }, [controller, encounter, targetId]);
+  }, [controller, encounter, keyTargetId]);
   useKeybinds(bindings);
   const abilityName = (id: string) =>
     encounter.abilities.find((ability) => ability.id === id)?.name ?? id;
@@ -56,6 +59,7 @@ export function FightScreen({ controller }: { controller: FightController }) {
             unit={unit}
             selected={unit.id === targetId}
             onSelect={setTargetId}
+            onHover={setHoveredId}
           />
         ))}
       </div>
