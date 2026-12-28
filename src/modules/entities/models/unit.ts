@@ -16,15 +16,16 @@ export interface QueuedCast {
   eventId: number;
 }
 
-/** Something timed that sits on a unit. Shields are the only kind so far. */
+/** Something timed that sits on a unit. */
 export interface StatusEffect {
   /** The ability that applied it. A unit holds one of each. */
   id: string;
-  kind: 'shield';
+  kind: 'shield' | 'healOverTime';
   sourceId: string;
-  /** For a shield, how much more damage it can take. */
+  /** What it has left to give: damage a shield can take, or healing still to come. */
   remaining: number;
   expiresAt: number;
+  /** The scheduled tick or expiry. */
   eventId: number;
 }
 

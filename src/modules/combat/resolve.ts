@@ -1,7 +1,7 @@
 import { isAlive, type Unit } from '../entities';
 import type { Context } from '../simulation';
 import { applyDamage } from './damage/applyDamage';
-import { absorb } from './effects/statusEffects';
+import { absorb, removeAllEffects } from './effects/statusEffects';
 import { applyHealing } from './healing/applyHealing';
 import type { CombatState } from './types/state';
 
@@ -60,6 +60,7 @@ function dropQueued(context: Context<CombatState>, unit: Unit): void {
 function die(context: Context<CombatState>, unitId: string): void {
   const { units, events } = context.state;
   events.push({ type: 'death', time: context.now, targetId: unitId });
+  removeAllEffects(context, units[unitId]!);
   for (const unit of Object.values(units)) {
     if (unit.id === unitId || unit.queued?.targetId === unitId) dropQueued(context, unit);
     if (unit.id === unitId || unit.casting?.targetId === unitId) cancelCast(context, unit);

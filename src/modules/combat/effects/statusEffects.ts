@@ -8,9 +8,11 @@ export interface EffectSetup {
   sourceId: string;
   amount: number;
   durationMs: number;
+  /** For an effect that acts at intervals. The amount is shared between the ticks. */
+  ticks?: { everyMs: number; run: (amount: number) => void };
 }
 
-type RemovalReason = 'expired' | 'consumed' | 'refreshed';
+type RemovalReason = 'expired' | 'consumed' | 'refreshed' | 'death';
 
 /** Takes an effect off a unit and records what was left unused. */
 function removeEffect(
@@ -42,12 +44,31 @@ export function applyEffect(
 ): void {
   const unit = context.state.units[targetId];
   if (!unit || unit.health === 0) return;
-  const { id, kind, sourceId, amount, durationMs } = setup;
+  const { id, kind, sourceId, amount, durationMs, ticks } = setup;
   const old = unit.effects.find((effect) => effect.id === id);
   if (old) removeEffect(context, unit, old, 'refreshed');
 
-  const eventId = context.schedule(durationMs, () => removeEffect(context, unit, effect, 'expired'));
-  const effect = { id, kind, sourceId, remaining: amount, expiresAt: context.now + durationMs, eventId };
+  const effect = {
+    id,
+    kind,
+    sourceId,
+    remaining: amount,
+    expiresAt: context.now + durationMs,
+    eventId: 0,
+  };
+  const expire = () => removeEffect(context, unit, effect, 'expired');
+  if (ticks) {
+    const perTick = amount / (durationMs / ticks.everyMs);
+    const tick = () => {
+      effect.remaining -= perTick;
+      ticks.run(perTick);
+      if (effect.remaining <= 0) expire();
+      else effect.eventId = context.schedule(ticks.everyMs, tick);
+    };
+    effect.eventId = context.schedule(ticks.everyMs, tick);
+  } else {
+    effect.eventId = context.schedule(durationMs, expire);
+  }
   unit.effects.push(effect);
   context.state.events.push({
     type: 'effectApplied',
@@ -78,4 +99,8 @@ export function absorb(context: Context<CombatState>, unit: Unit, amount: number
     if (shield.remaining === 0) removeEffect(context, unit, shield, 'consumed');
   }
   return left;
+}
+
+export function removeAllEffects(context: Context<CombatState>, unit: Unit): void {
+  for (const effect of [...unit.effects]) removeEffect(context, unit, effect, 'death');
 }

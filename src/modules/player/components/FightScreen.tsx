@@ -68,6 +68,7 @@ export function FightScreen({ controller }: { controller: FightController }) {
             key={unit.id}
             unit={unit}
             now={now}
+            abilityName={abilityName}
             selected={unit.id === targetId}
             onSelect={setTargetId}
             onHover={setHoveredId}

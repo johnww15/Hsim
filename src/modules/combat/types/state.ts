@@ -24,7 +24,7 @@ type CombatEventData =
       type: 'effectRemoved';
       targetId: string;
       effectId: string;
-      reason: 'expired' | 'consumed' | 'refreshed';
+      reason: 'expired' | 'consumed' | 'refreshed' | 'death';
       /** Left unused, which for a shield is wasted protection. */
       remaining: number;
     }
