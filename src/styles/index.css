@@ -175,9 +175,37 @@ body {
   font-weight: var(--fontWeightSemibold);
 }
 
-.ability-unusable {
+/* After .ability-cost, so the warning colour wins. */
+.ability-cost-short {
+  color: var(--colorPaletteRedForeground1);
+  font-weight: var(--fontWeightSemibold);
+}
+
+.ability-countdown {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: #ffd23f;
+  font-size: var(--fontSizeHero700);
+  font-weight: var(--fontWeightBold);
+  font-variant-numeric: tabular-nums;
+  text-shadow:
+    0 0 4px #000,
+    0 1px 2px #000;
+  pointer-events: none;
+}
+
+.ability-cooling {
   border-style: dashed;
   color: var(--colorNeutralForeground3);
+  background: var(--colorNeutralBackground5);
+}
+
+/* Drains the colour from everything except the countdown, red cost included. */
+.ability-cooling > :not(.ability-countdown) {
+  filter: grayscale(1);
+  opacity: 0.6;
 }
 
 .ability-tooltip {

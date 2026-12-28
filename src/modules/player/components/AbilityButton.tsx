@@ -16,25 +16,28 @@ interface AbilityButtonProps {
 
 export function AbilityButton(props: AbilityButtonProps) {
   const { ability, hotkey, waiting, cooldownMs, affordable, queued, onUse } = props;
-  const unusable = cooldownMs > 0 || !affordable;
+  const coolingDown = cooldownMs > 0;
+  const secondsLeft = Math.ceil(cooldownMs / 1000);
+  // The cost stays in view, so the player can see how much mana to wait for.
+  const cost = queued ? 'Queued' : `${ability.manaCost} mana`;
+  const short = !affordable && !queued;
 
-  let detail = `${ability.manaCost} mana`;
-  if (!affordable) detail = 'No mana';
-  if (cooldownMs > 0) detail = `${Math.ceil(cooldownMs / 1000)}s`;
-  if (queued) detail = 'Queued';
+  let state = short ? `${cost}, not enough` : cost;
+  if (coolingDown) state = `${secondsLeft}s`;
 
   return (
     <Tooltip content={<AbilityTooltip ability={ability} />} relationship="description">
       <button
         type="button"
-        className={`ability${unusable ? ' ability-unusable' : ''}`}
-        aria-label={`${ability.name}, key ${hotkey}, ${detail}`}
+        className={`ability${coolingDown ? ' ability-cooling' : ''}`}
+        aria-label={`${ability.name}, key ${hotkey}, ${state}`}
         onClick={onUse}
       >
         <span className="ability-cooldown" style={{ height: `${waiting * 100}%` }} />
         <span className="ability-key">{hotkey}</span>
         <span>{ability.name}</span>
-        <span className="ability-cost">{detail}</span>
+        <span className={short ? 'ability-cost ability-cost-short' : 'ability-cost'}>{cost}</span>
+        {coolingDown && <span className="ability-countdown">{secondsLeft}</span>}
       </button>
     </Tooltip>
   );
