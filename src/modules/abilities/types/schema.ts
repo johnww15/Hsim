@@ -10,7 +10,8 @@ export const abilitySchema = z.strictObject({
   name: z.string().min(1),
   /** When to use it. Numbers are added by the screen, so they stay correct. */
   description: z.string().optional(),
-  target: z.enum(['ally', 'enemy']),
+  /** 'party' covers every living member of the caster's team, so needs no target. */
+  target: z.enum(['ally', 'enemy', 'party']),
   manaCost: z.int().nonnegative(),
   /** Zero means instant. */
   castMs: z.int().nonnegative(),

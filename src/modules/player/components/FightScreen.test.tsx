@@ -124,6 +124,18 @@ describe('FightScreen', () => {
     expect(screen.getByRole('button', { name: 'Mend, key 3, 40 mana' })).toBeInTheDocument();
   });
 
+  it('casts the group heal with no target selected', () => {
+    const { runFor, meter } = setup();
+    runFor(6000);
+    const before = meter('Mage health');
+    fireEvent.keyDown(window, { key: '4' });
+
+    runFor(3000);
+
+    expect(meter('Mana')).toBeLessThan(500);
+    expect(meter('Mage health')).toBeGreaterThan(before);
+  });
+
   it('clears the cast bar when the fight ends mid-cast', () => {
     const { runFor } = setup();
     runFor(12_000);

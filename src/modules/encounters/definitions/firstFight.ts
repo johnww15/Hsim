@@ -45,6 +45,16 @@ export const firstFight = parseEncounter({
       cooldownMs: 8000,
       effects: [{ type: 'heal', amount: 150 }],
     },
+    {
+      id: 'groupHeal',
+      name: 'Group Heal',
+      description: 'Heals the whole party, with no target needed. Worth it when several are hurt.',
+      target: 'party',
+      manaCost: 120,
+      castMs: 3000,
+      cooldownMs: 0,
+      effects: [{ type: 'heal', amount: 120 }],
+    },
   ],
   attacks: [
     { sourceId: 'boss', targetId: 'tank', everyMs: 1500, amount: 120 },
