@@ -161,3 +161,18 @@ it('gives the same fight for the same actions', () => {
 
   expect(run()).toEqual(run());
 });
+
+describe('enrage', () => {
+  it('multiplies enemy damage from the moment it starts, and only enemy damage', () => {
+    const encounter = { ...testEncounter, enrage: { afterMs: 2000, damageMultiplier: 3 } };
+    const simulation = new Simulation(createEncounterRules(encounter), 1);
+    simulation.start();
+    simulation.advance(2000);
+
+    // The boss hits for 200 then 600; the tank keeps hitting for 100.
+    expect(simulation.state.units['tank']!.health).toBe(200);
+    expect(simulation.state.units['boss']!.health).toBe(1800);
+    expect(simulation.state.enraged).toBe(true);
+  });
+});
+

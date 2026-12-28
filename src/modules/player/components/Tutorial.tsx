@@ -18,7 +18,7 @@ interface TutorialProps {
 }
 
 export function Tutorial({ encounter, open, onOpenChange }: TutorialProps) {
-  const { abilities, gcdMs, queueWindowMs } = encounter;
+  const { abilities, gcdMs, queueWindowMs, enrage } = encounter;
 
   return (
     <Dialog open={open} onOpenChange={(_, data) => onOpenChange(data.open)}>
@@ -63,6 +63,12 @@ export function Tutorial({ encounter, open, onOpenChange }: TutorialProps) {
                 the last {queueWindowMs / 1000} s is remembered and cast for you.
               </li>
               <li>A damage dealer who dies stops hurting the boss, so the fight takes longer.</li>
+              {enrage && (
+                <li>
+                  After {enrage.afterMs / 1000} s the boss enrages and hits {enrage.damageMultiplier}{' '}
+                  times as hard.
+                </li>
+              )}
             </ul>
           </DialogContent>
           <DialogActions>

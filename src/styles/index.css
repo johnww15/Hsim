@@ -151,10 +151,17 @@ body {
 }
 
 .replay-note,
+.enrage,
+.end-reason,
 .skipped {
   margin: 0;
   text-align: center;
   color: var(--colorNeutralForeground3);
+}
+
+.enrage-active {
+  color: var(--colorPaletteRedForeground1);
+  font-weight: var(--fontWeightSemibold);
 }
 
 .ability-unusable {

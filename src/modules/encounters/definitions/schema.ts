@@ -30,6 +30,10 @@ export const encounterSchema = z
     units: z.array(unitSchema).min(2),
     abilities: z.array(abilitySchema).min(1),
     attacks: z.array(attackSchema),
+    /** After this long, enemies hit harder. Optional so older saved attempts still load. */
+    enrage: z
+      .strictObject({ afterMs: z.int().positive(), damageMultiplier: z.int().min(2) })
+      .optional(),
   })
   .superRefine((encounter, context) => {
     const problem = (message: string, path: (string | number)[]) =>

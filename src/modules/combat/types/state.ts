@@ -30,12 +30,14 @@ type CombatEventData =
     }
   /** Damage a shield took instead of health. Kept apart from healing. */
   | { type: 'absorbed'; sourceId: string; targetId: string; effectId: string; amount: number }
-  | { type: 'death'; targetId: string };
+  | { type: 'death'; targetId: string }
+  | { type: 'enraged' };
 
 export type CombatEvent = CombatEventData & { time: number };
 
 export interface CombatState {
   units: Record<string, Unit>;
+  enraged: boolean;
   /** Everything that has happened, oldest first. */
   events: CombatEvent[];
 }

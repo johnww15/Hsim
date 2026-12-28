@@ -6,6 +6,7 @@ import { useFight } from '../hooks/useFight';
 import { AbilityBar } from './AbilityBar';
 import { Bar } from './Bar';
 import { CastBar } from './CastBar';
+import { endReason } from './endReason';
 import { FightControls } from './FightControls';
 import { PartyFrame } from './PartyFrame';
 import { SkippedCasts } from './SkippedCasts';
@@ -24,6 +25,7 @@ export function FightScreen({ controller }: { controller: FightController }) {
   const party = Object.values(units).filter((unit) => unit.team === 'party');
   const enemies = Object.values(units).filter((unit) => unit.team === 'enemy');
   const inProgress = status === 'running' || status === 'paused';
+  const enrageIn = encounter.enrage && Math.ceil((encounter.enrage.afterMs - now) / 1000);
 
   // Keys go to the frame under the pointer first, without changing the target.
   const keyTargetId = hoveredId || targetId;
@@ -60,6 +62,12 @@ export function FightScreen({ controller }: { controller: FightController }) {
         {status === 'completed' && 'Victory'}
         {status === 'failed' && 'Defeat'}
       </Subtitle1>
+      {inProgress && enrageIn !== undefined && (
+        <p className={snapshot.enraged ? 'enrage enrage-active' : 'enrage'}>
+          {snapshot.enraged ? 'The boss is enraged!' : `Enrage in ${enrageIn}s`}
+        </p>
+      )}
+      {!inProgress && status !== 'ready' && <p className="end-reason">{endReason(snapshot)}</p>}
       {replaying && <p className="replay-note">Replay of your last attempt</p>}
 
       <div className="party">
