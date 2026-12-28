@@ -1,3 +1,4 @@
+import type { Unit } from '../entities';
 import type { Context } from '../simulation';
 import { applyDamage } from './damage/applyDamage';
 import { applyHealing } from './healing/applyHealing';
@@ -32,22 +33,34 @@ export function heal(
   events.push({ type: 'healing', time: context.now, sourceId, targetId, ...result });
 }
 
-/** A death cancels the dead unit's own cast and anything it had queued. */
-function die(context: Context<CombatState>, unitId: string): void {
-  const { units, events } = context.state;
-  events.push({ type: 'death', time: context.now, targetId: unitId });
-  const unit = units[unitId];
-  if (unit?.queued) {
-    context.cancel(unit.queued.eventId);
-    unit.queued = null;
-  }
-  if (!unit?.casting) return;
+/** Stops the cast in progress. Mana and cooldown are only paid on landing, so neither is lost. */
+function cancelCast(context: Context<CombatState>, unit: Unit): void {
+  if (!unit.casting) return;
   context.cancel(unit.casting.eventId);
-  events.push({
+  context.state.events.push({
     type: 'castCancelled',
     time: context.now,
-    sourceId: unitId,
+    sourceId: unit.id,
     abilityId: unit.casting.abilityId,
   });
   unit.casting = null;
+}
+
+function dropQueued(context: Context<CombatState>, unit: Unit): void {
+  if (!unit.queued) return;
+  context.cancel(unit.queued.eventId);
+  unit.queued = null;
+}
+
+/**
+ * A death stops the dead unit's own casting, and anyone else's cast or queued
+ * press that was aimed at it.
+ */
+function die(context: Context<CombatState>, unitId: string): void {
+  const { units, events } = context.state;
+  events.push({ type: 'death', time: context.now, targetId: unitId });
+  for (const unit of Object.values(units)) {
+    if (unit.id === unitId || unit.queued?.targetId === unitId) dropQueued(context, unit);
+    if (unit.id === unitId || unit.casting?.targetId === unitId) cancelCast(context, unit);
+  }
 }
