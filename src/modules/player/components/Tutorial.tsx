@@ -55,10 +55,13 @@ export function Tutorial({ encounter, open, onOpenChange }: TutorialProps) {
             <ul>
               <li>The tank takes the most damage. Watch that frame first.</li>
               <li>
-                The boss repeats its big attacks at the same times every fight. Learn them, and
-                shield the tank before a heavy blow.
+                The timeline shows the big attacks before they land, so shield the tank before a
+                heavy blow.
               </li>
-              <li>Red text on a frame is a debuff. It cannot be removed, so heal through it.</li>
+              <li>
+                Red text on a frame is a debuff. It comes without warning and cannot be removed, so
+                heal through it.
+              </li>
               <li>
                 Mana is limited. Healing someone at nearly full health wastes it, so use the cheaper
                 heal when there is time.

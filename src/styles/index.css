@@ -14,6 +14,57 @@ body {
   padding: var(--spacingVerticalXXL);
 }
 
+.arena {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: flex-start;
+  gap: var(--spacingHorizontalXL);
+  width: 100%;
+}
+
+.timeline {
+  width: 160px;
+}
+
+.timeline p {
+  height: 24px;
+  margin: 0;
+  text-align: center;
+  color: var(--colorNeutralForeground3);
+}
+
+.timeline-track {
+  position: relative;
+  height: 440px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-bottom: 3px solid var(--colorNeutralForeground1);
+}
+
+/* --away runs from 1, at the top of the track, down to 0 at the "now" line. */
+.timeline-event {
+  position: absolute;
+  inset-inline: 0;
+  top: calc((100% - 22px) * (1 - var(--away)));
+  display: flex;
+  justify-content: space-between;
+  height: 22px;
+  box-sizing: border-box;
+  padding: 0 var(--spacingHorizontalS);
+  border-radius: var(--borderRadiusMedium);
+  background: var(--colorNeutralBackground5);
+  border-left: 4px solid #d98c1f;
+  font-size: var(--fontSizeBase200);
+  line-height: 22px;
+  font-variant-numeric: tabular-nums;
+}
+
+.timeline-enrage {
+  border-left-color: var(--colorPaletteRedForeground1);
+}
+
 .fight {
   display: flex;
   flex-direction: column;
@@ -162,7 +213,6 @@ body {
 }
 
 .replay-note,
-.enrage,
 .end-reason,
 .skipped {
   margin: 0;
@@ -171,6 +221,8 @@ body {
 }
 
 .enrage-active {
+  margin: 0;
+  text-align: center;
   color: var(--colorPaletteRedForeground1);
   font-weight: var(--fontWeightSemibold);
 }

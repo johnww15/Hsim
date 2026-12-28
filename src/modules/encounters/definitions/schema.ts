@@ -32,8 +32,12 @@ const scriptedSchema = z
     firstMs: z.int().positive(),
     everyMs: z.int().positive(),
     targetIds: z.array(id).min(1),
-    /** Hit every target each time, or one of them, taking turns. */
-    pick: z.enum(['all', 'inTurn']),
+    /** Hit every target each time, or one of them: taking turns or at random. */
+    pick: z.enum(['all', 'inTurn', 'random']),
+    /** Left off the timeline, so the player has to react to it. */
+    hidden: z.boolean().optional(),
+    /** How far either side of its usual time it can happen. */
+    jitterMs: z.int().positive().optional(),
     hit: z.int().positive().optional(),
     debuff: z
       .strictObject({
@@ -49,7 +53,16 @@ const scriptedSchema = z
   })
   .refine((entry) => entry.hit !== undefined || entry.debuff !== undefined, {
     message: 'Needs a hit, a debuff or both',
-  });
+  })
+  // The timeline would show the wrong time for an attack that moves.
+  .refine((entry) => entry.jitterMs === undefined || entry.hidden === true, {
+    message: 'Only a hidden attack can vary its timing',
+    path: ['jitterMs'],
+  })
+  .refine(
+    ({ jitterMs = 0, firstMs, everyMs }) => jitterMs < firstMs && jitterMs * 2 < everyMs,
+    { message: 'Too large for the timing', path: ['jitterMs'] },
+  );
 
 export const encounterSchema = z
   .strictObject({

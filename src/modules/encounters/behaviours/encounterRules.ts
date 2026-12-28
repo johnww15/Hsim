@@ -37,6 +37,10 @@ type Scripted = NonNullable<Encounter['script']>[number];
 function targetsOf(context: Context<CombatState>, entry: Scripted, turn: number): string[] {
   const alive = (id: string) => isAlive(context.state.units[id]!);
   if (entry.pick === 'all') return entry.targetIds.filter(alive);
+  if (entry.pick === 'random') {
+    const living = entry.targetIds.filter(alive);
+    return living.length === 0 ? [] : [living[Math.floor(context.random() * living.length)]!];
+  }
   const start = turn % entry.targetIds.length;
   const order = [...entry.targetIds.slice(start), ...entry.targetIds.slice(0, start)];
   return order.filter(alive).slice(0, 1);
@@ -48,7 +52,10 @@ function scheduleScripted(
   entry: Scripted,
   turn: number,
 ): void {
-  context.schedule(turn === 0 ? entry.firstMs : entry.everyMs, () => {
+  const { firstMs, everyMs, jitterMs = 0 } = entry;
+  // Measured from the usual time, so early and late uses do not add up.
+  const shift = jitterMs === 0 ? 0 : Math.round((context.random() * 2 - 1) * jitterMs);
+  context.schedule(firstMs + turn * everyMs + shift - context.now, () => {
     const source = context.state.units[entry.sourceId];
     if (!source || !isAlive(source)) return;
     const { sourceId, hit, debuff } = entry;

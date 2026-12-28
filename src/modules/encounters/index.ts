@@ -8,3 +8,4 @@ export {
   type Attempt,
   type Refusal,
 } from './replay/attempt';
+export { upcomingEvents, type UpcomingEvent } from './timeline/upcoming';

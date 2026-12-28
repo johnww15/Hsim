@@ -32,8 +32,8 @@ export interface FightSnapshot {
 
 export type FightController = ReturnType<typeof createFightController>;
 
-/** Fights have no random parts yet, so every attempt uses the same seed. */
-const SEED = 1;
+/** Each attempt gets its own surprises. The seed is saved, so a replay matches. */
+const randomSeed = () => Math.floor(Math.random() * 2 ** 31);
 
 /** Longest step for one frame, so a tab left in the background does not jump ahead. */
 const MAX_FRAME_MS = 100;
@@ -45,6 +45,7 @@ const MAX_FRAME_MS = 100;
 export function createFightController(
   encounter: Encounter,
   store: AttemptStore = createMemoryAttemptStore(),
+  nextSeed: () => number = randomSeed,
 ) {
   const createSimulation = (from: Encounter, withSeed: number) =>
     new Simulation(createEncounterRules(from), withSeed);
@@ -56,7 +57,8 @@ export function createFightController(
     abilities: encounter.abilities.filter((ability) => chosen.includes(ability.id)),
   });
 
-  let simulation = createSimulation(encounter, SEED);
+  let seed = nextSeed();
+  let simulation = createSimulation(encounter, seed);
   let shown = encounter;
   let replayed: Attempt | null = null;
   let lastAttempt = store.load();
@@ -90,7 +92,7 @@ export function createFightController(
     if (!isFinished(simulation.status) || replayed) return;
     lastAttempt = {
       version: 1,
-      seed: SEED,
+      seed,
       encounter: shown,
       actions: [...simulation.recording],
       refused: refusalsIn(simulation.state.events),
@@ -122,7 +124,7 @@ export function createFightController(
       chosen = abilityIds;
       if (simulation.status === 'ready') {
         shown = withChosen();
-        simulation = createSimulation(shown, SEED);
+        simulation = createSimulation(shown, seed);
       }
       publish();
     },
@@ -146,7 +148,8 @@ export function createFightController(
     restart() {
       replayed = null;
       shown = withChosen();
-      simulation = createSimulation(shown, SEED);
+      seed = nextSeed();
+      simulation = createSimulation(shown, seed);
       update(() => simulation.start());
     },
     watchReplay() {
