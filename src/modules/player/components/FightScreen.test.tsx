@@ -106,6 +106,24 @@ describe('FightScreen', () => {
     expect(meter('Mage health')).toBe(mageBefore);
   });
 
+  it('pauses and explains the abilities in the tutorial', () => {
+    const { runFor } = setup();
+    fireEvent.click(tankFrame());
+
+    fireEvent.click(screen.getByRole('button', { name: 'Show tutorial' }));
+    const dialog = screen.getByRole('dialog', { name: 'How to play' });
+    for (const ability of firstFight.abilities) {
+      expect(dialog).toHaveTextContent(ability.description!);
+    }
+    fireEvent.keyDown(window, { key: 'p' });
+    fireEvent.keyDown(window, { key: '3' });
+    runFor(100);
+    fireEvent.click(screen.getByRole('button', { name: 'Got it' }));
+
+    expect(screen.getByRole('heading', { name: 'Paused' })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Mend, key 3, 40 mana' })).toBeInTheDocument();
+  });
+
   it('clears the cast bar when the fight ends mid-cast', () => {
     const { runFor } = setup();
     runFor(12_000);

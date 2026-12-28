@@ -9,11 +9,15 @@ import { CastBar } from './CastBar';
 import { FightControls } from './FightControls';
 import { PartyFrame } from './PartyFrame';
 import { SkippedCasts } from './SkippedCasts';
+import { Tutorial } from './Tutorial';
+
+const NO_BINDINGS: Record<string, () => void> = {};
 
 export function FightScreen({ controller }: { controller: FightController }) {
   const snapshot = useFight(controller);
   const [targetId, setTargetId] = useState('');
   const [hoveredId, setHoveredId] = useState('');
+  const [tutorialOpen, setTutorialOpen] = useState(false);
   const { encounter, status, units, now, replaying } = snapshot;
 
   const healer = units[encounter.healerId]!;
@@ -30,7 +34,13 @@ export function FightScreen({ controller }: { controller: FightController }) {
     });
     return keys;
   }, [controller, encounter, keyTargetId]);
-  useKeybinds(bindings);
+  // The fight keys must not act behind the tutorial.
+  useKeybinds(tutorialOpen ? NO_BINDINGS : bindings);
+  function showTutorial(open: boolean) {
+    // Stays paused after closing, so the player chooses when to carry on.
+    if (open && status === 'running') controller.togglePause();
+    setTutorialOpen(open);
+  }
   const abilityName = (id: string) =>
     encounter.abilities.find((ability) => ability.id === id)?.name ?? id;
 
@@ -81,6 +91,7 @@ export function FightScreen({ controller }: { controller: FightController }) {
       />
 
       <FightControls controller={controller} snapshot={snapshot} />
+      <Tutorial encounter={encounter} open={tutorialOpen} onOpenChange={showTutorial} />
       <SkippedCasts skipped={snapshot.skipped} abilityName={abilityName} />
     </div>
   );

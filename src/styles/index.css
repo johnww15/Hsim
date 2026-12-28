@@ -153,6 +153,14 @@ body {
   gap: var(--spacingHorizontalS);
 }
 
+.tutorial-abilities li {
+  margin-bottom: var(--spacingVerticalS);
+}
+
+.tutorial-abilities .ability-tooltip {
+  max-width: none;
+}
+
 .party-frame-dead {
   border-style: dashed;
   color: var(--colorNeutralForeground3);
