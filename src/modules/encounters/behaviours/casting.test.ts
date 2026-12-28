@@ -144,3 +144,44 @@ describe('party abilities', () => {
     expect(simulation.state.units['tank']!.health).toBe(0);
   });
 });
+
+describe('target death', () => {
+  // The boss kills the tank with one hit after a second.
+  const lethal = [{ sourceId: 'boss', targetId: 'tank', everyMs: 1000, amount: 1000 }];
+  const cancelled = (simulation: ReturnType<typeof fight>['simulation']) =>
+    simulation.state.events.filter((event) => event.type === 'castCancelled').map((e) => e.time);
+
+  it('stops the cast at once, without spending mana', () => {
+    // Nobody has to survive, so the fight carries on after the death.
+    const { simulation, castAt } = fight({ attacks: lethal, mustSurvive: ['healer'] });
+    castAt(0, heal);
+    simulation.advance(1000);
+
+    const healer = simulation.state.units['healer']!;
+    expect(healer.casting).toBeNull();
+    expect(healer.mana).toBe(300);
+    expect(cancelled(simulation)).toEqual([1000]);
+  });
+
+  it('drops a queued press aimed at the dead', () => {
+    const { simulation, castAt, started } = fight({
+      attacks: [{ ...lethal[0]!, everyMs: 1900 }],
+      mustSurvive: ['healer'],
+    });
+    castAt(0, heal);
+    castAt(1800, quick);
+    simulation.advance(1000);
+
+    expect(simulation.state.units['healer']!.queued).toBeNull();
+    expect(started()).toEqual([[0, 'heal']]);
+  });
+
+  it('leaves a cast on someone else running', () => {
+    const { simulation, castAt } = fight({ attacks: lethal, mustSurvive: ['healer'] });
+    castAt(0, { ...heal, targetId: 'healer' });
+    simulation.advance(1000);
+
+    expect(simulation.state.units['healer']!.casting).not.toBeNull();
+  });
+});
+

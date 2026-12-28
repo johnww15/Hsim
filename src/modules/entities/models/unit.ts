@@ -3,6 +3,7 @@ export type Team = 'party' | 'enemy';
 /** A cast in progress. */
 export interface Cast {
   abilityId: string;
+  targetId: string;
   startedAt: number;
   endsAt: number;
   eventId: number;
@@ -11,6 +12,7 @@ export interface Cast {
 /** A press made just before the unit was free, waiting to be cast. */
 export interface QueuedCast {
   abilityId: string;
+  targetId: string;
   eventId: number;
 }
 
