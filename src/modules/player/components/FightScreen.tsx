@@ -44,7 +44,7 @@ export function FightScreen({ controller }: { controller: FightController }) {
     setTutorialOpen(open);
   }
   const abilityName = (id: string) =>
-    encounter.abilities.find((ability) => ability.id === id)?.name ?? id;
+    [...encounter.abilities, ...(encounter.script ?? [])].find((entry) => entry.id === id)?.name ?? id;
 
   return (
     <div className="fight">

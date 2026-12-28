@@ -176,3 +176,61 @@ describe('enrage', () => {
   });
 });
 
+describe('scripted attacks', () => {
+  type Scripted = NonNullable<Encounter['script']>[number];
+  const entry: Scripted = {
+    id: 'ambush',
+    name: 'Ambush',
+    sourceId: 'boss',
+    firstMs: 1000,
+    everyMs: 2000,
+    targetIds: ['tank', 'healer'],
+    pick: 'inTurn',
+    hit: 100,
+  };
+  const run = (changes: Partial<Scripted>) => {
+    const simulation = fight({ attacks: [], script: [{ ...entry, ...changes }] });
+    const hits = () =>
+      simulation.state.events.flatMap((e) => (e.type === 'damage' ? [[e.time, e.targetId]] : []));
+    return { simulation, hits };
+  };
+
+  it('starts when told and takes the targets in turn', () => {
+    const { simulation, hits } = run({});
+    simulation.advance(5000);
+
+    expect(hits()).toEqual([
+      [1000, 'tank'],
+      [3000, 'healer'],
+      [5000, 'tank'],
+    ]);
+  });
+
+  it('can hit every target at once', () => {
+    const { simulation, hits } = run({ pick: 'all' });
+    simulation.advance(1000);
+
+    expect(hits()).toEqual([
+      [1000, 'tank'],
+      [1000, 'healer'],
+    ]);
+  });
+
+  it('ends the fight when a debuff tick kills, and leaves nothing behind', () => {
+    const { simulation, hits } = run({
+      hit: undefined,
+      targetIds: ['tank'],
+      everyMs: 60_000,
+      debuff: { amount: 600, everyMs: 1000, durationMs: 4000 },
+    });
+    simulation.advance(10_000);
+
+    expect(hits()).toEqual([
+      [2000, 'tank'],
+      [3000, 'tank'],
+    ]);
+    expect(simulation.status).toBe('failed');
+    expect(simulation.state.units['tank']!.effects).toEqual([]);
+  });
+});
+

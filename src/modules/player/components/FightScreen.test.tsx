@@ -56,7 +56,7 @@ describe('FightScreen', () => {
     fireEvent.pointerEnter(screen.getByRole('button', { name: /^Mend, key 3/ }));
 
     const tooltip = await screen.findByRole('tooltip');
-    expect(tooltip).toHaveTextContent('Heals 150 · 40 mana · Instant · 8 s cooldown');
+    expect(tooltip).toHaveTextContent('Heals 200 · 40 mana · Instant · 8 s cooldown');
   });
 
   it('shows five party members and heals the one clicked', () => {
@@ -145,9 +145,9 @@ describe('FightScreen', () => {
     runFor(100);
 
     expect(screen.getByRole('button', { name: /^Mage/ })).toHaveTextContent('Shield 8s');
-    // 150 of 600 health, pushed against the right edge because the Mage is full.
-    expect(shieldBar()?.style.width).toBe('25%');
-    expect(shieldBar()?.style.left).toBe('75%');
+    // 250 of 600 health, pushed against the right edge because the Mage is full.
+    expect(parseFloat(shieldBar()!.style.width)).toBeCloseTo(41.67, 1);
+    expect(parseFloat(shieldBar()!.style.left)).toBeCloseTo(58.33, 1);
 
     runFor(8000);
     expect(screen.getByRole('button', { name: /^Mage/ })).not.toHaveTextContent('Shield');
@@ -172,7 +172,7 @@ describe('FightScreen', () => {
 
   it('clears the cast bar when the fight ends mid-cast', () => {
     const { runFor } = setup();
-    runFor(12_000);
+    runFor(18_000);
     fireEvent.click(tankFrame());
     fireEvent.keyDown(window, { key: '1' });
     expect(screen.getByRole('meter', { name: 'Cast' })).toBeInTheDocument();
@@ -195,12 +195,12 @@ describe('FightScreen', () => {
     expect(screen.queryByRole('button', { name: 'Watch replay' })).not.toBeInTheDocument();
     fireEvent.click(tankFrame());
     fireEvent.keyDown(window, { key: '1' });
-    runFor(20_000);
+    runFor(30_000);
     const bossHealth = meter('Boss health');
 
     fireEvent.click(screen.getByRole('button', { name: 'Watch replay' }));
     expect(screen.getByText('Replay of your last attempt')).toBeInTheDocument();
-    runFor(20_000);
+    runFor(30_000);
 
     expect(screen.getByRole('heading', { name: 'Defeat' })).toBeInTheDocument();
     expect(meter('Boss health')).toBe(bossHealth);
@@ -208,7 +208,7 @@ describe('FightScreen', () => {
 
   it('shows defeat when the tank dies and can restart', () => {
     const { runFor, meter } = setup();
-    runFor(14_000);
+    runFor(21_000);
     expect(screen.getByRole('heading', { name: 'Defeat' })).toBeInTheDocument();
     expect(screen.getByText('The tank died')).toBeInTheDocument();
 

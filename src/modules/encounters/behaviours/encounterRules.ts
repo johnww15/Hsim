@@ -1,5 +1,5 @@
 import { startCast } from '../../abilities';
-import { damage, type CombatState } from '../../combat';
+import { applyEffect, damage, type CombatState } from '../../combat';
 import { createUnit, isAlive } from '../../entities';
 import type { Context, Rules } from '../../simulation';
 import type { Encounter } from '../definitions/schema';
@@ -18,6 +18,62 @@ function checkOutcome(context: Context<CombatState>, encounter: Encounter): void
   else if (units.every((unit) => unit.team !== 'enemy' || !isAlive(unit))) context.end('completed');
 }
 
+/** Damage from an attack or debuff, raised if an enraged enemy deals it. */
+function hurt(
+  context: Context<CombatState>,
+  encounter: Encounter,
+  sourceId: string,
+  targetId: string,
+  amount: number,
+): void {
+  const boosted = context.state.enraged && context.state.units[sourceId]?.team === 'enemy';
+  const multiplier = boosted ? (encounter.enrage?.damageMultiplier ?? 1) : 1;
+  damage(context, sourceId, targetId, amount * multiplier);
+}
+
+type Scripted = NonNullable<Encounter['script']>[number];
+
+/** Who this use of a scripted attack lands on. The dead lose their turn to the next. */
+function targetsOf(context: Context<CombatState>, entry: Scripted, turn: number): string[] {
+  const alive = (id: string) => isAlive(context.state.units[id]!);
+  if (entry.pick === 'all') return entry.targetIds.filter(alive);
+  const start = turn % entry.targetIds.length;
+  const order = [...entry.targetIds.slice(start), ...entry.targetIds.slice(0, start)];
+  return order.filter(alive).slice(0, 1);
+}
+
+function scheduleScripted(
+  context: Context<CombatState>,
+  encounter: Encounter,
+  entry: Scripted,
+  turn: number,
+): void {
+  context.schedule(turn === 0 ? entry.firstMs : entry.everyMs, () => {
+    const source = context.state.units[entry.sourceId];
+    if (!source || !isAlive(source)) return;
+    const { sourceId, hit, debuff } = entry;
+    for (const targetId of targetsOf(context, entry, turn)) {
+      if (hit !== undefined) hurt(context, encounter, sourceId, targetId, hit);
+      if (!debuff) continue;
+      const { amount, everyMs, durationMs } = debuff;
+      const run = (tickAmount: number) => {
+        hurt(context, encounter, sourceId, targetId, tickAmount);
+        checkOutcome(context, encounter);
+      };
+      applyEffect(context, targetId, {
+        id: entry.id,
+        kind: 'damageOverTime',
+        sourceId,
+        amount: amount * (durationMs / everyMs),
+        durationMs,
+        ticks: { everyMs, run },
+      });
+    }
+    scheduleScripted(context, encounter, entry, turn + 1);
+    checkOutcome(context, encounter);
+  });
+}
+
 function scheduleAttack(
   context: Context<CombatState>,
   encounter: Encounter,
@@ -26,9 +82,7 @@ function scheduleAttack(
   context.schedule(attack.everyMs, () => {
     const source = context.state.units[attack.sourceId];
     if (!source || !isAlive(source)) return;
-    const boosted = context.state.enraged && source.team === 'enemy';
-    const multiplier = boosted ? (encounter.enrage?.damageMultiplier ?? 1) : 1;
-    damage(context, attack.sourceId, attack.targetId, attack.amount * multiplier);
+    hurt(context, encounter, attack.sourceId, attack.targetId, attack.amount);
     scheduleAttack(context, encounter, attack);
     checkOutcome(context, encounter);
   });
@@ -70,6 +124,7 @@ export function createEncounterRules(encounter: Encounter): Rules<CombatState, F
       scheduleEnrage(context, encounter);
       scheduleManaRegen(context);
       for (const attack of encounter.attacks) scheduleAttack(context, encounter, attack);
+      for (const entry of encounter.script ?? []) scheduleScripted(context, encounter, entry, 0);
     },
     applyAction(context, action) {
       const request = { ...action, sourceId: encounter.healerId };
