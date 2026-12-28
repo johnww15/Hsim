@@ -20,9 +20,9 @@ export interface QueuedCast {
 export interface StatusEffect {
   /** The ability that applied it. A unit holds one of each. */
   id: string;
-  kind: 'shield' | 'healOverTime';
+  kind: 'shield' | 'healOverTime' | 'damageOverTime';
   sourceId: string;
-  /** What it has left to give: damage a shield can take, or healing still to come. */
+  /** What it has left to give: damage a shield can take, or healing or damage still to come. */
   remaining: number;
   expiresAt: number;
   /** The scheduled tick or expiry. */

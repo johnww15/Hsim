@@ -1,3 +1,4 @@
+import { Fragment } from 'react';
 import { isAlive, type Unit } from '../../entities';
 import { Bar } from './Bar';
 
@@ -41,9 +42,14 @@ export function PartyFrame({ unit, now, abilityName, selected, onSelect, onHover
       />
       {/* Always present, so frames do not move under the pointer. */}
       <span className="party-effects">
-        {unit.effects
-          .map((effect) => `${abilityName(effect.id)} ${Math.ceil((effect.expiresAt - now) / 1000)}s`)
-          .join(' · ')}
+        {unit.effects.map((effect, index) => (
+          <Fragment key={effect.id}>
+            {index > 0 && ' · '}
+            <span className={effect.kind === 'damageOverTime' ? 'party-debuff' : undefined}>
+              {abilityName(effect.id)} {Math.ceil((effect.expiresAt - now) / 1000)}s
+            </span>
+          </Fragment>
+        ))}
       </span>
     </button>
   );

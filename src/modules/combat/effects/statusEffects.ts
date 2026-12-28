@@ -62,6 +62,8 @@ export function applyEffect(
     const tick = () => {
       effect.remaining -= perTick;
       ticks.run(perTick);
+      // The tick itself may have killed the holder, which removes the effect.
+      if (!unit.effects.includes(effect)) return;
       if (effect.remaining <= 0) expire();
       else effect.eventId = context.schedule(ticks.everyMs, tick);
     };

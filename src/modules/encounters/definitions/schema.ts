@@ -20,6 +20,37 @@ const attackSchema = z.strictObject({
   amount: z.int().positive(),
 });
 
+/**
+ * A named attack the player can learn and prepare for. Constant damage belongs
+ * in `attacks` instead.
+ */
+const scriptedSchema = z
+  .strictObject({
+    id,
+    name: z.string().min(1),
+    sourceId: id,
+    firstMs: z.int().positive(),
+    everyMs: z.int().positive(),
+    targetIds: z.array(id).min(1),
+    /** Hit every target each time, or one of them, taking turns. */
+    pick: z.enum(['all', 'inTurn']),
+    hit: z.int().positive().optional(),
+    debuff: z
+      .strictObject({
+        amount: z.int().positive(),
+        everyMs: z.int().positive(),
+        durationMs: z.int().positive(),
+      })
+      .refine((debuff) => debuff.durationMs % debuff.everyMs === 0, {
+        message: 'durationMs must be a whole number of ticks',
+        path: ['durationMs'],
+      })
+      .optional(),
+  })
+  .refine((entry) => entry.hit !== undefined || entry.debuff !== undefined, {
+    message: 'Needs a hit, a debuff or both',
+  });
+
 export const encounterSchema = z
   .strictObject({
     gcdMs: z.int().nonnegative(),
@@ -30,6 +61,8 @@ export const encounterSchema = z
     units: z.array(unitSchema).min(2),
     abilities: z.array(abilitySchema).min(1),
     attacks: z.array(attackSchema),
+    /** Optional so older saved attempts still load. */
+    script: z.array(scriptedSchema).optional(),
     /** After this long, enemies hit harder. Optional so older saved attempts still load. */
     enrage: z
       .strictObject({ afterMs: z.int().positive(), damageMultiplier: z.int().min(2) })
@@ -61,6 +94,15 @@ export const encounterSchema = z
     encounter.attacks.forEach((attack, i) => {
       mustExist(attack.sourceId, ['attacks', i, 'sourceId']);
       mustExist(attack.targetId, ['attacks', i, 'targetId']);
+    });
+
+    // Effects are told apart by id, so a debuff must not share one with an ability.
+    const usedIds = new Set(abilityIds);
+    encounter.script?.forEach((entry, i) => {
+      if (usedIds.has(entry.id)) problem(`Duplicate id "${entry.id}"`, ['script', i, 'id']);
+      usedIds.add(entry.id);
+      mustExist(entry.sourceId, ['script', i, 'sourceId']);
+      entry.targetIds.forEach((unitId, j) => mustExist(unitId, ['script', i, 'targetIds', j]));
     });
 
     if (!encounter.units.some((unit) => unit.team === 'enemy')) {

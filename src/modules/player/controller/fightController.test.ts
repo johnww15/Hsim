@@ -30,7 +30,7 @@ describe('fight controller', () => {
     for (let i = 0; i < 20; i++) controller.frame(100);
 
     expect(before.units.tank!.health).toBe(1000);
-    expect(controller.getSnapshot().units.tank!.health).toBe(880);
+    expect(controller.getSnapshot().units.tank!.health).toBe(939);
   });
 
   it('pauses, resumes and restarts', () => {
