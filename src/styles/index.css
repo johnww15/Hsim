@@ -87,6 +87,11 @@ body {
   text-align: left;
 }
 
+.party-frame:hover {
+  background: var(--colorNeutralBackground3Hover);
+  box-shadow: 0 0 0 2px var(--colorNeutralStrokeAccessible);
+}
+
 .party-frame[aria-pressed='true'] {
   border-color: var(--colorBrandStroke1);
 }
