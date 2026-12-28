@@ -38,6 +38,7 @@ export function Tutorial({ encounter, open, onOpenChange }: TutorialProps) {
             <ul>
               <li>Click a party frame to target it, then press an ability key.</li>
               <li>A key pressed while pointing at a frame heals that one instead.</li>
+              <li>The striped part of a health bar is a shield.</li>
               <li>P pauses and resumes.</li>
             </ul>
 

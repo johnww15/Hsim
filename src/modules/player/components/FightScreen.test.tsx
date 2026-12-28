@@ -136,16 +136,22 @@ describe('FightScreen', () => {
     expect(meter('Mage health')).toBeGreaterThan(before);
   });
 
-  it('shows the shield and its remaining time on the frame', () => {
+  it('draws the shield on the health bar with its remaining time', () => {
     const { runFor } = setup();
+    const shieldBar = () =>
+      screen.getByRole('meter', { name: 'Mage health' }).querySelector<HTMLElement>('.bar-shield');
     fireEvent.click(screen.getByRole('button', { name: /^Mage/ }));
     fireEvent.keyDown(window, { key: '5' });
     runFor(100);
 
-    expect(screen.getByRole('button', { name: /^Mage/ })).toHaveTextContent('Shield 150 · 8s');
+    expect(screen.getByRole('button', { name: /^Mage/ })).toHaveTextContent('Shield 8s');
+    // 150 of 600 health, pushed against the right edge because the Mage is full.
+    expect(shieldBar()?.style.width).toBe('25%');
+    expect(shieldBar()?.style.left).toBe('75%');
 
     runFor(8000);
     expect(screen.getByRole('button', { name: /^Mage/ })).not.toHaveTextContent('Shield');
+    expect(shieldBar()).toBeNull();
   });
 
   it('clears the cast bar when the fight ends mid-cast', () => {
