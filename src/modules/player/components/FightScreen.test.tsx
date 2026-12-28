@@ -136,6 +136,18 @@ describe('FightScreen', () => {
     expect(meter('Mage health')).toBeGreaterThan(before);
   });
 
+  it('shows the shield and its remaining time on the frame', () => {
+    const { runFor } = setup();
+    fireEvent.click(screen.getByRole('button', { name: /^Mage/ }));
+    fireEvent.keyDown(window, { key: '5' });
+    runFor(100);
+
+    expect(screen.getByRole('button', { name: /^Mage/ })).toHaveTextContent('Shield 150 · 8s');
+
+    runFor(8000);
+    expect(screen.getByRole('button', { name: /^Mage/ })).not.toHaveTextContent('Shield');
+  });
+
   it('clears the cast bar when the fight ends mid-cast', () => {
     const { runFor } = setup();
     runFor(12_000);

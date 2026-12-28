@@ -16,6 +16,18 @@ export interface QueuedCast {
   eventId: number;
 }
 
+/** Something timed that sits on a unit. Shields are the only kind so far. */
+export interface StatusEffect {
+  /** The ability that applied it. A unit holds one of each. */
+  id: string;
+  kind: 'shield';
+  sourceId: string;
+  /** For a shield, how much more damage it can take. */
+  remaining: number;
+  expiresAt: number;
+  eventId: number;
+}
+
 export interface Unit {
   id: string;
   name: string;
@@ -27,6 +39,7 @@ export interface Unit {
   manaPerSecond: number;
   casting: Cast | null;
   queued: QueuedCast | null;
+  effects: StatusEffect[];
   /** When each ability with its own cooldown is ready again. */
   cooldowns: Record<string, number>;
   /** Simulation time at which the global cooldown ends. */
@@ -49,6 +62,7 @@ export function createUnit(setup: UnitSetup): Unit {
     mana: setup.maxMana,
     casting: null,
     queued: null,
+    effects: [],
     cooldowns: {},
     gcdEndsAt: 0,
   };

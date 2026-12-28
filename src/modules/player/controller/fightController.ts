@@ -59,7 +59,7 @@ export function createFightController(
     return {
       status: simulation.status,
       now: simulation.now,
-      units: Object.fromEntries(Object.entries(units).map(([id, unit]) => [id, { ...unit, cooldowns: { ...unit.cooldowns } }])),
+      units: Object.fromEntries(Object.entries(units).map(([id, unit]) => [id, { ...unit, cooldowns: { ...unit.cooldowns }, effects: unit.effects.map((effect) => ({ ...effect })) }])),
       rejection: refused ? { time: refused.time, reason: refused.reason } : null,
       encounter: shown,
       replaying: replayed !== null,
