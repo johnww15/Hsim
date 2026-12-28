@@ -1,9 +1,10 @@
 import { Subtitle1 } from '@fluentui/react-components';
-import { useMemo, useState } from 'react';
+import { useCallback, useMemo, useState } from 'react';
 import { useKeybinds } from '../../input';
 import type { FightController } from '../controller/fightController';
 import { useFight } from '../hooks/useFight';
 import { AbilityBar } from './AbilityBar';
+import { AbilityChoice } from './AbilityChoice';
 import { Bar } from './Bar';
 import { CastBar } from './CastBar';
 import { endReason } from './endReason';
@@ -29,13 +30,19 @@ export function FightScreen({ controller }: { controller: FightController }) {
 
   // Keys go to the frame under the pointer first, without changing the target.
   const keyTargetId = hoveredId || targetId;
+  // An ability keeps its key however many others are left out.
+  const hotkey = useCallback(
+    (abilityId: string) =>
+      String(controller.abilities.findIndex((ability) => ability.id === abilityId) + 1),
+    [controller],
+  );
   const bindings = useMemo(() => {
     const keys: Record<string, () => void> = { p: () => controller.togglePause() };
-    encounter.abilities.forEach((ability, index) => {
-      keys[String(index + 1)] = () => controller.cast(ability.id, keyTargetId);
+    encounter.abilities.forEach((ability) => {
+      keys[hotkey(ability.id)] = () => controller.cast(ability.id, keyTargetId);
     });
     return keys;
-  }, [controller, encounter, keyTargetId]);
+  }, [controller, encounter, keyTargetId, hotkey]);
   // The fight keys must not act behind the tutorial.
   useKeybinds(tutorialOpen ? NO_BINDINGS : bindings);
   function showTutorial(open: boolean) {
@@ -93,6 +100,7 @@ export function FightScreen({ controller }: { controller: FightController }) {
 
       <AbilityBar
         abilities={encounter.abilities}
+        hotkey={hotkey}
         caster={healer}
         now={now}
         gcdMs={encounter.gcdMs}
@@ -100,8 +108,19 @@ export function FightScreen({ controller }: { controller: FightController }) {
         onUse={(abilityId) => controller.cast(abilityId, targetId)}
       />
 
+      {!inProgress && (
+        <AbilityChoice
+          abilities={controller.abilities}
+          chosen={snapshot.chosen}
+          onChange={(abilityIds) => controller.chooseAbilities(abilityIds)}
+        />
+      )}
       <FightControls controller={controller} snapshot={snapshot} />
-      <Tutorial encounter={encounter} open={tutorialOpen} onOpenChange={showTutorial} />
+      <Tutorial
+        encounter={{ ...encounter, abilities: controller.abilities }}
+        open={tutorialOpen}
+        onOpenChange={showTutorial}
+      />
       <SkippedCasts skipped={snapshot.skipped} abilityName={abilityName} />
     </div>
   );

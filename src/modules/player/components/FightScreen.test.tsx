@@ -170,6 +170,33 @@ describe('FightScreen', () => {
     expect(meter('Mage health')).toBeGreaterThan(before);
   });
 
+  it('offers only the ticked abilities, on their usual keys', () => {
+    const controller = createFightController(firstFight);
+    render(<FightScreen controller={controller} />);
+    fireEvent.click(screen.getByRole('checkbox', { name: 'Heal' }));
+
+    expect(screen.queryByRole('button', { name: /^Heal, key/ })).not.toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /^Mend, key 3/ })).toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole('button', { name: 'Start' }));
+    expect(screen.queryByRole('checkbox')).not.toBeInTheDocument();
+    fireEvent.click(tankFrame());
+    fireEvent.keyDown(window, { key: '1' });
+    expect(screen.queryByRole('meter', { name: 'Cast' })).not.toBeInTheDocument();
+    fireEvent.keyDown(window, { key: '2' });
+    expect(screen.getByRole('meter', { name: 'Cast' })).toBeInTheDocument();
+  });
+
+  it('lets the choice change between rounds', () => {
+    const { runFor } = setup();
+    runFor(21_000);
+    fireEvent.click(screen.getByRole('checkbox', { name: 'Shield' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Restart' }));
+
+    expect(screen.queryByRole('button', { name: /^Shield, key/ })).not.toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /^Soothe, key 6/ })).toBeInTheDocument();
+  });
+
   it('clears the cast bar when the fight ends mid-cast', () => {
     const { runFor } = setup();
     runFor(18_000);

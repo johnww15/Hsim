@@ -141,6 +141,13 @@ body {
   color: var(--colorPaletteRedForeground1);
 }
 
+.ability-choice {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  border: 1px solid var(--colorNeutralStroke2);
+  border-radius: var(--borderRadiusMedium);
+}
+
 .ability-cooldown {
   position: absolute;
   inset: auto 0 0;
