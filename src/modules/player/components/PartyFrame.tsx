@@ -1,4 +1,5 @@
 import { Fragment } from 'react';
+import { STATUS_KINDS } from '../../combat';
 import { isAlive, type Unit } from '../../entities';
 import { Bar } from './Bar';
 
@@ -35,7 +36,7 @@ export function PartyFrame({ unit, now, abilityName, selected, onSelect, onHover
         max={unit.maxHealth}
         text={alive ? undefined : 'Dead'}
         shield={unit.effects.reduce(
-          (total, effect) => total + (effect.kind === 'shield' ? effect.remaining : 0),
+          (total, effect) => total + (STATUS_KINDS[effect.kind].absorbs ? effect.remaining : 0),
           0,
         )}
         kind="health"
@@ -45,7 +46,7 @@ export function PartyFrame({ unit, now, abilityName, selected, onSelect, onHover
         {unit.effects.map((effect, index) => (
           <Fragment key={effect.id}>
             {index > 0 && ' · '}
-            <span className={effect.kind === 'damageOverTime' ? 'party-debuff' : undefined}>
+            <span className={STATUS_KINDS[effect.kind].harmful ? 'party-debuff' : undefined}>
               {abilityName(effect.id)} {Math.ceil((effect.expiresAt - now) / 1000)}s
             </span>
           </Fragment>

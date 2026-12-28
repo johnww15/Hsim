@@ -1,6 +1,7 @@
-import { applyEffect, damage, heal, type CombatState, type RejectionReason } from '../../combat';
+import { type CombatState, type RejectionReason } from '../../combat';
 import { isAlive, type Unit } from '../../entities';
 import type { Context } from '../../simulation';
+import { applyAbilityEffect } from '../effects';
 import type { Ability } from '../types/schema';
 
 /** What an encounter decides about casting. */
@@ -61,20 +62,7 @@ function land(context: Context<CombatState>, request: CastRequest, ability: Abil
       : [units[targetId]!];
   for (const effect of ability.effects) {
     for (const unit of hit) {
-      if (effect.type === 'shield') {
-        const { amount, durationMs } = effect;
-        const setup = { id: abilityId, kind: effect.type, sourceId, amount, durationMs };
-        applyEffect(context, unit.id, setup);
-      } else if (effect.type === 'healOverTime') {
-        const { everyMs, durationMs } = effect;
-        const amount = effect.amount * (durationMs / everyMs);
-        const run = (tickAmount: number) => heal(context, sourceId, unit.id, tickAmount);
-        const setup = { id: abilityId, kind: effect.type, sourceId, amount, durationMs };
-        applyEffect(context, unit.id, { ...setup, ticks: { everyMs, run } });
-      } else {
-        const resolve = effect.type === 'heal' ? heal : damage;
-        resolve(context, sourceId, unit.id, effect.amount);
-      }
+      applyAbilityEffect(context, effect, { abilityId, sourceId, targetId: unit.id });
     }
   }
 }
