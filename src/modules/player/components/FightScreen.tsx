@@ -11,6 +11,7 @@ import { endReason } from './endReason';
 import { FightControls } from './FightControls';
 import { PartyFrame } from './PartyFrame';
 import { SkippedCasts } from './SkippedCasts';
+import { Timeline } from './Timeline';
 import { Tutorial } from './Tutorial';
 
 const NO_BINDINGS: Record<string, () => void> = {};
@@ -26,7 +27,6 @@ export function FightScreen({ controller }: { controller: FightController }) {
   const party = Object.values(units).filter((unit) => unit.team === 'party');
   const enemies = Object.values(units).filter((unit) => unit.team === 'enemy');
   const inProgress = status === 'running' || status === 'paused';
-  const enrageIn = encounter.enrage && Math.ceil((encounter.enrage.afterMs - now) / 1000);
 
   // Keys go to the frame under the pointer first, without changing the target.
   const keyTargetId = hoveredId || targetId;
@@ -54,74 +54,73 @@ export function FightScreen({ controller }: { controller: FightController }) {
     [...encounter.abilities, ...(encounter.script ?? [])].find((entry) => entry.id === id)?.name ?? id;
 
   return (
-    <div className="fight">
-      {enemies.map((enemy) => (
-        <div key={enemy.id}>
-          <span>{enemy.name}</span>
-          <Bar label={`${enemy.name} health`} value={enemy.health} max={enemy.maxHealth} kind="enemy" />
-        </div>
-      ))}
-
-      <Subtitle1 as="h2" align="center">
-        {status === 'ready' && 'Keep your party alive'}
-        {status === 'running' && `${(now / 1000).toFixed(0)}s`}
-        {status === 'paused' && 'Paused'}
-        {status === 'completed' && 'Victory'}
-        {status === 'failed' && 'Defeat'}
-      </Subtitle1>
-      {inProgress && enrageIn !== undefined && (
-        <p className={snapshot.enraged ? 'enrage enrage-active' : 'enrage'}>
-          {snapshot.enraged ? 'The boss is enraged!' : `Enrage in ${enrageIn}s`}
-        </p>
-      )}
-      {!inProgress && status !== 'ready' && <p className="end-reason">{endReason(snapshot)}</p>}
-      {replaying && <p className="replay-note">Replay of your last attempt</p>}
-
-      <div className="party">
-        {party.map((unit) => (
-          <PartyFrame
-            key={unit.id}
-            unit={unit}
-            now={now}
-            abilityName={abilityName}
-            selected={unit.id === targetId}
-            onSelect={setTargetId}
-            onHover={setHoveredId}
-          />
+    <div className="arena">
+      <div className="fight">
+        {enemies.map((enemy) => (
+          <div key={enemy.id}>
+            <span>{enemy.name}</span>
+            <Bar label={`${enemy.name} health`} value={enemy.health} max={enemy.maxHealth} kind="enemy" />
+          </div>
         ))}
-      </div>
 
-      <CastBar
-        snapshot={snapshot}
-        healer={healer}
-        abilityName={abilityName}
-      />
-      <Bar label="Mana" value={healer.mana} max={healer.maxMana} kind="mana" />
+        <Subtitle1 as="h2" align="center">
+          {status === 'ready' && 'Keep your party alive'}
+          {status === 'running' && `${(now / 1000).toFixed(0)}s`}
+          {status === 'paused' && 'Paused'}
+          {status === 'completed' && 'Victory'}
+          {status === 'failed' && 'Defeat'}
+        </Subtitle1>
+        {inProgress && snapshot.enraged && <p className="enrage-active">The boss is enraged!</p>}
+        {!inProgress && status !== 'ready' && <p className="end-reason">{endReason(snapshot)}</p>}
+        {replaying && <p className="replay-note">Replay of your last attempt</p>}
 
-      <AbilityBar
-        abilities={encounter.abilities}
-        hotkey={hotkey}
-        caster={healer}
-        now={now}
-        gcdMs={encounter.gcdMs}
-        inProgress={inProgress}
-        onUse={(abilityId) => controller.cast(abilityId, targetId)}
-      />
+        <div className="party">
+          {party.map((unit) => (
+            <PartyFrame
+              key={unit.id}
+              unit={unit}
+              now={now}
+              abilityName={abilityName}
+              selected={unit.id === targetId}
+              onSelect={setTargetId}
+              onHover={setHoveredId}
+            />
+          ))}
+        </div>
 
-      {!inProgress && (
-        <AbilityChoice
-          abilities={controller.abilities}
-          chosen={snapshot.chosen}
-          onChange={(abilityIds) => controller.chooseAbilities(abilityIds)}
+        <CastBar
+          snapshot={snapshot}
+          healer={healer}
+          abilityName={abilityName}
         />
-      )}
-      <FightControls controller={controller} snapshot={snapshot} />
-      <Tutorial
-        encounter={{ ...encounter, abilities: controller.abilities }}
-        open={tutorialOpen}
-        onOpenChange={showTutorial}
-      />
-      <SkippedCasts skipped={snapshot.skipped} abilityName={abilityName} />
+        <Bar label="Mana" value={healer.mana} max={healer.maxMana} kind="mana" />
+
+        <AbilityBar
+          abilities={encounter.abilities}
+          hotkey={hotkey}
+          caster={healer}
+          now={now}
+          gcdMs={encounter.gcdMs}
+          inProgress={inProgress}
+          onUse={(abilityId) => controller.cast(abilityId, targetId)}
+        />
+
+        {!inProgress && (
+          <AbilityChoice
+            abilities={controller.abilities}
+            chosen={snapshot.chosen}
+            onChange={(abilityIds) => controller.chooseAbilities(abilityIds)}
+          />
+        )}
+        <FightControls controller={controller} snapshot={snapshot} />
+        <Tutorial
+          encounter={{ ...encounter, abilities: controller.abilities }}
+          open={tutorialOpen}
+          onOpenChange={showTutorial}
+        />
+        <SkippedCasts skipped={snapshot.skipped} abilityName={abilityName} />
+      </div>
+      <Timeline encounter={encounter} now={now} />
     </div>
   );
 }

@@ -6,7 +6,7 @@ import { createFightController } from '../controller/fightController';
 import { FightScreen } from './FightScreen';
 
 function setup() {
-  const controller = createFightController(firstFight);
+  const controller = createFightController(firstFight, undefined, () => 1);
   render(<FightScreen controller={controller} />);
   fireEvent.click(screen.getByRole('button', { name: 'Start' }));
   const runFor = (ms: number) =>
@@ -211,6 +211,21 @@ describe('FightScreen', () => {
     const group = screen.getByRole('button', { name: 'Group Heal, key 4, 120 mana, not enough' });
     expect(group.querySelector('.ability-cost-short')).toHaveTextContent('120 mana');
     expect(group).not.toHaveClass('ability-cooling');
+  });
+
+  it('moves attacks down the timeline and freezes on pause', () => {
+    const { runFor } = setup();
+    const timeline = screen.getByRole('complementary', { name: 'Timeline' });
+    expect(timeline).toHaveTextContent('Crush8s');
+    expect(timeline).toHaveTextContent('Enrage in 75s');
+
+    runFor(3000);
+    expect(timeline).toHaveTextContent('Crush5s');
+
+    fireEvent.keyDown(window, { key: 'p' });
+    runFor(3000);
+    expect(timeline).toHaveTextContent('Crush5s');
+    expect(timeline).not.toHaveTextContent('Venom');
   });
 
   it('clears the cast bar when the fight ends mid-cast', () => {

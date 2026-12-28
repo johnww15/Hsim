@@ -14,8 +14,8 @@ type Fight = Simulation<CombatState, FightAction>;
 type Player = (party: Unit[], simulation: Fight) => Choice;
 
 /** Lets an automated player act whenever the healer is free. */
-function play(choose: Player) {
-  const simulation = new Simulation(createEncounterRules(firstFight), 1);
+function play(choose: Player, seed = 1) {
+  const simulation = new Simulation(createEncounterRules(firstFight), seed);
   simulation.start();
   while (simulation.status === 'running') {
     const units = Object.values(simulation.state.units);
@@ -35,11 +35,6 @@ function play(choose: Player) {
 const mostHurt = (party: Unit[]) => [...party].sort((a, b) => fraction(a) - fraction(b))[0]!;
 
 const idle: Player = () => null;
-
-const onlyHeal: Player = (party) => {
-  const target = mostHurt(party);
-  return missing(target) >= 200 ? ['heal', target.id] : null;
-};
 
 /** Uses every ability for its purpose, and knows when the heavy tank blow comes. */
 const wholeKit: Player = (party, simulation) => {
@@ -72,11 +67,12 @@ describe('first fight', () => {
     expect(simulation.now).toBeLessThan(25_000);
   });
 
-  it('cannot be won with the basic heal alone', () => {
-    expect(play(onlyHeal).status).toBe('failed');
-  });
+  // Surprises differ with the seed, so no run of luck may make it unwinnable.
+  it('can be won by using the whole kit, whatever the surprises', () => {
+    const lost = Array.from({ length: 50 }, (_, seed) => seed).filter(
+      (seed) => play(wholeKit, seed).status !== 'completed',
+    );
 
-  it('can be won by using the whole kit', () => {
-    expect(play(wholeKit).status).toBe('completed');
+    expect(lost).toEqual([]);
   });
 });

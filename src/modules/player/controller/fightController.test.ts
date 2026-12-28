@@ -61,6 +61,18 @@ function playToTheEnd(controller: FightController) {
 }
 
 describe('replay', () => {
+  it('gives each attempt its own seed and saves it', () => {
+    let seed = 40;
+    const store = createMemoryAttemptStore();
+    const controller = createFightController(firstFight, store, () => ++seed);
+    playToTheEnd(controller);
+    expect(store.load()?.seed).toBe(41);
+
+    controller.restart();
+    while (controller.getSnapshot().status === 'running') controller.frame(100);
+    expect(store.load()?.seed).toBe(42);
+  });
+
   it('ends exactly as the attempt did, even at another frame rate', () => {
     const controller = createFightController(firstFight);
     const original = playToTheEnd(controller);

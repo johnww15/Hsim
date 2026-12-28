@@ -234,3 +234,41 @@ describe('scripted attacks', () => {
   });
 });
 
+describe('surprise attacks', () => {
+  const script: Encounter['script'] = [
+    {
+      id: 'venom',
+      name: 'Venom',
+      sourceId: 'boss',
+      firstMs: 5000,
+      everyMs: 10_000,
+      jitterMs: 2000,
+      hidden: true,
+      targetIds: ['tank', 'healer'],
+      pick: 'random',
+      hit: 1,
+    },
+  ];
+  const hits = (seed: number) => {
+    const encounter = { ...testEncounter, attacks: [], script };
+    const simulation = new Simulation(createEncounterRules(encounter), seed);
+    simulation.start();
+    simulation.advance(100_000);
+    return simulation.state.events.flatMap((e) =>
+      e.type === 'damage' ? [{ time: e.time, targetId: e.targetId }] : [],
+    );
+  };
+
+  it('repeats exactly for the same seed and differs for another', () => {
+    expect(hits(1)).toEqual(hits(1));
+    expect(hits(2)).not.toEqual(hits(1));
+  });
+
+  it('stays close to its usual times without drifting', () => {
+    hits(1).forEach(({ time }, turn) => {
+      expect(Math.abs(time - (5000 + turn * 10_000))).toBeLessThanOrEqual(2000);
+    });
+    expect(new Set(hits(1).map((hit) => hit.targetId))).toEqual(new Set(['tank', 'healer']));
+  });
+});
+
