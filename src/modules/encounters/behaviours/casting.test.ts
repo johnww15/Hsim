@@ -246,3 +246,61 @@ describe('shield', () => {
   });
 });
 
+describe('heal over time', () => {
+  const soothe: Encounter['abilities'][number] = {
+    id: 'soothe',
+    name: 'Soothe',
+    target: 'ally',
+    manaCost: 50,
+    castMs: 0,
+    cooldownMs: 0,
+    effects: [{ type: 'healOverTime', amount: 40, everyMs: 2000, durationMs: 6000 }],
+  };
+  const cast: FightAction = { type: 'cast', abilityId: 'soothe', targetId: 'tank' };
+  const run = (health: number, attacks: Encounter['attacks'] = []) => {
+    const setup = fight({ abilities: [soothe], attacks, mustSurvive: ['healer'] });
+    const tank = () => setup.simulation.state.units['tank']!;
+    tank().health = health;
+    const ticks = () =>
+      setup.simulation.state.events.flatMap((e) =>
+        e.type === 'healing' ? [[e.time, e.effective, e.overheal]] : [],
+      );
+    return { ...setup, tank, ticks };
+  };
+
+  it('heals at each interval, the last as it ends, and reports overheal', () => {
+    const { simulation, castAt, tank, ticks } = run(930);
+    castAt(0, cast);
+    simulation.advance(10_000);
+
+    expect(ticks()).toEqual([
+      [2000, 40, 0],
+      [4000, 30, 10],
+      [6000, 0, 40],
+    ]);
+    expect(tank().effects).toEqual([]);
+    expect(simulation.state.units['healer']!.mana).toBe(250);
+  });
+
+  it('starts over, without adding up, when applied again', () => {
+    const { simulation, castAt, tank, ticks } = run(100);
+    castAt(0, cast);
+    castAt(3000, cast);
+
+    expect(tank().effects).toMatchObject([{ remaining: 120, expiresAt: 9000 }]);
+    simulation.advance(10_000);
+    expect(ticks().map(([time]) => time)).toEqual([2000, 5000, 7000, 9000]);
+  });
+
+  it('ends when its holder dies', () => {
+    const { simulation, castAt, tank, ticks } = run(100, [
+      { sourceId: 'boss', targetId: 'tank', everyMs: 1000, amount: 500 },
+    ]);
+    castAt(0, cast);
+    simulation.advance(10_000);
+
+    expect(tank().effects).toEqual([]);
+    expect(ticks()).toEqual([]);
+  });
+});
+

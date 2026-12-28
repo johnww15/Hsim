@@ -5,13 +5,14 @@ interface PartyFrameProps {
   unit: Unit;
   /** Simulation time, to count effects down. */
   now: number;
+  abilityName: (abilityId: string) => string;
   selected: boolean;
   onSelect: (unitId: string) => void;
   /** Called with the unit under the pointer, or an empty string when it leaves. */
   onHover: (unitId: string) => void;
 }
 
-export function PartyFrame({ unit, now, selected, onSelect, onHover }: PartyFrameProps) {
+export function PartyFrame({ unit, now, abilityName, selected, onSelect, onHover }: PartyFrameProps) {
   const alive = isAlive(unit);
 
   return (
@@ -41,8 +42,8 @@ export function PartyFrame({ unit, now, selected, onSelect, onHover }: PartyFram
       {/* Always present, so frames do not move under the pointer. */}
       <span className="party-effects">
         {unit.effects
-          .map((effect) => `Shield ${Math.ceil((effect.expiresAt - now) / 1000)}s`)
-          .join(', ')}
+          .map((effect) => `${abilityName(effect.id)} ${Math.ceil((effect.expiresAt - now) / 1000)}s`)
+          .join(' · ')}
       </span>
     </button>
   );

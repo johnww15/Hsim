@@ -65,6 +65,16 @@ export const firstFight = parseEncounter({
       cooldownMs: 0,
       effects: [{ type: 'shield', amount: 150, durationMs: 8000 }],
     },
+    {
+      id: 'soothe',
+      name: 'Soothe',
+      description: 'Heals a little at a time. Place it early and cast other things while it works.',
+      target: 'ally',
+      manaCost: 50,
+      castMs: 0,
+      cooldownMs: 0,
+      effects: [{ type: 'healOverTime', amount: 40, everyMs: 2000, durationMs: 10_000 }],
+    },
   ],
   attacks: [
     { sourceId: 'boss', targetId: 'tank', everyMs: 1500, amount: 120 },

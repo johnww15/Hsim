@@ -154,6 +154,22 @@ describe('FightScreen', () => {
     expect(shieldBar()).toBeNull();
   });
 
+  it('shows a heal over time beside a shield and ticks it', () => {
+    const { runFor, meter } = setup();
+    runFor(6000);
+    const mage = screen.getByRole('button', { name: /^Mage/ });
+    fireEvent.click(mage);
+    fireEvent.keyDown(window, { key: '6' });
+    runFor(1500);
+    fireEvent.keyDown(window, { key: '5' });
+    runFor(100);
+
+    expect(mage).toHaveTextContent('Soothe 9s · Shield 8s');
+    const before = meter('Mage health');
+    runFor(500);
+    expect(meter('Mage health')).toBeGreaterThan(before);
+  });
+
   it('clears the cast bar when the fight ends mid-cast', () => {
     const { runFor } = setup();
     runFor(12_000);

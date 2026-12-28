@@ -8,6 +8,10 @@ function statsOf(ability: Ability): string {
   const effects = ability.effects.map((effect) => {
     if (effect.type === 'heal') return `Heals ${effect.amount}${each && ' each party member'}`;
     if (effect.type === 'damage') return `Deals ${effect.amount} damage${each}`;
+    if (effect.type === 'healOverTime') {
+      const timing = `every ${seconds(effect.everyMs)} for ${seconds(effect.durationMs)}`;
+      return `Heals ${effect.amount}${each && ' each party member'} ${timing}`;
+    }
     return `Absorbs ${effect.amount}${each} for ${seconds(effect.durationMs)}`;
   });
   const cast = ability.castMs === 0 ? 'Instant' : `${seconds(ability.castMs)} cast`;

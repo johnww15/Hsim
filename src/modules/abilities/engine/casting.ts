@@ -65,6 +65,12 @@ function land(context: Context<CombatState>, request: CastRequest, ability: Abil
         const { amount, durationMs } = effect;
         const setup = { id: abilityId, kind: effect.type, sourceId, amount, durationMs };
         applyEffect(context, unit.id, setup);
+      } else if (effect.type === 'healOverTime') {
+        const { everyMs, durationMs } = effect;
+        const amount = effect.amount * (durationMs / everyMs);
+        const run = (tickAmount: number) => heal(context, sourceId, unit.id, tickAmount);
+        const setup = { id: abilityId, kind: effect.type, sourceId, amount, durationMs };
+        applyEffect(context, unit.id, { ...setup, ticks: { everyMs, run } });
       } else {
         const resolve = effect.type === 'heal' ? heal : damage;
         resolve(context, sourceId, unit.id, effect.amount);
