@@ -19,6 +19,8 @@ export interface CastRequest {
 
 function isValidTarget(source: Unit, target: Unit | undefined, ability: Ability): target is Unit {
   if (!target || !isAlive(target)) return false;
+  // A party ability is aimed at the caster, which stands for the whole team.
+  if (ability.target === 'party') return target.id === source.id;
   return (ability.target === 'ally') === (source.team === target.team);
 }
 
@@ -52,9 +54,14 @@ function land(context: Context<CombatState>, request: CastRequest, ability: Abil
   source.mana -= ability.manaCost;
   if (ability.cooldownMs > 0) source.cooldowns[abilityId] = context.now + ability.cooldownMs;
   events.push({ type: 'castFinished', time: context.now, sourceId, targetId, abilityId });
+  // Who is hit is decided as the cast lands, not when it starts.
+  const hit =
+    ability.target === 'party'
+      ? Object.values(units).filter((unit) => unit.team === source.team && isAlive(unit))
+      : [units[targetId]!];
   for (const effect of ability.effects) {
     const resolve = effect.type === 'heal' ? heal : damage;
-    resolve(context, sourceId, targetId, effect.amount);
+    for (const unit of hit) resolve(context, sourceId, unit.id, effect.amount);
   }
 }
 
@@ -91,13 +98,16 @@ function queueCast(
  */
 export function startCast(
   context: Context<CombatState>,
-  request: CastRequest,
+  pressed: CastRequest,
   rules: CastingRules,
 ): void {
   const { units, events } = context.state;
-  const { sourceId, targetId, abilityId } = request;
+  const { sourceId, abilityId } = pressed;
   const source = units[sourceId];
   const ability = rules.abilities.get(abilityId);
+  // Whatever was selected or hovered does not matter to a party ability.
+  const targetId = ability?.target === 'party' ? sourceId : pressed.targetId;
+  const request = { sourceId, targetId, abilityId };
   const time = context.now;
   const refuse = (reason: RejectionReason) =>
     events.push({ type: 'castRejected', time, sourceId, abilityId, reason });

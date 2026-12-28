@@ -105,3 +105,42 @@ describe('ability cooldown', () => {
     ]);
   });
 });
+
+describe('party abilities', () => {
+  const group: Encounter['abilities'][number] = {
+    id: 'group',
+    name: 'Group Heal',
+    target: 'party',
+    manaCost: 100,
+    castMs: 1000,
+    cooldownMs: 0,
+    effects: [{ type: 'heal', amount: 100 }],
+  };
+  const cast: FightAction = { type: 'cast', abilityId: 'group', targetId: '' };
+
+  it('heals each living party member and reports overheal', () => {
+    const { simulation, castAt } = fight({ abilities: [group] });
+    simulation.state.units['tank']!.health = 850;
+    simulation.state.units['healer']!.health = 460;
+    castAt(0, cast);
+    simulation.advance(1000);
+
+    const healed = simulation.state.events.flatMap((event) =>
+      event.type === 'healing' ? [[event.targetId, event.effective, event.overheal]] : [],
+    );
+    expect(healed).toEqual([
+      ['tank', 100, 0],
+      ['healer', 40, 60],
+    ]);
+    expect(simulation.state.units['boss']!.health).toBe(2000);
+  });
+
+  it('leaves the dead alone', () => {
+    const { simulation, castAt } = fight({ abilities: [group] });
+    simulation.state.units['tank']!.health = 0;
+    castAt(0, cast);
+    simulation.advance(1000);
+
+    expect(simulation.state.units['tank']!.health).toBe(0);
+  });
+});
