@@ -210,8 +210,10 @@ describe('FightScreen', () => {
     const { runFor, meter } = setup();
     runFor(14_000);
     expect(screen.getByRole('heading', { name: 'Defeat' })).toBeInTheDocument();
+    expect(screen.getByText('The tank died')).toBeInTheDocument();
 
     fireEvent.click(screen.getByRole('button', { name: 'Restart' }));
+    expect(screen.getByText('Enrage in 75s')).toBeInTheDocument();
 
     expect(meter('Tank health')).toBe(1000);
   });

@@ -6,6 +6,7 @@ export const firstFight = parseEncounter({
   queueWindowMs: 300,
   healerId: 'healer',
   mustSurvive: ['tank', 'healer'],
+  enrage: { afterMs: 75_000, damageMultiplier: 3 },
   units: [
     { id: 'tank', name: 'Tank', team: 'party', maxHealth: 1000, maxMana: 0, manaPerSecond: 0 },
     { id: 'archer', name: 'Archer', team: 'party', maxHealth: 600, maxMana: 0, manaPerSecond: 0 },

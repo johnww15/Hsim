@@ -26,9 +26,20 @@ function scheduleAttack(
   context.schedule(attack.everyMs, () => {
     const source = context.state.units[attack.sourceId];
     if (!source || !isAlive(source)) return;
-    damage(context, attack.sourceId, attack.targetId, attack.amount);
+    const boosted = context.state.enraged && source.team === 'enemy';
+    const multiplier = boosted ? (encounter.enrage?.damageMultiplier ?? 1) : 1;
+    damage(context, attack.sourceId, attack.targetId, attack.amount * multiplier);
     scheduleAttack(context, encounter, attack);
     checkOutcome(context, encounter);
+  });
+}
+
+/** Scheduled before the attacks, so a hit due at the same moment is already enraged. */
+function scheduleEnrage(context: Context<CombatState>, { enrage }: Encounter): void {
+  if (!enrage) return;
+  context.schedule(enrage.afterMs, () => {
+    context.state.enraged = true;
+    context.state.events.push({ type: 'enraged', time: context.now });
   });
 }
 
@@ -53,8 +64,10 @@ export function createEncounterRules(encounter: Encounter): Rules<CombatState, F
     createState: () => ({
       units: Object.fromEntries(encounter.units.map((unit) => [unit.id, createUnit(unit)])),
       events: [],
+      enraged: false,
     }),
     start(context) {
+      scheduleEnrage(context, encounter);
       scheduleManaRegen(context);
       for (const attack of encounter.attacks) scheduleAttack(context, encounter, attack);
     },
