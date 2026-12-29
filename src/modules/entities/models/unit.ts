@@ -15,7 +15,10 @@ export interface Cast {
   targetId: string;
   startedAt: number;
   endsAt: number;
+  /** The landing, or the next tick of a channel. */
   eventId: number;
+  channelled: boolean;
+  stopsOnMove: boolean;
 }
 
 /** A press made just before the unit was free, waiting to be cast. */

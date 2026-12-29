@@ -295,3 +295,78 @@ describe('mechanics', () => {
     expect(unit(simulation, 'boss').health).toBe(2000);
   });
 });
+
+describe('bursts', () => {
+  const burst = {
+    ...strike('boss', 'tank', 10_000, 50),
+    firstMs: 2000,
+    burst: { durationMs: 3000, hitEveryMs: 1000 },
+  };
+  const hitTimes = (simulation: Fight) => eventsOf(simulation, 'damage').map((event) => event.time);
+
+  it('keeps hitting from its start until it ends, then comes round again', () => {
+    const simulation = fight({ mechanics: [burst] });
+    simulation.advance(13_000);
+
+    expect(hitTimes(simulation)).toEqual([2000, 3000, 4000, 12_000, 13_000]);
+  });
+});
+
+describe('channels', () => {
+  const channel = {
+    ...testEncounter.abilities[0]!,
+    id: 'channel',
+    castMs: 3000,
+    cooldownMs: 10_000,
+    channel: { tickMs: 1000 },
+    effects: [{ type: 'heal' as const, amount: 50 }],
+  };
+  const cast: FightAction = { type: 'cast', abilityId: 'channel', targetId: 'tank' };
+  const step: FightAction = { type: 'move', direction: 'up' };
+  const healTimes = (simulation: Fight) => eventsOf(simulation, 'healing').map((e) => e.time);
+  const start = (changes: { stopsOnMove?: boolean } = {}) => {
+    const abilities = [...testEncounter.abilities, { ...channel, ...changes }];
+    const simulation = fight({ abilities });
+    simulation.dispatch(cast);
+    return simulation;
+  };
+
+  it('is paid for as it starts and heals at every step until it ends', () => {
+    const simulation = start();
+    expect(unit(simulation, 'healer').mana).toBe(200);
+    expect(unit(simulation, 'healer').cooldowns.channel).toBe(10_000);
+    simulation.advance(4000);
+
+    expect(healTimes(simulation)).toEqual([1000, 2000, 3000]);
+    expect(unit(simulation, 'healer').casting).toBeNull();
+    expect(eventsOf(simulation, 'castFinished')).toHaveLength(1);
+  });
+
+  it('stops on a step if it says so, keeping what it did', () => {
+    const simulation = start({ stopsOnMove: true });
+    simulation.advance(1500);
+    simulation.dispatch(step);
+    simulation.advance(3000);
+
+    expect(healTimes(simulation)).toEqual([1000]);
+    expect(unit(simulation, 'healer').mana).toBe(200);
+    expect(eventsOf(simulation, 'castCancelled')).toHaveLength(1);
+  });
+
+  it('carries on through a step otherwise', () => {
+    const simulation = start();
+    simulation.dispatch(step);
+    simulation.advance(4000);
+
+    expect(healTimes(simulation)).toEqual([1000, 2000, 3000]);
+  });
+
+  it('lets the next cast be queued as it finishes', () => {
+    const simulation = start();
+    simulation.advance(2800);
+    simulation.dispatch(quick);
+    simulation.advance(200);
+
+    expect(eventsOf(simulation, 'castStarted')).toHaveLength(2);
+  });
+});

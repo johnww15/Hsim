@@ -22,6 +22,21 @@ describe('parseEncounter', () => {
     expect(() => parseEncounter({ ...testEncounter, units })).toThrow(/Duplicate unit id "tank"/);
   });
 
+  it.each([
+    ['part of a hit', { durationMs: 2500, hitEveryMs: 1000 }, /whole number of hits/],
+    ['longer than the gap', { durationMs: 2000, hitEveryMs: 1000 }, /before the next one/],
+  ])('rejects a burst that is %s', (_, burst, message) => {
+    const mechanics = [{ ...testEncounter.mechanics[0]!, burst }];
+
+    expect(() => parseEncounter({ ...testEncounter, mechanics })).toThrow(message);
+  });
+
+  it('rejects a channel that ends partway through a tick', () => {
+    const abilities = [{ ...testEncounter.abilities[0]!, channel: { tickMs: 1500 } }];
+
+    expect(() => parseEncounter({ ...testEncounter, abilities })).toThrow(/whole number of ticks/);
+  });
+
   it('rejects two lasting effects of one type on an ability', () => {
     const shield = { type: 'shield' as const, amount: 100, durationMs: 8000 };
     const abilities = [{ ...testEncounter.abilities[0]!, effects: [shield, shield] }];

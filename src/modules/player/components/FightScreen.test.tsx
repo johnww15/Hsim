@@ -30,7 +30,7 @@ describe('FightScreen', () => {
 
     runFor(2500);
 
-    expect(meter('Mana')).toBeLessThan(500);
+    expect(meter('Mana')).toBeLessThan(800);
     expect(meter('Tank health')).toBeGreaterThan(550);
   });
 
@@ -134,7 +134,7 @@ describe('FightScreen', () => {
 
     runFor(3000);
 
-    expect(meter('Mana')).toBeLessThan(500);
+    expect(meter('Mana')).toBeLessThan(800);
     expect(meter('Mage health')).toBeGreaterThan(before);
   });
 
@@ -206,14 +206,14 @@ describe('FightScreen', () => {
     const controller = createFightController(firstFight);
     render(<FightScreen controller={controller} />);
     await pick(/^Heal, key 1,/, 'Empty');
-    await pick(/^Empty slot, key 8/, 'Heal');
+    await pick(/^Empty slot, key 9/, 'Heal');
 
-    expect(screen.getByRole('button', { name: /^Heal, key 8,/ })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /^Heal, key 9,/ })).toBeInTheDocument();
     fireEvent.click(screen.getByRole('button', { name: 'Start' }));
     fireEvent.click(tankFrame());
     fireEvent.keyDown(window, { code: 'Digit1' });
     expect(screen.queryByRole('meter', { name: 'Cast' })).not.toBeInTheDocument();
-    fireEvent.keyDown(window, { code: 'Digit8' });
+    fireEvent.keyDown(window, { code: 'Digit9' });
     expect(screen.getByRole('meter', { name: 'Cast' })).toBeInTheDocument();
   });
 
@@ -243,8 +243,8 @@ describe('FightScreen', () => {
   it('keeps showing the cost, marked, when mana runs short', () => {
     const { runFor } = setup();
     fireEvent.click(tankFrame());
-    // Shields cost 60, so ten of them use up most of the mana, even as it regenerates.
-    for (let i = 0; i < 10; i++) {
+    // Shields cost 60, so twenty of them use up most of the mana, even as it regenerates.
+    for (let i = 0; i < 20; i++) {
       fireEvent.keyDown(window, { code: 'Digit5' });
       runFor(1500);
     }

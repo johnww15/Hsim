@@ -11,12 +11,24 @@ describe('upcoming events', () => {
       ['Ambush', 11_000],
       ['Shockwave', 15_000],
       ['Crush', 20_000],
+      ['Inferno', 20_000],
       ['Enrage', 75_000],
     ]);
   });
 
   it('drops an attack the moment it happens', () => {
     expect(at(8000)[0]).toEqual(['Ambush', 11_000]);
+  });
+
+  it('shows a burst from the warning until it ends', () => {
+    const inferno = (now: number) =>
+      upcomingEvents(firstFight, now, 20_000).find((event) => event.name === 'Inferno');
+    const first = { kind: 'burst', at: 20_000, endsAt: 28_000 };
+
+    expect(inferno(5000)).toMatchObject(first);
+    expect(inferno(27_999)).toMatchObject(first);
+    // Over, so the next one is what shows.
+    expect(inferno(28_000)).toMatchObject({ at: 45_000, endsAt: 53_000 });
   });
 
   it('never warns of a hidden attack', () => {

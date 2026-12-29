@@ -36,6 +36,7 @@ export const firstFight = parseEncounter({
     tips: [
       'The tank takes the most damage. Watch that frame first.',
       'The timeline shows the big attacks before they land, so shield the tank before a heavy blow.',
+      'A tall block on the timeline is a burst: heavy damage to everyone for as long as it lasts. Go into it with your party healthy.',
       'Small squares on a frame are effects: your shields and healing at the top right, harmful ones at the bottom left. A square turns grey as its time runs out.',
       'A tint along the bottom of a frame means Cleanse can remove the harmful effect. Choose whether to cleanse it or heal through it.',
       'Mana is limited. Healing someone at nearly full health wastes it, so use the cheaper heal when there is time.',
@@ -47,7 +48,7 @@ export const firstFight = parseEncounter({
     { id: 'archer', name: 'Archer', team: 'party', maxHealth: 600, maxMana: 0, manaPerSecond: 0 },
     { id: 'mage', name: 'Mage', team: 'party', maxHealth: 600, maxMana: 0, manaPerSecond: 0 },
     { id: 'rogue', name: 'Rogue', team: 'party', maxHealth: 600, maxMana: 0, manaPerSecond: 0 },
-    { id: 'healer', name: 'You', team: 'party', maxHealth: 600, maxMana: 500, manaPerSecond: 10 },
+    { id: 'healer', name: 'You', team: 'party', maxHealth: 600, maxMana: 800, manaPerSecond: 15 },
     { id: 'boss', name: 'Boss', team: 'enemy', maxHealth: 7200, maxMana: 0, manaPerSecond: 0 },
   ],
   abilities: [
@@ -121,6 +122,19 @@ export const firstFight = parseEncounter({
       cooldownMs: 8000,
       effects: [{ type: 'dispel' }],
     },
+    {
+      id: 'radiance',
+      name: 'Radiance',
+      description:
+        'Your big cooldown: heals the whole party while you hold still. Save it for a burst.',
+      target: 'party',
+      manaCost: 150,
+      castMs: 6000,
+      cooldownMs: 30_000,
+      channel: { tickMs: 1000 },
+      stopsOnMove: true,
+      effects: [{ type: 'heal', amount: 60 }],
+    },
   ],
   // The order matters: things due at the same moment happen in this order.
   mechanics: [
@@ -163,6 +177,17 @@ export const firstFight = parseEncounter({
       targetIds: ['mage', 'archer', 'rogue', 'healer'],
       pick: 'inTurn',
       effects: hit(210),
+    },
+    {
+      id: 'inferno',
+      name: 'Inferno',
+      sourceId: 'boss',
+      firstMs: 20_000,
+      everyMs: 25_000,
+      targetIds: ['tank', 'archer', 'mage', 'rogue', 'healer'],
+      pick: 'all',
+      burst: { durationMs: 8000, hitEveryMs: 1000 },
+      effects: hit(35),
     },
     {
       id: 'venom',

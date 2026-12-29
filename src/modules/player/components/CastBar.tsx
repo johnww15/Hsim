@@ -36,7 +36,8 @@ export function CastBar({ snapshot, healer, abilityName }: CastBarProps) {
         <Bar
           label="Cast"
           kind="cast"
-          value={now - casting.startedAt}
+          // A channel drains, a cast fills.
+          value={casting.channelled ? casting.endsAt - now : now - casting.startedAt}
           max={casting.endsAt - casting.startedAt}
           text={`${abilityName(casting.abilityId)} ${((casting.endsAt - now) / 1000).toFixed(1)}s`}
         />

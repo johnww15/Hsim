@@ -1,5 +1,6 @@
 import { GRID_SIZE, isAlive } from '../../entities';
 import type { Context } from '../../simulation';
+import { cancelCast } from '../resolve';
 import type { CombatState } from '../types/state';
 
 const STEPS = {
@@ -12,7 +13,10 @@ const STEPS = {
 export type Direction = keyof typeof STEPS;
 export const DIRECTIONS = Object.keys(STEPS) as Direction[];
 
-/** Steps one square, stopping at the edge of the grid. Casting carries on. */
+/**
+ * Steps one square, stopping at the edge of the grid. A step interrupts a cast
+ * that stops on movement; pushing against the edge does not.
+ */
 export function move(context: Context<CombatState>, unitId: string, direction: Direction): void {
   const unit = context.state.units[unitId];
   if (!unit || !isAlive(unit)) return;
@@ -21,5 +25,6 @@ export function move(context: Context<CombatState>, unitId: string, direction: D
   const y = within(unit.position.y + STEPS[direction].y);
   if (x === unit.position.x && y === unit.position.y) return;
   unit.position = { x, y };
+  if (unit.casting?.stopsOnMove) cancelCast(context, unit);
   context.state.events.push({ type: 'moved', time: context.now, sourceId: unitId, x, y });
 }

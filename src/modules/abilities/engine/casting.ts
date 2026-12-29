@@ -40,6 +40,52 @@ function rejectionFor(
   return null;
 }
 
+/** Spends the mana and starts the ability's own cooldown. */
+function pay(context: Context<CombatState>, source: Unit, ability: Ability): void {
+  source.mana -= ability.manaCost;
+  if (ability.cooldownMs > 0) source.cooldowns[ability.id] = context.now + ability.cooldownMs;
+}
+
+/** Who is hit is decided as the effects land, not when the cast starts. */
+function applyEffects(context: Context<CombatState>, request: CastRequest, ability: Ability): void {
+  const { units } = context.state;
+  const { sourceId, targetId, abilityId } = request;
+  const team = units[sourceId]!.team;
+  const hit =
+    ability.target === 'party'
+      ? Object.values(units).filter((unit) => unit.team === team && isAlive(unit))
+      : [units[targetId]!];
+  for (const effect of ability.effects) {
+    for (const unit of hit) {
+      performEffect(context, effect, { effectId: abilityId, sourceId, targetId: unit.id });
+    }
+  }
+}
+
+/**
+ * Schedules the next tick of a channel. A death or a move cancels it, which
+ * ends the channel with the earlier ticks kept.
+ */
+function scheduleTick(
+  context: Context<CombatState>,
+  request: CastRequest,
+  ability: Ability,
+  endsAt: number,
+): number {
+  return context.schedule(ability.channel!.tickMs, () => {
+    const source = context.state.units[request.sourceId]!;
+    applyEffects(context, request, ability);
+    // The effects may have ended the channel, by killing someone.
+    if (!source.casting) return;
+    if (context.now < endsAt) {
+      source.casting.eventId = scheduleTick(context, request, ability, endsAt);
+      return;
+    }
+    source.casting = null;
+    context.state.events.push({ type: 'castFinished', time: context.now, ...request });
+  });
+}
+
 /** Mana is paid when the cast lands, so a cancelled cast costs nothing. */
 function land(context: Context<CombatState>, request: CastRequest, ability: Ability): void {
   const { units, events } = context.state;
@@ -52,19 +98,9 @@ function land(context: Context<CombatState>, request: CastRequest, ability: Abil
     events.push({ type: 'castCancelled', time: context.now, sourceId, abilityId });
     return;
   }
-  source.mana -= ability.manaCost;
-  if (ability.cooldownMs > 0) source.cooldowns[abilityId] = context.now + ability.cooldownMs;
+  pay(context, source, ability);
   events.push({ type: 'castFinished', time: context.now, sourceId, targetId, abilityId });
-  // Who is hit is decided as the cast lands, not when it starts.
-  const hit =
-    ability.target === 'party'
-      ? Object.values(units).filter((unit) => unit.team === source.team && isAlive(unit))
-      : [units[targetId]!];
-  for (const effect of ability.effects) {
-    for (const unit of hit) {
-      performEffect(context, effect, { effectId: abilityId, sourceId, targetId: unit.id });
-    }
-  }
+  applyEffects(context, request, ability);
 }
 
 /**
@@ -130,9 +166,15 @@ export function startCast(
   events.push({ type: 'castStarted', time, sourceId, targetId, abilityId });
   if (ability.castMs === 0) {
     land(context, request, ability);
-  } else {
-    const eventId = context.schedule(ability.castMs, () => land(context, request, ability));
-    const endsAt = time + ability.castMs;
-    source.casting = { abilityId, targetId, startedAt: time, endsAt, eventId };
+    return;
   }
+  const endsAt = time + ability.castMs;
+  const channelled = ability.channel !== undefined;
+  // A channel is paid for up front, since stopping it early keeps what it did.
+  if (channelled) pay(context, source, ability);
+  const eventId = channelled
+    ? scheduleTick(context, request, ability, endsAt)
+    : context.schedule(ability.castMs, () => land(context, request, ability));
+  const stopsOnMove = ability.stopsOnMove ?? false;
+  source.casting = { abilityId, targetId, startedAt: time, endsAt, eventId, channelled, stopsOnMove };
 }
