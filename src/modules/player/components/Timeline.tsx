@@ -4,7 +4,7 @@ import { upcomingEvents, type Encounter } from '../../encounters';
 /** How far ahead the track reaches. */
 const WINDOW_MS = 20_000;
 
-/** Boss attacks moving down towards the "now" line at the bottom. */
+/** Coming attacks moving down towards the "now" line at the bottom. */
 export function Timeline({ encounter, now }: { encounter: Encounter; now: number }) {
   const events = upcomingEvents(encounter, now, WINDOW_MS);
   const secondsUntil = (at: number) => Math.ceil((at - now) / 1000);

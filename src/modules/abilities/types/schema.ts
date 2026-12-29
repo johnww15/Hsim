@@ -1,6 +1,24 @@
 import { z } from 'zod';
 import { effectSchema } from '../effects';
 
+/** What an ability or an attack does. */
+export const effectListSchema = z
+  .array(effectSchema)
+  .min(1)
+  .superRefine((effects, context) => {
+    // A second of the same type would replace the first as soon as it landed.
+    const lasting = new Set<string>();
+    effects.forEach((effect, i) => {
+      if (!('durationMs' in effect)) return;
+      const key = 'stat' in effect ? `${effect.type}:${effect.stat}` : effect.type;
+      if (lasting.has(key)) {
+        const message = `There can be only one ${effect.type} effect`;
+        context.addIssue({ code: 'custom', message, path: [i, 'type'] });
+      }
+      lasting.add(key);
+    });
+  });
+
 export const abilitySchema = z.strictObject({
   id: z.string().min(1),
   name: z.string().min(1),
@@ -13,22 +31,7 @@ export const abilitySchema = z.strictObject({
   castMs: z.int().nonnegative(),
   /** The ability's own cooldown, apart from the global one. Zero means none. */
   cooldownMs: z.int().nonnegative(),
-  effects: z
-    .array(effectSchema)
-    .min(1)
-    .superRefine((effects, context) => {
-      // A second of the same type would replace the first as soon as it landed.
-      const lasting = new Set<string>();
-      effects.forEach((effect, i) => {
-        if (!('durationMs' in effect)) return;
-        const key = 'stat' in effect ? `${effect.type}:${effect.stat}` : effect.type;
-        if (lasting.has(key)) {
-          const message = `An ability can have only one ${effect.type} effect`;
-          context.addIssue({ code: 'custom', message, path: [i, 'type'] });
-        }
-        lasting.add(key);
-      });
-    }),
+  effects: effectListSchema,
 });
 
 export type Ability = z.infer<typeof abilitySchema>;

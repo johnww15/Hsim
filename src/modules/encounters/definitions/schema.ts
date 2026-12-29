@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { abilitySchema } from '../../abilities';
+import { abilitySchema, effectListSchema } from '../../abilities';
 
 const id = z.string().min(1);
 
@@ -12,19 +12,11 @@ const unitSchema = z.strictObject({
   manaPerSecond: z.int().nonnegative(),
 });
 
-/** Damage one unit deals to another at a fixed interval. */
-const attackSchema = z.strictObject({
-  sourceId: id,
-  targetId: id,
-  everyMs: z.int().positive(),
-  amount: z.int().positive(),
-});
-
 /**
- * A named attack the player can learn and prepare for. Constant damage belongs
- * in `attacks` instead.
+ * Something a unit does on a timer: a named attack to prepare for, a surprise,
+ * or the steady damage both sides deal.
  */
-const scriptedSchema = z
+const mechanicSchema = z
   .strictObject({
     id,
     name: z.string().min(1),
@@ -34,25 +26,12 @@ const scriptedSchema = z
     targetIds: z.array(id).min(1),
     /** Hit every target each time, or one of them: taking turns or at random. */
     pick: z.enum(['all', 'inTurn', 'random']),
-    /** Left off the timeline, so the player has to react to it. */
+    /** Left off the timeline. */
     hidden: z.boolean().optional(),
     /** How far either side of its usual time it can happen. */
     jitterMs: z.int().positive().optional(),
-    hit: z.int().positive().optional(),
-    debuff: z
-      .strictObject({
-        amount: z.int().positive(),
-        everyMs: z.int().positive(),
-        durationMs: z.int().positive(),
-      })
-      .refine((debuff) => debuff.durationMs % debuff.everyMs === 0, {
-        message: 'durationMs must be a whole number of ticks',
-        path: ['durationMs'],
-      })
-      .optional(),
-  })
-  .refine((entry) => entry.hit !== undefined || entry.debuff !== undefined, {
-    message: 'Needs a hit, a debuff or both',
+    /** The same effects abilities are made of. */
+    effects: effectListSchema,
   })
   // The timeline would show the wrong time for an attack that moves.
   .refine((entry) => entry.jitterMs === undefined || entry.hidden === true, {
@@ -73,10 +52,10 @@ export const encounterSchema = z
     mustSurvive: z.array(id).min(1),
     units: z.array(unitSchema).min(2),
     abilities: z.array(abilitySchema).min(1),
-    attacks: z.array(attackSchema),
-    /** Optional so older saved attempts still load. */
-    script: z.array(scriptedSchema).optional(),
-    /** After this long, enemies hit harder. Optional so older saved attempts still load. */
+    mechanics: z.array(mechanicSchema),
+    /** What the tutorial says about this fight in particular. */
+    guide: z.strictObject({ briefing: z.string(), tips: z.array(z.string()) }).optional(),
+    /** After this long, enemies hit harder. */
     enrage: z
       .strictObject({ afterMs: z.int().positive(), damageMultiplier: z.int().min(2) })
       .optional(),
@@ -104,18 +83,13 @@ export const encounterSchema = z
     };
     mustExist(encounter.healerId, ['healerId']);
     encounter.mustSurvive.forEach((unitId, i) => mustExist(unitId, ['mustSurvive', i]));
-    encounter.attacks.forEach((attack, i) => {
-      mustExist(attack.sourceId, ['attacks', i, 'sourceId']);
-      mustExist(attack.targetId, ['attacks', i, 'targetId']);
-    });
-
-    // Effects are told apart by id, so a debuff must not share one with an ability.
+    // Effects are told apart by id, so a mechanic must not share one with an ability.
     const usedIds = new Set(abilityIds);
-    encounter.script?.forEach((entry, i) => {
-      if (usedIds.has(entry.id)) problem(`Duplicate id "${entry.id}"`, ['script', i, 'id']);
+    encounter.mechanics.forEach((entry, i) => {
+      if (usedIds.has(entry.id)) problem(`Duplicate id "${entry.id}"`, ['mechanics', i, 'id']);
       usedIds.add(entry.id);
-      mustExist(entry.sourceId, ['script', i, 'sourceId']);
-      entry.targetIds.forEach((unitId, j) => mustExist(unitId, ['script', i, 'targetIds', j]));
+      mustExist(entry.sourceId, ['mechanics', i, 'sourceId']);
+      entry.targetIds.forEach((unitId, j) => mustExist(unitId, ['mechanics', i, 'targetIds', j]));
     });
 
     if (!encounter.units.some((unit) => unit.team === 'enemy')) {

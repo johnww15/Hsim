@@ -2,13 +2,13 @@ import { describe, expect, it } from 'vitest';
 import { Simulation } from '../../simulation';
 import type { Encounter } from '../definitions/schema';
 import { createEncounterRules, type FightAction } from './encounterRules';
-import { testEncounter } from './testEncounter';
+import { strike, testEncounter } from './testEncounter';
 
 const heal: FightAction = { type: 'cast', abilityId: 'heal', targetId: 'tank' };
 const quick: FightAction = { type: 'cast', abilityId: 'quick', targetId: 'tank' };
 
 function fight(changes: Partial<Encounter> = {}) {
-  const encounter = { ...testEncounter, attacks: [], ...changes };
+  const encounter = { ...testEncounter, mechanics: [], ...changes };
   const simulation = new Simulation(createEncounterRules(encounter), 1);
   simulation.start();
   const castAt = (time: number, action: FightAction) => {
@@ -74,8 +74,8 @@ describe('spell queue', () => {
   });
 
   it('drops the queued press when the caster dies', () => {
-    const lethal = { sourceId: 'boss', targetId: 'healer', everyMs: 1900, amount: 500 };
-    const { simulation, castAt, started } = fight({ attacks: [lethal] });
+    const lethal = strike('boss', 'healer', 1900, 500);
+    const { simulation, castAt, started } = fight({ mechanics: [lethal] });
     castAt(0, heal);
     castAt(1800, quick);
     simulation.advance(5000);
@@ -147,13 +147,13 @@ describe('party abilities', () => {
 
 describe('target death', () => {
   // The boss kills the tank with one hit after a second.
-  const lethal = [{ sourceId: 'boss', targetId: 'tank', everyMs: 1000, amount: 1000 }];
+  const lethal = [strike('boss', 'tank', 1000, 1000)];
   const cancelled = (simulation: ReturnType<typeof fight>['simulation']) =>
     simulation.state.events.filter((event) => event.type === 'castCancelled').map((e) => e.time);
 
   it('stops the cast at once, without spending mana', () => {
     // Nobody has to survive, so the fight carries on after the death.
-    const { simulation, castAt } = fight({ attacks: lethal, mustSurvive: ['healer'] });
+    const { simulation, castAt } = fight({ mechanics: lethal, mustSurvive: ['healer'] });
     castAt(0, heal);
     simulation.advance(1000);
 
@@ -165,7 +165,7 @@ describe('target death', () => {
 
   it('drops a queued press aimed at the dead', () => {
     const { simulation, castAt, started } = fight({
-      attacks: [{ ...lethal[0]!, everyMs: 1900 }],
+      mechanics: [strike('boss', 'tank', 1900, 1000)],
       mustSurvive: ['healer'],
     });
     castAt(0, heal);
@@ -177,7 +177,7 @@ describe('target death', () => {
   });
 
   it('leaves a cast on someone else running', () => {
-    const { simulation, castAt } = fight({ attacks: lethal, mustSurvive: ['healer'] });
+    const { simulation, castAt } = fight({ mechanics: lethal, mustSurvive: ['healer'] });
     castAt(0, { ...heal, targetId: 'healer' });
     simulation.advance(1000);
 
@@ -197,10 +197,10 @@ describe('shield', () => {
   };
   const cast: FightAction = { type: 'cast', abilityId: 'shield', targetId: 'tank' };
   const hit = (everyMs: number, amount: number) => [
-    { sourceId: 'boss', targetId: 'tank', everyMs, amount },
+    strike('boss', 'tank', everyMs, amount),
   ];
-  const run = (attacks: Encounter['attacks'] = []) => {
-    const setup = fight({ abilities: [shield], attacks });
+  const run = (mechanics: Encounter['mechanics'] = []) => {
+    const setup = fight({ abilities: [shield], mechanics });
     const tank = () => setup.simulation.state.units['tank']!;
     const amounts = (type: 'absorbed' | 'damage') =>
       setup.simulation.state.events.flatMap((e) => (e.type === type ? [e.amount] : []));
@@ -257,8 +257,8 @@ describe('heal over time', () => {
     effects: [{ type: 'healOverTime', amount: 40, everyMs: 2000, durationMs: 6000 }],
   };
   const cast: FightAction = { type: 'cast', abilityId: 'soothe', targetId: 'tank' };
-  const run = (health: number, attacks: Encounter['attacks'] = []) => {
-    const setup = fight({ abilities: [soothe], attacks, mustSurvive: ['healer'] });
+  const run = (health: number, mechanics: Encounter['mechanics'] = []) => {
+    const setup = fight({ abilities: [soothe], mechanics, mustSurvive: ['healer'] });
     const tank = () => setup.simulation.state.units['tank']!;
     tank().health = health;
     const ticks = () =>
@@ -294,7 +294,7 @@ describe('heal over time', () => {
 
   it('ends when its holder dies', () => {
     const { simulation, castAt, tank, ticks } = run(100, [
-      { sourceId: 'boss', targetId: 'tank', everyMs: 1000, amount: 500 },
+      strike('boss', 'tank', 1000, 500),
     ]);
     castAt(0, cast);
     simulation.advance(10_000);

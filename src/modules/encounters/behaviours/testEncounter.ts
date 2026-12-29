@@ -1,5 +1,20 @@
 import type { Encounter } from '../definitions/schema';
 
+/** Damage from one unit to another at a steady interval. */
+export function strike(sourceId: string, targetId: string, everyMs: number, amount: number) {
+  return {
+    id: `${sourceId}-${targetId}-${everyMs}`,
+    name: 'Strike',
+    sourceId,
+    targetIds: [targetId],
+    pick: 'all' as const,
+    firstMs: everyMs,
+    everyMs,
+    hidden: true,
+    effects: [{ type: 'damage' as const, amount }],
+  };
+}
+
 /** A small fight for tests: a tank and a healer against one boss. */
 export const testEncounter: Encounter = {
   gcdMs: 1500,
@@ -31,8 +46,5 @@ export const testEncounter: Encounter = {
       effects: [{ type: 'heal', amount: 100 }],
     },
   ],
-  attacks: [
-    { sourceId: 'boss', targetId: 'tank', everyMs: 1000, amount: 200 },
-    { sourceId: 'tank', targetId: 'boss', everyMs: 1000, amount: 100 },
-  ],
+  mechanics: [strike('boss', 'tank', 1000, 200), strike('tank', 'boss', 1000, 100)],
 };

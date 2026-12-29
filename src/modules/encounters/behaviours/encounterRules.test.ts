@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { Simulation } from '../../simulation';
 import type { Encounter } from '../definitions/schema';
 import { createEncounterRules, type FightAction } from './encounterRules';
-import { testEncounter } from './testEncounter';
+import { strike, testEncounter } from './testEncounter';
 
 function fight(changes: Partial<Encounter> = {}) {
   const simulation = new Simulation(createEncounterRules({ ...testEncounter, ...changes }), 1);
@@ -58,7 +58,7 @@ describe('casting', () => {
   });
 
   it('is refused while casting, during the global cooldown and without mana', () => {
-    const simulation = fight({ attacks: [] });
+    const simulation = fight({ mechanics: [] });
     const castAt = (time: number, action: FightAction) => {
       simulation.advance(time - simulation.now);
       simulation.dispatch(action);
@@ -87,7 +87,7 @@ describe('mana regeneration', () => {
     const units = testEncounter.units.map((unit) =>
       unit.id === 'healer' ? { ...unit, manaPerSecond: 30 } : unit,
     );
-    const simulation = fight({ units, attacks: [] });
+    const simulation = fight({ units, mechanics: [] });
     simulation.dispatch(quick);
     simulation.advance(1000);
     expect(unit(simulation, 'healer').mana).toBe(280);
@@ -98,10 +98,10 @@ describe('mana regeneration', () => {
 });
 
 describe('death', () => {
-  const lethal = { sourceId: 'boss', targetId: 'healer', everyMs: 500, amount: 500 };
+  const lethal = strike('boss', 'healer', 500, 500);
 
   it("cancels the dead unit's cast and loses the fight", () => {
-    const simulation = fight({ attacks: [lethal] });
+    const simulation = fight({ mechanics: [lethal] });
     simulation.dispatch(heal);
     simulation.advance(5000);
 
@@ -115,7 +115,7 @@ describe('death', () => {
   it('cancels a cast whose target dies before it lands', () => {
     const simulation = fight({
       mustSurvive: ['healer'],
-      attacks: [{ ...lethal, targetId: 'tank', amount: 1000 }],
+      mechanics: [strike('boss', 'tank', 500, 1000)],
     });
     simulation.dispatch(heal);
     simulation.advance(2000);
@@ -130,8 +130,8 @@ describe('death', () => {
       ...testEncounter.units,
       { id: 'mage', name: 'Mage', team: 'party' as const, maxHealth: 100, maxMana: 0, manaPerSecond: 0 },
     ];
-    const attacks = [{ sourceId: 'boss', targetId: 'mage', everyMs: 500, amount: 100 }];
-    const simulation = fight({ units, attacks });
+    const mechanics = [strike('boss', 'mage', 500, 100)];
+    const simulation = fight({ units, mechanics });
     simulation.advance(1000);
 
     expect(simulation.status).toBe('running');
@@ -140,7 +140,7 @@ describe('death', () => {
 
   it('wins when every enemy is dead', () => {
     const simulation = fight({
-      attacks: [{ sourceId: 'tank', targetId: 'boss', everyMs: 1000, amount: 2000 }],
+      mechanics: [strike('tank', 'boss', 1000, 2000)],
     });
     simulation.advance(1000);
 
@@ -177,7 +177,7 @@ describe('enrage', () => {
 });
 
 describe('scripted attacks', () => {
-  type Scripted = NonNullable<Encounter['script']>[number];
+  type Scripted = Encounter['mechanics'][number];
   const entry: Scripted = {
     id: 'ambush',
     name: 'Ambush',
@@ -186,10 +186,10 @@ describe('scripted attacks', () => {
     everyMs: 2000,
     targetIds: ['tank', 'healer'],
     pick: 'inTurn',
-    hit: 100,
+    effects: [{ type: 'damage', amount: 100 }],
   };
   const run = (changes: Partial<Scripted>) => {
-    const simulation = fight({ attacks: [], script: [{ ...entry, ...changes }] });
+    const simulation = fight({ mechanics: [{ ...entry, ...changes }] });
     const hits = () =>
       simulation.state.events.flatMap((e) => (e.type === 'damage' ? [[e.time, e.targetId]] : []));
     return { simulation, hits };
@@ -218,10 +218,9 @@ describe('scripted attacks', () => {
 
   it('ends the fight when a debuff tick kills, and leaves nothing behind', () => {
     const { simulation, hits } = run({
-      hit: undefined,
       targetIds: ['tank'],
       everyMs: 60_000,
-      debuff: { amount: 600, everyMs: 1000, durationMs: 4000 },
+      effects: [{ type: 'damageOverTime', amount: 600, everyMs: 1000, durationMs: 4000 }],
     });
     simulation.advance(10_000);
 
@@ -235,7 +234,7 @@ describe('scripted attacks', () => {
 });
 
 describe('surprise attacks', () => {
-  const script: Encounter['script'] = [
+  const surprise: Encounter['mechanics'] = [
     {
       id: 'venom',
       name: 'Venom',
@@ -246,11 +245,11 @@ describe('surprise attacks', () => {
       hidden: true,
       targetIds: ['tank', 'healer'],
       pick: 'random',
-      hit: 1,
+      effects: [{ type: 'damage', amount: 1 }],
     },
   ];
   const hits = (seed: number) => {
-    const encounter = { ...testEncounter, attacks: [], script };
+    const encounter = { ...testEncounter, mechanics: surprise };
     const simulation = new Simulation(createEncounterRules(encounter), seed);
     simulation.start();
     simulation.advance(100_000);
@@ -272,3 +271,27 @@ describe('surprise attacks', () => {
   });
 });
 
+
+describe('mechanics', () => {
+  it('can do anything an ability can, such as a boss shielding and enraging itself', () => {
+    const frenzy: Encounter['mechanics'][number] = {
+      id: 'frenzy',
+      name: 'Frenzy',
+      sourceId: 'boss',
+      targetIds: ['boss'],
+      pick: 'all',
+      firstMs: 500,
+      everyMs: 60_000,
+      effects: [
+        { type: 'shield', amount: 150, durationMs: 10_000 },
+        { type: 'modifier', stat: 'damageDealt', multiplier: 2, durationMs: 10_000 },
+      ],
+    };
+    const simulation = fight({ mechanics: [...testEncounter.mechanics, frenzy] });
+    simulation.advance(1000);
+
+    // The boss hits for 400 instead of 200, and its shield takes the tank's 100.
+    expect(unit(simulation, 'tank').health).toBe(600);
+    expect(unit(simulation, 'boss').health).toBe(2000);
+  });
+});

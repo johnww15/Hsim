@@ -107,7 +107,7 @@ export function createFightController(
   function saveIfFinished(): void {
     if (!isFinished(simulation.status) || replayed) return;
     lastAttempt = {
-      version: 1,
+      version: 2,
       seed,
       encounter: shown,
       actions: [...simulation.recording],
