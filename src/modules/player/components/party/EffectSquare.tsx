@@ -1,6 +1,6 @@
 import type { CSSProperties } from 'react';
-import { STATUS_KINDS } from '../../combat';
-import type { StatusEffect } from '../../entities';
+import { STATUS_KINDS } from '../../../combat';
+import type { StatusEffect } from '../../../entities';
 
 interface EffectSquareProps {
   effect: StatusEffect;

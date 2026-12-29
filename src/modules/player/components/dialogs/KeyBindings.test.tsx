@@ -1,10 +1,10 @@
 // @vitest-environment jsdom
 import { fireEvent, render, screen } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
-import { firstFight } from '../../encounters';
-import { createMemoryBindingStore } from '../../input';
-import { createFightController } from '../controller/fightController';
-import { FightScreen } from './FightScreen';
+import { firstFight } from '../../../encounters';
+import { createMemoryBindingStore } from '../../../input';
+import { createFightController } from '../../controller/fightController';
+import { FightScreen } from '../fight/FightScreen';
 
 function setup(store = createMemoryBindingStore()) {
   const controller = createFightController(firstFight, undefined, () => 1);

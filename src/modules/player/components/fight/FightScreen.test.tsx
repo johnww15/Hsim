@@ -1,8 +1,8 @@
 // @vitest-environment jsdom
 import { act, fireEvent, render, screen } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
-import { firstFight } from '../../encounters';
-import { createFightController } from '../controller/fightController';
+import { firstFight } from '../../../encounters';
+import { createFightController } from '../../controller/fightController';
 import { FightScreen } from './FightScreen';
 
 /** Pools need stepping out of the way, which most of these tests are not about. */

@@ -1,6 +1,6 @@
-import { STATUS_KINDS } from '../../combat';
-import { isAlive, type StatusEffect, type Unit } from '../../entities';
-import { Bar } from './Bar';
+import { STATUS_KINDS } from '../../../combat';
+import { isAlive, type StatusEffect, type Unit } from '../../../entities';
+import { Bar } from '../fight/Bar';
 import { EffectSquare } from './EffectSquare';
 
 interface PartyFrameProps {

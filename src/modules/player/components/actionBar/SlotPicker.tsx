@@ -1,6 +1,6 @@
 import { Menu, MenuItem, MenuList, MenuPopover, MenuTrigger } from '@fluentui/react-components';
 import type { ReactElement } from 'react';
-import type { Ability } from '../../abilities';
+import type { Ability } from '../../../abilities';
 
 interface SlotPickerProps {
   abilities: Ability[];

@@ -1,5 +1,5 @@
 import { Subtitle1 } from '@fluentui/react-components';
-import type { FightSnapshot } from '../controller/fightController';
+import type { FightSnapshot } from '../../controller/fightController';
 import { endReason } from './endReason';
 
 /** How the fight stands: the clock, the result and what decided it. */

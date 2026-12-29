@@ -1,5 +1,5 @@
-import { summarise } from '../../analytics';
-import type { FightReport } from '../controller/fightController';
+import { summarise } from '../../../analytics';
+import type { FightReport } from '../../controller/fightController';
 import { FightGraph } from './FightGraph';
 import { clock, namesIn } from './reportNames';
 

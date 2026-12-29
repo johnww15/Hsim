@@ -1,6 +1,6 @@
 import { Tooltip } from '@fluentui/react-components';
 import type { ReactElement } from 'react';
-import type { Ability } from '../../abilities';
+import type { Ability } from '../../../abilities';
 import { AbilityTooltip } from './AbilityTooltip';
 
 interface AbilityButtonProps {

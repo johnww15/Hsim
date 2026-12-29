@@ -1,5 +1,5 @@
-import type { Pool } from '../../combat';
-import { GRID_SIZE, type Position } from '../../entities';
+import type { Pool } from '../../../combat';
+import { GRID_SIZE, type Position } from '../../../entities';
 
 const POOL_WORDS = { soak: 'soak pool', avoid: 'pool to avoid' };
 

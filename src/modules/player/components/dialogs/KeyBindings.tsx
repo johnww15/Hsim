@@ -16,7 +16,7 @@ import {
   conflictingActions,
   type Bindings,
   type Chord,
-} from '../../input';
+} from '../../../input';
 
 interface KeyBindingsProps {
   actions: { id: string; name: string }[];

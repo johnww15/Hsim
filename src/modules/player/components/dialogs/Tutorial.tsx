@@ -8,8 +8,8 @@ import {
   DialogTitle,
   DialogTrigger,
 } from '@fluentui/react-components';
-import type { Encounter } from '../../encounters';
-import { AbilityTooltip } from './AbilityTooltip';
+import type { Encounter } from '../../../encounters';
+import { AbilityTooltip } from '../actionBar/AbilityTooltip';
 
 interface TutorialProps {
   encounter: Encounter;

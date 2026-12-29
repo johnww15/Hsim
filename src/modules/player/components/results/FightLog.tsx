@@ -1,5 +1,5 @@
-import { combatLog } from '../../analytics';
-import type { FightReport } from '../controller/fightController';
+import { combatLog } from '../../../analytics';
+import type { FightReport } from '../../controller/fightController';
 import { clock, namesIn, steadyIds } from './reportNames';
 
 /** The most lines shown, keeping the latest, which is where a loss is decided. */

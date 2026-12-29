@@ -1,4 +1,4 @@
-import type { FightReport } from '../controller/fightController';
+import type { FightReport } from '../../controller/fightController';
 
 /** Names for the ids in a fight's events. */
 export function namesIn({ encounter, abilities }: FightReport) {

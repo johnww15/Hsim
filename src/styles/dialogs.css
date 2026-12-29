@@ -1,0 +1,31 @@
+.tutorial-abilities li {
+  margin-bottom: var(--spacingVerticalS);
+}
+
+.tutorial-abilities .ability-tooltip {
+  max-width: none;
+}
+
+.bindings {
+  display: grid;
+  gap: 4px;
+  padding: 0;
+  list-style: none;
+}
+
+.bindings li {
+  display: grid;
+  grid-template-columns: 1fr auto 8rem;
+  align-items: center;
+  gap: 8px;
+}
+
+.binding-conflict {
+  color: var(--colorPaletteRedForeground1);
+}
+
+.switches {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}

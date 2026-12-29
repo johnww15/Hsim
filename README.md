@@ -30,6 +30,18 @@ The browser test needs Chromium once: `pnpm exec playwright install chromium`.
 | `pnpm test:e2e` | Builds, then plays the app in a real browser |
 | `pnpm build` | Type check and production build |
 
+## Layout
+
+| Folder | What is in it |
+|---|---|
+| `src/modules/simulation` | The clock, scheduler and seeded randomness |
+| `src/modules/combat`, `entities`, `abilities` | Units, damage, healing, effects and casting |
+| `src/modules/encounters` | Fight definitions and the rules that run them. Each boss has its own folder under `definitions` |
+| `src/modules/analytics` | Statistics, the combat log and the graph data, worked out from events |
+| `src/modules/player` | The screen: components by screen area, the controller and what is saved |
+| `src/modules/input`, `persistence` | Key bindings, and saving to the browser |
+| `src/styles` | One stylesheet for each screen area |
+
 ## Rules the tooling enforces
 
 The `simulation`, `combat`, `entities`, `abilities`, `encounters` and `analytics` modules run without a screen.

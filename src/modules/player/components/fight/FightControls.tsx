@@ -1,5 +1,5 @@
 import { Button } from '@fluentui/react-components';
-import type { FightController, FightSnapshot } from '../controller/fightController';
+import type { FightController, FightSnapshot } from '../../controller/fightController';
 
 interface FightControlsProps {
   controller: FightController;

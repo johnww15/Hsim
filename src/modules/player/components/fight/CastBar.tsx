@@ -1,6 +1,6 @@
-import type { RejectionReason } from '../../combat';
-import type { Unit } from '../../entities';
-import type { FightSnapshot } from '../controller/fightController';
+import type { RejectionReason } from '../../../combat';
+import type { Unit } from '../../../entities';
+import type { FightSnapshot } from '../../controller/fightController';
 import { Bar } from './Bar';
 
 const MESSAGE_MS = 1500;

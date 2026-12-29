@@ -1,6 +1,6 @@
-import type { Ability } from '../../abilities';
-import type { Unit } from '../../entities';
-import type { ActionBar } from '../storage/barStore';
+import type { Ability } from '../../../abilities';
+import type { Unit } from '../../../entities';
+import type { ActionBar } from '../../storage/barStore';
 import { AbilityButton } from './AbilityButton';
 import { SlotPicker } from './SlotPicker';
 

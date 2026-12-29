@@ -1,4 +1,4 @@
-import { describeEffect, seconds, type Ability } from '../../abilities';
+import { describeEffect, seconds, type Ability } from '../../../abilities';
 
 /** The numbers come from the definition, so edited settings show correctly. */
 function statsOf(ability: Ability): string {

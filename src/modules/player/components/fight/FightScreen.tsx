@@ -1,21 +1,21 @@
 import { useState } from 'react';
-import { createMemoryBindingStore, type BindingStore } from '../../input';
-import type { FightController } from '../controller/fightController';
-import { useFight } from '../hooks/useFight';
-import { useFightKeys } from '../hooks/useFightKeys';
-import { AbilityBar } from './AbilityBar';
+import { createMemoryBindingStore, type BindingStore } from '../../../input';
+import type { FightController } from '../../controller/fightController';
+import { useFight } from '../../hooks/useFight';
+import { useFightKeys } from '../../hooks/useFightKeys';
+import { AbilityBar } from '../actionBar/AbilityBar';
 import { Bar } from './Bar';
 import { CastBar } from './CastBar';
-import { DodgeGrid } from './DodgeGrid';
+import { DodgeGrid } from '../encounter/DodgeGrid';
 import { FightControls } from './FightControls';
 import { FightStatus } from './FightStatus';
-import { KeyBindings } from './KeyBindings';
-import { MechanicSwitches } from './MechanicSwitches';
-import { PartyFrame } from './PartyFrame';
-import { Results } from './Results';
+import { KeyBindings } from '../dialogs/KeyBindings';
+import { MechanicSwitches } from '../dialogs/MechanicSwitches';
+import { PartyFrame } from '../party/PartyFrame';
+import { Results } from '../results/Results';
 import { SkippedCasts } from './SkippedCasts';
-import { Timeline } from './Timeline';
-import { Tutorial } from './Tutorial';
+import { Timeline } from '../encounter/Timeline';
+import { Tutorial } from '../dialogs/Tutorial';
 
 interface FightScreenProps {
   controller: FightController;

@@ -1,6 +1,6 @@
 import { useState, type KeyboardEvent, type PointerEvent } from 'react';
-import { BIN_MS, fightSeries, type Bin, type Mark, type Row } from '../../analytics';
-import type { FightReport } from '../controller/fightController';
+import { BIN_MS, fightSeries, type Bin, type Mark, type Row } from '../../../analytics';
+import type { FightReport } from '../../controller/fightController';
 import { namesIn, steadyIds } from './reportNames';
 
 const WIDTH = 640;

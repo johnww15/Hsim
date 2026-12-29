@@ -1,0 +1,57 @@
+body {
+  margin: 0;
+}
+
+#root > div {
+  min-height: 100vh;
+}
+
+.app {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--spacingVerticalS);
+  padding: var(--spacingVerticalXS);
+}
+
+.app h1 {
+  margin: 0;
+}
+
+.arena {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--spacingVerticalS);
+  width: 100%;
+}
+
+.toolbar,
+.speeds {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: var(--spacingHorizontalS);
+}
+
+.speeds button {
+  min-width: 0;
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--spacingHorizontalM);
+}
+
+.party-frame,
+.ability {
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  border: 2px solid var(--colorNeutralStroke1);
+  border-radius: var(--borderRadiusMedium);
+  background: var(--colorNeutralBackground3);
+}

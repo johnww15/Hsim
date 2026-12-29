@@ -1,5 +1,5 @@
 import type { CSSProperties } from 'react';
-import { upcomingEvents, type Encounter } from '../../encounters';
+import { upcomingEvents, type Encounter } from '../../../encounters';
 
 /** How far ahead the track reaches. */
 const WINDOW_MS = 20_000;
