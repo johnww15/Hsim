@@ -1,4 +1,4 @@
-import { GRID_SIZE, isAlive } from '../../entities';
+import { isAlive } from '../../entities';
 import type { Context } from '../../simulation';
 import { cancelCast } from '../resolve';
 import type { CombatState } from '../types/state';
@@ -22,7 +22,7 @@ export function move(context: Context<CombatState>, unitId: string, direction: D
   if (!unit || !isAlive(unit)) {
     return;
   }
-  const within = (value: number) => Math.min(Math.max(value, 0), GRID_SIZE - 1);
+  const within = (value: number) => Math.min(Math.max(value, 0), context.state.gridSize - 1);
   const x = within(unit.position.x + STEPS[direction].x);
   const y = within(unit.position.y + STEPS[direction].y);
   if (x === unit.position.x && y === unit.position.y) {

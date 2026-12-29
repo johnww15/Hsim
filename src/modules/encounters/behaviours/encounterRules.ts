@@ -129,10 +129,13 @@ export function createEncounterRules(encounter: Encounter): Rules<CombatState, F
 
   return {
     createState: () => ({
-      units: Object.fromEntries(encounter.units.map((unit) => [unit.id, createUnit(unit)])),
+      units: Object.fromEntries(
+        encounter.units.map((unit) => [unit.id, createUnit(unit, encounter.gridSize)]),
+      ),
       events: [],
       enraged: false,
       pools: [],
+      gridSize: encounter.gridSize,
     }),
     start(context) {
       scheduleEnrage(context, encounter);

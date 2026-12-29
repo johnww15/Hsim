@@ -7,7 +7,7 @@ import {
   type FightAction,
   type Refusal,
 } from '../../encounters';
-import type { Unit } from '../../entities';
+import type { GridSize, Unit } from '../../entities';
 import type { LifecycleState, Simulation } from '../../simulation';
 import type { ActionBar } from '../storage/barStore';
 
@@ -29,6 +29,8 @@ export interface FightSnapshot {
   bar: ActionBar;
   /** Mechanics the player has switched off for the next round. */
   off: readonly string[];
+  /** The size of grid chosen for the next round. */
+  gridSize: GridSize;
   /** Casts from the replayed attempt that were no longer possible. */
   skipped: Refusal[];
 }
@@ -42,7 +44,10 @@ export interface FightReport {
 }
 
 /** The parts of a snapshot the simulation does not hold. */
-type Around = Pick<FightSnapshot, 'speed' | 'encounter' | 'canReplay' | 'bar' | 'off'> & {
+type Around = Pick<
+  FightSnapshot,
+  'speed' | 'encounter' | 'canReplay' | 'bar' | 'off' | 'gridSize'
+> & {
   replayed: Attempt | null;
 };
 

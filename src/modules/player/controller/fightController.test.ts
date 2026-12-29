@@ -151,6 +151,6 @@ describe('movement', () => {
     ]);
 
     controller.restart();
-    expect(controller.getSnapshot().units['healer']!.position).toEqual({ x: 1, y: 1 });
+    expect(controller.getSnapshot().units['healer']!.position).toEqual({ x: 2, y: 2 });
   });
 });

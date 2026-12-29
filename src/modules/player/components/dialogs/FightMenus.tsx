@@ -39,6 +39,9 @@ export function FightMenus(props: FightMenusProps) {
         <SettingsMenu
           speed={snapshot.speed}
           onSpeed={(speed) => controller.setSpeed(speed)}
+          gridSize={snapshot.gridSize}
+          gridLocked={status === 'paused'}
+          onGridSize={(size) => controller.setGridSize(size)}
           onOpen={onDialog}
         />
       </PauseMenu>

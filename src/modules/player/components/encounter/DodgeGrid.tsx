@@ -1,15 +1,17 @@
 import type { Pool } from '../../../combat';
-import { GRID_SIZE, type Position } from '../../../entities';
+import type { CSSProperties } from 'react';
+import type { GridSize, Position } from '../../../entities';
 
 const POOL_WORDS = { soak: 'soak pool', avoid: 'pool to avoid' };
 
 interface DodgeGridProps {
+  size: GridSize;
   position: Position;
   pools: Pool[];
 }
 
 /** Where the player's character stands, and the pools around it. The marker stands in for a sprite. */
-export function DodgeGrid({ position, pools }: DodgeGridProps) {
+export function DodgeGrid({ size, position, pools }: DodgeGridProps) {
   const marked = pools.flatMap((pool) =>
     pool.squares.map(({ x, y }) => `${POOL_WORDS[pool.kind]} at row ${y + 1}, column ${x + 1}`),
   );
@@ -17,15 +19,16 @@ export function DodgeGrid({ position, pools }: DodgeGridProps) {
   return (
     <div
       className="dodge-grid"
+      style={{ '--grid-size': size } as CSSProperties}
       role="img"
       aria-label={[
         `Your position: row ${position.y + 1}, column ${position.x + 1}`,
         ...marked,
       ].join('. ')}
     >
-      {Array.from({ length: GRID_SIZE * GRID_SIZE }, (_, square) => {
-        const x = square % GRID_SIZE;
-        const y = Math.floor(square / GRID_SIZE);
+      {Array.from({ length: size * size }, (_, square) => {
+        const x = square % size;
+        const y = Math.floor(square / size);
         const pool = pools.find((entry) => entry.squares.some((at) => at.x === x && at.y === y));
         return (
           <div

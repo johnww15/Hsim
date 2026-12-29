@@ -1,7 +1,11 @@
 export type Team = 'party' | 'enemy';
 
-/** Squares along each side of the grid a unit can stand on. */
-export const GRID_SIZE = 3;
+/** The sizes the grid can be, in squares along each side. All are odd, so there is a middle. */
+export const GRID_SIZES = [3, 5, 7] as const;
+
+export type GridSize = (typeof GRID_SIZES)[number];
+
+export const DEFAULT_GRID_SIZE: GridSize = 5;
 
 /** A square on the grid, counted from the top left. */
 export interface Position {
@@ -85,10 +89,12 @@ export interface UnitSetup {
   manaPerSecond: number;
 }
 
-export function createUnit(setup: UnitSetup): Unit {
+/** A unit starts in the middle of the grid. */
+export function createUnit(setup: UnitSetup, gridSize: GridSize = DEFAULT_GRID_SIZE): Unit {
+  const middle = Math.floor(gridSize / 2);
   return {
     ...setup,
-    position: { x: Math.floor(GRID_SIZE / 2), y: Math.floor(GRID_SIZE / 2) },
+    position: { x: middle, y: middle },
     health: setup.maxHealth,
     mana: setup.maxMana,
     casting: null,

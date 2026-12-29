@@ -7,10 +7,13 @@
   gap: var(--spacingHorizontalXL);
 }
 
+/* The grid keeps the same overall width, so more squares means smaller ones. */
 .dodge-grid {
+  --square: calc((264px - (var(--grid-size) - 1) * 4px) / var(--grid-size));
+
   display: grid;
-  grid-template-columns: repeat(3, 72px);
-  grid-auto-rows: 72px;
+  grid-template-columns: repeat(var(--grid-size), var(--square));
+  grid-auto-rows: var(--square);
   gap: 4px;
 }
 
@@ -30,16 +33,18 @@
 /* White with a dark edge, so it shows on either pool. */
 .dodge-player {
   z-index: 1;
-  width: 28px;
-  height: 28px;
+  width: 40%;
+  aspect-ratio: 1;
+  box-sizing: border-box;
   border: 2px solid #191919;
   border-radius: 50%;
   background: #ffffff;
 }
 
 .pool {
-  width: 60px;
-  height: 60px;
+  width: 84%;
+  aspect-ratio: 1;
+  box-sizing: border-box;
   border-radius: 50%;
 }
 
