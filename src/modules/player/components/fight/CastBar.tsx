@@ -14,6 +14,8 @@ const MESSAGES: Record<Exclude<RejectionReason, `notEnough:${ResourceId}`>, stri
   invalidTarget: 'Select a target',
   noHealingOverTime: 'No healing over time to use',
   nobodyHurt: 'Nobody is hurt',
+  nobodyHealthier: 'Nobody is healthier than them',
+  nothingToBalance: 'Everyone is already even',
 };
 
 function messageFor(reason: RejectionReason): string {

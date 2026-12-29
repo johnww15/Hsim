@@ -59,6 +59,8 @@ function describe(event: CombatEvent, context: LogContext): string | null {
       return event.effectId === DEBT_ID
         ? null
         : `${action(event.effectId)} costs ${unit(event.targetId)} ${whole(event.amount)} health`;
+    case 'healthMoved':
+      return `${action(event.effectId)} moves ${whole(event.amount)} health from ${unit(event.fromId)} to ${unit(event.targetId)}`;
     case 'death':
       return `${unit(event.targetId)} dies`;
     case 'pool': {

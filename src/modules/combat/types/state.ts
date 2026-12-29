@@ -26,6 +26,8 @@ export const REJECTION_REASONS = [
   'invalidTarget',
   'noHealingOverTime',
   'nobodyHurt',
+  'nobodyHealthier',
+  'nothingToBalance',
   ...RESOURCE_IDS.map((id) => `notEnough:${id}` as const),
 ] as const;
 
@@ -77,6 +79,15 @@ type CombatEventData =
     }
   /** Health given up, to pay a cost or a debt. Shields do not stop it. */
   | { type: 'healthLost'; targetId: string; effectId: string; amount: number }
+  /** Health passed from one unit to another, so none is created. */
+  | {
+      type: 'healthMoved';
+      sourceId: string;
+      fromId: string;
+      targetId: string;
+      effectId: string;
+      amount: number;
+    }
   /** A resource run up or restored. Draining and regeneration are not listed. */
   | {
       type: 'resourceChanged';

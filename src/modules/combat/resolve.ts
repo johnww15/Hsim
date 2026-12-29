@@ -71,6 +71,30 @@ export function loseHealth(
 }
 
 /**
+ * Passes health from one living unit to another. The giver keeps at least one,
+ * and the taker no more than it can hold.
+ */
+export function moveHealth(
+  context: Context<CombatState>,
+  ids: { sourceId: string; fromId: string; targetId: string; effectId: string },
+  amount: number,
+): void {
+  const { units, events } = context.state;
+  const from = units[ids.fromId];
+  const to = units[ids.targetId];
+  if (!from || !to || !isAlive(from) || !isAlive(to)) {
+    return;
+  }
+  const moved = Math.min(amount, from.health - 1, to.maxHealth - to.health);
+  if (moved <= 0) {
+    return;
+  }
+  from.health -= moved;
+  to.health += moved;
+  events.push({ type: 'healthMoved', time: context.now, ...ids, amount: moved });
+}
+
+/**
  * Stops the cast in progress. An ordinary cast has not been paid for yet; a
  * channel has, and keeps the ticks already done.
  */
