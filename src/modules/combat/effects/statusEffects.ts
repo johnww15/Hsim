@@ -1,4 +1,4 @@
-import type { StatusEffect, Unit } from '../../entities';
+import type { Modifier, StatusEffect, Unit } from '../../entities';
 import type { Context } from '../../simulation';
 import type { CombatState } from '../types/state';
 import { STATUS_KINDS } from './statusKinds';
@@ -8,7 +8,9 @@ export interface EffectSetup {
   kind: StatusEffect['kind'];
   sourceId: string;
   amount: number;
-  durationMs: number;
+  /** Left out for an effect that lasts until something removes it. */
+  durationMs?: number;
+  modifier?: Modifier;
   /** For an effect that acts at intervals. The amount is shared between the ticks. */
   ticks?: { everyMs: number; run: (amount: number) => void };
 }
@@ -46,8 +48,11 @@ export function applyEffect(
 ): void {
   const unit = context.state.units[targetId];
   if (!unit || unit.health === 0) return;
-  const { id, kind, sourceId, amount, durationMs, ticks } = setup;
-  const old = unit.effects.find((effect) => effect.id === id && effect.kind === kind);
+  const { id, kind, sourceId, amount, durationMs = Infinity, modifier, ticks } = setup;
+  // Modifiers of different stats are different effects, even from one source.
+  const old = unit.effects.find(
+    (effect) => effect.id === id && effect.kind === kind && effect.modifier?.stat === modifier?.stat,
+  );
   if (old) removeEffect(context, unit, old, 'refreshed');
 
   const effect = {
@@ -56,6 +61,7 @@ export function applyEffect(
     sourceId,
     remaining: amount,
     expiresAt: context.now + durationMs,
+    modifier,
     eventId: 0,
   };
   const expire = () => removeEffect(context, unit, effect, 'expired');
@@ -70,7 +76,7 @@ export function applyEffect(
       else effect.eventId = context.schedule(ticks.everyMs, tick);
     };
     effect.eventId = context.schedule(ticks.everyMs, tick);
-  } else {
+  } else if (durationMs !== Infinity) {
     effect.eventId = context.schedule(durationMs, expire);
   }
   unit.effects.push(effect);

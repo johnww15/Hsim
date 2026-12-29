@@ -25,7 +25,15 @@ export interface QueuedCast {
   eventId: number;
 }
 
-export type StatusKind = 'shield' | 'healOverTime' | 'damageOverTime';
+export type StatusKind = 'shield' | 'healOverTime' | 'damageOverTime' | 'buff' | 'debuff';
+
+export type ModifiableStat = 'damageDealt' | 'damageTaken' | 'healingReceived';
+
+/** Multiplies one of a unit's numbers while the effect holding it lasts. */
+export interface Modifier {
+  stat: ModifiableStat;
+  multiplier: number;
+}
 
 /** Something timed that sits on a unit. */
 export interface StatusEffect {
@@ -35,7 +43,9 @@ export interface StatusEffect {
   sourceId: string;
   /** What it has left to give: damage a shield can take, or healing or damage still to come. */
   remaining: number;
+  /** Never, for an effect without a duration. */
   expiresAt: number;
+  modifier?: Modifier;
   /** The scheduled tick or expiry. */
   eventId: number;
 }

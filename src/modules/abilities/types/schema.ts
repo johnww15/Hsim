@@ -21,11 +21,12 @@ export const abilitySchema = z.strictObject({
       const lasting = new Set<string>();
       effects.forEach((effect, i) => {
         if (!('durationMs' in effect)) return;
-        if (lasting.has(effect.type)) {
+        const key = 'stat' in effect ? `${effect.type}:${effect.stat}` : effect.type;
+        if (lasting.has(key)) {
           const message = `An ability can have only one ${effect.type} effect`;
           context.addIssue({ code: 'custom', message, path: [i, 'type'] });
         }
-        lasting.add(effect.type);
+        lasting.add(key);
       });
     }),
 });

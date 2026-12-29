@@ -13,4 +13,6 @@ export const STATUS_KINDS: Record<
   shield: { absorbs: true, harmful: false },
   healOverTime: { absorbs: false, harmful: false },
   damageOverTime: { absorbs: false, harmful: true },
+  buff: { absorbs: false, harmful: false },
+  debuff: { absorbs: false, harmful: true },
 };

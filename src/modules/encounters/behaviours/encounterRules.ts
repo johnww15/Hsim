@@ -16,19 +16,6 @@ function checkOutcome(context: Context<CombatState>, encounter: Encounter): void
   else if (units.every((unit) => unit.team !== 'enemy' || !isAlive(unit))) context.end('completed');
 }
 
-/** Damage from an attack or debuff, raised if an enraged enemy deals it. */
-function hurt(
-  context: Context<CombatState>,
-  encounter: Encounter,
-  sourceId: string,
-  targetId: string,
-  amount: number,
-): void {
-  const boosted = context.state.enraged && context.state.units[sourceId]?.team === 'enemy';
-  const multiplier = boosted ? (encounter.enrage?.damageMultiplier ?? 1) : 1;
-  damage(context, sourceId, targetId, amount * multiplier);
-}
-
 type Scripted = NonNullable<Encounter['script']>[number];
 
 /** Who this use of a scripted attack lands on. The dead lose their turn to the next. */
@@ -58,11 +45,10 @@ function scheduleScripted(
     if (!source || !isAlive(source)) return;
     const { sourceId, hit, debuff } = entry;
     for (const targetId of targetsOf(context, entry, turn)) {
-      if (hit !== undefined) hurt(context, encounter, sourceId, targetId, hit);
+      if (hit !== undefined) damage(context, sourceId, targetId, hit);
       if (!debuff) continue;
       const { amount, everyMs, durationMs } = debuff;
-      const run = (tickAmount: number) =>
-        hurt(context, encounter, sourceId, targetId, tickAmount);
+      const run = (tickAmount: number) => damage(context, sourceId, targetId, tickAmount);
       applyEffect(context, targetId, {
         id: entry.id,
         kind: 'damageOverTime',
@@ -84,7 +70,7 @@ function scheduleAttack(
   context.schedule(attack.everyMs, () => {
     const source = context.state.units[attack.sourceId];
     if (!source || !isAlive(source)) return;
-    hurt(context, encounter, attack.sourceId, attack.targetId, attack.amount);
+    damage(context, attack.sourceId, attack.targetId, attack.amount);
     scheduleAttack(context, encounter, attack);
   });
 }
@@ -93,6 +79,16 @@ function scheduleAttack(
 function scheduleEnrage(context: Context<CombatState>, { enrage }: Encounter): void {
   if (!enrage) return;
   context.schedule(enrage.afterMs, () => {
+    for (const unit of Object.values(context.state.units)) {
+      if (unit.team !== 'enemy') continue;
+      applyEffect(context, unit.id, {
+        id: 'enrage',
+        kind: 'buff',
+        sourceId: unit.id,
+        amount: 0,
+        modifier: { stat: 'damageDealt', multiplier: enrage.damageMultiplier },
+      });
+    }
     context.state.enraged = true;
     context.state.events.push({ type: 'enraged', time: context.now });
   });
