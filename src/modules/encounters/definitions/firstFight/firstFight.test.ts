@@ -13,18 +13,29 @@ type Choice = [abilityId: string, targetId: string] | null;
 type Fight = Simulation<CombatState, FightAction>;
 type Player = (party: Unit[], simulation: Fight) => Choice;
 
-/** One step towards a soak pool, or off a pool to avoid. */
-function stepAround(simulation: Fight) {
-  const { position } = simulation.state.units.healer!;
-  const { pools } = simulation.state;
+/** Time left over for the walk after finishing a cast. */
+const WALK_MS = 500;
+
+/**
+ * One step towards a soak pool, or off a pool to avoid, once any cast that fits is done. Returns
+ * whether it stepped.
+ */
+function stepAround(simulation: Fight): boolean {
+  const { position, casting } = simulation.state.units.healer!;
+  const { pools, gridSize } = simulation.state;
+  if (casting && pools.every((pool) => casting.endsAt + WALK_MS <= pool.landsAt)) {
+    return false;
+  }
   const on = (x: number, y: number) => (at: { x: number; y: number }) => at.x === x && at.y === y;
   const bad = pools.flatMap((pool) => (pool.kind === 'avoid' ? pool.squares : []));
   const soak = pools.find((pool) => pool.kind === 'soak')?.squares[0];
   const goal =
     soak ??
     (bad.some(on(position.x, position.y))
-      ? [0, 1, 2, 3, 4, 5, 6, 7, 8]
-          .map((i) => ({ x: i % 3, y: Math.floor(i / 3) }))
+      ? Array.from({ length: gridSize * gridSize }, (_, i) => ({
+          x: i % gridSize,
+          y: Math.floor(i / gridSize),
+        }))
           .filter((square) => !bad.some(on(square.x, square.y)))
           .sort(
             (a, b) =>
@@ -35,7 +46,7 @@ function stepAround(simulation: Fight) {
           )[0]
       : undefined);
   if (!goal || (goal.x === position.x && goal.y === position.y)) {
-    return;
+    return false;
   }
   const direction =
     goal.x < position.x
@@ -46,6 +57,7 @@ function stepAround(simulation: Fight) {
           ? 'up'
           : 'down';
   simulation.dispatch({ type: 'move', direction });
+  return true;
 }
 
 /** Lets an automated player act whenever the healer is free. */
@@ -56,10 +68,9 @@ function play(choose: Player, seed = 1) {
     const units = Object.values(simulation.state.units);
     const healer = simulation.state.units.healer!;
     const party = units.filter((unit) => unit.team === 'party' && unit.health > 0);
-    if (choose !== idle) {
-      stepAround(simulation);
-    }
-    const free = !healer.casting && simulation.now >= healer.gcdEndsAt;
+    // A cast begun mid-walk would only be dropped by the next step.
+    const walking = choose !== idle && stepAround(simulation);
+    const free = !walking && !healer.casting && simulation.now >= healer.gcdEndsAt;
     const choice = free ? choose(party, simulation) : null;
     if (choice) {
       const [abilityId, targetId] = choice;

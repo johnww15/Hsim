@@ -80,7 +80,6 @@ export const abilities = [
     castMs: 6000,
     cooldownMs: 30_000,
     channel: { tickMs: 1000 },
-    stopsOnMove: true,
     effects: [{ type: 'heal', amount: 60 }],
   },
 ];

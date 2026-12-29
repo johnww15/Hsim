@@ -11,13 +11,16 @@ const SOAK_REACH = 4;
 /** The smallest grid's area. A pool to avoid is written for it and grows with larger ones. */
 const BASE_AREA = 9;
 
+/** How often a pool to avoid lands on the player. The rest of the time it misses them. */
+const AIMED_CHANCE = 0.5;
+
 const stepsBetween = (a: Position, b: Position) => Math.abs(a.x - b.x) + Math.abs(a.y - b.y);
 
 const same = (a: Position) => (b: Position) => a.x === b.x && a.y === b.y;
 
 /**
- * Picks squares that ask the player to move: a soak pool lands away from where
- * they stand, and a pool to avoid lands on them. Squares already marked are
+ * Picks the squares of a pool. A soak pool always lands away from the player; a
+ * pool to avoid lands on them only some of the time. Squares already marked are
  * left alone, so one pool never asks for the opposite of another.
  */
 function pickSquares(context: Context<CombatState>, healerId: string, pool: PoolSetup): Position[] {
@@ -30,7 +33,7 @@ function pickSquares(context: Context<CombatState>, healerId: string, pool: Pool
   })).filter((square) => !marked.some(same(square)));
 
   const picked: Position[] = [];
-  if (pool.kind === 'avoid' && free.some(same(at))) {
+  if (pool.kind === 'avoid' && context.random() < AIMED_CHANCE && free.some(same(at))) {
     picked.push({ ...at });
   }
   const count =

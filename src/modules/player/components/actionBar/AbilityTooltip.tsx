@@ -11,7 +11,7 @@ function statsOf(ability: Ability): string {
       : channel
         ? `${seconds(castMs)} channel, every ${seconds(channel.tickMs)}`
         : `${seconds(castMs)} cast`;
-  const moving = stopsOnMove ? ['stops if you move'] : [];
+  const moving = castMs > 0 && stopsOnMove !== false ? ['stops if you move'] : [];
   const cooldown = ability.cooldownMs === 0 ? [] : [`${seconds(ability.cooldownMs)} cooldown`];
 
   return [...effects, `${ability.manaCost} mana`, cast, ...cooldown, ...moving].join(' · ');

@@ -45,7 +45,10 @@ export function Tutorial({
             <ul>
               <li>Click a party frame to target it, then press the key of an action bar slot.</li>
               <li>Before a fight, click a slot to choose the ability in it.</li>
-              <li>{moveKeys} move you up, left, down and right on the grid.</li>
+              <li>
+                {moveKeys} move you up, left, down and right on the grid. Moving stops a spell you
+                are still casting.
+              </li>
               <li>A key pressed while pointing at a frame heals that one instead.</li>
               <li>The striped part of a health bar is a shield.</li>
               <li>{selfKey} targets yourself.</li>
