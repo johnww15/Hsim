@@ -445,11 +445,6 @@ body {
   position: relative;
 }
 
-/* A mark as well as the colour. */
-.ability-cost-short::before {
-  content: '✕ ';
-}
-
 .party-frame-low,
 .party-frame-low[aria-pressed='true'] {
   border-width: 4px;
