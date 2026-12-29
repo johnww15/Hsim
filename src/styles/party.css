@@ -36,11 +36,21 @@
   text-shadow: 0 1px 2px #000;
 }
 
-/* Fills from the corner inwards. */
+/*
+ * Four across, filled from the left, so a class's effects keep their places. Any
+ * more go on a row below.
+ */
 .party-buffs {
-  flex-direction: row-reverse;
+  display: grid;
+  grid-template-columns: repeat(4, 18px);
   top: 5px;
   right: 5px;
+}
+
+/* Holds a place open while its effect is not there. */
+.effect-place {
+  width: 18px;
+  height: 18px;
 }
 
 .party-debuffs {
@@ -94,6 +104,37 @@
 
 .effect-debuff {
   --effect-colour: #ff5a4f;
+}
+
+/* Colours a class can give an ability, over the colour of its kind of effect. */
+.tone-amber {
+  --effect-colour: #ffb000;
+}
+
+.tone-rose {
+  --effect-colour: #ff6fb5;
+}
+
+.tone-cyan {
+  --effect-colour: #35d0e8;
+}
+
+.tone-white {
+  --effect-colour: #f2f2f2;
+}
+
+.tone-violet {
+  --effect-colour: #9d8cff;
+}
+
+/* Above the grey that shows time passing. */
+.heal-icon {
+  position: relative;
+  z-index: 1;
+  display: block;
+  width: 100%;
+  height: 100%;
+  fill: #111;
 }
 
 .party-dispel {

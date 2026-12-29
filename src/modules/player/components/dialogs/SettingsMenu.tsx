@@ -6,6 +6,7 @@ import {
   MenuPopover,
   MenuTrigger,
 } from '@fluentui/react-components';
+import { HEALER_CLASSES } from '../../../encounters';
 import { GRID_SIZES, type GridSize } from '../../../entities';
 import { THEME_IDS, THEMES, useThemeChoice, type ThemeId } from '../../../themes';
 import { ChoiceSubmenu } from './ChoiceSubmenu';
@@ -13,21 +14,24 @@ import type { DialogName } from './dialogName';
 
 const SPEEDS = [0.5, 1, 1.5].map((speed) => ({ value: String(speed), name: `${speed}×` }));
 const GRIDS = GRID_SIZES.map((size) => ({ value: String(size), name: `${size}×${size}` }));
-const LOOKS = THEME_IDS.map((id) => ({ value: id, name: THEMES[id].name }));
+const THEME_CHOICES = THEME_IDS.map((id) => ({ value: id, name: THEMES[id].name }));
+const CLASSES = HEALER_CLASSES.map(({ id, name }) => ({ value: id, name }));
 
 interface SettingsMenuProps {
+  classId: string;
+  onClass: (id: string) => void;
   speed: number;
   onSpeed: (speed: number) => void;
   gridSize: GridSize;
-  /** A fight under way keeps the grid it started with. */
-  gridLocked: boolean;
+  /** A fight under way keeps the class and grid it started with. */
+  locked: boolean;
   onGridSize: (size: GridSize) => void;
   onOpen: (dialog: DialogName) => void;
 }
 
 /** Everything that sets up a fight, behind one button. */
 export function SettingsMenu(props: SettingsMenuProps) {
-  const { speed, onSpeed, gridSize, gridLocked, onGridSize, onOpen } = props;
+  const { classId, onClass, speed, onSpeed, gridSize, locked, onGridSize, onOpen } = props;
   const { themeId, choose } = useThemeChoice();
 
   return (
@@ -37,13 +41,20 @@ export function SettingsMenu(props: SettingsMenuProps) {
       </MenuTrigger>
       <MenuPopover>
         <MenuList>
+          <ChoiceSubmenu
+            label="Class"
+            value={classId}
+            options={CLASSES}
+            disabled={locked}
+            onChoose={onClass}
+          />
           <MenuItem onClick={() => onOpen('mechanics')}>Mechanics</MenuItem>
           <MenuItem onClick={() => onOpen('keys')}>Key bindings</MenuItem>
           <ChoiceSubmenu
             label="Grid size"
             value={String(gridSize)}
             options={GRIDS}
-            disabled={gridLocked}
+            disabled={locked}
             onChoose={(value) => onGridSize(Number(value) as GridSize)}
           />
           <ChoiceSubmenu
@@ -55,7 +66,7 @@ export function SettingsMenu(props: SettingsMenuProps) {
           <ChoiceSubmenu
             label="Theme"
             value={themeId}
-            options={LOOKS}
+            options={THEME_CHOICES}
             onChoose={(value) => choose(value as ThemeId)}
           />
           <MenuItem onClick={() => onOpen('tutorial')}>Tutorial</MenuItem>

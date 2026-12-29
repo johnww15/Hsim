@@ -15,8 +15,8 @@ const refusalSchema = z.strictObject({
 
 /** A finished fight with everything needed to run it again. */
 export const attemptSchema = z.strictObject({
-  /** 6 since red pools can miss the player; older saves are not loaded. */
-  version: z.literal(6),
+  /** 7 since heals over time tick on cast; older saves are not loaded. */
+  version: z.literal(7),
   seed: z.int(),
   encounter: encounterSchema,
   actions: z.array(z.strictObject({ time: z.int().nonnegative(), action: actionSchema })),

@@ -84,18 +84,18 @@ describe('party frames', () => {
   it('shows a heal over time beside a shield and ticks it', () => {
     const { runFor, meter } = setup();
     runFor(6000);
-    const mage = screen.getByRole('button', { name: /^Mage/ });
-    fireEvent.click(mage);
+    const tank = screen.getByRole('button', { name: /^Tank/ });
+    fireEvent.click(tank);
     fireEvent.keyDown(window, { code: 'Digit6' });
     runFor(1500);
     fireEvent.keyDown(window, { code: 'Digit5' });
     runFor(100);
 
-    expect(screen.getByRole('img', { name: 'Soothe 9s' })).toBeInTheDocument();
+    expect(screen.getByRole('img', { name: 'Soothe 8s' })).toBeInTheDocument();
     expect(screen.getByRole('img', { name: 'Shield 8s' })).toBeInTheDocument();
-    const before = meter('Mage health');
+    const before = meter('Tank health');
     runFor(500);
-    expect(meter('Mage health')).toBeGreaterThan(before);
+    expect(meter('Tank health')).toBeGreaterThan(before);
   });
 
   it('greys an effect square clockwise as its time runs out', () => {

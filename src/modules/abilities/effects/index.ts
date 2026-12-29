@@ -1,14 +1,17 @@
 import { z } from 'zod';
 import type { CombatState } from '../../combat';
 import type { Context } from '../../simulation';
+import { compressEffect } from './compress';
 import { damageEffect } from './damage';
 import { damageOverTimeEffect } from './damageOverTime';
 import { dispelEffect } from './dispel';
-import type { EffectDefinition, EffectTarget } from './effect';
+import type { CastCheck, EffectDefinition, EffectTarget } from './effect';
 import { healEffect } from './heal';
 import { healOverTimeEffect } from './healOverTime';
 import { modifierEffect } from './modifier';
+import { redistributeEffect } from './redistribute';
 import { shieldEffect } from './shield';
+import { spreadNextEffect } from './spreadNext';
 
 /** Every effect an ability or attack can have. A new one is a new file and a line in each list. */
 export const effectSchema = z.discriminatedUnion('type', [
@@ -19,6 +22,9 @@ export const effectSchema = z.discriminatedUnion('type', [
   healOverTimeEffect.schema,
   modifierEffect.schema,
   dispelEffect.schema,
+  compressEffect.schema,
+  redistributeEffect.schema,
+  spreadNextEffect.schema,
 ]);
 
 type AbilityEffect = z.infer<typeof effectSchema>;
@@ -36,6 +42,9 @@ const definitions: {
   healOverTime: healOverTimeEffect,
   modifier: modifierEffect,
   dispel: dispelEffect,
+  compress: compressEffect,
+  redistribute: redistributeEffect,
+  spreadNext: spreadNextEffect,
 };
 
 const definitionOf = (effect: AbilityEffect) =>
@@ -48,6 +57,13 @@ export function performEffect(
 ): void {
   definitionOf(effect).apply(context, effect, target);
 }
+
+export const actsOnce = (effect: AbilityEffect) => definitionOf(effect).once === true;
+
+export const leftBy = (effect: AbilityEffect) => definitionOf(effect).leaves ?? effect.type;
+
+export const refusalOf = (effect: AbilityEffect, cast: CastCheck) =>
+  definitionOf(effect).refusal?.(cast) ?? null;
 
 export function describeEffect(effect: AbilityEffect, toParty: boolean): string {
   return definitionOf(effect).describe(effect, toParty);

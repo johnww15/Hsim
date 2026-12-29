@@ -70,7 +70,7 @@ export function Tutorial({
                 <li key={tip}>{tip}</li>
               ))}
               <li>
-                Every ability starts a {gcdMs / 1000} s shared wait before the next one. A press in
+                Most abilities start a {gcdMs / 1000} s shared wait before the next one. A press in
                 the last {queueWindowMs / 1000} s is remembered and cast for you.
               </li>
               {enrage && (

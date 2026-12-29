@@ -1,10 +1,13 @@
 import { Tooltip } from '@fluentui/react-components';
 import type { ReactElement } from 'react';
 import type { Ability } from '../../../abilities';
+import type { Look } from '../../../encounters';
+import { HealIcon } from '../party/HealIcon';
 import { AbilityTooltip } from './AbilityTooltip';
 
 interface AbilityButtonProps {
   ability: Ability;
+  look: Look | undefined;
   hotkey: string;
   /** How much of the current wait is left, from 1 to 0. */
   waiting: number;
@@ -18,7 +21,7 @@ interface AbilityButtonProps {
 }
 
 export function AbilityButton(props: AbilityButtonProps) {
-  const { ability, hotkey, waiting, cooldownMs, affordable, queued, onUse, wrap } = props;
+  const { ability, look, hotkey, waiting, cooldownMs, affordable, queued, onUse, wrap } = props;
   const coolingDown = cooldownMs > 0;
   const secondsLeft = Math.ceil(cooldownMs / 1000);
   // The cost stays in view, so the player can see how much mana to wait for.
@@ -45,6 +48,11 @@ export function AbilityButton(props: AbilityButtonProps) {
           className="ability-cooldown"
           style={{ height: `${waiting * 100}%` }}
         />
+        {look?.shape && (
+          <span className={`ability-shape tone-${look.tone}`}>
+            <HealIcon shape={look.shape} />
+          </span>
+        )}
         <span className="ability-key">{hotkey}</span>
         <span className="ability-name">{ability.name}</span>
         <span className={short ? 'ability-cost ability-cost-short' : 'ability-cost'}>{cost}</span>

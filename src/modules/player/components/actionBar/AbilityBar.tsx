@@ -1,4 +1,5 @@
 import type { Ability } from '../../../abilities';
+import type { ClassProfile } from '../../../encounters';
 import type { Unit } from '../../../entities';
 import type { ActionBar } from '../../storage/barStore';
 import { AbilityButton } from './AbilityButton';
@@ -8,6 +9,7 @@ interface AbilityBarProps {
   bar: ActionBar;
   /** Every ability on offer. */
   abilities: Ability[];
+  looks: ClassProfile['looks'];
   hotkey: (slot: number) => string;
   caster: Unit;
   now: number;
@@ -19,7 +21,7 @@ interface AbilityBarProps {
 }
 
 export function AbilityBar(props: AbilityBarProps) {
-  const { bar, abilities, hotkey, caster, now, gcdMs, inProgress, onUse, onAssign } = props;
+  const { bar, abilities, looks, hotkey, caster, now, gcdMs, inProgress, onUse, onAssign } = props;
   const gcdLeft = Math.max(0, caster.gcdEndsAt - now);
   const filled = bar.filter((id) => id !== null).length;
 
@@ -53,13 +55,15 @@ export function AbilityBar(props: AbilityBarProps) {
         }
 
         const cooldownMs = inProgress ? Math.max(0, (caster.cooldowns[ability.id] ?? 0) - now) : 0;
+        const shared = ability.offGcd ? 0 : gcdLeft;
         // Show whichever wait ends last.
         const waiting =
-          cooldownMs > gcdLeft ? cooldownMs / ability.cooldownMs : gcdLeft / (gcdMs || 1);
+          cooldownMs > shared ? cooldownMs / ability.cooldownMs : shared / (gcdMs || 1);
         return (
           <div key={slot}>
             <AbilityButton
               ability={ability}
+              look={looks[ability.id]}
               hotkey={hotkey(slot)}
               waiting={inProgress ? waiting : 0}
               cooldownMs={cooldownMs}

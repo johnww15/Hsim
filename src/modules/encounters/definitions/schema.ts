@@ -106,6 +106,8 @@ export const encounterSchema = z
     /** Squares along each side. The player can change it before a round. */
     gridSize: z.literal(GRID_SIZES).default(DEFAULT_GRID_SIZE),
     healerId: id,
+    /** The healer class the player set up. Left out in a fight as written. */
+    classId: z.string().optional(),
     /** The fight is lost when any of these units dies. */
     mustSurvive: z.array(id).min(1),
     units: z.array(unitSchema).min(2),

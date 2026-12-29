@@ -32,7 +32,8 @@ interface QueuedCast {
   eventId: number;
 }
 
-export type StatusKind = 'shield' | 'healOverTime' | 'damageOverTime' | 'buff' | 'debuff';
+export type StatusKind =
+  'shield' | 'healOverTime' | 'damageOverTime' | 'buff' | 'debuff' | 'spread';
 
 export type ModifiableStat = 'damageDealt' | 'damageTaken' | 'healingReceived';
 

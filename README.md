@@ -36,7 +36,7 @@ The browser test needs Chromium once: `pnpm exec playwright install chromium`.
 |---|---|
 | `src/modules/simulation` | The clock, scheduler and seeded randomness |
 | `src/modules/combat`, `entities`, `abilities` | Units, damage, healing, effects and casting |
-| `src/modules/encounters` | Fight definitions and the rules that run them. Each boss has its own folder under `definitions` |
+| `src/modules/encounters` | Fight definitions and the rules that run them. Under `definitions`, each boss has its own folder, and healer classes are in `classes` |
 | `src/modules/analytics` | Statistics, the combat log and the graph data, worked out from events |
 | `src/modules/player` | The screen: components by screen area, the controller and what is saved |
 | `src/modules/input`, `persistence` | Key bindings, and saving to the browser |

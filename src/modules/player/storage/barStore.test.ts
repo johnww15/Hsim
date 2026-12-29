@@ -20,9 +20,11 @@ describe('action bar', () => {
   it('falls back when storage is blocked or holds nonsense', () => {
     const blocked = createBrowserBarStore(() => {
       throw new Error('blocked');
-    });
+    })('baseHealer');
     expect(blocked.load()).toBeNull();
-    const garbled = createBrowserBarStore(() => ({ getItem: () => '{' }) as unknown as Storage);
+    const garbled = createBrowserBarStore(() => ({ getItem: () => '{' }) as unknown as Storage)(
+      'baseHealer',
+    );
     expect(garbled.load()).toBeNull();
   });
 });

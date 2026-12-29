@@ -1,5 +1,5 @@
 import { parseEncounter } from '../schema';
-import { abilities } from './abilities';
+import { baseHealer } from '../classes/baseHealer';
 import { guide } from './guide';
 import { mechanics } from './mechanics';
 
@@ -27,6 +27,6 @@ export const firstFight = parseEncounter({
     { id: 'healer', name: 'You', team: 'party', maxHealth: 600, maxMana: 800, manaPerSecond: 15 },
     { id: 'boss', name: 'Boss', team: 'enemy', maxHealth: 7200, maxMana: 0, manaPerSecond: 0 },
   ],
-  abilities,
+  abilities: baseHealer.abilities,
   mechanics,
 });
