@@ -360,11 +360,6 @@ body {
   position: relative;
 }
 
-/* A mark as well as the colour. */
-.ability-cost-short::before {
-  content: '✕ ';
-}
-
 /* The padding gives way to the border, so nothing moves. */
 .party-frame-low,
 .party-frame-low[aria-pressed='true'] {
