@@ -1,4 +1,5 @@
 import type { Ability } from '../../../abilities';
+import { shortOf } from '../../../combat';
 import type { ClassProfile } from '../../../encounters';
 import type { Unit } from '../../../entities';
 import type { ActionBar } from '../../storage/barStore';
@@ -67,7 +68,7 @@ export function AbilityBar(props: AbilityBarProps) {
               hotkey={hotkey(slot)}
               waiting={inProgress ? waiting : 0}
               cooldownMs={cooldownMs}
-              affordable={caster.mana >= ability.manaCost}
+              affordable={shortOf(caster, ability.cost) === null}
               queued={inProgress && caster.queued?.abilityId === ability.id}
               onUse={inProgress ? () => onUse(ability.id) : undefined}
               wrap={wrap}

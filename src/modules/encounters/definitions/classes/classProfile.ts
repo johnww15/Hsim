@@ -1,5 +1,6 @@
 import { z } from 'zod';
 import { abilitySchema, type Ability } from '../../../abilities';
+import type { resourceSettingsSchema } from '../../../combat';
 
 /** A picture of how a heal over time arrives. */
 export type HealShape = 'falling' | 'rising' | 'level' | 'long';
@@ -21,6 +22,8 @@ export const MAX_PLACES = 4;
 export interface ClassProfile {
   id: string;
   name: string;
+  /** What the healer casts from, in place of the encounter's. */
+  resources?: z.infer<typeof resourceSettingsSchema>;
   /** In the order they first take their places on the action bar. */
   abilities: Ability[];
   /** Added to what the tutorial says about a fight. */

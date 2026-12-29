@@ -1,4 +1,4 @@
-import type { CombatEvent } from '../../combat';
+import { costsOf, type CombatEvent, type Cost } from '../../combat';
 
 interface Healed {
   effective: number;
@@ -10,7 +10,8 @@ interface Healed {
 export interface AbilityTotals extends Healed {
   id: string;
   uses: number;
-  mana: number;
+  /** By resource. */
+  spent: Cost;
 }
 
 export interface UnitTotals extends Healed {
@@ -21,7 +22,7 @@ export interface UnitTotals extends Healed {
 }
 
 export interface Summary extends Healed {
-  mana: number;
+  spent: Cost;
   abilities: AbilityTotals[];
   units: UnitTotals[];
 }
@@ -37,22 +38,30 @@ export function summarise(
   healerId: string,
   partyIds: string[],
 ): Summary {
-  const total = { ...nothing(), mana: 0 };
+  const total: Healed & { spent: Cost } = { ...nothing(), spent: {} };
   const units = new Map<string, UnitTotals>(
     partyIds.map((id) => [id, { id, ...nothing(), damageTaken: 0, diedAt: null }]),
   );
   const abilities = new Map<string, AbilityTotals>();
   const ability = (id: string) => {
-    const found = abilities.get(id) ?? { id, uses: 0, mana: 0, ...nothing() };
+    const found: AbilityTotals = abilities.get(id) ?? {
+      id,
+      uses: 0,
+      spent: {},
+      ...nothing(),
+    };
     abilities.set(id, found);
     return found;
   };
 
   for (const event of events) {
-    if (event.type === 'manaSpent' && event.sourceId === healerId) {
-      total.mana += event.amount;
-      ability(event.abilityId).mana += event.amount;
+    if (event.type === 'abilityPaid' && event.sourceId === healerId) {
       ability(event.abilityId).uses += 1;
+      for (const [resource, amount] of costsOf(event.cost)) {
+        for (const { spent } of [total, ability(event.abilityId)]) {
+          spent[resource] = (spent[resource] ?? 0) + amount;
+        }
+      }
     } else if (event.type === 'healing' && event.sourceId === healerId) {
       for (const sum of [total, ability(event.effectId), units.get(event.targetId)]) {
         if (!sum) {

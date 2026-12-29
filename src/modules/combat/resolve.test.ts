@@ -3,8 +3,7 @@ import { createUnit } from '../entities';
 import { applyDamage } from './damage/applyDamage';
 import { applyHealing } from './healing/applyHealing';
 
-const unit = () =>
-  createUnit({ id: 'a', name: 'A', team: 'party', maxHealth: 100, maxMana: 0, manaPerSecond: 0 });
+const unit = () => createUnit({ id: 'a', name: 'A', team: 'party', maxHealth: 100 });
 
 describe('damage and healing', () => {
   it('does not take health below zero', () => {

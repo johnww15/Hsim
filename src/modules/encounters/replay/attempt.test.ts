@@ -18,7 +18,7 @@ function playAttempt(): Attempt {
   simulation.advance(60_000);
 
   return {
-    version: 7,
+    version: 8,
     seed: 1,
     encounter: testEncounter,
     actions: [...simulation.recording],
@@ -49,10 +49,13 @@ describe('attempts', () => {
 
   it('list casts that are no longer possible', () => {
     const attempt = playAttempt();
-    const abilities = attempt.encounter.abilities.map((ability) => ({ ...ability, manaCost: 200 }));
+    const abilities = attempt.encounter.abilities.map((ability) => ({
+      ...ability,
+      cost: { mana: 200 },
+    }));
 
     expect(replay(attempt, { ...attempt.encounter, abilities })).toEqual([
-      { time: 2500, abilityId: 'heal', reason: 'notEnoughMana' },
+      { time: 2500, abilityId: 'heal', reason: 'notEnough:mana' },
     ]);
   });
 });

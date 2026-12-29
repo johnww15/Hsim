@@ -62,6 +62,14 @@ export interface StatusEffect {
   eventId: number;
 }
 
+/** The numbers a resource is set up with, such as a maximum. */
+export type ResourceSettings = Record<string, number>;
+
+export interface ResourceState {
+  amount: number;
+  settings: ResourceSettings;
+}
+
 export interface Unit {
   id: string;
   name: string;
@@ -69,9 +77,8 @@ export interface Unit {
   position: Position;
   health: number;
   maxHealth: number;
-  mana: number;
-  maxMana: number;
-  manaPerSecond: number;
+  /** What the unit casts from, by resource id. */
+  resources: Record<string, ResourceState>;
   casting: Cast | null;
   queued: QueuedCast | null;
   effects: StatusEffect[];
@@ -86,8 +93,6 @@ interface UnitSetup {
   name: string;
   team: Team;
   maxHealth: number;
-  maxMana: number;
-  manaPerSecond: number;
 }
 
 /** A unit starts in the middle of the grid. */
@@ -97,7 +102,8 @@ export function createUnit(setup: UnitSetup, gridSize: GridSize = DEFAULT_GRID_S
     ...setup,
     position: { x: middle, y: middle },
     health: setup.maxHealth,
-    mana: setup.maxMana,
+    // Filled in by whoever knows the resources.
+    resources: {},
     casting: null,
     queued: null,
     effects: [],

@@ -10,11 +10,11 @@ describe('casting', () => {
     simulation.advance(1000);
     simulation.dispatch(heal);
     simulation.advance(1999);
-    expect(unit(simulation, 'healer').mana).toBe(300);
+    expect(unit(simulation, 'healer').resources.mana!.amount).toBe(300);
     expect(unit(simulation, 'healer').casting?.endsAt).toBe(3000);
 
     simulation.advance(1);
-    expect(unit(simulation, 'healer').mana).toBe(200);
+    expect(unit(simulation, 'healer').resources.mana!.amount).toBe(200);
     expect(unit(simulation, 'healer').casting).toBeNull();
     expect(eventsOf(simulation, 'healing')).toEqual([
       expect.objectContaining({ time: 3000, effective: 300, overheal: 0 }),
@@ -63,7 +63,7 @@ describe('casting', () => {
     expect(reasons).toEqual([
       [100, 'alreadyCasting'],
       [2100, 'onGlobalCooldown'],
-      [5500, 'notEnoughMana'],
+      [5500, 'notEnough:mana'],
     ]);
   });
 });
@@ -153,7 +153,7 @@ describe('party abilities', () => {
     id: 'group',
     name: 'Group Heal',
     target: 'party',
-    manaCost: 100,
+    cost: { mana: 100 },
     castMs: 1000,
     cooldownMs: 0,
     effects: [{ type: 'heal', amount: 100 }],
@@ -201,7 +201,7 @@ describe('target death', () => {
 
     const healer = simulation.state.units['healer']!;
     expect(healer.casting).toBeNull();
-    expect(healer.mana).toBe(300);
+    expect(healer.resources.mana!.amount).toBe(300);
     expect(cancelled(simulation)).toEqual([1000]);
   });
 
@@ -232,7 +232,7 @@ describe('a cast that decides the fight', () => {
     id: 'smite',
     name: 'Smite',
     target: 'enemy' as const,
-    manaCost: 0,
+    cost: { mana: 0 },
     castMs: 1000,
     cooldownMs: 0,
     effects: [{ type: 'damage' as const, amount: 2000 }],
@@ -269,7 +269,7 @@ describe('channels', () => {
 
   it('is paid for as it starts and heals at every step until it ends', () => {
     const simulation = start();
-    expect(unit(simulation, 'healer').mana).toBe(200);
+    expect(unit(simulation, 'healer').resources.mana!.amount).toBe(200);
     expect(unit(simulation, 'healer').cooldowns.channel).toBe(10_000);
     simulation.advance(4000);
 
@@ -285,7 +285,7 @@ describe('channels', () => {
     simulation.advance(3000);
 
     expect(healTimes(simulation)).toEqual([1000]);
-    expect(unit(simulation, 'healer').mana).toBe(200);
+    expect(unit(simulation, 'healer').resources.mana!.amount).toBe(200);
     expect(eventsOf(simulation, 'castCancelled')).toHaveLength(1);
   });
 
@@ -306,7 +306,7 @@ describe('channels', () => {
     simulation.advance(3000);
 
     expect(healTimes(simulation)).toEqual([]);
-    expect(unit(simulation, 'healer').mana).toBe(300);
+    expect(unit(simulation, 'healer').resources.mana!.amount).toBe(300);
     expect(unit(simulation, 'healer').cooldowns.slow).toBeUndefined();
     expect(eventsOf(simulation, 'castCancelled')).toHaveLength(1);
   });

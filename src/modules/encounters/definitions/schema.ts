@@ -1,6 +1,6 @@
 import { z } from 'zod';
 import { abilitySchema, effectListSchema } from '../../abilities';
-import { POOL_KINDS } from '../../combat';
+import { costsOf, needsSettings, POOL_KINDS, resourceSettingsSchema } from '../../combat';
 import { DEFAULT_GRID_SIZE, GRID_SIZES } from '../../entities';
 
 const id = z.string().min(1);
@@ -12,8 +12,8 @@ const unitSchema = z.strictObject({
   /** Attacks aimed at the tank are warned about differently. */
   role: z.literal('tank').optional(),
   maxHealth: z.int().positive(),
-  maxMana: z.int().nonnegative(),
-  manaPerSecond: z.int().nonnegative(),
+  /** What the unit casts from. */
+  resources: resourceSettingsSchema.optional(),
 });
 
 /**
@@ -138,6 +138,13 @@ export const encounterSchema = z
         problem(`Duplicate ability id "${ability.id}"`, ['abilities', i, 'id']);
       }
       abilityIds.add(ability.id);
+      const healer = encounter.units.find((unit) => unit.id === encounter.healerId);
+      const used = costsOf(ability.cost).flatMap(([id, amount]) => (amount > 0 ? [id] : []));
+      for (const id of used) {
+        if (needsSettings(id) && !(healer?.resources as Record<string, unknown>)?.[id]) {
+          problem(`The healer has no ${id}`, ['abilities', i]);
+        }
+      }
     });
 
     const mustExist = (unitId: string, path: (string | number)[]) => {

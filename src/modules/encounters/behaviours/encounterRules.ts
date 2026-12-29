@@ -1,5 +1,12 @@
 import { performEffect, startCast } from '../../abilities';
-import { applyEffect, move, type CombatState, type Direction } from '../../combat';
+import {
+  applyEffect,
+  move,
+  startingResources,
+  tickResources,
+  type CombatState,
+  type Direction,
+} from '../../combat';
 import { createUnit, isAlive } from '../../entities';
 import type { Context, Rules } from '../../simulation';
 import type { Encounter } from '../definitions/schema';
@@ -108,14 +115,11 @@ function scheduleEnrage(context: Context<CombatState>, { enrage }: Encounter): v
   });
 }
 
-function scheduleManaRegen(context: Context<CombatState>): void {
+/** Once a second, whatever each unit's resources do by themselves. */
+function scheduleResources(context: Context<CombatState>): void {
   context.schedule(1000, () => {
-    for (const unit of Object.values(context.state.units)) {
-      if (isAlive(unit)) {
-        unit.mana = Math.min(unit.maxMana, unit.mana + unit.manaPerSecond);
-      }
-    }
-    scheduleManaRegen(context);
+    tickResources(context);
+    scheduleResources(context);
   });
 }
 
@@ -130,7 +134,11 @@ export function createEncounterRules(encounter: Encounter): Rules<CombatState, F
   return {
     createState: () => ({
       units: Object.fromEntries(
-        encounter.units.map((unit) => [unit.id, createUnit(unit, encounter.gridSize)]),
+        encounter.units.map((setup) => {
+          const unit = createUnit(setup, encounter.gridSize);
+          unit.resources = startingResources(setup.resources);
+          return [unit.id, unit];
+        }),
       ),
       events: [],
       enraged: false,
@@ -139,7 +147,7 @@ export function createEncounterRules(encounter: Encounter): Rules<CombatState, F
     }),
     start(context) {
       scheduleEnrage(context, encounter);
-      scheduleManaRegen(context);
+      scheduleResources(context);
       for (const entry of encounter.mechanics) {
         scheduleMechanic(context, entry, 0, encounter.healerId);
       }

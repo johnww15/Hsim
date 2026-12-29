@@ -1,3 +1,4 @@
+import type { ResourceId } from '../../../combat';
 import type { ReactNode } from 'react';
 
 interface BarProps {
@@ -7,7 +8,7 @@ interface BarProps {
   text?: ReactNode;
   /** Damage a shield can still take, drawn on the same scale as the value. */
   shield?: number;
-  kind: 'health' | 'mana' | 'cast' | 'enemy';
+  kind: 'health' | 'cast' | 'enemy' | ResourceId;
 }
 
 export function Bar({ label, value, max, text, shield = 0, kind }: BarProps) {

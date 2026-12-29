@@ -4,6 +4,7 @@ import type { Ability } from '../../../abilities';
 import type { Look } from '../../../encounters';
 import { HealIcon } from '../party/HealIcon';
 import { AbilityTooltip } from './AbilityTooltip';
+import { costText } from './costText';
 
 interface AbilityButtonProps {
   ability: Ability;
@@ -24,8 +25,8 @@ export function AbilityButton(props: AbilityButtonProps) {
   const { ability, look, hotkey, waiting, cooldownMs, affordable, queued, onUse, wrap } = props;
   const coolingDown = cooldownMs > 0;
   const secondsLeft = Math.ceil(cooldownMs / 1000);
-  // The cost stays in view, so the player can see how much mana to wait for.
-  const cost = queued ? 'Queued' : `${ability.manaCost} mana`;
+  // The cost stays in view, so the player can see what to wait for.
+  const cost = queued ? 'Queued' : costText(ability.cost);
   const short = !affordable && !queued;
 
   let state = short ? `${cost}, not enough` : cost;
