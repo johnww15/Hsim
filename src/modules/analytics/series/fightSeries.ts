@@ -99,5 +99,9 @@ export function fightSeries(
     return { from, to, damage: total.damage / seconds, healing: total.healing / seconds };
   });
   const order = { attack: 0, cast: 1, death: 2 };
-  return { durationMs, bins, rows: [...rows.values()].sort((x, y) => order[x.kind] - order[y.kind]) };
+  return {
+    durationMs,
+    bins,
+    rows: [...rows.values()].sort((x, y) => order[x.kind] - order[y.kind]),
+  };
 }

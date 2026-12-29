@@ -1,4 +1,5 @@
 import js from '@eslint/js';
+import prettier from 'eslint-config-prettier/flat';
 import reactHooks from 'eslint-plugin-react-hooks';
 import { defineConfig, globalIgnores } from 'eslint/config';
 import globals from 'globals';
@@ -53,4 +54,6 @@ export default defineConfig(
       ],
     },
   },
+  // Last, so no lint rule argues with the formatter about layout.
+  prettier,
 );

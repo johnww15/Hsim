@@ -183,5 +183,13 @@ export function startCast(
     ? scheduleTick(context, request, ability, endsAt)
     : context.schedule(ability.castMs, () => land(context, request, ability));
   const stopsOnMove = ability.stopsOnMove ?? false;
-  source.casting = { abilityId, targetId, startedAt: time, endsAt, eventId, channelled, stopsOnMove };
+  source.casting = {
+    abilityId,
+    targetId,
+    startedAt: time,
+    endsAt,
+    eventId,
+    channelled,
+    stopsOnMove,
+  };
 }

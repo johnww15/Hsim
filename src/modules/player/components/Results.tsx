@@ -43,7 +43,11 @@ export function Results({ report, open, onOpenChange }: ResultsProps) {
             </TabList>
             {/* Only worked out while open. */}
             {open &&
-              (tab === 'log' ? <FightLog report={report()} /> : <FightStatistics report={report()} />)}
+              (tab === 'log' ? (
+                <FightLog report={report()} />
+              ) : (
+                <FightStatistics report={report()} />
+              ))}
           </DialogContent>
           <DialogActions>
             <DialogTrigger disableButtonEnhancement>

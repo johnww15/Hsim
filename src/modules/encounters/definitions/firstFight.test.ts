@@ -36,7 +36,13 @@ function stepAround(simulation: Fight) {
       : undefined);
   if (!goal || (goal.x === position.x && goal.y === position.y)) return;
   const direction =
-    goal.x < position.x ? 'left' : goal.x > position.x ? 'right' : goal.y < position.y ? 'up' : 'down';
+    goal.x < position.x
+      ? 'left'
+      : goal.x > position.x
+        ? 'right'
+        : goal.y < position.y
+          ? 'up'
+          : 'down';
   simulation.dispatch({ type: 'move', direction });
 }
 
@@ -82,7 +88,11 @@ const wholeKit: Player = (party, simulation) => {
     sinceFirst <= 0 ? -sinceFirst : (crush.everyMs - (sinceFirst % crush.everyMs)) % crush.everyMs;
   const worst = mostHurt(party);
   const radianceReady = (healer.cooldowns.radiance ?? 0) <= simulation.now;
-  if (radianceReady && !poolDue(simulation.now, 6000) && party.filter((unit) => missing(unit) >= 150).length >= 4) {
+  if (
+    radianceReady &&
+    !poolDue(simulation.now, 6000) &&
+    party.filter((unit) => missing(unit) >= 150).length >= 4
+  ) {
     return ['radiance', healer.id];
   }
 

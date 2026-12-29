@@ -20,7 +20,14 @@ const keyOf = (effect: StatusEffect) => `${effect.id}-${effect.kind}-${effect.mo
 /** Below this share of health a frame is marked, in words as well as looks. */
 const LOW_HEALTH = 0.35;
 
-export function PartyFrame({ unit, now, abilityName, selected, onSelect, onHover }: PartyFrameProps) {
+export function PartyFrame({
+  unit,
+  now,
+  abilityName,
+  selected,
+  onSelect,
+  onHover,
+}: PartyFrameProps) {
   const alive = isAlive(unit);
   const low = alive && unit.health < unit.maxHealth * LOW_HEALTH;
   const dispellable = unit.effects.find((effect) => effect.dispellable);

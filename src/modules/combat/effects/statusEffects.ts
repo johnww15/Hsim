@@ -53,7 +53,8 @@ export function applyEffect(
   const { dispellable = false } = setup;
   // Modifiers of different stats are different effects, even from one source.
   const old = unit.effects.find(
-    (effect) => effect.id === id && effect.kind === kind && effect.modifier?.stat === modifier?.stat,
+    (effect) =>
+      effect.id === id && effect.kind === kind && effect.modifier?.stat === modifier?.stat,
   );
   if (old) removeEffect(context, unit, old, 'refreshed');
 

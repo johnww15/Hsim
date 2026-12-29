@@ -5,7 +5,11 @@ const ids = ['heal', 'shield'];
 
 describe('action bar', () => {
   it('changes only the slot picked, so an ability can be on two', () => {
-    expect(assignSlot(defaultBar(ids), 0, 'shield').slice(0, 3)).toEqual(['shield', 'shield', null]);
+    expect(assignSlot(defaultBar(ids), 0, 'shield').slice(0, 3)).toEqual([
+      'shield',
+      'shield',
+      null,
+    ]);
   });
 
   it('drops abilities the game no longer has, and never restores an empty bar', () => {

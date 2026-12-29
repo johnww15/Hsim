@@ -196,9 +196,7 @@ describe('shield', () => {
     effects: [{ type: 'shield', amount: 150, durationMs: 5000 }],
   };
   const cast: FightAction = { type: 'cast', abilityId: 'shield', targetId: 'tank' };
-  const hit = (everyMs: number, amount: number) => [
-    strike('boss', 'tank', everyMs, amount),
-  ];
+  const hit = (everyMs: number, amount: number) => [strike('boss', 'tank', everyMs, amount)];
   const run = (mechanics: Encounter['mechanics'] = []) => {
     const setup = fight({ abilities: [shield], mechanics });
     const tank = () => setup.simulation.state.units['tank']!;
@@ -293,9 +291,7 @@ describe('heal over time', () => {
   });
 
   it('ends when its holder dies', () => {
-    const { simulation, castAt, tank, ticks } = run(100, [
-      strike('boss', 'tank', 1000, 500),
-    ]);
+    const { simulation, castAt, tank, ticks } = run(100, [strike('boss', 'tank', 1000, 500)]);
     castAt(0, cast);
     simulation.advance(10_000);
 
@@ -303,7 +299,6 @@ describe('heal over time', () => {
     expect(ticks()).toEqual([]);
   });
 });
-
 
 describe('an ability with two lasting effects', () => {
   const ward = {

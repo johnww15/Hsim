@@ -101,7 +101,12 @@ export function FightScreen(props: FightScreenProps) {
         {enemies.map((enemy) => (
           <div key={enemy.id}>
             <span>{enemy.name}</span>
-            <Bar label={`${enemy.name} health`} value={enemy.health} max={enemy.maxHealth} kind="enemy" />
+            <Bar
+              label={`${enemy.name} health`}
+              value={enemy.health}
+              max={enemy.maxHealth}
+              kind="enemy"
+            />
           </div>
         ))}
         <FightStatus snapshot={snapshot} />

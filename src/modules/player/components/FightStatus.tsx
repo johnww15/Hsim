@@ -16,13 +16,15 @@ export function FightStatus({ snapshot }: { snapshot: FightSnapshot }) {
         {status === 'completed' && 'Victory'}
         {status === 'failed' && 'Defeat'}
       </Subtitle1>
-      {inProgress && enraged && <p className="enrage-active">
+      {inProgress && enraged && (
+        <p className="enrage-active">
           {Object.values(units)
             .filter((unit) => unit.team === 'enemy')
             .map((unit) => unit.name)
             .join(' and ')}{' '}
           enraged!
-        </p>}
+        </p>
+      )}
       {!inProgress && status !== 'ready' && <p className="end-reason">{endReason(snapshot)}</p>}
       {replaying && <p className="replay-note">Replay of your last attempt</p>}
     </div>

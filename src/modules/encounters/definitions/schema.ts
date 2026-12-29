@@ -71,19 +71,22 @@ const mechanicSchema = z
     path: ['burst', 'durationMs'],
   })
   // Two uses of the same burst must not run into each other.
-  .refine(({ burst, everyMs, jitterMs = 0 }) => !burst || burst.durationMs <= everyMs - jitterMs * 2, {
-    message: 'A burst must end before the next one starts',
-    path: ['burst', 'durationMs'],
-  })
+  .refine(
+    ({ burst, everyMs, jitterMs = 0 }) => !burst || burst.durationMs <= everyMs - jitterMs * 2,
+    {
+      message: 'A burst must end before the next one starts',
+      path: ['burst', 'durationMs'],
+    },
+  )
   // The timeline would show the wrong time for an attack that moves.
   .refine((entry) => entry.jitterMs === undefined || entry.hidden === true, {
     message: 'Only a hidden attack can vary its timing',
     path: ['jitterMs'],
   })
-  .refine(
-    ({ jitterMs = 0, firstMs, everyMs }) => jitterMs < firstMs && jitterMs * 2 < everyMs,
-    { message: 'Too large for the timing', path: ['jitterMs'] },
-  );
+  .refine(({ jitterMs = 0, firstMs, everyMs }) => jitterMs < firstMs && jitterMs * 2 < everyMs, {
+    message: 'Too large for the timing',
+    path: ['jitterMs'],
+  });
 
 export const encounterSchema = z
   .strictObject({

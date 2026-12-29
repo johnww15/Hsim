@@ -14,7 +14,11 @@ export interface UpcomingEvent {
  * What the player is warned about: attacks within the window, bursts until
  * they end, and enrage however far off it is. Hidden ones are left out.
  */
-export function upcomingEvents(encounter: Encounter, now: number, windowMs: number): UpcomingEvent[] {
+export function upcomingEvents(
+  encounter: Encounter,
+  now: number,
+  windowMs: number,
+): UpcomingEvent[] {
   const events: UpcomingEvent[] = [];
   for (const entry of encounter.mechanics) {
     // A pool gives its own warning, on the grid.
@@ -26,7 +30,9 @@ export function upcomingEvents(encounter: Encounter, now: number, windowMs: numb
       if (at > now + windowMs) break;
       const event = { key: `${entry.id}-${turn}`, name: entry.name, at };
       events.push(
-        entry.burst ? { ...event, kind: 'burst', endsAt: at + lastsMs } : { ...event, kind: 'attack' },
+        entry.burst
+          ? { ...event, kind: 'burst', endsAt: at + lastsMs }
+          : { ...event, kind: 'attack' },
       );
     }
   }

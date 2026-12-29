@@ -20,7 +20,14 @@ interface TutorialProps {
   onOpenChange: (open: boolean) => void;
 }
 
-export function Tutorial({ encounter, pauseKey, selfKey, moveKeys, open, onOpenChange }: TutorialProps) {
+export function Tutorial({
+  encounter,
+  pauseKey,
+  selfKey,
+  moveKeys,
+  open,
+  onOpenChange,
+}: TutorialProps) {
   const { abilities, gcdMs, queueWindowMs, enrage, guide } = encounter;
 
   return (
@@ -56,15 +63,17 @@ export function Tutorial({ encounter, pauseKey, selfKey, moveKeys, open, onOpenC
 
             <h3>Ideas to play by</h3>
             <ul>
-              {guide?.tips.map((tip) => <li key={tip}>{tip}</li>)}
+              {guide?.tips.map((tip) => (
+                <li key={tip}>{tip}</li>
+              ))}
               <li>
                 Every ability starts a {gcdMs / 1000} s shared wait before the next one. A press in
                 the last {queueWindowMs / 1000} s is remembered and cast for you.
               </li>
               {enrage && (
                 <li>
-                  After {enrage.afterMs / 1000} s enemies enrage and hit {enrage.damageMultiplier} times
-                  as hard.
+                  After {enrage.afterMs / 1000} s enemies enrage and hit {enrage.damageMultiplier}{' '}
+                  times as hard.
                 </li>
               )}
             </ul>

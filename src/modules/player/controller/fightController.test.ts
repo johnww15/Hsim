@@ -134,7 +134,9 @@ describe('movement', () => {
     controller.start();
     controller.move('left');
     for (let passed = 0; passed < 90_000; passed += 100) controller.frame(100);
-    expect(store.load()?.actions).toEqual([{ time: 0, action: { type: 'move', direction: 'left' } }]);
+    expect(store.load()?.actions).toEqual([
+      { time: 0, action: { type: 'move', direction: 'left' } },
+    ]);
 
     controller.restart();
     expect(controller.getSnapshot().units['healer']!.position).toEqual({ x: 1, y: 1 });

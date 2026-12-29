@@ -83,7 +83,9 @@ export function createFightController(
   const switchable = encounter.mechanics.filter((entry) => entry.switchable);
   // A saved id that can no longer be switched is ignored.
   const saved = switchStore.load() ?? [];
-  let off: readonly string[] = switchable.map((entry) => entry.id).filter((id) => saved.includes(id));
+  let off: readonly string[] = switchable
+    .map((entry) => entry.id)
+    .filter((id) => saved.includes(id));
   /**
    * The encounter as the player set it up: the abilities on the bar, in their
    * usual order, and the mechanics left on.
@@ -111,7 +113,16 @@ export function createFightController(
       speed,
       enraged,
       pools: [...pools],
-      units: Object.fromEntries(Object.entries(units).map(([id, unit]) => [id, { ...unit, cooldowns: { ...unit.cooldowns }, effects: unit.effects.map((effect) => ({ ...effect })) }])),
+      units: Object.fromEntries(
+        Object.entries(units).map(([id, unit]) => [
+          id,
+          {
+            ...unit,
+            cooldowns: { ...unit.cooldowns },
+            effects: unit.effects.map((effect) => ({ ...effect })),
+          },
+        ]),
+      ),
       rejection: refused ? { time: refused.time, reason: refused.reason } : null,
       encounter: shown,
       replaying: replayed !== null,

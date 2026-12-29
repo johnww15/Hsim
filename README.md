@@ -24,7 +24,8 @@ The browser test needs Chromium once: `pnpm exec playwright install chromium`.
 
 | Command | What it does |
 |---|---|
-| `pnpm check` | Type check, lint and tests |
+| `pnpm check` | Type check, format check, lint and tests |
+| `pnpm format` | Formats every file |
 | `pnpm test:watch` | Tests, re-run on change |
 | `pnpm test:e2e` | Builds, then plays the app in a real browser |
 | `pnpm build` | Type check and production build |
@@ -39,5 +40,5 @@ Lint warns when a source file passes 250 lines. Test and style files are exempt.
 
 ## Changing `main`
 
-Work on a branch and open a pull request. The `checks` job runs the type check, lint, tests, build and browser test.
+Work on a branch and open a pull request. The `checks` job runs the type check, format check, lint, tests, build and browser test.
 Merge only when it passes.

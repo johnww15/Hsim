@@ -6,8 +6,7 @@ import type { Encounter } from '../definitions/schema';
 import { startPool } from './pools';
 
 export type FightAction =
-  | { type: 'cast'; abilityId: string; targetId: string }
-  | { type: 'move'; direction: Direction };
+  { type: 'cast'; abilityId: string; targetId: string } | { type: 'move'; direction: Direction };
 
 /** Ends the fight if this moment decided it. A loss takes precedence over a win. */
 function checkOutcome(context: Context<CombatState>, encounter: Encounter): void {

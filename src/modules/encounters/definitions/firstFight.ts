@@ -229,7 +229,15 @@ export const firstFight = parseEncounter({
       hidden: true,
       targetIds: ['rogue', 'mage', 'healer', 'archer'],
       pick: 'random',
-      effects: [{ type: 'damageOverTime', amount: 20, everyMs: 2000, durationMs: 12_000, dispellable: true }],
+      effects: [
+        {
+          type: 'damageOverTime',
+          amount: 20,
+          everyMs: 2000,
+          durationMs: 12_000,
+          dispellable: true,
+        },
+      ],
     },
   ],
 });

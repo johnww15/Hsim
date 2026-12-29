@@ -128,7 +128,14 @@ describe('death', () => {
   it('goes on when someone dies who does not have to survive', () => {
     const units = [
       ...testEncounter.units,
-      { id: 'mage', name: 'Mage', team: 'party' as const, maxHealth: 100, maxMana: 0, manaPerSecond: 0 },
+      {
+        id: 'mage',
+        name: 'Mage',
+        team: 'party' as const,
+        maxHealth: 100,
+        maxMana: 0,
+        manaPerSecond: 0,
+      },
     ];
     const mechanics = [strike('boss', 'mage', 500, 100)];
     const simulation = fight({ units, mechanics });
@@ -270,7 +277,6 @@ describe('surprise attacks', () => {
     expect(new Set(hits(1).map((hit) => hit.targetId))).toEqual(new Set(['tank', 'healer']));
   });
 });
-
 
 describe('mechanics', () => {
   it('can do anything an ability can, such as a boss shielding and enraging itself', () => {

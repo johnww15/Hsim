@@ -18,9 +18,10 @@ export function DodgeGrid({ position, pools }: DodgeGridProps) {
     <div
       className="dodge-grid"
       role="img"
-      aria-label={[`Your position: row ${position.y + 1}, column ${position.x + 1}`, ...marked].join(
-        '. ',
-      )}
+      aria-label={[
+        `Your position: row ${position.y + 1}, column ${position.x + 1}`,
+        ...marked,
+      ].join('. ')}
     >
       {Array.from({ length: GRID_SIZE * GRID_SIZE }, (_, square) => {
         const x = square % GRID_SIZE;
