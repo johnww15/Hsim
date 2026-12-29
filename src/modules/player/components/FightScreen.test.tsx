@@ -254,6 +254,50 @@ describe('FightScreen', () => {
     expect(group).not.toHaveClass('ability-cooling');
   });
 
+  it('leaves a switched-off attack out of the round', async () => {
+    const { runFor } = setup();
+    const timeline = screen.getByRole('complementary', { name: 'Timeline' });
+    fireEvent.click(screen.getByRole('button', { name: 'Mechanics' }));
+    const crush = await screen.findByRole('checkbox', { name: 'Crush' });
+    // Locked during a round, which opening the dialog pauses.
+    expect(crush).toBeDisabled();
+    fireEvent.click(screen.getByRole('button', { name: 'Done' }));
+
+    // Unhealed, the round is lost well before this.
+    fireEvent.click(screen.getByRole('button', { name: /^Resume/ }));
+    runFor(60_000);
+    fireEvent.click(screen.getByRole('button', { name: 'Mechanics' }));
+    fireEvent.click(await screen.findByRole('checkbox', { name: 'Crush' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Done' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Restart' }));
+
+    expect(timeline).not.toHaveTextContent('Crush');
+    expect(timeline).toHaveTextContent('Ambush');
+  });
+
+  it('shows statistics and the log once a fight is over', async () => {
+    const { runFor } = setup();
+    expect(screen.queryByRole('button', { name: 'Results' })).not.toBeInTheDocument();
+    fireEvent.click(tankFrame());
+    fireEvent.keyDown(window, { code: 'Digit3' });
+    runFor(60_000);
+
+    fireEvent.click(screen.getByRole('button', { name: 'Results' }));
+    expect(await screen.findByRole('table', { name: 'Abilities' })).toHaveTextContent('Mend140');
+    expect(screen.getByRole('table', { name: 'Party' })).toHaveTextContent('Tank');
+    const graph = screen.getByRole('img', { name: 'Damage and healing over time' });
+    expect(graph).toHaveTextContent('Crush');
+    expect(graph).toHaveTextContent('Mend');
+    fireEvent.keyDown(graph, { key: 'ArrowRight' });
+    expect(screen.getByText(/^0 to 3s: damage \d+\/s/)).toHaveTextContent('Mend');
+
+    fireEvent.click(screen.getByRole('tab', { name: 'Combat log' }));
+    const log = screen.getByRole('list', { name: 'Combat log' });
+    expect(log).toHaveTextContent('Crush hits Tank');
+    expect(log).toHaveTextContent('Tank dies');
+    expect(log).not.toHaveTextContent('Melee');
+  });
+
   it('moves attacks down the timeline and freezes on pause', () => {
     const { runFor } = setup();
     const timeline = screen.getByRole('complementary', { name: 'Timeline' });

@@ -23,7 +23,7 @@ export const healOverTimeEffect = defineEffect({
       sourceId,
       amount: effect.amount * (durationMs / everyMs),
       durationMs,
-      ticks: { everyMs, run: (tick) => heal(context, sourceId, targetId, tick) },
+      ticks: { everyMs, run: (tick) => heal(context, sourceId, targetId, tick, effectId) },
     });
   },
   describe: (effect, toParty) =>

@@ -25,7 +25,7 @@ export const damageOverTimeEffect = defineEffect({
       amount: effect.amount * (durationMs / everyMs),
       durationMs,
       dispellable: effect.dispellable,
-      ticks: { everyMs, run: (tick) => damage(context, sourceId, targetId, tick) },
+      ticks: { everyMs, run: (tick) => damage(context, sourceId, targetId, tick, effectId) },
     });
   },
   describe: (effect, toParty) =>

@@ -39,8 +39,8 @@ describe('modifiers', () => {
     const simulation = fight((context) => {
       applyEffect(context, 'boss', { ...buff('damageDealt', 2), durationMs: 1000 });
       applyEffect(context, 'tank', { ...buff('damageTaken', 0.25), durationMs: 1000 });
-      context.schedule(500, () => damage(context, 'boss', 'tank', 100));
-      context.schedule(1500, () => damage(context, 'boss', 'tank', 100));
+      context.schedule(500, () => damage(context, 'boss', 'tank', 100, 'hit'));
+      context.schedule(1500, () => damage(context, 'boss', 'tank', 100, 'hit'));
     });
     simulation.advance(500);
     expect(simulation.state.units['tank']!.health).toBe(950);
@@ -53,8 +53,8 @@ describe('modifiers', () => {
     const simulation = fight((context) => {
       applyEffect(context, 'tank', buff('healingReceived', 0.5));
       context.schedule(60_000, () => {
-        damage(context, 'boss', 'tank', 500);
-        heal(context, 'tank', 'tank', 100);
+        damage(context, 'boss', 'tank', 500, 'hit');
+        heal(context, 'tank', 'tank', 100, 'heal');
       });
     });
     simulation.advance(60_000);
