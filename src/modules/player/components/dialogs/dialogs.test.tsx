@@ -22,7 +22,9 @@ describe('dialogs', () => {
 
     expect(screen.getByRole('dialog', { name: 'Paused' })).toBeInTheDocument();
     click('Resume');
-    expect(screen.getByRole('button', { name: 'Mend, key 3, 40 mana' })).toBeInTheDocument();
+    expect(
+      screen.getByRole('button', { name: 'Instant Heal, key 3, 40 mana' }),
+    ).toBeInTheDocument();
   });
 
   it('leaves a switched-off attack out of the round', () => {

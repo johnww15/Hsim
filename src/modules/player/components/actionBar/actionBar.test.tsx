@@ -17,14 +17,14 @@ describe('action bar', () => {
     fireEvent.keyDown(window, { code: 'Digit3' });
     runFor(100);
 
-    const mend = screen.getByRole('button', { name: 'Mend, key 3, 8s' });
+    const mend = screen.getByRole('button', { name: 'Instant Heal, key 3, 8s' });
     expect(mend.querySelector('.ability-countdown')).toHaveTextContent('8');
     expect(mend).toHaveTextContent('40 mana');
   });
 
   it('explains an ability on hover', async () => {
     setup();
-    fireEvent.pointerEnter(screen.getByRole('button', { name: /^Mend, key 3/ }));
+    fireEvent.pointerEnter(screen.getByRole('button', { name: /^Instant Heal, key 3/ }));
 
     const tooltip = await screen.findByRole('tooltip');
     expect(tooltip).toHaveTextContent('Heals 200 · 40 mana · Instant · 8 s cooldown');
@@ -52,7 +52,7 @@ describe('action bar', () => {
 
     runFor(21_000);
     fireEvent.click(screen.getByRole('button', { name: 'Change setup' }));
-    pick(/^Soothe, key 6/, 'Shield');
+    pick(/^Regen, key 6/, 'Shield');
     fireEvent.click(screen.getByRole('button', { name: 'Start' }));
 
     expect(screen.getByRole('button', { name: /^Shield, key 6/ })).toBeInTheDocument();

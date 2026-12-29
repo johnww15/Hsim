@@ -12,13 +12,13 @@ describe('results', () => {
     runFor(60_000);
 
     fireEvent.click(screen.getByRole('button', { name: 'Results' }));
-    expect(screen.getByRole('table', { name: 'Abilities' })).toHaveTextContent('Mend140');
+    expect(screen.getByRole('table', { name: 'Abilities' })).toHaveTextContent('Instant Heal140');
     expect(screen.getByRole('table', { name: 'Party' })).toHaveTextContent('Tank');
     const graph = screen.getByRole('img', { name: 'Damage and healing over time' });
     expect(graph).toHaveTextContent('Crush');
-    expect(graph).toHaveTextContent('Mend');
+    expect(graph).toHaveTextContent('Instant Heal');
     fireEvent.keyDown(graph, { key: 'ArrowRight' });
-    expect(screen.getByText(/^0 to 3s: damage \d+\/s/)).toHaveTextContent('Mend');
+    expect(screen.getByText(/^0 to 3s: damage \d+\/s/)).toHaveTextContent('Instant Heal');
 
     fireEvent.click(screen.getByRole('tab', { name: 'Combat log' }));
     const log = screen.getByRole('list', { name: 'Combat log' });
