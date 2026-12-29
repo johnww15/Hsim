@@ -5,14 +5,14 @@ import { performEffect } from '../effects';
 import type { Ability } from '../types/schema';
 
 /** What an encounter decides about casting. */
-export interface CastingRules {
+interface CastingRules {
   abilities: ReadonlyMap<string, Ability>;
   gcdMs: number;
   /** How long before being free a press is remembered. */
   queueWindowMs: number;
 }
 
-export interface CastRequest {
+interface CastRequest {
   sourceId: string;
   targetId: string;
   abilityId: string;

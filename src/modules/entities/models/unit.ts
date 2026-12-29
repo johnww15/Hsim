@@ -1,4 +1,4 @@
-export type Team = 'party' | 'enemy';
+type Team = 'party' | 'enemy';
 
 /** The sizes the grid can be, in squares along each side. All are odd, so there is a middle. */
 export const GRID_SIZES = [3, 5, 7] as const;
@@ -26,7 +26,7 @@ export interface Cast {
 }
 
 /** A press made just before the unit was free, waiting to be cast. */
-export interface QueuedCast {
+interface QueuedCast {
   abilityId: string;
   targetId: string;
   eventId: number;
@@ -80,7 +80,7 @@ export interface Unit {
   gcdEndsAt: number;
 }
 
-export interface UnitSetup {
+interface UnitSetup {
   id: string;
   name: string;
   team: Team;

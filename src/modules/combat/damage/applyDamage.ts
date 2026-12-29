@@ -1,6 +1,6 @@
 import { isAlive, type Unit } from '../../entities';
 
-export interface DamageResult {
+interface DamageResult {
   amount: number;
   killed: boolean;
 }

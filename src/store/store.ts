@@ -6,5 +6,5 @@ export function createAppStore() {
   return configureStore({ reducer: { app: appSlice.reducer } });
 }
 
-export type AppStore = ReturnType<typeof createAppStore>;
+type AppStore = ReturnType<typeof createAppStore>;
 export type RootState = ReturnType<AppStore['getState']>;

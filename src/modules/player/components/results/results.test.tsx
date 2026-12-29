@@ -26,4 +26,23 @@ describe('results', () => {
     expect(log).toHaveTextContent('Tank dies');
     expect(log).not.toHaveTextContent('Melee');
   });
+
+  it('says there is more to scroll to until the end is reached', async () => {
+    const { runFor } = setup();
+    runFor(60_000);
+    fireEvent.click(screen.getByRole('button', { name: 'Results' }));
+    const table = await screen.findByRole('table', { name: 'Abilities' });
+    // Nothing is laid out here, so the sizes are given.
+    const content = table.closest<HTMLElement>('.results-content')!;
+    Object.defineProperties(content, {
+      scrollHeight: { value: 600 },
+      clientHeight: { value: 400 },
+    });
+
+    fireEvent.scroll(content);
+    expect(screen.getByText('More below ↓')).toBeInTheDocument();
+
+    fireEvent.scroll(content, { target: { scrollTop: 200 } });
+    expect(screen.queryByText('More below ↓')).not.toBeInTheDocument();
+  });
 });

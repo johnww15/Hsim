@@ -1,6 +1,6 @@
 export type EventId = number;
 
-export interface ScheduledEvent {
+interface ScheduledEvent {
   readonly id: EventId;
   readonly time: number;
   readonly run: () => void;

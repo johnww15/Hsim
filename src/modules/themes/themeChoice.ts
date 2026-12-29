@@ -1,7 +1,7 @@
 import { createContext, useContext } from 'react';
 import type { ThemeId } from './themes';
 
-export interface ThemeChoice {
+interface ThemeChoice {
   themeId: ThemeId;
   choose: (themeId: ThemeId) => void;
 }
