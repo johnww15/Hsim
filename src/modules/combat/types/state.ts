@@ -1,4 +1,19 @@
-import type { StatusKind, Unit } from '../../entities';
+import type { Position, StatusKind, Unit } from '../../entities';
+
+/** Stand in a soak pool; keep out of one to avoid. */
+export const POOL_KINDS = ['soak', 'avoid'] as const;
+
+export type PoolKind = (typeof POOL_KINDS)[number];
+
+/** A marked area of the grid, waiting to land. */
+export interface Pool {
+  /** The mechanic that made it. */
+  id: string;
+  kind: PoolKind;
+  squares: Position[];
+  appearedAt: number;
+  landsAt: number;
+}
 
 export const REJECTION_REASONS = [
   'unknownAbility',
@@ -57,13 +72,16 @@ type CombatEventData =
     }
   | { type: 'death'; targetId: string }
   | { type: 'moved'; sourceId: string; x: number; y: number }
-  | { type: 'enraged' };
+  | { type: 'enraged' }
+  /** `handled` means the player stood in a soak pool, or kept out of one to avoid. */
+  | { type: 'pool'; effectId: string; kind: PoolKind; handled: boolean };
 
 export type CombatEvent = CombatEventData & { time: number };
 
 export interface CombatState {
   units: Record<string, Unit>;
   enraged: boolean;
+  pools: Pool[];
   /** Everything that has happened, oldest first. */
   events: CombatEvent[];
 }

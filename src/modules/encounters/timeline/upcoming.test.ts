@@ -31,6 +31,14 @@ describe('upcoming events', () => {
     expect(inferno(28_000)).toMatchObject({ at: 45_000, endsAt: 53_000 });
   });
 
+  it('leaves pools to the grid', () => {
+    for (let now = 0; now < 75_000; now += 1000) {
+      const names = at(now).map(([name]) => name);
+      expect(names).not.toContain('Meteor');
+      expect(names).not.toContain('Eruption');
+    }
+  });
+
   it('never warns of a hidden attack', () => {
     for (let now = 0; now < 75_000; now += 1000) {
       expect(at(now).map(([name]) => name)).not.toContain('Venom');
