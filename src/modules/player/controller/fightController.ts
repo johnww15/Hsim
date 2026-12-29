@@ -1,4 +1,5 @@
-import type { Direction, RejectionReason } from '../../combat';
+import type { Ability } from '../../abilities';
+import type { CombatEvent, Direction, RejectionReason } from '../../combat';
 import {
   createEncounterRules,
   refusalsIn,
@@ -39,6 +40,14 @@ export interface FightSnapshot {
   off: readonly string[];
   /** Casts from the replayed attempt that were no longer possible. */
   skipped: Refusal[];
+}
+
+/** What the results screen is worked out from. */
+export interface FightReport {
+  events: readonly CombatEvent[];
+  encounter: Encounter;
+  /** Every ability, so a replay of another setup can still be named. */
+  abilities: readonly Ability[];
 }
 
 export type FightController = ReturnType<typeof createFightController>;
@@ -156,6 +165,11 @@ export function createFightController(
       };
     },
     getSnapshot: () => snapshot,
+    report: (): FightReport => ({
+      events: simulation.state.events,
+      encounter: shown,
+      abilities: encounter.abilities,
+    }),
     /** Every ability on offer, whatever is on the bar. */
     abilities: encounter.abilities,
     /** Changes the bar between rounds. One ability always stays on it. */

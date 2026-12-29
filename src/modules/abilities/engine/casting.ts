@@ -43,6 +43,13 @@ function rejectionFor(
 /** Spends the mana and starts the ability's own cooldown. */
 function pay(context: Context<CombatState>, source: Unit, ability: Ability): void {
   source.mana -= ability.manaCost;
+  context.state.events.push({
+    type: 'manaSpent',
+    time: context.now,
+    sourceId: source.id,
+    abilityId: ability.id,
+    amount: ability.manaCost,
+  });
   if (ability.cooldownMs > 0) source.cooldowns[ability.id] = context.now + ability.cooldownMs;
 }
 

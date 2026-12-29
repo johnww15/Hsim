@@ -17,8 +17,16 @@ type CombatEventData =
   | { type: 'castFinished'; sourceId: string; targetId: string; abilityId: string }
   | { type: 'castCancelled'; sourceId: string; abilityId: string }
   | { type: 'castRejected'; sourceId: string; abilityId: string; reason: RejectionReason }
-  | { type: 'damage'; sourceId: string; targetId: string; amount: number }
-  | { type: 'healing'; sourceId: string; targetId: string; effective: number; overheal: number }
+  | { type: 'damage'; sourceId: string; targetId: string; effectId: string; amount: number }
+  | {
+      type: 'healing';
+      sourceId: string;
+      targetId: string;
+      effectId: string;
+      effective: number;
+      overheal: number;
+    }
+  | { type: 'manaSpent'; sourceId: string; abilityId: string; amount: number }
   | {
       type: 'effectApplied';
       sourceId: string;
@@ -37,7 +45,16 @@ type CombatEventData =
       remaining: number;
     }
   /** Damage a shield took instead of health. Kept apart from healing. */
-  | { type: 'absorbed'; sourceId: string; targetId: string; effectId: string; amount: number }
+  | {
+      type: 'absorbed';
+      sourceId: string;
+      targetId: string;
+      /** The shield. */
+      effectId: string;
+      /** What it blocked. */
+      attackId: string;
+      amount: number;
+    }
   | { type: 'death'; targetId: string }
   | { type: 'moved'; sourceId: string; x: number; y: number }
   | { type: 'enraged' };

@@ -96,7 +96,12 @@ export function applyEffect(
 }
 
 /** Uses up shields, oldest first, and returns the damage that gets through. */
-export function absorb(context: Context<CombatState>, unit: Unit, amount: number): number {
+export function absorb(
+  context: Context<CombatState>,
+  unit: Unit,
+  amount: number,
+  attackId: string,
+): number {
   let left = amount;
   for (const shield of unit.effects.filter((effect) => STATUS_KINDS[effect.kind].absorbs)) {
     if (left === 0) break;
@@ -109,6 +114,7 @@ export function absorb(context: Context<CombatState>, unit: Unit, amount: number
       sourceId: shield.sourceId,
       targetId: unit.id,
       effectId: shield.id,
+      attackId,
       amount: used,
     });
     if (shield.remaining === 0) removeEffect(context, unit, shield, 'consumed');

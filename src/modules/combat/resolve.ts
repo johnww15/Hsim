@@ -11,15 +11,17 @@ export function damage(
   sourceId: string,
   targetId: string,
   amount: number,
+  effectId: string,
 ): void {
   const { units, events } = context.state;
   const target = units[targetId];
   if (!target || !isAlive(target)) return;
   const dealt = modified(amount, units[sourceId], 'damageDealt');
   const incoming = modified(dealt, target, 'damageTaken');
-  const result = applyDamage(target, absorb(context, target, incoming));
+  const result = applyDamage(target, absorb(context, target, incoming, effectId));
   if (result.amount === 0) return;
-  events.push({ type: 'damage', time: context.now, sourceId, targetId, amount: result.amount });
+  const dealtBy = { sourceId, targetId, effectId };
+  events.push({ type: 'damage', time: context.now, ...dealtBy, amount: result.amount });
   if (result.killed) die(context, targetId);
 }
 
@@ -28,13 +30,14 @@ export function heal(
   sourceId: string,
   targetId: string,
   amount: number,
+  effectId: string,
 ): void {
   const { units, events } = context.state;
   const target = units[targetId];
   if (!target) return;
   const result = applyHealing(target, modified(amount, target, 'healingReceived'));
   if (result.effective === 0 && result.overheal === 0) return;
-  events.push({ type: 'healing', time: context.now, sourceId, targetId, ...result });
+  events.push({ type: 'healing', time: context.now, sourceId, targetId, effectId, ...result });
 }
 
 /**

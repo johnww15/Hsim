@@ -275,6 +275,24 @@ describe('FightScreen', () => {
     expect(timeline).toHaveTextContent('Ambush');
   });
 
+  it('shows statistics and the log once a fight is over', async () => {
+    const { runFor } = setup();
+    expect(screen.queryByRole('button', { name: 'Results' })).not.toBeInTheDocument();
+    fireEvent.click(tankFrame());
+    fireEvent.keyDown(window, { code: 'Digit3' });
+    runFor(60_000);
+
+    fireEvent.click(screen.getByRole('button', { name: 'Results' }));
+    expect(await screen.findByRole('table', { name: 'Abilities' })).toHaveTextContent('Mend140');
+    expect(screen.getByRole('table', { name: 'Party' })).toHaveTextContent('Tank');
+
+    fireEvent.click(screen.getByRole('tab', { name: 'Combat log' }));
+    const log = screen.getByRole('list', { name: 'Combat log' });
+    expect(log).toHaveTextContent('Crush hits Tank');
+    expect(log).toHaveTextContent('Tank dies');
+    expect(log).not.toHaveTextContent('Melee');
+  });
+
   it('moves attacks down the timeline and freezes on pause', () => {
     const { runFor } = setup();
     const timeline = screen.getByRole('complementary', { name: 'Timeline' });

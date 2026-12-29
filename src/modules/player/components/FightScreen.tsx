@@ -12,6 +12,7 @@ import { FightStatus } from './FightStatus';
 import { KeyBindings } from './KeyBindings';
 import { MechanicSwitches } from './MechanicSwitches';
 import { PartyFrame } from './PartyFrame';
+import { Results } from './Results';
 import { SkippedCasts } from './SkippedCasts';
 import { Timeline } from './Timeline';
 import { Tutorial } from './Tutorial';
@@ -27,7 +28,7 @@ export function FightScreen(props: FightScreenProps) {
   const snapshot = useFight(controller);
   const [targetId, setTargetId] = useState('');
   const [hoveredId, setHoveredId] = useState('');
-  const [dialog, setDialog] = useState<'tutorial' | 'keys' | 'mechanics' | null>(null);
+  const [dialog, setDialog] = useState<'tutorial' | 'keys' | 'mechanics' | 'results' | null>(null);
   const { encounter, status, units, now } = snapshot;
 
   const healer = units[encounter.healerId]!;
@@ -51,7 +52,7 @@ export function FightScreen(props: FightScreenProps) {
     onTargetSelf: () => setTargetId(healer.id),
     onPause: () => controller.togglePause(),
   });
-  function showDialog(name: 'tutorial' | 'keys' | 'mechanics', open: boolean) {
+  function showDialog(name: 'tutorial' | 'keys' | 'mechanics' | 'results', open: boolean) {
     // Stays paused after closing, so the player chooses when to carry on.
     if (open && status === 'running') controller.togglePause();
     setDialog(open ? name : null);
@@ -63,6 +64,13 @@ export function FightScreen(props: FightScreenProps) {
     <div className="arena">
       <div className="toolbar">
         <FightControls controller={controller} snapshot={snapshot} pauseKey={keys.pauseKey} />
+        {(status === 'completed' || status === 'failed') && (
+          <Results
+            report={controller.report}
+            open={dialog === 'results'}
+            onOpenChange={(open) => showDialog('results', open)}
+          />
+        )}
         <Tutorial
           encounter={{ ...encounter, abilities: controller.abilities }}
           pauseKey={keys.pauseKey}
