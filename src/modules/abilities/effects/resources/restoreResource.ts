@@ -1,6 +1,6 @@
 import { z } from 'zod';
-import { resourceOf, restorableIds } from '../../combat';
-import { amount, defineEffect } from './effect';
+import { resourceOf, restorableIds } from '../../../combat';
+import { amount, defineEffect } from '../effect';
 
 /** Gives the caster some of a resource back, or pays some of it off. */
 export const restoreResourceEffect = defineEffect({

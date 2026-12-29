@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
-import { createEncounterRules, firstFight, type FightAction } from '../../encounters';
-import { Simulation } from '../../simulation';
-import { abilitySchema } from '../types/schema';
+import { createEncounterRules, firstFight, type FightAction } from '../../../encounters';
+import { Simulation } from '../../../simulation';
+import { abilitySchema } from '../../types/schema';
 
 // Made-up abilities, to show the mechanics belong to no class in particular.
 const spell = (id: string, target: 'ally' | 'self' | 'party', effects: object[]) =>

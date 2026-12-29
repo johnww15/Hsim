@@ -1,7 +1,7 @@
 import type { Direction } from '../../combat';
 import {
   createEncounterRules,
-  HEALER_CLASSES,
+  DEFAULT_CLASS,
   refusalsIn,
   type Attempt,
   type Encounter,
@@ -49,8 +49,8 @@ export function createFightController(
   };
 
   const round = createRoundSetup(encounter, barStores, switchStore, gridStore, classStore);
-  /** The class a fight was set up for. One as written belongs to the first. */
-  const classOf = (from: Encounter) => from.classId ?? HEALER_CLASSES[0]!.id;
+  /** The class a fight was set up for. One as written is the default's. */
+  const classOf = (from: Encounter) => from.classId ?? DEFAULT_CLASS.id;
 
   let seed = nextSeed();
   let shown = round.encounter();
