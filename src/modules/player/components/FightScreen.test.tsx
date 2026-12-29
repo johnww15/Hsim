@@ -206,14 +206,14 @@ describe('FightScreen', () => {
     const controller = createFightController(firstFight);
     render(<FightScreen controller={controller} />);
     await pick(/^Heal, key 1,/, 'Empty');
-    await pick(/^Empty slot, key 8/, 'Heal');
+    await pick(/^Empty slot, key 9/, 'Heal');
 
-    expect(screen.getByRole('button', { name: /^Heal, key 8,/ })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /^Heal, key 9,/ })).toBeInTheDocument();
     fireEvent.click(screen.getByRole('button', { name: 'Start' }));
     fireEvent.click(tankFrame());
     fireEvent.keyDown(window, { code: 'Digit1' });
     expect(screen.queryByRole('meter', { name: 'Cast' })).not.toBeInTheDocument();
-    fireEvent.keyDown(window, { code: 'Digit8' });
+    fireEvent.keyDown(window, { code: 'Digit9' });
     expect(screen.getByRole('meter', { name: 'Cast' })).toBeInTheDocument();
   });
 

@@ -31,6 +31,12 @@ describe('parseEncounter', () => {
     expect(() => parseEncounter({ ...testEncounter, mechanics })).toThrow(message);
   });
 
+  it('rejects a channel that ends partway through a tick', () => {
+    const abilities = [{ ...testEncounter.abilities[0]!, channel: { tickMs: 1500 } }];
+
+    expect(() => parseEncounter({ ...testEncounter, abilities })).toThrow(/whole number of ticks/);
+  });
+
   it('rejects two lasting effects of one type on an ability', () => {
     const shield = { type: 'shield' as const, amount: 100, durationMs: 8000 };
     const abilities = [{ ...testEncounter.abilities[0]!, effects: [shield, shield] }];

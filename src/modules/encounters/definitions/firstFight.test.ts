@@ -45,6 +45,10 @@ const wholeKit: Player = (party, simulation) => {
   const crushIn =
     sinceFirst <= 0 ? -sinceFirst : (crush.everyMs - (sinceFirst % crush.everyMs)) % crush.everyMs;
   const worst = mostHurt(party);
+  const radianceReady = (healer.cooldowns.radiance ?? 0) <= simulation.now;
+  if (radianceReady && party.filter((unit) => missing(unit) >= 150).length >= 4) {
+    return ['radiance', healer.id];
+  }
 
   if (fraction(worst) < 0.35) {
     const mendReady = (healer.cooldowns.mend ?? 0) <= simulation.now;

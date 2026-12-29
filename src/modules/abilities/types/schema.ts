@@ -19,19 +19,28 @@ export const effectListSchema = z
     });
   });
 
-export const abilitySchema = z.strictObject({
-  id: z.string().min(1),
-  name: z.string().min(1),
-  /** When to use it. Numbers are added by the screen, so they stay correct. */
-  description: z.string().optional(),
-  /** 'party' covers every living member of the caster's team, so needs no target. */
-  target: z.enum(['ally', 'enemy', 'party']),
-  manaCost: z.int().nonnegative(),
-  /** Zero means instant. */
-  castMs: z.int().nonnegative(),
-  /** The ability's own cooldown, apart from the global one. Zero means none. */
-  cooldownMs: z.int().nonnegative(),
-  effects: effectListSchema,
-});
+export const abilitySchema = z
+  .strictObject({
+    id: z.string().min(1),
+    name: z.string().min(1),
+    /** When to use it. Numbers are added by the screen, so they stay correct. */
+    description: z.string().optional(),
+    /** 'party' covers every living member of the caster's team, so needs no target. */
+    target: z.enum(['ally', 'enemy', 'party']),
+    manaCost: z.int().nonnegative(),
+    /** Zero means instant. */
+    castMs: z.int().nonnegative(),
+    /** The ability's own cooldown, apart from the global one. Zero means none. */
+    cooldownMs: z.int().nonnegative(),
+    effects: effectListSchema,
+    /** Lands its effects every tick while being cast, instead of once at the end. */
+    channel: z.strictObject({ tickMs: z.int().positive() }).optional(),
+    /** Moving interrupts the cast. Separate from being channelled. */
+    stopsOnMove: z.boolean().optional(),
+  })
+  .refine(({ channel, castMs }) => !channel || (castMs > 0 && castMs % channel.tickMs === 0), {
+    message: 'A channel must last a whole number of ticks',
+    path: ['channel', 'tickMs'],
+  });
 
 export type Ability = z.infer<typeof abilitySchema>;

@@ -37,8 +37,11 @@ export function heal(
   events.push({ type: 'healing', time: context.now, sourceId, targetId, ...result });
 }
 
-/** Stops the cast in progress. Mana and cooldown are only paid on landing, so neither is lost. */
-function cancelCast(context: Context<CombatState>, unit: Unit): void {
+/**
+ * Stops the cast in progress. An ordinary cast has not been paid for yet; a
+ * channel has, and keeps the ticks already done.
+ */
+export function cancelCast(context: Context<CombatState>, unit: Unit): void {
   if (!unit.casting) return;
   context.cancel(unit.casting.eventId);
   context.state.events.push({

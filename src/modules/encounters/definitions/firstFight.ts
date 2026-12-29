@@ -122,6 +122,19 @@ export const firstFight = parseEncounter({
       cooldownMs: 8000,
       effects: [{ type: 'dispel' }],
     },
+    {
+      id: 'radiance',
+      name: 'Radiance',
+      description:
+        'Your big cooldown: heals the whole party while you hold still. Save it for a burst.',
+      target: 'party',
+      manaCost: 150,
+      castMs: 6000,
+      cooldownMs: 30_000,
+      channel: { tickMs: 1000 },
+      stopsOnMove: true,
+      effects: [{ type: 'heal', amount: 60 }],
+    },
   ],
   // The order matters: things due at the same moment happen in this order.
   mechanics: [
