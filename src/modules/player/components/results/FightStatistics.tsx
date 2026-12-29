@@ -16,6 +16,8 @@ export function FightStatistics({ report }: { report: FightReport }) {
   const deaths = summary.units.filter((unit) => unit.diedAt !== null).length;
   // A column for each resource the healer actually paid from.
   const spent = costsOf(summary.spent).map(([id]) => id);
+  // Only a healer who attacks has anything to put under it.
+  const attacks = summary.abilities.some((row) => row.damage > 0);
   const totals = [
     ['Total healing', whole(healing)],
     ['Effective', whole(summary.effective)],
@@ -49,6 +51,7 @@ export function FightStatistics({ report }: { report: FightReport }) {
               'Healed',
               'Over',
               'Shielded',
+              ...(attacks ? ['Damage'] : []),
             ].map((heading) => (
               <th key={heading}>{heading}</th>
             ))}
@@ -65,6 +68,7 @@ export function FightStatistics({ report }: { report: FightReport }) {
               <td>{whole(row.effective)}</td>
               <td>{whole(row.overheal)}</td>
               <td>{whole(row.absorbed)}</td>
+              {attacks && <td>{whole(row.damage)}</td>}
             </tr>
           ))}
         </tbody>
