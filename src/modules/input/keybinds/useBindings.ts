@@ -4,7 +4,7 @@ import type { Chord } from './chord';
 
 /** The player's keys over the defaults, saved as they change. */
 export function useBindings(defaults: Bindings, store: BindingStore) {
-  const [changes, setChanges] = useState(() => store.load());
+  const [changes, setChanges] = useState(() => store.load() ?? {});
   const update = (next: Bindings) => {
     setChanges(next);
     store.save(next);

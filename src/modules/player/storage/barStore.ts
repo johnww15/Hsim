@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import { createBrowserStore, createMemoryStore, type Store } from '../../persistence';
 
 export const SLOT_COUNT = 12;
 
@@ -28,41 +29,11 @@ export function restoreBar(saved: ActionBar | null, abilityIds: string[]): Actio
   return bar.some((id) => id !== null) ? bar : defaultBar(abilityIds);
 }
 
-export interface BarStore {
-  load(): ActionBar | null;
-  save(bar: ActionBar): void;
-}
+export type BarStore = Store<ActionBar>;
 
-const KEY = 'healing-simulator:action-bar';
 const savedSchema = z.array(z.string().nullable());
 
-/** A failure means the default bar is used, and never stops the game. */
-export function createBrowserBarStore(storage: () => Storage): BarStore {
-  return {
-    load() {
-      try {
-        return savedSchema.safeParse(JSON.parse(storage().getItem(KEY) ?? 'null')).data ?? null;
-      } catch {
-        return null;
-      }
-    },
-    save(bar) {
-      try {
-        storage().setItem(KEY, JSON.stringify(bar));
-      } catch (error) {
-        console.warn('The action bar could not be saved.', error);
-      }
-    },
-  };
-}
+export const createBrowserBarStore = (storage: () => Storage): BarStore =>
+  createBrowserStore<ActionBar>(storage, 'healing-simulator:action-bar', savedSchema, 'action bar');
 
-/** Lasts only as long as the page. */
-export function createMemoryBarStore(): BarStore {
-  let saved: ActionBar | null = null;
-  return {
-    load: () => saved,
-    save: (bar) => {
-      saved = bar;
-    },
-  };
-}
+export const createMemoryBarStore = (): BarStore => createMemoryStore<ActionBar>();
