@@ -29,7 +29,10 @@ export function CastBar({ snapshot, healer, abilityName }: CastBarProps) {
 
   return (
     <div className="cast-area">
-      <p className="cast-message" role="status">
+      <p
+        className="cast-message"
+        role="status"
+      >
         {message}
       </p>
       {casting && (

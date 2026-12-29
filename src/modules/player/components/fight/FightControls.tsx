@@ -16,7 +16,10 @@ export function FightControls({ controller, snapshot, pauseKey }: FightControlsP
   return (
     <div className="row">
       {status === 'ready' && (
-        <Button appearance="primary" onClick={() => controller.start()}>
+        <Button
+          appearance="primary"
+          onClick={() => controller.start()}
+        >
           Start
         </Button>
       )}
@@ -31,7 +34,11 @@ export function FightControls({ controller, snapshot, pauseKey }: FightControlsP
       {canReplay && !inProgress && (
         <Button onClick={() => controller.watchReplay()}>Watch replay</Button>
       )}
-      <div className="speeds" role="group" aria-label="Speed">
+      <div
+        className="speeds"
+        role="group"
+        aria-label="Speed"
+      >
         {SPEEDS.map((option) => (
           <Button
             key={option}

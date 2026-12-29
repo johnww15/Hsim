@@ -18,11 +18,17 @@ export function SlotPicker({ abilities, canEmpty, onPick, children }: SlotPicker
       <MenuPopover>
         <MenuList>
           {abilities.map((ability) => (
-            <MenuItem key={ability.id} onClick={() => onPick(ability.id)}>
+            <MenuItem
+              key={ability.id}
+              onClick={() => onPick(ability.id)}
+            >
               {ability.name}
             </MenuItem>
           ))}
-          <MenuItem disabled={!canEmpty} onClick={() => onPick(null)}>
+          <MenuItem
+            disabled={!canEmpty}
+            onClick={() => onPick(null)}
+          >
             Empty
           </MenuItem>
         </MenuList>

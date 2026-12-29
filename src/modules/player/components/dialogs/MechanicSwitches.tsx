@@ -24,7 +24,10 @@ export function MechanicSwitches(props: MechanicSwitchesProps) {
   const { mechanics, off, locked, onSwitch, open, onOpenChange } = props;
 
   return (
-    <Dialog open={open} onOpenChange={(_, data) => onOpenChange(data.open)}>
+    <Dialog
+      open={open}
+      onOpenChange={(_, data) => onOpenChange(data.open)}
+    >
       <DialogTrigger disableButtonEnhancement>
         <Button appearance="subtle">Mechanics</Button>
       </DialogTrigger>

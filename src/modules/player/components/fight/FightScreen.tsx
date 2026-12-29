@@ -63,7 +63,11 @@ export function FightScreen(props: FightScreenProps) {
   return (
     <div className="arena">
       <div className="toolbar">
-        <FightControls controller={controller} snapshot={snapshot} pauseKey={keys.pauseKey} />
+        <FightControls
+          controller={controller}
+          snapshot={snapshot}
+          pauseKey={keys.pauseKey}
+        />
         {(status === 'completed' || status === 'failed') && (
           <Results
             report={controller.report}
@@ -126,13 +130,28 @@ export function FightScreen(props: FightScreenProps) {
             />
           ))}
         </div>
-        <DodgeGrid position={healer.position} pools={snapshot.pools} />
-        <Timeline encounter={encounter} now={now} />
+        <DodgeGrid
+          position={healer.position}
+          pools={snapshot.pools}
+        />
+        <Timeline
+          encounter={encounter}
+          now={now}
+        />
       </div>
 
       <div className="fight">
-        <CastBar snapshot={snapshot} healer={healer} abilityName={abilityName} />
-        <Bar label="Mana" value={healer.mana} max={healer.maxMana} kind="mana" />
+        <CastBar
+          snapshot={snapshot}
+          healer={healer}
+          abilityName={abilityName}
+        />
+        <Bar
+          label="Mana"
+          value={healer.mana}
+          max={healer.maxMana}
+          kind="mana"
+        />
       </div>
 
       <div className="action-bar">
@@ -148,7 +167,10 @@ export function FightScreen(props: FightScreenProps) {
           onAssign={(slot, abilityId) => controller.setSlot(slot, abilityId)}
         />
         {!inProgress && <p className="bar-hint">Click a slot to change its ability.</p>}
-        <SkippedCasts skipped={snapshot.skipped} abilityName={abilityName} />
+        <SkippedCasts
+          skipped={snapshot.skipped}
+          abilityName={abilityName}
+        />
       </div>
     </div>
   );

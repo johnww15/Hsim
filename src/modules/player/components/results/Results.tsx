@@ -26,7 +26,10 @@ export function Results({ report, open, onOpenChange }: ResultsProps) {
   const [tab, setTab] = useState<'statistics' | 'log'>('statistics');
 
   return (
-    <Dialog open={open} onOpenChange={(_, data) => onOpenChange(data.open)}>
+    <Dialog
+      open={open}
+      onOpenChange={(_, data) => onOpenChange(data.open)}
+    >
       <DialogTrigger disableButtonEnhancement>
         <Button appearance="subtle">Results</Button>
       </DialogTrigger>

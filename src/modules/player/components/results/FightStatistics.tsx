@@ -33,7 +33,10 @@ export function FightStatistics({ report }: { report: FightReport }) {
           </div>
         ))}
       </dl>
-      <table className="stats" aria-label="Abilities">
+      <table
+        className="stats"
+        aria-label="Abilities"
+      >
         <thead>
           <tr>
             {['Ability', 'Uses', 'Mana', 'Healed', 'Over', 'Shielded'].map((heading) => (
@@ -54,7 +57,10 @@ export function FightStatistics({ report }: { report: FightReport }) {
           ))}
         </tbody>
       </table>
-      <table className="stats" aria-label="Party">
+      <table
+        className="stats"
+        aria-label="Party"
+      >
         <thead>
           <tr>
             {['Member', 'Damage taken', 'Healed', 'Over', 'Shielded', 'Died'].map((heading) => (

@@ -74,7 +74,10 @@ export function KeyBindings(props: KeyBindingsProps) {
                   <li key={id}>
                     <span>{name}</span>
                     {conflicts.includes(id) && <span className="binding-conflict">Conflict</span>}
-                    <Button aria-label={`${name}: ${key}`} onClick={() => setListening(id)}>
+                    <Button
+                      aria-label={`${name}: ${key}`}
+                      onClick={() => setListening(id)}
+                    >
                       {key}
                     </Button>
                   </li>
@@ -82,7 +85,10 @@ export function KeyBindings(props: KeyBindingsProps) {
               })}
             </ul>
             {conflicts.length > 0 && (
-              <p className="binding-conflict" role="alert">
+              <p
+                className="binding-conflict"
+                role="alert"
+              >
                 Some actions share a key. Only the first of them in this list will respond.
               </p>
             )}

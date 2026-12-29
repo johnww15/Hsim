@@ -35,7 +35,12 @@ export function PartyFrame({
     unit.effects
       .filter((effect) => STATUS_KINDS[effect.kind].harmful === harmful)
       .map((effect) => (
-        <EffectSquare key={keyOf(effect)} effect={effect} name={abilityName(effect.id)} now={now} />
+        <EffectSquare
+          key={keyOf(effect)}
+          effect={effect}
+          name={abilityName(effect.id)}
+          now={now}
+        />
       ));
 
   return (

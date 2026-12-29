@@ -28,7 +28,10 @@ export function DodgeGrid({ position, pools }: DodgeGridProps) {
         const y = Math.floor(square / GRID_SIZE);
         const pool = pools.find((entry) => entry.squares.some((at) => at.x === x && at.y === y));
         return (
-          <div key={square} className="dodge-square">
+          <div
+            key={square}
+            className="dodge-square"
+          >
             {pool && <span className={`pool pool-${pool.kind}`} />}
             {x === position.x && y === position.y && <span className="dodge-player" />}
           </div>

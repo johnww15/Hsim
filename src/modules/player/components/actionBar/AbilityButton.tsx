@@ -29,14 +29,20 @@ export function AbilityButton(props: AbilityButtonProps) {
   if (coolingDown) state = `${secondsLeft}s`;
 
   const button = (
-    <Tooltip content={<AbilityTooltip ability={ability} />} relationship="description">
+    <Tooltip
+      content={<AbilityTooltip ability={ability} />}
+      relationship="description"
+    >
       <button
         type="button"
         className={`ability${coolingDown ? ' ability-cooling' : ''}`}
         aria-label={`${ability.name}, key ${hotkey}, ${state}`}
         onClick={onUse}
       >
-        <span className="ability-cooldown" style={{ height: `${waiting * 100}%` }} />
+        <span
+          className="ability-cooldown"
+          style={{ height: `${waiting * 100}%` }}
+        />
         <span className="ability-key">{hotkey}</span>
         <span className="ability-name">{ability.name}</span>
         <span className={short ? 'ability-cost ability-cost-short' : 'ability-cost'}>{cost}</span>

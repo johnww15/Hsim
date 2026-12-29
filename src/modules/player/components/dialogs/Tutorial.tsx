@@ -31,7 +31,10 @@ export function Tutorial({
   const { abilities, gcdMs, queueWindowMs, enrage, guide } = encounter;
 
   return (
-    <Dialog open={open} onOpenChange={(_, data) => onOpenChange(data.open)}>
+    <Dialog
+      open={open}
+      onOpenChange={(_, data) => onOpenChange(data.open)}
+    >
       <DialogTrigger disableButtonEnhancement>
         <Button appearance="subtle">Show tutorial</Button>
       </DialogTrigger>

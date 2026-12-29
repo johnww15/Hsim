@@ -20,7 +20,10 @@ export function Timeline({ encounter, now }: { encounter: Encounter; now: number
     endsAt !== undefined && at <= now ? `${secondsUntil(endsAt)}s left` : `${secondsUntil(at)}s`;
 
   return (
-    <aside className="timeline" aria-label="Timeline">
+    <aside
+      className="timeline"
+      aria-label="Timeline"
+    >
       <p className="timeline-waiting">
         {waiting && `${waiting.name} in ${secondsUntil(waiting.at)}s`}
       </p>

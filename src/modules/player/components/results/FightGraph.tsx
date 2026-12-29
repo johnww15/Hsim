@@ -76,7 +76,10 @@ export function FightGraph({ report }: { report: FightReport }) {
           </li>
         ))}
       </ul>
-      <p className="graph-readout" aria-live="polite">
+      <p
+        className="graph-readout"
+        aria-live="polite"
+      >
         {shown ? describe(shown) : 'Point at the graph, or use the arrow keys, to see a moment.'}
       </p>
       <svg
@@ -90,31 +93,67 @@ export function FightGraph({ report }: { report: FightReport }) {
       >
         {[0, top / 2, top].map((value) => (
           <g key={value}>
-            <line className="graph-grid" x1={LEFT} x2={WIDTH - RIGHT} y1={y(value)} y2={y(value)} />
-            <text x={LEFT - 6} y={y(value) + 4} textAnchor="end">
+            <line
+              className="graph-grid"
+              x1={LEFT}
+              x2={WIDTH - RIGHT}
+              y1={y(value)}
+              y2={y(value)}
+            />
+            <text
+              x={LEFT - 6}
+              y={y(value) + 4}
+              textAnchor="end"
+            >
               {value}/s
             </text>
           </g>
         ))}
         {Array.from({ length: Math.floor(durationMs / 10_000) + 1 }, (_, i) => i * 10_000).map(
           (time) => (
-            <text key={time} x={x(time)} y={TOP + PLOT_HEIGHT + 14} textAnchor="middle">
+            <text
+              key={time}
+              x={x(time)}
+              y={TOP + PLOT_HEIGHT + 14}
+              textAnchor="middle"
+            >
               {time / 1000}s
             </text>
           ),
         )}
         {SERIES.map(({ key }) => (
-          <polyline key={key} className={`graph-line graph-${key}`} points={path(key)} />
+          <polyline
+            key={key}
+            className={`graph-line graph-${key}`}
+            points={path(key)}
+          />
         ))}
         {rows.map((row, i) => (
-          <g key={`${row.kind}:${row.id}`} transform={`translate(0 ${rowsTop + i * ROW})`}>
-            <line className="graph-grid" x1={LEFT} x2={WIDTH - RIGHT} y1={ROW / 2} y2={ROW / 2} />
-            <text x={0} y={ROW / 2 + 4}>
+          <g
+            key={`${row.kind}:${row.id}`}
+            transform={`translate(0 ${rowsTop + i * ROW})`}
+          >
+            <line
+              className="graph-grid"
+              x1={LEFT}
+              x2={WIDTH - RIGHT}
+              y1={ROW / 2}
+              y2={ROW / 2}
+            />
+            <text
+              x={0}
+              y={ROW / 2 + 4}
+            >
               {nameOf(row)}
             </text>
             {row.marks.map((mark, j) =>
               row.kind === 'death' ? (
-                <text key={j} x={x(mark.from)} y={ROW / 2 + 4} textAnchor="middle">
+                <text
+                  key={j}
+                  x={x(mark.from)}
+                  y={ROW / 2 + 4}
+                  textAnchor="middle"
+                >
                   ✕<title>{`${unitName(mark.unitId!)} dies`}</title>
                 </text>
               ) : (

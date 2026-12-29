@@ -8,7 +8,12 @@ import { FightScreen } from '../fight/FightScreen';
 
 function setup(store = createMemoryBindingStore()) {
   const controller = createFightController(firstFight, undefined, () => 1);
-  const view = render(<FightScreen controller={controller} bindingStore={store} />);
+  const view = render(
+    <FightScreen
+      controller={controller}
+      bindingStore={store}
+    />,
+  );
   return { controller, store, view };
 }
 

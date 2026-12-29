@@ -23,7 +23,10 @@ export function Bar({ label, value, max, text, shield = 0, kind }: BarProps) {
       aria-valuenow={Math.round(value)}
       aria-valuetext={shield > 0 ? `${Math.round(value)}, shielded` : undefined}
     >
-      <div className="bar-fill" style={{ width: `${percent}%` }} />
+      <div
+        className="bar-fill"
+        style={{ width: `${percent}%` }}
+      />
       {shield > 0 && (
         // Follows on from the health, and overlaps it when there is no room left.
         <div

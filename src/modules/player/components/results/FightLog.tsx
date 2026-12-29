@@ -20,7 +20,10 @@ export function FightLog({ report }: { report: FightReport }) {
         Steady damage is left out.
         {shown.length < entries.length && ` Showing the last ${LIMIT} of ${entries.length} lines.`}
       </p>
-      <ol className="log" aria-label="Combat log">
+      <ol
+        className="log"
+        aria-label="Combat log"
+      >
         {shown.map((entry, i) => (
           <li key={i}>
             <span>{clock(entry.time)}</span> {entry.text}
