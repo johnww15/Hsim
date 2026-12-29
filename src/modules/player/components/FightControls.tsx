@@ -4,9 +4,10 @@ import type { FightController, FightSnapshot } from '../controller/fightControll
 interface FightControlsProps {
   controller: FightController;
   snapshot: FightSnapshot;
+  pauseKey: string;
 }
 
-export function FightControls({ controller, snapshot }: FightControlsProps) {
+export function FightControls({ controller, snapshot, pauseKey }: FightControlsProps) {
   const { status, replaying, canReplay } = snapshot;
   const inProgress = status === 'running' || status === 'paused';
 
@@ -19,7 +20,7 @@ export function FightControls({ controller, snapshot }: FightControlsProps) {
       )}
       {inProgress && (
         <Button onClick={() => controller.togglePause()}>
-          {status === 'paused' ? 'Resume (P)' : 'Pause (P)'}
+          {status === 'paused' ? 'Resume' : 'Pause'} ({pauseKey})
         </Button>
       )}
       {status !== 'ready' && (

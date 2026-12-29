@@ -33,3 +33,26 @@ test('the built app can be played', async ({ page }) => {
 
   expect(errors).toEqual([]);
 });
+
+test('keys can be rebound with modifiers, and are remembered', async ({ page }) => {
+  await page.goto('/');
+  await page.getByRole('button', { name: 'Key bindings' }).click();
+
+  for (const modifier of ['Shift', 'Control', 'Alt']) {
+    await page.getByRole('button', { name: /^Mend:/ }).click();
+    await page.keyboard.press(`${modifier}+Digit1`);
+    const shown = modifier === 'Control' ? 'Ctrl' : modifier;
+    await expect(page.getByRole('button', { name: `Mend: ${shown}+1` })).toBeVisible();
+  }
+
+  await page.reload();
+  await expect(page.getByRole('button', { name: /^Mend, key Alt\+1,/ })).toBeVisible();
+  await page.getByRole('button', { name: 'Start' }).click();
+  await page.keyboard.press('F1');
+  await expect(page.locator('.party-frame', { hasText: 'You' })).toHaveAttribute(
+    'aria-pressed',
+    'true',
+  );
+  await page.keyboard.press('Alt+Digit1');
+  await expect(page.getByRole('button', { name: /^Mend, key Alt\+1, \d+s/ })).toBeVisible();
+});

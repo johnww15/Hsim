@@ -13,11 +13,13 @@ import { AbilityTooltip } from './AbilityTooltip';
 
 interface TutorialProps {
   encounter: Encounter;
+  pauseKey: string;
+  selfKey: string;
   open: boolean;
   onOpenChange: (open: boolean) => void;
 }
 
-export function Tutorial({ encounter, open, onOpenChange }: TutorialProps) {
+export function Tutorial({ encounter, pauseKey, selfKey, open, onOpenChange }: TutorialProps) {
   const { abilities, gcdMs, queueWindowMs, enrage } = encounter;
 
   return (
@@ -39,7 +41,8 @@ export function Tutorial({ encounter, open, onOpenChange }: TutorialProps) {
               <li>Click a party frame to target it, then press an ability key.</li>
               <li>A key pressed while pointing at a frame heals that one instead.</li>
               <li>The striped part of a health bar is a shield.</li>
-              <li>P pauses and resumes.</li>
+              <li>{selfKey} targets yourself.</li>
+              <li>{pauseKey} pauses and resumes. All keys can be changed under Key bindings.</li>
             </ul>
 
             <h3>Abilities</h3>
