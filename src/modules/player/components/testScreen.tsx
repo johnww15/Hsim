@@ -1,0 +1,25 @@
+import { act, fireEvent, render, screen } from '@testing-library/react';
+import { firstFight } from '../../encounters';
+import { createFightController } from '../controller/fightController';
+import { FightScreen } from './fight/FightScreen';
+
+/** Pools need stepping out of the way, which most of these tests are not about. */
+export const noPools = {
+  ...firstFight,
+  mechanics: firstFight.mechanics.filter((entry) => !entry.pool),
+};
+
+export function setup(encounter = noPools) {
+  const controller = createFightController(encounter, undefined, () => 1);
+  render(<FightScreen controller={controller} />);
+  fireEvent.click(screen.getByRole('button', { name: 'Start' }));
+  const runFor = (ms: number) =>
+    act(() => {
+      for (let passed = 0; passed < ms; passed += 100) controller.frame(100);
+    });
+  const meter = (name: string) =>
+    Number(screen.getByRole('meter', { name }).getAttribute('aria-valuenow'));
+  return { controller, runFor, meter };
+}
+
+export const tankFrame = () => screen.getByRole('button', { name: /Tank/ });
