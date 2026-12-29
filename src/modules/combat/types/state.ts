@@ -32,7 +32,7 @@ type CombatEventData =
       targetId: string;
       effectId: string;
       kind: StatusKind;
-      reason: 'expired' | 'consumed' | 'refreshed' | 'death';
+      reason: 'expired' | 'consumed' | 'refreshed' | 'dispelled' | 'death';
       /** Left unused, which for a shield is wasted protection. */
       remaining: number;
     }

@@ -1,5 +1,5 @@
 export { isHarmful, MODIFIABLE_STATS } from './effects/modifiers';
-export { applyEffect } from './effects/statusEffects';
+export { applyEffect, dispel } from './effects/statusEffects';
 export { STATUS_KINDS } from './effects/statusKinds';
 export { DIRECTIONS, move, type Direction } from './movement/move';
 export { damage, heal } from './resolve';

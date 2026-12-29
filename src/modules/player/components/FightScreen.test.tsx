@@ -184,6 +184,19 @@ describe('FightScreen', () => {
     expect(square.style.getPropertyValue('--elapsed')).toBe('90deg');
   });
 
+  it('cleanses venom off the frame that has it', () => {
+    const { runFor } = setup();
+    const poisoned = () => screen.queryByRole('img', { name: /^Venom/ });
+    // The first Venom lands between 6 and 9 seconds in.
+    for (let second = 0; second < 10 && !poisoned(); second++) runFor(1000);
+
+    fireEvent.pointerEnter(poisoned()!.closest('button')!);
+    fireEvent.keyDown(window, { code: 'Digit7' });
+    runFor(100);
+
+    expect(poisoned()).not.toBeInTheDocument();
+  });
+
   const pick = async (slot: RegExp, choice: string) => {
     fireEvent.click(screen.getByRole('button', { name: slot }));
     fireEvent.click(await screen.findByRole('menuitem', { name: choice }));
@@ -193,14 +206,14 @@ describe('FightScreen', () => {
     const controller = createFightController(firstFight);
     render(<FightScreen controller={controller} />);
     await pick(/^Heal, key 1,/, 'Empty');
-    await pick(/^Empty slot, key 7/, 'Heal');
+    await pick(/^Empty slot, key 8/, 'Heal');
 
-    expect(screen.getByRole('button', { name: /^Heal, key 7,/ })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /^Heal, key 8,/ })).toBeInTheDocument();
     fireEvent.click(screen.getByRole('button', { name: 'Start' }));
     fireEvent.click(tankFrame());
     fireEvent.keyDown(window, { code: 'Digit1' });
     expect(screen.queryByRole('meter', { name: 'Cast' })).not.toBeInTheDocument();
-    fireEvent.keyDown(window, { code: 'Digit7' });
+    fireEvent.keyDown(window, { code: 'Digit8' });
     expect(screen.getByRole('meter', { name: 'Cast' })).toBeInTheDocument();
   });
 

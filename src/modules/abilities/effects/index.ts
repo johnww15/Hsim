@@ -3,6 +3,7 @@ import type { CombatState } from '../../combat';
 import type { Context } from '../../simulation';
 import { damageEffect } from './damage';
 import { damageOverTimeEffect } from './damageOverTime';
+import { dispelEffect } from './dispel';
 import type { EffectDefinition, EffectTarget } from './effect';
 import { healEffect } from './heal';
 import { healOverTimeEffect } from './healOverTime';
@@ -17,6 +18,7 @@ export const effectSchema = z.discriminatedUnion('type', [
   shieldEffect.schema,
   healOverTimeEffect.schema,
   modifierEffect.schema,
+  dispelEffect.schema,
 ]);
 
 export type AbilityEffect = z.infer<typeof effectSchema>;
@@ -33,6 +35,7 @@ const definitions: {
   shield: shieldEffect,
   healOverTime: healOverTimeEffect,
   modifier: modifierEffect,
+  dispel: dispelEffect,
 };
 
 const definitionOf = (effect: AbilityEffect) =>

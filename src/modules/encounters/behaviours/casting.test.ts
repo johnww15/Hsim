@@ -359,3 +359,33 @@ describe('a cast that decides the fight', () => {
     expect(simulation.now).toBe(1000);
   });
 });
+
+describe('dispel', () => {
+  const cleanse = {
+    id: 'cleanse',
+    name: 'Cleanse',
+    target: 'ally' as const,
+    manaCost: 30,
+    castMs: 0,
+    cooldownMs: 8000,
+    effects: [{ type: 'dispel' as const }],
+  };
+  const poison = (id: string, dispellable: boolean) => ({
+    ...strike('boss', 'tank', 1000, 1),
+    id,
+    effects: [
+      { type: 'damageOverTime' as const, amount: 10, everyMs: 1000, durationMs: 5000, dispellable },
+    ],
+  });
+
+  it('removes only the harmful effects that can be dispelled', () => {
+    const { simulation, castAt } = fight({
+      abilities: [cleanse],
+      mechanics: [poison('venom', true), poison('curse', false)],
+    });
+    castAt(1000, { type: 'cast', abilityId: 'cleanse', targetId: 'tank' });
+
+    const tank = simulation.state.units['tank']!;
+    expect(tank.effects.map((effect) => effect.id)).toEqual(['curse']);
+  });
+});
