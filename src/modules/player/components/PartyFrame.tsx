@@ -49,7 +49,7 @@ export function PartyFrame({ unit, now, abilityName, selected, onSelect, onHover
       {/* Always present, so frames do not move under the pointer. */}
       <span className="party-effects">
         {unit.effects.map((effect, index) => (
-          <Fragment key={`${effect.id}-${effect.kind}`}>
+          <Fragment key={`${effect.id}-${effect.kind}-${effect.modifier?.stat}`}>
             {index > 0 && ' · '}
             <span className={STATUS_KINDS[effect.kind].harmful ? 'party-debuff' : undefined}>
               {STATUS_KINDS[effect.kind].harmful && '⚠ '}

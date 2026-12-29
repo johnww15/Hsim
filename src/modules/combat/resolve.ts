@@ -1,6 +1,7 @@
 import { isAlive, type Unit } from '../entities';
 import type { Context } from '../simulation';
 import { applyDamage } from './damage/applyDamage';
+import { modified } from './effects/modifiers';
 import { absorb, removeAllEffects } from './effects/statusEffects';
 import { applyHealing } from './healing/applyHealing';
 import type { CombatState } from './types/state';
@@ -14,7 +15,9 @@ export function damage(
   const { units, events } = context.state;
   const target = units[targetId];
   if (!target || !isAlive(target)) return;
-  const result = applyDamage(target, absorb(context, target, amount));
+  const dealt = modified(amount, units[sourceId], 'damageDealt');
+  const incoming = modified(dealt, target, 'damageTaken');
+  const result = applyDamage(target, absorb(context, target, incoming));
   if (result.amount === 0) return;
   events.push({ type: 'damage', time: context.now, sourceId, targetId, amount: result.amount });
   if (result.killed) die(context, targetId);
@@ -29,7 +32,7 @@ export function heal(
   const { units, events } = context.state;
   const target = units[targetId];
   if (!target) return;
-  const result = applyHealing(target, amount);
+  const result = applyHealing(target, modified(amount, target, 'healingReceived'));
   if (result.effective === 0 && result.overheal === 0) return;
   events.push({ type: 'healing', time: context.now, sourceId, targetId, ...result });
 }

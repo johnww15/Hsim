@@ -5,6 +5,7 @@ import { damageEffect } from './damage';
 import type { EffectDefinition, EffectTarget } from './effect';
 import { healEffect } from './heal';
 import { healOverTimeEffect } from './healOverTime';
+import { modifierEffect } from './modifier';
 import { shieldEffect } from './shield';
 
 /** Every effect an ability can have. A new one is a new file and a line in each list. */
@@ -13,6 +14,7 @@ export const effectSchema = z.discriminatedUnion('type', [
   healEffect.schema,
   shieldEffect.schema,
   healOverTimeEffect.schema,
+  modifierEffect.schema,
 ]);
 
 export type AbilityEffect = z.infer<typeof effectSchema>;
@@ -27,6 +29,7 @@ const definitions: {
   heal: healEffect,
   shield: shieldEffect,
   healOverTime: healOverTimeEffect,
+  modifier: modifierEffect,
 };
 
 const definitionOf = (effect: AbilityEffect) =>
