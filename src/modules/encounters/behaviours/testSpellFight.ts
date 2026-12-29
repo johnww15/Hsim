@@ -1,0 +1,33 @@
+import { abilitySchema, type Ability } from '../../abilities';
+import { Simulation } from '../../simulation';
+import type { Encounter } from '../definitions/schema';
+import { firstFight } from '../definitions/firstFight';
+import { createEncounterRules, type FightAction } from './encounterRules';
+
+/** The first fight's party, for tests of what an ability does to them. */
+export const PARTY = ['tank', 'archer', 'mage', 'rogue', 'healer'];
+
+/** A made-up instant ability, free unless a test gives it a cost. */
+export const spell = (id: string, target: string, effects: object[], extra: object = {}) =>
+  abilitySchema.parse({ id, name: id, target, castMs: 0, cooldownMs: 0, effects, ...extra });
+
+/** The first fight with these abilities and, unless a test adds some, no attacks. */
+export function spellFight(abilities: Ability[], changes: Partial<Encounter> = {}) {
+  const encounter = { ...firstFight, enrage: undefined, mechanics: [], abilities, ...changes };
+  const simulation = new Simulation(createEncounterRules(encounter), 1);
+  simulation.start();
+  const run = (ms: number) => {
+    for (let passed = 0; passed < ms; passed += 100) {
+      simulation.tick(100);
+    }
+  };
+  const cast = (abilityId: string, targetId = 'tank') => {
+    const action: FightAction = { type: 'cast', abilityId, targetId };
+    simulation.dispatch(action);
+  };
+  const unit = (id: string) => simulation.state.units[id]!;
+  const events = () => simulation.state.events;
+  const refusals = () =>
+    events().flatMap((event) => (event.type === 'castRejected' ? [event.reason] : []));
+  return { simulation, run, cast, unit, events, refusals };
+}
