@@ -10,13 +10,11 @@ export function defaultBar(abilityIds: string[]): ActionBar {
 }
 
 /**
- * Puts an ability in a slot, or empties it. An ability has one slot at a time,
- * so one already on the bar trades places with what was there.
+ * Puts an ability in a slot, or empties it. No other slot changes, so one
+ * ability can be on several, to be used from several keys.
  */
 export function assignSlot(bar: ActionBar, slot: number, abilityId: string | null): ActionBar {
   const next = [...bar];
-  const from = abilityId === null ? -1 : bar.indexOf(abilityId);
-  if (from !== -1) next[from] = bar[slot] ?? null;
   next[slot] = abilityId;
   return next;
 }

@@ -227,7 +227,8 @@ describe('FightScreen', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Restart' }));
 
     expect(screen.getByRole('button', { name: /^Shield, key 6/ })).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: /^Soothe, key 5/ })).toBeInTheDocument();
+    // The slot it was already on keeps it.
+    expect(screen.getByRole('button', { name: /^Shield, key 5/ })).toBeInTheDocument();
   });
 
   it('moves on the grid with W, A, S and D and stops at the edge', () => {
