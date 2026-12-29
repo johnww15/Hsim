@@ -1,4 +1,8 @@
 /* A bright day: cream panels and chunky, rounded buttons. */
+:root[data-theme='meadow'] {
+  color-scheme: light;
+}
+
 :root[data-theme='meadow'] #root > div {
   background: linear-gradient(#8fc3de, #bfdbe8 55%, #c8dca8);
 }
@@ -45,4 +49,10 @@
 :root[data-theme='meadow'] .graph {
   --damage: #b4470c;
   --healing: #1a63b8;
+}
+
+/* Dark like the bar tracks, as pale bars fade into the sky. */
+:root[data-theme='meadow'] .timeline-event {
+  background-color: #4a3b2c;
+  color: #fff6e0;
 }

@@ -21,3 +21,8 @@
 :root[data-theme='stronghold'] .fui-Button:active {
   border-style: inset;
 }
+
+/* Lifted off the page, which is nearly as dark as the usual bar. */
+:root[data-theme='stronghold'] .timeline-event {
+  background-color: #3d2f1f;
+}

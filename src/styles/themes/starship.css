@@ -22,3 +22,8 @@
   text-transform: uppercase;
   clip-path: polygon(8px 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%, 0 8px);
 }
+
+/* Lifted off the page, which is nearly as dark as the usual bar. */
+:root[data-theme='starship'] .timeline-event {
+  background-color: #1f2c40;
+}
