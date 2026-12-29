@@ -16,11 +16,12 @@ export const modifierEffect = defineEffect({
     /** 1.2 raises it by a fifth, 0.5 halves it. */
     multiplier: z.number().positive(),
     durationMs: z.int().positive(),
+    dispellable: z.boolean().optional(),
   }),
   apply(context, effect, { effectId, sourceId, targetId }) {
-    const { stat, multiplier, durationMs } = effect;
+    const { stat, multiplier, durationMs, dispellable } = effect;
     const kind = isHarmful({ stat, multiplier }) ? 'debuff' : 'buff';
-    const setup = { id: effectId, kind, sourceId, durationMs, amount: 0 } as const;
+    const setup = { id: effectId, kind, sourceId, durationMs, dispellable, amount: 0 } as const;
     applyEffect(context, targetId, { ...setup, modifier: { stat, multiplier } });
   },
   describe: (effect, toParty) => {

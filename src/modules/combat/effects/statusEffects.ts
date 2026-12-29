@@ -11,6 +11,7 @@ export interface EffectSetup {
   /** Left out for an effect that lasts until something removes it. */
   durationMs?: number;
   modifier?: Modifier;
+  dispellable?: boolean;
   /** For an effect that acts at intervals. The amount is shared between the ticks. */
   ticks?: { everyMs: number; run: (amount: number) => void };
 }
@@ -49,6 +50,7 @@ export function applyEffect(
   const unit = context.state.units[targetId];
   if (!unit || unit.health === 0) return;
   const { id, kind, sourceId, amount, durationMs = Infinity, modifier, ticks } = setup;
+  const { dispellable = false } = setup;
   // Modifiers of different stats are different effects, even from one source.
   const old = unit.effects.find(
     (effect) => effect.id === id && effect.kind === kind && effect.modifier?.stat === modifier?.stat,
@@ -61,6 +63,8 @@ export function applyEffect(
     sourceId,
     remaining: amount,
     expiresAt: context.now + durationMs,
+    durationMs,
+    dispellable,
     modifier,
     eventId: 0,
   };

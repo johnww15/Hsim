@@ -1,7 +1,7 @@
-import { Fragment } from 'react';
 import { STATUS_KINDS } from '../../combat';
-import { isAlive, type Unit } from '../../entities';
+import { isAlive, type StatusEffect, type Unit } from '../../entities';
 import { Bar } from './Bar';
+import { EffectSquare } from './EffectSquare';
 
 interface PartyFrameProps {
   unit: Unit;
@@ -14,12 +14,22 @@ interface PartyFrameProps {
   onHover: (unitId: string) => void;
 }
 
+/** One ability can leave several effects on a unit. */
+const keyOf = (effect: StatusEffect) => `${effect.id}-${effect.kind}-${effect.modifier?.stat}`;
+
 /** Below this share of health a frame is marked, in words as well as looks. */
 const LOW_HEALTH = 0.35;
 
 export function PartyFrame({ unit, now, abilityName, selected, onSelect, onHover }: PartyFrameProps) {
   const alive = isAlive(unit);
   const low = alive && unit.health < unit.maxHealth * LOW_HEALTH;
+  const dispellable = unit.effects.find((effect) => effect.dispellable);
+  const squares = (harmful: boolean) =>
+    unit.effects
+      .filter((effect) => STATUS_KINDS[effect.kind].harmful === harmful)
+      .map((effect) => (
+        <EffectSquare key={keyOf(effect)} effect={effect} name={abilityName(effect.id)} now={now} />
+      ));
 
   return (
     <button
@@ -30,7 +40,8 @@ export function PartyFrame({ unit, now, abilityName, selected, onSelect, onHover
       onPointerEnter={() => onHover(unit.id)}
       onPointerLeave={() => onHover('')}
     >
-      <span>
+      {/* First, so the frame's accessible name starts with it. */}
+      <span className="party-name">
         {unit.name}
         {selected && ' (target)'}
         {low && <strong className="party-low"> LOW</strong>}
@@ -46,18 +57,10 @@ export function PartyFrame({ unit, now, abilityName, selected, onSelect, onHover
         )}
         kind="health"
       />
-      {/* Always present, so frames do not move under the pointer. */}
-      <span className="party-effects">
-        {unit.effects.map((effect, index) => (
-          <Fragment key={`${effect.id}-${effect.kind}-${effect.modifier?.stat}`}>
-            {index > 0 && ' · '}
-            <span className={STATUS_KINDS[effect.kind].harmful ? 'party-debuff' : undefined}>
-              {STATUS_KINDS[effect.kind].harmful && '⚠ '}
-              {abilityName(effect.id)} {Math.ceil((effect.expiresAt - now) / 1000)}s
-            </span>
-          </Fragment>
-        ))}
-      </span>
+      {/* The middle is left clear, for the player's own buffs later. */}
+      {dispellable && <span className={`party-dispel effect-${dispellable.kind}`} />}
+      <span className="party-buffs">{squares(false)}</span>
+      <span className="party-debuffs">{squares(true)}</span>
     </button>
   );
 }

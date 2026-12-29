@@ -45,6 +45,10 @@ export interface StatusEffect {
   remaining: number;
   /** Never, for an effect without a duration. */
   expiresAt: number;
+  /** Full length, to show how much of it has passed. Infinity without a duration. */
+  durationMs: number;
+  /** Can be taken off by a dispel. */
+  dispellable: boolean;
   modifier?: Modifier;
   /** The scheduled tick or expiry. */
   eventId: number;
