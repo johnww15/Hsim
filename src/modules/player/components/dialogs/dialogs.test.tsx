@@ -25,18 +25,18 @@ describe('dialogs', () => {
     expect(screen.getByRole('button', { name: 'Mend, key 3, 40 mana' })).toBeInTheDocument();
   });
 
-  it('leaves a switched-off attack out of the round', async () => {
+  it('leaves a switched-off attack out of the round', () => {
     const { runFor } = setup();
     const timeline = () => screen.getByRole('complementary', { name: 'Timeline' });
     click('Pause (P)');
     openSetting('Mechanics');
     // Locked during a round.
-    expect(await screen.findByRole('checkbox', { name: 'Crush' })).toBeDisabled();
+    expect(screen.getByRole('checkbox', { name: 'Crush' })).toBeDisabled();
     click('Done');
 
     click('Quit to setup');
     openSetting('Mechanics');
-    fireEvent.click(await screen.findByRole('checkbox', { name: 'Crush' }));
+    fireEvent.click(screen.getByRole('checkbox', { name: 'Crush' }));
     click('Done');
     click('Start');
     runFor(100);

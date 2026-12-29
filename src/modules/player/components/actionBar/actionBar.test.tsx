@@ -7,9 +7,9 @@ import { FightScreen } from '../fight/FightScreen';
 import { setup, tankFrame } from '../testScreen';
 
 describe('action bar', () => {
-  const pick = async (slot: RegExp, choice: string) => {
+  const pick = (slot: RegExp, choice: string) => {
     fireEvent.click(screen.getByRole('button', { name: slot }));
-    fireEvent.click(await screen.findByRole('menuitem', { name: choice }));
+    fireEvent.click(screen.getByRole('menuitem', { name: choice }));
   };
   it('shows the cooldown after an instant heal', () => {
     const { runFor } = setup();
@@ -30,11 +30,11 @@ describe('action bar', () => {
     expect(tooltip).toHaveTextContent('Heals 200 · 40 mana · Instant · 8 s cooldown');
   });
 
-  it('casts whatever was put on a slot, on the slot key', async () => {
+  it('casts whatever was put on a slot, on the slot key', () => {
     const controller = createFightController(firstFight);
     render(<FightScreen controller={controller} />);
-    await pick(/^Heal, key 1,/, 'Empty');
-    await pick(/^Empty slot, key 9/, 'Heal');
+    pick(/^Heal, key 1,/, 'Empty');
+    pick(/^Empty slot, key 9/, 'Heal');
 
     expect(screen.getByRole('button', { name: /^Heal, key 9,/ })).toBeInTheDocument();
     fireEvent.click(screen.getByRole('button', { name: 'Start' }));
@@ -45,14 +45,14 @@ describe('action bar', () => {
     expect(screen.getByRole('meter', { name: 'Cast' })).toBeInTheDocument();
   });
 
-  it('lets the bar change between rounds but not during one', async () => {
+  it('lets the bar change between rounds but not during one', () => {
     const { runFor } = setup();
     fireEvent.click(screen.getByRole('button', { name: /^Shield, key 5/ }));
     expect(screen.queryByRole('menuitem')).not.toBeInTheDocument();
 
     runFor(21_000);
     fireEvent.click(screen.getByRole('button', { name: 'Change setup' }));
-    await pick(/^Soothe, key 6/, 'Shield');
+    pick(/^Soothe, key 6/, 'Shield');
     fireEvent.click(screen.getByRole('button', { name: 'Start' }));
 
     expect(screen.getByRole('button', { name: /^Shield, key 6/ })).toBeInTheDocument();
