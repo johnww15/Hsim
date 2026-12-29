@@ -1,55 +1,19 @@
-import type { Ability } from '../../abilities';
-import type { CombatEvent, Direction, Pool, RejectionReason } from '../../combat';
+import type { Direction } from '../../combat';
 import {
   createEncounterRules,
   refusalsIn,
-  skippedCasts,
   type Attempt,
   type Encounter,
   type FightAction,
-  type Refusal,
 } from '../../encounters';
-import type { Unit } from '../../entities';
-import { isFinished, Simulation, type LifecycleState } from '../../simulation';
+import { isFinished, Simulation } from '../../simulation';
 import { createMemoryAttemptStore, type AttemptStore } from '../storage/attemptStore';
-import {
-  assignSlot,
-  createMemoryBarStore,
-  restoreBar,
-  type ActionBar,
-  type BarStore,
-} from '../storage/barStore';
+import { createMemoryBarStore, type BarStore } from '../storage/barStore';
 import { createMemorySwitchStore, type SwitchStore } from '../storage/switchStore';
+import { createRoundSetup } from './roundSetup';
+import { takeSnapshot, type FightReport } from './snapshot';
 
-/** A copy of the fight for the screen to draw. It never changes once made. */
-export interface FightSnapshot {
-  status: LifecycleState;
-  now: number;
-  speed: number;
-  units: Record<string, Unit>;
-  enraged: boolean;
-  pools: Pool[];
-  /** The latest refused cast, so the screen can say why. */
-  rejection: { time: number; reason: RejectionReason } | null;
-  /** The encounter being shown, which during a replay is the saved one. */
-  encounter: Encounter;
-  replaying: boolean;
-  canReplay: boolean;
-  /** The player's action bar. Its abilities make up the next round. */
-  bar: ActionBar;
-  /** Mechanics the player has switched off for the next round. */
-  off: readonly string[];
-  /** Casts from the replayed attempt that were no longer possible. */
-  skipped: Refusal[];
-}
-
-/** What the results screen is worked out from. */
-export interface FightReport {
-  events: readonly CombatEvent[];
-  encounter: Encounter;
-  /** Every ability, so a replay of another setup can still be named. */
-  abilities: readonly Ability[];
-}
+export type { FightReport, FightSnapshot } from './snapshot';
 
 export type FightController = ReturnType<typeof createFightController>;
 
@@ -78,63 +42,27 @@ export function createFightController(
     return created;
   };
 
-  const abilityIds = encounter.abilities.map((ability) => ability.id);
-  let bar = restoreBar(barStore.load(), abilityIds);
-  const switchable = encounter.mechanics.filter((entry) => entry.switchable);
-  // A saved id that can no longer be switched is ignored.
-  const saved = switchStore.load() ?? [];
-  let off: readonly string[] = switchable
-    .map((entry) => entry.id)
-    .filter((id) => saved.includes(id));
-  /**
-   * The encounter as the player set it up: the abilities on the bar, in their
-   * usual order, and the mechanics left on.
-   */
-  const setUp = (): Encounter => ({
-    ...encounter,
-    abilities: encounter.abilities.filter((ability) => bar.includes(ability.id)),
-    mechanics: encounter.mechanics.filter((entry) => !off.includes(entry.id)),
-  });
+  const round = createRoundSetup(encounter, barStore, switchStore);
 
   let seed = nextSeed();
-  let shown = setUp();
+  let shown = round.encounter();
   let simulation = createSimulation(shown, seed);
   let replayed: Attempt | null = null;
   let lastAttempt = store.load();
   const listeners = new Set<() => void>();
-  let snapshot = takeSnapshot();
-
-  function takeSnapshot(): FightSnapshot {
-    const { units, events, enraged, pools } = simulation.state;
-    const refused = events.findLast((event) => event.type === 'castRejected');
-    return {
-      status: simulation.status,
-      now: simulation.now,
+  const snap = () =>
+    takeSnapshot(simulation, {
       speed,
-      enraged,
-      pools: [...pools],
-      units: Object.fromEntries(
-        Object.entries(units).map(([id, unit]) => [
-          id,
-          {
-            ...unit,
-            cooldowns: { ...unit.cooldowns },
-            effects: unit.effects.map((effect) => ({ ...effect })),
-          },
-        ]),
-      ),
-      rejection: refused ? { time: refused.time, reason: refused.reason } : null,
+      replayed,
       encounter: shown,
-      replaying: replayed !== null,
       canReplay: lastAttempt !== null,
-      bar,
-      off,
-      skipped: replayed ? skippedCasts(replayed, events) : [],
-    };
-  }
+      bar: round.bar(),
+      off: round.off(),
+    });
+  let snapshot = snap();
 
   function publish(): void {
-    snapshot = takeSnapshot();
+    snapshot = snap();
     for (const listener of listeners) listener();
   }
 
@@ -164,7 +92,7 @@ export function createFightController(
   /** A round not yet started picks up a change at once. */
   function applySetup(): void {
     if (simulation.status === 'ready') {
-      shown = setUp();
+      shown = round.encounter();
       simulation = createSimulation(shown, seed);
     }
     publish();
@@ -185,23 +113,14 @@ export function createFightController(
     }),
     /** Every ability on offer, whatever is on the bar. */
     abilities: encounter.abilities,
-    /** Changes the bar between rounds. One ability always stays on it. */
+    /** Changes the bar between rounds. */
     setSlot(slot: number, abilityId: string | null) {
-      if (!betweenRounds()) return;
-      const next = assignSlot(bar, slot, abilityId);
-      if (next.every((id) => id === null)) return;
-      bar = next;
-      barStore.save(bar);
-      applySetup();
+      if (betweenRounds() && round.setSlot(slot, abilityId)) applySetup();
     },
-    /** Every mechanic the player can switch, on or off. */
-    switchable,
+    switchable: round.switchable,
     /** Switches a mechanic on or off between rounds. */
     setMechanic(id: string, on: boolean) {
-      if (!betweenRounds() || !switchable.some((entry) => entry.id === id)) return;
-      off = on ? off.filter((other) => other !== id) : [...off.filter((other) => other !== id), id];
-      switchStore.save(off);
-      applySetup();
+      if (betweenRounds() && round.setMechanic(id, on)) applySetup();
     },
     frame(realMs: number) {
       if (simulation.status !== 'running') return;
@@ -231,7 +150,7 @@ export function createFightController(
     /** Starts a new attempt that the player controls. */
     restart() {
       replayed = null;
-      shown = setUp();
+      shown = round.encounter();
       seed = nextSeed();
       simulation = createSimulation(shown, seed);
       update(() => simulation.start());
