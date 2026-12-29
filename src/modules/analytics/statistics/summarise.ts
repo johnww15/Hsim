@@ -12,6 +12,8 @@ export interface AbilityTotals extends Healed {
   uses: number;
   /** By resource. */
   spent: Cost;
+  /** Health passed between allies, which is not healing. */
+  moved: number;
   /** Done to enemies by the healer's own attacks. */
   damage: number;
 }
@@ -50,6 +52,7 @@ export function summarise(
       id,
       uses: 0,
       spent: {},
+      moved: 0,
       damage: 0,
       ...nothing(),
     };
@@ -79,6 +82,8 @@ export function summarise(
           sum.absorbed += event.amount;
         }
       }
+    } else if (event.type === 'healthMoved' && event.sourceId === healerId) {
+      ability(event.effectId).moved += event.amount;
     } else if (event.type === 'damage' && event.sourceId === healerId) {
       ability(event.effectId).damage += event.amount;
     } else if (event.type === 'damage' || event.type === 'healthLost') {

@@ -5,6 +5,7 @@ import { compressEffect } from './compress';
 import { damageEffect } from './damage';
 import { damageOverTimeEffect } from './damageOverTime';
 import { dispelEffect } from './dispel';
+import { equaliseHealthEffect } from './equaliseHealth';
 import type { CastCheck, EffectDefinition, EffectTarget } from './effect';
 import { healEffect } from './heal';
 import { healOverTimeEffect } from './healOverTime';
@@ -13,6 +14,7 @@ import { redistributeEffect } from './redistribute';
 import { restoreResourceEffect } from './restoreResource';
 import { shieldEffect } from './shield';
 import { spreadNextEffect } from './spreadNext';
+import { transferHealthEffect } from './transferHealth';
 
 /** Every effect an ability or attack can have. A new one is a new file and a line in each list. */
 export const effectSchema = z.discriminatedUnion('type', [
@@ -27,6 +29,8 @@ export const effectSchema = z.discriminatedUnion('type', [
   redistributeEffect.schema,
   spreadNextEffect.schema,
   restoreResourceEffect.schema,
+  transferHealthEffect.schema,
+  equaliseHealthEffect.schema,
 ]);
 
 type AbilityEffect = z.infer<typeof effectSchema>;
@@ -48,6 +52,8 @@ const definitions: {
   redistribute: redistributeEffect,
   spreadNext: spreadNextEffect,
   restoreResource: restoreResourceEffect,
+  transferHealth: transferHealthEffect,
+  equaliseHealth: equaliseHealthEffect,
 };
 
 const definitionOf = (effect: AbilityEffect) =>
