@@ -25,7 +25,7 @@ describe('FightScreen', () => {
     const { runFor, meter } = setup();
     runFor(3000);
     fireEvent.click(tankFrame());
-    fireEvent.keyDown(window, { key: '1' });
+    fireEvent.keyDown(window, { code: 'Digit1' });
     expect(screen.getByRole('meter', { name: 'Cast' })).toBeInTheDocument();
 
     runFor(2500);
@@ -45,7 +45,7 @@ describe('FightScreen', () => {
   it('shows the cooldown after an instant heal', () => {
     const { runFor } = setup();
     fireEvent.click(tankFrame());
-    fireEvent.keyDown(window, { key: '3' });
+    fireEvent.keyDown(window, { code: 'Digit3' });
     runFor(100);
 
     const mend = screen.getByRole('button', { name: 'Mend, key 3, 8s' });
@@ -69,7 +69,7 @@ describe('FightScreen', () => {
     runFor(6000);
     const before = meter('Mage health');
     fireEvent.click(screen.getByRole('button', { name: /^Mage/ }));
-    fireEvent.keyDown(window, { key: '3' });
+    fireEvent.keyDown(window, { code: 'Digit3' });
     runFor(100);
 
     expect(meter('Mage health')).toBeGreaterThan(before);
@@ -83,7 +83,7 @@ describe('FightScreen', () => {
     const before = meter('Mage health');
 
     fireEvent.pointerEnter(mage);
-    fireEvent.keyDown(window, { key: '3' });
+    fireEvent.keyDown(window, { code: 'Digit3' });
     runFor(100);
 
     expect(meter('Mage health')).toBeGreaterThan(before);
@@ -101,7 +101,7 @@ describe('FightScreen', () => {
 
     fireEvent.pointerEnter(mage);
     fireEvent.pointerLeave(mage);
-    fireEvent.keyDown(window, { key: '3' });
+    fireEvent.keyDown(window, { code: 'Digit3' });
     runFor(100);
 
     expect(meter('Tank health')).toBeGreaterThan(tankBefore);
@@ -117,8 +117,8 @@ describe('FightScreen', () => {
     for (const ability of firstFight.abilities) {
       expect(dialog).toHaveTextContent(ability.description!);
     }
-    fireEvent.keyDown(window, { key: 'p' });
-    fireEvent.keyDown(window, { key: '3' });
+    fireEvent.keyDown(window, { code: 'KeyP' });
+    fireEvent.keyDown(window, { code: 'Digit3' });
     runFor(100);
     fireEvent.click(screen.getByRole('button', { name: 'Got it' }));
 
@@ -130,7 +130,7 @@ describe('FightScreen', () => {
     const { runFor, meter } = setup();
     runFor(6000);
     const before = meter('Mage health');
-    fireEvent.keyDown(window, { key: '4' });
+    fireEvent.keyDown(window, { code: 'Digit4' });
 
     runFor(3000);
 
@@ -143,7 +143,7 @@ describe('FightScreen', () => {
     const shieldBar = () =>
       screen.getByRole('meter', { name: 'Mage health' }).querySelector<HTMLElement>('.bar-shield');
     fireEvent.click(screen.getByRole('button', { name: /^Mage/ }));
-    fireEvent.keyDown(window, { key: '5' });
+    fireEvent.keyDown(window, { code: 'Digit5' });
     runFor(100);
 
     expect(screen.getByRole('button', { name: /^Mage/ })).toHaveTextContent('Shield 8s');
@@ -161,9 +161,9 @@ describe('FightScreen', () => {
     runFor(6000);
     const mage = screen.getByRole('button', { name: /^Mage/ });
     fireEvent.click(mage);
-    fireEvent.keyDown(window, { key: '6' });
+    fireEvent.keyDown(window, { code: 'Digit6' });
     runFor(1500);
-    fireEvent.keyDown(window, { key: '5' });
+    fireEvent.keyDown(window, { code: 'Digit5' });
     runFor(100);
 
     expect(mage).toHaveTextContent('Soothe 9s · Shield 8s');
@@ -183,9 +183,9 @@ describe('FightScreen', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Start' }));
     expect(screen.queryByRole('checkbox')).not.toBeInTheDocument();
     fireEvent.click(tankFrame());
-    fireEvent.keyDown(window, { key: '1' });
+    fireEvent.keyDown(window, { code: 'Digit1' });
     expect(screen.queryByRole('meter', { name: 'Cast' })).not.toBeInTheDocument();
-    fireEvent.keyDown(window, { key: '2' });
+    fireEvent.keyDown(window, { code: 'Digit2' });
     expect(screen.getByRole('meter', { name: 'Cast' })).toBeInTheDocument();
   });
 
@@ -204,7 +204,7 @@ describe('FightScreen', () => {
     fireEvent.click(tankFrame());
     // Shields cost 60, so ten of them use up most of the mana, even as it regenerates.
     for (let i = 0; i < 10; i++) {
-      fireEvent.keyDown(window, { key: '5' });
+      fireEvent.keyDown(window, { code: 'Digit5' });
       runFor(1500);
     }
 
@@ -222,7 +222,7 @@ describe('FightScreen', () => {
     runFor(3000);
     expect(timeline).toHaveTextContent('Crush5s');
 
-    fireEvent.keyDown(window, { key: 'p' });
+    fireEvent.keyDown(window, { code: 'KeyP' });
     runFor(3000);
     expect(timeline).toHaveTextContent('Crush5s');
     expect(timeline).not.toHaveTextContent('Venom');
@@ -232,7 +232,7 @@ describe('FightScreen', () => {
     const { runFor } = setup();
     runFor(18_000);
     fireEvent.click(tankFrame());
-    fireEvent.keyDown(window, { key: '1' });
+    fireEvent.keyDown(window, { code: 'Digit1' });
     expect(screen.getByRole('meter', { name: 'Cast' })).toBeInTheDocument();
 
     runFor(2000);
@@ -243,7 +243,7 @@ describe('FightScreen', () => {
 
   it('asks for a target when none is selected', () => {
     setup();
-    fireEvent.keyDown(window, { key: '1' });
+    fireEvent.keyDown(window, { code: 'Digit1' });
 
     expect(screen.getByRole('status')).toHaveTextContent('Select a target');
   });
@@ -252,7 +252,7 @@ describe('FightScreen', () => {
     const { runFor, meter } = setup();
     expect(screen.queryByRole('button', { name: 'Watch replay' })).not.toBeInTheDocument();
     fireEvent.click(tankFrame());
-    fireEvent.keyDown(window, { key: '1' });
+    fireEvent.keyDown(window, { code: 'Digit1' });
     runFor(30_000);
     const bossHealth = meter('Boss health');
 

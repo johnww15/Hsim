@@ -1,6 +1,7 @@
 import { Title1 } from '@fluentui/react-components';
 import { useState } from 'react';
 import { firstFight } from '../modules/encounters';
+import { createBrowserBindingStore } from '../modules/input';
 import {
   createBrowserAttemptStore,
   createFightController,
@@ -17,10 +18,12 @@ export function App() {
     ),
   );
 
+  const [bindingStore] = useState(() => createBrowserBindingStore(() => window.localStorage));
+
   return (
     <main className="app">
       <Title1 as="h1">Healing Simulator</Title1>
-      {screen === 'fight' && <FightScreen controller={controller} />}
+      {screen === 'fight' && <FightScreen controller={controller} bindingStore={bindingStore} />}
     </main>
   );
 }

@@ -1,26 +1,33 @@
 import { Subtitle1 } from '@fluentui/react-components';
-import { useCallback, useMemo, useState } from 'react';
-import { useKeybinds } from '../../input';
+import { useState } from 'react';
+import { createMemoryBindingStore, type BindingStore } from '../../input';
 import type { FightController } from '../controller/fightController';
 import { useFight } from '../hooks/useFight';
+import { useFightKeys } from '../hooks/useFightKeys';
 import { AbilityBar } from './AbilityBar';
 import { AbilityChoice } from './AbilityChoice';
 import { Bar } from './Bar';
 import { CastBar } from './CastBar';
 import { endReason } from './endReason';
 import { FightControls } from './FightControls';
+import { KeyBindings } from './KeyBindings';
 import { PartyFrame } from './PartyFrame';
 import { SkippedCasts } from './SkippedCasts';
 import { Timeline } from './Timeline';
 import { Tutorial } from './Tutorial';
 
-const NO_BINDINGS: Record<string, () => void> = {};
+interface FightScreenProps {
+  controller: FightController;
+  bindingStore?: BindingStore;
+}
 
-export function FightScreen({ controller }: { controller: FightController }) {
+export function FightScreen(props: FightScreenProps) {
+  const { controller } = props;
+  const [bindingStore] = useState(() => props.bindingStore ?? createMemoryBindingStore());
   const snapshot = useFight(controller);
   const [targetId, setTargetId] = useState('');
   const [hoveredId, setHoveredId] = useState('');
-  const [tutorialOpen, setTutorialOpen] = useState(false);
+  const [dialog, setDialog] = useState<'tutorial' | 'keys' | null>(null);
   const { encounter, status, units, now, replaying } = snapshot;
 
   const healer = units[encounter.healerId]!;
@@ -30,25 +37,23 @@ export function FightScreen({ controller }: { controller: FightController }) {
 
   // Keys go to the frame under the pointer first, without changing the target.
   const keyTargetId = hoveredId || targetId;
-  // An ability keeps its key however many others are left out.
-  const hotkey = useCallback(
-    (abilityId: string) =>
-      String(controller.abilities.findIndex((ability) => ability.id === abilityId) + 1),
-    [controller],
-  );
-  const bindings = useMemo(() => {
-    const keys: Record<string, () => void> = { p: () => controller.togglePause() };
-    encounter.abilities.forEach((ability) => {
-      keys[hotkey(ability.id)] = () => controller.cast(ability.id, keyTargetId);
-    });
-    return keys;
-  }, [controller, encounter, keyTargetId, hotkey]);
-  // The fight keys must not act behind the tutorial.
-  useKeybinds(tutorialOpen ? NO_BINDINGS : bindings);
-  function showTutorial(open: boolean) {
+  const keys = useFightKeys({
+    abilities: controller.abilities,
+    store: bindingStore,
+    enabled: dialog === null,
+    onAbility: (abilityId) => {
+      // An ability left out of this round does nothing.
+      if (encounter.abilities.some((ability) => ability.id === abilityId)) {
+        controller.cast(abilityId, keyTargetId);
+      }
+    },
+    onTargetSelf: () => setTargetId(healer.id),
+    onPause: () => controller.togglePause(),
+  });
+  function showDialog(name: 'tutorial' | 'keys', open: boolean) {
     // Stays paused after closing, so the player chooses when to carry on.
     if (open && status === 'running') controller.togglePause();
-    setTutorialOpen(open);
+    setDialog(open ? name : null);
   }
   const abilityName = (id: string) =>
     [...encounter.abilities, ...(encounter.script ?? [])].find((entry) => entry.id === id)?.name ?? id;
@@ -97,7 +102,7 @@ export function FightScreen({ controller }: { controller: FightController }) {
 
         <AbilityBar
           abilities={encounter.abilities}
-          hotkey={hotkey}
+          hotkey={keys.hotkey}
           caster={healer}
           now={now}
           gcdMs={encounter.gcdMs}
@@ -112,11 +117,21 @@ export function FightScreen({ controller }: { controller: FightController }) {
             onChange={(abilityIds) => controller.chooseAbilities(abilityIds)}
           />
         )}
-        <FightControls controller={controller} snapshot={snapshot} />
+        <FightControls controller={controller} snapshot={snapshot} pauseKey={keys.pauseKey} />
         <Tutorial
           encounter={{ ...encounter, abilities: controller.abilities }}
-          open={tutorialOpen}
-          onOpenChange={showTutorial}
+          pauseKey={keys.pauseKey}
+          selfKey={keys.selfKey}
+          open={dialog === 'tutorial'}
+          onOpenChange={(open) => showDialog('tutorial', open)}
+        />
+        <KeyBindings
+          actions={keys.actions}
+          bindings={keys.bindings}
+          onRebind={keys.rebind}
+          onReset={keys.reset}
+          open={dialog === 'keys'}
+          onOpenChange={(open) => showDialog('keys', open)}
         />
         <SkippedCasts skipped={snapshot.skipped} abilityName={abilityName} />
       </div>
