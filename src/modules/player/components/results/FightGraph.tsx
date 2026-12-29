@@ -58,7 +58,9 @@ export function FightGraph({ report }: { report: FightReport }) {
 
   function onKeyDown(event: KeyboardEvent) {
     const step = { ArrowLeft: -1, ArrowRight: 1 }[event.key];
-    if (!step) return;
+    if (!step) {
+      return;
+    }
     event.preventDefault();
     setAt((current) => Math.min(Math.max((current ?? -step) + step, 0), bins.length - 1));
   }

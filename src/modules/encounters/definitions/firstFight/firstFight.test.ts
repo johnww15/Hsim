@@ -34,7 +34,9 @@ function stepAround(simulation: Fight) {
               Math.abs(b.y - position.y),
           )[0]
       : undefined);
-  if (!goal || (goal.x === position.x && goal.y === position.y)) return;
+  if (!goal || (goal.x === position.x && goal.y === position.y)) {
+    return;
+  }
   const direction =
     goal.x < position.x
       ? 'left'
@@ -54,7 +56,9 @@ function play(choose: Player, seed = 1) {
     const units = Object.values(simulation.state.units);
     const healer = simulation.state.units.healer!;
     const party = units.filter((unit) => unit.team === 'party' && unit.health > 0);
-    if (choose !== idle) stepAround(simulation);
+    if (choose !== idle) {
+      stepAround(simulation);
+    }
     const free = !healer.casting && simulation.now >= healer.gcdEndsAt;
     const choice = free ? choose(party, simulation) : null;
     if (choice) {
@@ -73,7 +77,9 @@ const idle: Player = () => null;
 /** Whether a pool will ask for a step soon, which would cut a channel short. */
 const poolDue = (now: number, withinMs: number) =>
   firstFight.mechanics.some(({ pool, firstMs, everyMs }) => {
-    if (!pool) return false;
+    if (!pool) {
+      return false;
+    }
     const next = firstMs + Math.max(0, Math.ceil((now - firstMs) / everyMs)) * everyMs;
     return next - pool.warnMs < now + withinMs;
   });
@@ -100,12 +106,18 @@ const wholeKit: Player = (party, simulation) => {
     const mendReady = (healer.cooldowns.mend ?? 0) <= simulation.now;
     return [mendReady ? 'mend' : 'quickHeal', worst.id];
   }
-  if (crushIn <= 2000 && !has(tank, 'shield')) return ['shield', tank.id];
-  if (party.filter((unit) => missing(unit) >= 120).length >= 4) return ['groupHeal', healer.id];
+  if (crushIn <= 2000 && !has(tank, 'shield')) {
+    return ['shield', tank.id];
+  }
+  if (party.filter((unit) => missing(unit) >= 120).length >= 4) {
+    return ['groupHeal', healer.id];
+  }
   const soothe = party.find(
     (unit) => (unit === tank || has(unit, 'venom')) && !has(unit, 'soothe') && missing(unit) > 100,
   );
-  if (soothe) return ['soothe', soothe.id];
+  if (soothe) {
+    return ['soothe', soothe.id];
+  }
   return missing(worst) >= 240 ? ['heal', worst.id] : null;
 };
 

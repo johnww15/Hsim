@@ -10,10 +10,14 @@ export function endReason({ status, encounter, units, enraged }: FightSnapshot):
       ? `The ${enemies[0]!.name.toLowerCase()} is dead`
       : 'Every enemy is dead';
   }
-  if (status !== 'failed') return '';
+  if (status !== 'failed') {
+    return '';
+  }
 
   const fallen = encounter.mustSurvive.map((id) => units[id]!).find((unit) => !isAlive(unit));
-  if (!fallen) return '';
+  if (!fallen) {
+    return '';
+  }
   const who = fallen.id === encounter.healerId ? 'You' : `The ${fallen.name.toLowerCase()}`;
   return `${who} died${enraged ? ` after ${enemy} enraged` : ''}`;
 }

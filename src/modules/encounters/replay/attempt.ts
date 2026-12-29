@@ -42,7 +42,9 @@ export function skippedCasts(attempt: Attempt, events: readonly CombatEvent[]): 
 
   return refusalsIn(events).filter((refusal) => {
     const index = expected.indexOf(key(refusal));
-    if (index === -1) return true;
+    if (index === -1) {
+      return true;
+    }
     expected.splice(index, 1);
     return false;
   });

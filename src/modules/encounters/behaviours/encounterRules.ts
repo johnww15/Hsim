@@ -12,8 +12,11 @@ export type FightAction =
 function checkOutcome(context: Context<CombatState>, encounter: Encounter): void {
   const units = Object.values(context.state.units);
   const lost = encounter.mustSurvive.some((id) => context.state.units[id]?.health === 0);
-  if (lost) context.end('failed');
-  else if (units.every((unit) => unit.team !== 'enemy' || !isAlive(unit))) context.end('completed');
+  if (lost) {
+    context.end('failed');
+  } else if (units.every((unit) => unit.team !== 'enemy' || !isAlive(unit))) {
+    context.end('completed');
+  }
 }
 
 type Mechanic = Encounter['mechanics'][number];
@@ -21,7 +24,9 @@ type Mechanic = Encounter['mechanics'][number];
 /** Who this use of a mechanic lands on. The dead lose their turn to the next. */
 function targetsOf(context: Context<CombatState>, entry: Mechanic, turn: number): string[] {
   const alive = (id: string) => isAlive(context.state.units[id]!);
-  if (entry.pick === 'all') return entry.targetIds.filter(alive);
+  if (entry.pick === 'all') {
+    return entry.targetIds.filter(alive);
+  }
   if (entry.pick === 'random') {
     const living = entry.targetIds.filter(alive);
     return living.length === 0 ? [] : [living[Math.floor(context.random() * living.length)]!];
@@ -34,7 +39,9 @@ function targetsOf(context: Context<CombatState>, entry: Mechanic, turn: number)
 function hit(context: Context<CombatState>, entry: Mechanic, targetIds: string[]): void {
   const { id: effectId, sourceId } = entry;
   for (const targetId of targetIds) {
-    if (!isAlive(context.state.units[targetId]!)) continue;
+    if (!isAlive(context.state.units[targetId]!)) {
+      continue;
+    }
     for (const effect of entry.effects) {
       performEffect(context, effect, { effectId, sourceId, targetId });
     }
@@ -63,22 +70,31 @@ function scheduleMechanic(
   const warnMs = entry.pool?.warnMs ?? 0;
   context.schedule(firstMs + turn * everyMs + shift - warnMs - context.now, () => {
     const source = context.state.units[entry.sourceId];
-    if (!source || !isAlive(source)) return;
+    if (!source || !isAlive(source)) {
+      return;
+    }
     const targetIds = targetsOf(context, entry, turn);
-    if (entry.burst) startBurst(context, entry, targetIds);
-    else if (entry.pool) {
+    if (entry.burst) {
+      startBurst(context, entry, targetIds);
+    } else if (entry.pool) {
       startPool(context, entry.id, entry.pool, healerId, () => hit(context, entry, targetIds));
-    } else hit(context, entry, targetIds);
+    } else {
+      hit(context, entry, targetIds);
+    }
     scheduleMechanic(context, entry, turn + 1, healerId);
   });
 }
 
 /** Scheduled before the mechanics, so a hit due at the same moment is already enraged. */
 function scheduleEnrage(context: Context<CombatState>, { enrage }: Encounter): void {
-  if (!enrage) return;
+  if (!enrage) {
+    return;
+  }
   context.schedule(enrage.afterMs, () => {
     for (const unit of Object.values(context.state.units)) {
-      if (unit.team !== 'enemy') continue;
+      if (unit.team !== 'enemy') {
+        continue;
+      }
       applyEffect(context, unit.id, {
         id: 'enrage',
         kind: 'buff',
@@ -95,7 +111,9 @@ function scheduleEnrage(context: Context<CombatState>, { enrage }: Encounter): v
 function scheduleManaRegen(context: Context<CombatState>): void {
   context.schedule(1000, () => {
     for (const unit of Object.values(context.state.units)) {
-      if (isAlive(unit)) unit.mana = Math.min(unit.maxMana, unit.mana + unit.manaPerSecond);
+      if (isAlive(unit)) {
+        unit.mana = Math.min(unit.maxMana, unit.mana + unit.manaPerSecond);
+      }
     }
     scheduleManaRegen(context);
   });

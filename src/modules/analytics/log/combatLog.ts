@@ -23,14 +23,18 @@ function describe(event: CombatEvent, context: LogContext): string | null {
   const whole = Math.round;
   switch (event.type) {
     case 'damage':
-      if (steadyIds.has(event.effectId)) return null;
+      if (steadyIds.has(event.effectId)) {
+        return null;
+      }
       return `${action(event.effectId)} hits ${unit(event.targetId)} for ${whole(event.amount)}`;
     case 'healing': {
       const over = event.overheal > 0 ? ` (${whole(event.overheal)} over)` : '';
       return `${action(event.effectId)} heals ${unit(event.targetId)} for ${whole(event.effective)}${over}`;
     }
     case 'absorbed':
-      if (steadyIds.has(event.attackId)) return null;
+      if (steadyIds.has(event.attackId)) {
+        return null;
+      }
       return `${action(event.effectId)} absorbs ${whole(event.amount)} of ${action(event.attackId)} for ${unit(event.targetId)}`;
     case 'castStarted':
       return channelledIds.has(event.abilityId) ? `${action(event.abilityId)} starts` : null;
@@ -46,7 +50,9 @@ function describe(event: CombatEvent, context: LogContext): string | null {
       return `${unit(event.targetId)} gains ${action(event.effectId)}`;
     case 'effectRemoved':
       // A death says enough, and a refresh is followed by the new effect.
-      if (event.reason === 'death' || event.reason === 'refreshed') return null;
+      if (event.reason === 'death' || event.reason === 'refreshed') {
+        return null;
+      }
       return `${action(event.effectId)} on ${unit(event.targetId)} ${REMOVED[event.reason]}`;
     case 'death':
       return `${unit(event.targetId)} dies`;

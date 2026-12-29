@@ -120,7 +120,9 @@ export const encounterSchema = z
 
     const unitIds = new Set<string>();
     encounter.units.forEach((unit, i) => {
-      if (unitIds.has(unit.id)) problem(`Duplicate unit id "${unit.id}"`, ['units', i, 'id']);
+      if (unitIds.has(unit.id)) {
+        problem(`Duplicate unit id "${unit.id}"`, ['units', i, 'id']);
+      }
       unitIds.add(unit.id);
     });
 
@@ -133,14 +135,18 @@ export const encounterSchema = z
     });
 
     const mustExist = (unitId: string, path: (string | number)[]) => {
-      if (!unitIds.has(unitId)) problem(`No unit has the id "${unitId}"`, path);
+      if (!unitIds.has(unitId)) {
+        problem(`No unit has the id "${unitId}"`, path);
+      }
     };
     mustExist(encounter.healerId, ['healerId']);
     encounter.mustSurvive.forEach((unitId, i) => mustExist(unitId, ['mustSurvive', i]));
     // Effects are told apart by id, so a mechanic must not share one with an ability.
     const usedIds = new Set(abilityIds);
     encounter.mechanics.forEach((entry, i) => {
-      if (usedIds.has(entry.id)) problem(`Duplicate id "${entry.id}"`, ['mechanics', i, 'id']);
+      if (usedIds.has(entry.id)) {
+        problem(`Duplicate id "${entry.id}"`, ['mechanics', i, 'id']);
+      }
       usedIds.add(entry.id);
       mustExist(entry.sourceId, ['mechanics', i, 'sourceId']);
       entry.targetIds.forEach((unitId, j) => mustExist(unitId, ['mechanics', i, 'targetIds', j]));
@@ -155,6 +161,8 @@ export type Encounter = z.infer<typeof encounterSchema>;
 
 export function parseEncounter(data: unknown): Encounter {
   const result = encounterSchema.safeParse(data);
-  if (!result.success) throw new Error(`Invalid encounter:\n${z.prettifyError(result.error)}`);
+  if (!result.success) {
+    throw new Error(`Invalid encounter:\n${z.prettifyError(result.error)}`);
+  }
   return result.data;
 }

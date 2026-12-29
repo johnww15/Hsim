@@ -34,16 +34,24 @@ export function KeyBindings(props: KeyBindingsProps) {
   const conflicts = conflictingActions(bindings);
 
   useEffect(() => {
-    if (!listening) return;
+    if (!listening) {
+      return;
+    }
     function onKeyDown(event: KeyboardEvent) {
       // Tab still moves on, so the keyboard is never trapped here.
-      if (event.code === 'Tab') return setListening('');
+      if (event.code === 'Tab') {
+        return setListening('');
+      }
       // Kept from the dialog, so Escape cancels the change and leaves it open.
       event.preventDefault();
       event.stopPropagation();
-      if (event.code === 'Escape') return setListening('');
+      if (event.code === 'Escape') {
+        return setListening('');
+      }
       const chord = chordOf(event);
-      if (!chord || !canBind(chord)) return;
+      if (!chord || !canBind(chord)) {
+        return;
+      }
       onRebind(listening, chord);
       setListening('');
     }

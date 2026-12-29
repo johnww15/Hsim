@@ -6,7 +6,9 @@ export function useFight(controller: FightController): FightSnapshot {
   useEffect(() => {
     let previous: number | null = null;
     let request = requestAnimationFrame(function loop(time) {
-      if (previous !== null) controller.frame(time - previous);
+      if (previous !== null) {
+        controller.frame(time - previous);
+      }
       previous = time;
       request = requestAnimationFrame(loop);
     });

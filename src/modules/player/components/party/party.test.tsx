@@ -113,7 +113,9 @@ describe('party frames', () => {
     const { runFor } = setup();
     const poisoned = () => screen.queryByRole('img', { name: /^Venom/ });
     // The first Venom lands between 6 and 9 seconds in.
-    for (let second = 0; second < 10 && !poisoned(); second++) runFor(1000);
+    for (let second = 0; second < 10 && !poisoned(); second++) {
+      runFor(1000);
+    }
 
     fireEvent.pointerEnter(poisoned()!.closest('button')!);
     fireEvent.keyDown(window, { code: 'Digit7' });
@@ -126,7 +128,9 @@ describe('party frames', () => {
     const { runFor, meter } = setup();
     expect(screen.queryByText('LOW')).not.toBeInTheDocument();
 
-    for (let second = 0; second < 40 && meter('Tank health') >= 350; second++) runFor(1000);
+    for (let second = 0; second < 40 && meter('Tank health') >= 350; second++) {
+      runFor(1000);
+    }
 
     expect(tankFrame()).toHaveTextContent('LOW');
   });

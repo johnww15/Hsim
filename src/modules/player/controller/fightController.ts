@@ -63,12 +63,16 @@ export function createFightController(
 
   function publish(): void {
     snapshot = snap();
-    for (const listener of listeners) listener();
+    for (const listener of listeners) {
+      listener();
+    }
   }
 
   /** Saves a fight the player has just finished. Replays are not saved again. */
   function saveIfFinished(): void {
-    if (!isFinished(simulation.status) || replayed) return;
+    if (!isFinished(simulation.status) || replayed) {
+      return;
+    }
     lastAttempt = {
       version: 3,
       seed,
@@ -83,7 +87,9 @@ export function createFightController(
   function update(change: () => void): void {
     const wasOver = isFinished(simulation.status);
     change();
-    if (!wasOver) saveIfFinished();
+    if (!wasOver) {
+      saveIfFinished();
+    }
     publish();
   }
 
@@ -115,15 +121,21 @@ export function createFightController(
     abilities: encounter.abilities,
     /** Changes the bar between rounds. */
     setSlot(slot: number, abilityId: string | null) {
-      if (betweenRounds() && round.setSlot(slot, abilityId)) applySetup();
+      if (betweenRounds() && round.setSlot(slot, abilityId)) {
+        applySetup();
+      }
     },
     switchable: round.switchable,
     /** Switches a mechanic on or off between rounds. */
     setMechanic(id: string, on: boolean) {
-      if (betweenRounds() && round.setMechanic(id, on)) applySetup();
+      if (betweenRounds() && round.setMechanic(id, on)) {
+        applySetup();
+      }
     },
     frame(realMs: number) {
-      if (simulation.status !== 'running') return;
+      if (simulation.status !== 'running') {
+        return;
+      }
       update(() => simulation.tick(Math.min(realMs, MAX_FRAME_MS)));
     },
     start() {
@@ -143,8 +155,11 @@ export function createFightController(
       update(() => simulation.dispatch(action));
     },
     togglePause() {
-      if (simulation.status === 'paused') simulation.resume();
-      else simulation.pause();
+      if (simulation.status === 'paused') {
+        simulation.resume();
+      } else {
+        simulation.pause();
+      }
       publish();
     },
     /** Starts a new attempt that the player controls. */
@@ -157,7 +172,9 @@ export function createFightController(
     },
     watchReplay() {
       const attempt = lastAttempt;
-      if (!attempt) return;
+      if (!attempt) {
+        return;
+      }
       replayed = attempt;
       shown = attempt.encounter;
       simulation = createSimulation(attempt.encounter, attempt.seed);

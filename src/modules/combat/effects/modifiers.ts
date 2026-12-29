@@ -15,7 +15,9 @@ export function isHarmful({ stat, multiplier }: Modifier): boolean {
 export function modified(amount: number, unit: Unit | undefined, stat: ModifiableStat): number {
   let factor = 1;
   for (const { modifier } of unit?.effects ?? []) {
-    if (modifier?.stat === stat) factor *= modifier.multiplier;
+    if (modifier?.stat === stat) {
+      factor *= modifier.multiplier;
+    }
   }
   // Health is counted in whole points.
   return factor === 1 ? amount : Math.round(amount * factor);

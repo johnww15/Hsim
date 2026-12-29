@@ -15,7 +15,9 @@ export function setup(encounter = noPools) {
   fireEvent.click(screen.getByRole('button', { name: 'Start' }));
   const runFor = (ms: number) =>
     act(() => {
-      for (let passed = 0; passed < ms; passed += 100) controller.frame(100);
+      for (let passed = 0; passed < ms; passed += 100) {
+        controller.frame(100);
+      }
     });
   const meter = (name: string) =>
     Number(screen.getByRole('meter', { name }).getAttribute('aria-valuenow'));

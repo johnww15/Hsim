@@ -37,14 +37,18 @@ export function createRoundSetup(
     /** Returns whether anything changed. One ability always stays on the bar. */
     setSlot(slot: number, abilityId: string | null): boolean {
       const next = assignSlot(bar, slot, abilityId);
-      if (next.every((id) => id === null)) return false;
+      if (next.every((id) => id === null)) {
+        return false;
+      }
       bar = next;
       barStore.save(bar);
       return true;
     },
     /** Returns whether anything changed. */
     setMechanic(id: string, on: boolean): boolean {
-      if (!switchable.some((entry) => entry.id === id)) return false;
+      if (!switchable.some((entry) => entry.id === id)) {
+        return false;
+      }
       const others = off.filter((other) => other !== id);
       off = on ? others : [...others, id];
       switchStore.save(off);

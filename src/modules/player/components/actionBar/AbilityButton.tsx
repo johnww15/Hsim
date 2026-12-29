@@ -26,7 +26,9 @@ export function AbilityButton(props: AbilityButtonProps) {
   const short = !affordable && !queued;
 
   let state = short ? `${cost}, not enough` : cost;
-  if (coolingDown) state = `${secondsLeft}s`;
+  if (coolingDown) {
+    state = `${secondsLeft}s`;
+  }
 
   const button = (
     <Tooltip

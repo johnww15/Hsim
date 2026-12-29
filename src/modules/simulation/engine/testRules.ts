@@ -25,7 +25,10 @@ function scheduleHit(context: Context<TestState>): void {
   context.schedule(1000, () => {
     context.state.health -= 10 + Math.floor(context.random() * 20);
     context.state.log.push(`${context.now} hit ${context.state.health}`);
-    if (context.state.health <= 0) context.end('failed');
-    else scheduleHit(context);
+    if (context.state.health <= 0) {
+      context.end('failed');
+    } else {
+      scheduleHit(context);
+    }
   });
 }

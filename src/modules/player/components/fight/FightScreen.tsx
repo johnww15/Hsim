@@ -54,7 +54,9 @@ export function FightScreen(props: FightScreenProps) {
   });
   function showDialog(name: 'tutorial' | 'keys' | 'mechanics' | 'results', open: boolean) {
     // Stays paused after closing, so the player chooses when to carry on.
-    if (open && status === 'running') controller.togglePause();
+    if (open && status === 'running') {
+      controller.togglePause();
+    }
     setDialog(open ? name : null);
   }
   const abilityName = (id: string) =>

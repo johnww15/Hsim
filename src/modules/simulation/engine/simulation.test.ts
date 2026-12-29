@@ -15,7 +15,9 @@ function play(simulation: Simulation<TestState, TestAction>, step: number) {
     while (simulation.now < until && simulation.status === 'running') {
       simulation.advance(Math.min(step, until - simulation.now));
     }
-    if (until < 30_000) simulation.dispatch({ type: 'heal' });
+    if (until < 30_000) {
+      simulation.dispatch({ type: 'heal' });
+    }
   }
   return simulation;
 }
@@ -56,7 +58,9 @@ describe('startReplay', () => {
     const original = play(started(), 16);
     const replay = new Simulation(testRules, 1);
     replay.startReplay(original.recording);
-    while (replay.status === 'running') replay.advance(37);
+    while (replay.status === 'running') {
+      replay.advance(37);
+    }
 
     expect(replay.state).toEqual(original.state);
     expect(replay.recording).toEqual(original.recording);
@@ -138,7 +142,9 @@ describe('time', () => {
   it('scales real time by the speed without losing fractions', () => {
     const simulation = started();
     simulation.setSpeed(0.5);
-    for (let i = 0; i < 10; i++) simulation.tick(5);
+    for (let i = 0; i < 10; i++) {
+      simulation.tick(5);
+    }
 
     expect(simulation.now).toBe(25);
   });

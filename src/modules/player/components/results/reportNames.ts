@@ -4,7 +4,9 @@ import type { FightReport } from '../../controller/fightController';
 export function namesIn({ encounter, abilities }: FightReport) {
   const units = new Map(encounter.units.map((unit) => [unit.id, unit.name]));
   const actions = new Map<string, string>([['enrage', 'Enrage']]);
-  for (const entry of [...abilities, ...encounter.mechanics]) actions.set(entry.id, entry.name);
+  for (const entry of [...abilities, ...encounter.mechanics]) {
+    actions.set(entry.id, entry.name);
+  }
   return {
     unitName: (id: string) => units.get(id) ?? id,
     actionName: (id: string) => actions.get(id) ?? id,

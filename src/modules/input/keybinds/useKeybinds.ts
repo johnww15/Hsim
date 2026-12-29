@@ -14,10 +14,14 @@ export function useKeybinds(handlers: ReadonlyMap<Chord, () => void>): void {
 
   useEffect(() => {
     function onKeyDown(event: KeyboardEvent) {
-      if (event.repeat) return;
+      if (event.repeat) {
+        return;
+      }
       const chord = chordOf(event);
       const handler = chord ? latest.current.get(chord) : undefined;
-      if (!handler) return;
+      if (!handler) {
+        return;
+      }
       event.preventDefault();
       handler();
     }

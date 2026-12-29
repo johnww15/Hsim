@@ -9,9 +9,13 @@ describe('grid and timeline', () => {
     setup();
     const at = (row: number, column: number) =>
       screen.getByRole('img', { name: `Your position: row ${row}, column ${column}` });
-    for (const code of ['KeyW', 'KeyW', 'KeyA']) fireEvent.keyDown(window, { code });
+    for (const code of ['KeyW', 'KeyW', 'KeyA']) {
+      fireEvent.keyDown(window, { code });
+    }
     expect(at(1, 1)).toBeInTheDocument();
-    for (const code of ['KeyS', 'KeyD']) fireEvent.keyDown(window, { code });
+    for (const code of ['KeyS', 'KeyD']) {
+      fireEvent.keyDown(window, { code });
+    }
     expect(at(2, 2)).toBeInTheDocument();
   });
 

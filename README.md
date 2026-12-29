@@ -48,7 +48,7 @@ The `simulation`, `combat`, `entities`, `abilities`, `encounters` and `analytics
 Lint and type check fail if they use React, Redux, Fluent UI or browser APIs.
 Lint also rejects `Math.random` and `Date.now` there, so fights can be replayed exactly.
 
-Lint warns when a source file passes 250 lines. Test and style files are exempt.
+Lint warns when a source file passes 300 lines. Test and style files are exempt.
 
 ## Changing `main`
 

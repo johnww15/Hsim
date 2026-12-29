@@ -21,7 +21,7 @@ export default defineConfig(
   },
   {
     files: ['**/*.{js,ts,tsx}'],
-    rules: { 'max-lines': ['warn', 250] },
+    rules: { 'max-lines': ['warn', 300] },
   },
   {
     files: ['**/*.test.{ts,tsx}'],
@@ -56,4 +56,10 @@ export default defineConfig(
   },
   // Last, so no lint rule argues with the formatter about layout.
   prettier,
+  {
+    // After prettier, which turns this off. Braces around every body put a
+    // condition and what it does on separate lines.
+    files: ['**/*.{js,ts,tsx}'],
+    rules: { curly: ['error', 'all'] },
+  },
 );

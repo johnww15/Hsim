@@ -56,10 +56,14 @@ export function fightSeries(
     return found;
   };
   const attacked = (id: string, time: number) => {
-    if (steadyIds.has(id)) return;
+    if (steadyIds.has(id)) {
+      return;
+    }
     const { marks } = row('attack', id);
     // One mark however many it hit.
-    if (marks.at(-1)?.from !== time) marks.push({ from: time, to: time });
+    if (marks.at(-1)?.from !== time) {
+      marks.push({ from: time, to: time });
+    }
   };
   /** The healer's cast still under way. */
   let casting: Mark | null = null;
@@ -67,14 +71,22 @@ export function fightSeries(
   for (const event of events) {
     const bin = binAt(event.time);
     if (event.type === 'damage' && partyIds.includes(event.targetId)) {
-      if (bin) bin.damage += event.amount;
+      if (bin) {
+        bin.damage += event.amount;
+      }
       attacked(event.effectId, event.time);
     } else if (event.type === 'absorbed' && partyIds.includes(event.targetId)) {
-      if (bin) bin.damage += event.amount;
-      if (bin && event.sourceId === healerId) bin.healing += event.amount;
+      if (bin) {
+        bin.damage += event.amount;
+      }
+      if (bin && event.sourceId === healerId) {
+        bin.healing += event.amount;
+      }
       attacked(event.attackId, event.time);
     } else if (event.type === 'healing' && event.sourceId === healerId) {
-      if (bin) bin.healing += event.effective;
+      if (bin) {
+        bin.healing += event.effective;
+      }
     } else if (event.type === 'castStarted' && event.sourceId === healerId) {
       casting = { from: event.time, to: durationMs };
       row('cast', event.abilityId).marks.push(casting);

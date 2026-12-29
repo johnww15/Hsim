@@ -6,7 +6,9 @@ interface SkippedCastsProps {
 }
 
 export function SkippedCasts({ skipped, abilityName }: SkippedCastsProps) {
-  if (skipped.length === 0) return null;
+  if (skipped.length === 0) {
+    return null;
+  }
 
   return (
     <ul
