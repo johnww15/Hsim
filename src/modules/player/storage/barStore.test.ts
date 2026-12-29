@@ -4,8 +4,8 @@ import { assignSlot, createBrowserBarStore, defaultBar, restoreBar } from './bar
 const ids = ['heal', 'shield'];
 
 describe('action bar', () => {
-  it('trades places when an ability already on the bar is picked', () => {
-    expect(assignSlot(defaultBar(ids), 0, 'shield').slice(0, 3)).toEqual(['shield', 'heal', null]);
+  it('changes only the slot picked, so an ability can be on two', () => {
+    expect(assignSlot(defaultBar(ids), 0, 'shield').slice(0, 3)).toEqual(['shield', 'shield', null]);
   });
 
   it('drops abilities the game no longer has, and never restores an empty bar', () => {
