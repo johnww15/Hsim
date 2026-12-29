@@ -10,7 +10,7 @@ const headless = '{simulation,combat,entities,abilities,encounters,analytics}';
 const browserOnly = Object.keys(globals.browser).filter((name) => !(name in globals.builtin));
 
 export default defineConfig(
-  globalIgnores(['dist']),
+  globalIgnores(['dist', 'test-results', 'playwright-report']),
   js.configs.recommended,
   tseslint.configs.recommended,
   {

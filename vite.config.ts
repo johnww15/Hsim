@@ -6,6 +6,8 @@ export default defineConfig({
   test: {
     // Simulation tests run without a browser. UI tests opt in to jsdom per file.
     environment: 'node',
+    // Browser tests in e2e/ are run by Playwright instead.
+    include: ['src/**/*.test.{ts,tsx}'],
     setupFiles: './vitest.setup.ts',
   },
 });
