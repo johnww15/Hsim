@@ -35,7 +35,7 @@ export function AbilityButton(props: AbilityButtonProps) {
       >
         <span className="ability-cooldown" style={{ height: `${waiting * 100}%` }} />
         <span className="ability-key">{hotkey}</span>
-        <span>{ability.name}</span>
+        <span className="ability-name">{ability.name}</span>
         <span className={short ? 'ability-cost ability-cost-short' : 'ability-cost'}>{cost}</span>
         {coolingDown && <span className="ability-countdown">{secondsLeft}</span>}
       </button>

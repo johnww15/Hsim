@@ -56,3 +56,18 @@ test('keys can be rebound with modifiers, and are remembered', async ({ page }) 
   await page.keyboard.press('Alt+Digit1');
   await expect(page.getByRole('button', { name: /^Mend, key Alt\+1, \d+s/ })).toBeVisible();
 });
+
+test('the fight fits a 1280 by 720 window without scrolling', async ({ page }) => {
+  await page.goto('/');
+  const overflow = () =>
+    page.evaluate(() => ({
+      down: document.documentElement.scrollHeight - window.innerHeight,
+      across: document.documentElement.scrollWidth - window.innerWidth,
+    }));
+  const fits = { down: 0, across: 0 };
+
+  expect(await overflow()).toEqual(fits);
+  await page.getByRole('button', { name: 'Start' }).click();
+  await expect(page.getByRole('button', { name: /^Pause/ })).toBeVisible();
+  expect(await overflow()).toEqual(fits);
+});

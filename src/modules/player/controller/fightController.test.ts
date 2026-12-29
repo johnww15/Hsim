@@ -112,3 +112,17 @@ describe('replay', () => {
     expect(controller.getSnapshot().canReplay).toBe(false);
   });
 });
+
+describe('speed', () => {
+  it('scales the fight and is kept for the next one', () => {
+    const controller = createFightController(firstFight);
+    controller.setSpeed(0.5);
+    controller.start();
+    controller.frame(100);
+    expect(controller.getSnapshot().now).toBe(50);
+
+    controller.restart();
+    controller.frame(100);
+    expect(controller.getSnapshot()).toMatchObject({ now: 50, speed: 0.5 });
+  });
+});
