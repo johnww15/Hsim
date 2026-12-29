@@ -1,0 +1,48 @@
+/* A bright day: cream panels and chunky, rounded buttons. */
+:root[data-theme='meadow'] #root > div {
+  background: linear-gradient(#8fc3de, #bfdbe8 55%, #c8dca8);
+}
+
+:root[data-theme='meadow'] :is(.app h1, .fui-DialogTitle) {
+  color: #7f3900;
+  font-weight: 800;
+  text-shadow: 0 2px 0 #f6ead0;
+}
+
+:root[data-theme='meadow'] :is(.fui-DialogSurface, .fui-MenuPopover) {
+  border: 4px solid #a86f2a;
+  background: #ecdcb8;
+}
+
+:root[data-theme='meadow'] .fui-Button {
+  border: 2px solid #8a4a10;
+  box-shadow: 0 3px 0 #8a4a10;
+  font-weight: 700;
+}
+
+:root[data-theme='meadow'] .fui-Button:active {
+  translate: 0 2px;
+  box-shadow: 0 1px 0 #8a4a10;
+}
+
+/* White text sits on the bars, so their empty part stays dark. */
+:root[data-theme='meadow'] .bar {
+  background: #4a3b2c;
+}
+
+/* The yellow countdown would vanish on cream. */
+:root[data-theme='meadow'] .ability-countdown {
+  color: #8a3d00;
+  text-shadow: 0 0 4px #f6ead0;
+}
+
+/* Menu rows would otherwise show as blue stripes on the cream panel. */
+:root[data-theme='meadow'] .fui-MenuPopover [role^='menuitem']:not(:hover) {
+  background: transparent;
+}
+
+/* The same orange and blue, deep enough to see on a tan panel. */
+:root[data-theme='meadow'] .graph {
+  --damage: #b4470c;
+  --healing: #1a63b8;
+}

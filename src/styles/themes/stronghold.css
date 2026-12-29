@@ -1,0 +1,23 @@
+/* Carved wood and bronze: heavy, bevelled edges and engraved titles. */
+:root[data-theme='stronghold'] #root > div {
+  background: radial-gradient(circle at top, #3a2c1c, #1d1610 60%);
+}
+
+:root[data-theme='stronghold'] :is(.app h1, .fui-DialogTitle) {
+  color: #e8c468;
+  font-variant: small-caps;
+  text-shadow: 0 2px 0 #000;
+}
+
+:root[data-theme='stronghold'] :is(.fui-DialogSurface, .fui-MenuPopover) {
+  border: 3px ridge #a98240;
+  box-shadow: 0 8px 32px #000;
+}
+
+:root[data-theme='stronghold'] .fui-Button {
+  border: 2px outset #a98240;
+}
+
+:root[data-theme='stronghold'] .fui-Button:active {
+  border-style: inset;
+}

@@ -1,0 +1,25 @@
+/* Deep blue panels with a fine double frame. */
+:root[data-theme='crystal'] #root > div {
+  background: linear-gradient(160deg, #1b2766, #0d1440 45%, #080d2b);
+}
+
+:root[data-theme='crystal'] :is(.app h1, .fui-DialogTitle) {
+  color: #fff;
+  letter-spacing: 0.06em;
+  text-shadow: 0 0 10px #8fa6ff;
+}
+
+:root[data-theme='crystal'] :is(.fui-DialogSurface, .fui-MenuPopover) {
+  border: 4px double #d5ddff;
+  background: linear-gradient(#2a3a8c, #111a52);
+}
+
+:root[data-theme='crystal'] .fui-Button {
+  border: 1px solid #c3cdf5;
+  box-shadow: inset 0 0 0 2px #0d1440;
+}
+
+/* This font's digits sit like lowercase letters by default, which makes "10s" read as "ios". */
+:root[data-theme='crystal'] body {
+  font-feature-settings: 'lnum';
+}

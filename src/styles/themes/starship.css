@@ -1,0 +1,24 @@
+/* A ship's console: thin lines, cut corners and spaced capitals. */
+:root[data-theme='starship'] #root > div {
+  background:
+    radial-gradient(1px 1px at 20% 30%, #fff9, transparent) 0 0 / 220px 220px,
+    radial-gradient(1px 1px at 70% 80%, #fff6, transparent) 0 0 / 160px 160px,
+    #07090d;
+}
+
+:root[data-theme='starship'] :is(.app h1, .fui-DialogTitle) {
+  color: #7cc4ff;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+:root[data-theme='starship'] :is(.fui-DialogSurface, .fui-MenuPopover) {
+  border: 1px solid #4da3ff;
+  box-shadow: 0 0 24px #1668c766;
+}
+
+:root[data-theme='starship'] .fui-Button {
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  clip-path: polygon(8px 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%, 0 8px);
+}
