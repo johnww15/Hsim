@@ -46,19 +46,24 @@ describe('FightScreen', () => {
   });
 
   it('replays a finished attempt', () => {
-    const { runFor, meter } = setup();
+    const { runFor } = setup();
     expect(screen.queryByRole('button', { name: 'Watch replay' })).not.toBeInTheDocument();
     fireEvent.click(tankFrame());
     fireEvent.keyDown(window, { code: 'Digit1' });
     runFor(30_000);
-    const bossHealth = meter('Boss health');
+    // The end menu is over the screen, so its meters are found as hidden.
+    const bossHealth = () =>
+      screen
+        .getByRole('meter', { name: 'Boss health', hidden: true })
+        .getAttribute('aria-valuenow');
+    const before = bossHealth();
 
     fireEvent.click(screen.getByRole('button', { name: 'Watch replay' }));
     expect(screen.getByText('Replay of your last attempt')).toBeInTheDocument();
     runFor(30_000);
 
     expect(screen.getByRole('heading', { name: 'Defeat' })).toBeInTheDocument();
-    expect(meter('Boss health')).toBe(bossHealth);
+    expect(bossHealth()).toBe(before);
   });
 
   it('shows defeat when the tank dies and can restart', () => {
@@ -67,7 +72,7 @@ describe('FightScreen', () => {
     expect(screen.getByRole('heading', { name: 'Defeat' })).toBeInTheDocument();
     expect(screen.getByText('The tank died')).toBeInTheDocument();
 
-    fireEvent.click(screen.getByRole('button', { name: 'Restart' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Play again' }));
     expect(screen.getByText('Enrage in 75s')).toBeInTheDocument();
 
     expect(meter('Tank health')).toBe(1000);

@@ -29,6 +29,7 @@ test('the built app can be played', async ({ page }) => {
   await expect.poll(() => valueOf(tankHealth)).toBeGreaterThan(healthBefore);
   await expect.poll(() => valueOf(mana)).toBeLessThan(manaBefore);
 
+  await page.getByRole('button', { name: /^Pause/ }).click();
   await page.getByRole('button', { name: 'Restart' }).click();
   await expect(tankHealth).toHaveAttribute('aria-valuenow', '1000');
   await expect(mana).toHaveAttribute('aria-valuenow', '800');
@@ -38,7 +39,8 @@ test('the built app can be played', async ({ page }) => {
 
 test('keys can be rebound with modifiers, and are remembered', async ({ page }) => {
   await page.goto('/');
-  await page.getByRole('button', { name: 'Key bindings' }).click();
+  await page.getByRole('button', { name: 'Settings' }).click();
+  await page.getByRole('menuitem', { name: 'Key bindings' }).click();
 
   for (const modifier of ['Shift', 'Control', 'Alt']) {
     await page.getByRole('button', { name: /^Slot 3:/ }).click();
@@ -90,11 +92,13 @@ test('the action bar is remembered, and W moves on the grid', async ({ page }) =
 
 test('a switched-off attack stays off after a reload', async ({ page }) => {
   await page.goto('/');
-  await page.getByRole('button', { name: 'Mechanics' }).click();
+  await page.getByRole('button', { name: 'Settings' }).click();
+  await page.getByRole('menuitem', { name: 'Mechanics' }).click();
   await page.getByRole('checkbox', { name: 'Inferno' }).click();
   await page.reload();
 
-  await page.getByRole('button', { name: 'Mechanics' }).click();
+  await page.getByRole('button', { name: 'Settings' }).click();
+  await page.getByRole('menuitem', { name: 'Mechanics' }).click();
   await expect(page.getByRole('checkbox', { name: 'Inferno' })).not.toBeChecked();
   await expect(page.getByRole('checkbox', { name: 'Crush' })).toBeChecked();
 });

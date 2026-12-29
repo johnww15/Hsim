@@ -170,6 +170,14 @@ export function createFightController(
       simulation = createSimulation(shown, seed);
       update(() => simulation.start());
     },
+    /** Leaves the round, or its result, for the screen before a fight. */
+    toSetup() {
+      replayed = null;
+      shown = round.encounter();
+      seed = nextSeed();
+      simulation = createSimulation(shown, seed);
+      publish();
+    },
     watchReplay() {
       const attempt = lastAttempt;
       if (!attempt) {

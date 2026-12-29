@@ -29,3 +29,17 @@
   padding: 0;
   list-style: none;
 }
+
+.menu {
+  max-width: 320px;
+}
+
+.menu-choices {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacingVerticalS);
+}
+
+.menu-choices p {
+  margin: 0;
+}

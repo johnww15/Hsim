@@ -51,8 +51,9 @@ describe('action bar', () => {
     expect(screen.queryByRole('menuitem')).not.toBeInTheDocument();
 
     runFor(21_000);
+    fireEvent.click(screen.getByRole('button', { name: 'Change setup' }));
     await pick(/^Soothe, key 6/, 'Shield');
-    fireEvent.click(screen.getByRole('button', { name: 'Restart' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Start' }));
 
     expect(screen.getByRole('button', { name: /^Shield, key 6/ })).toBeInTheDocument();
     // The slot it was already on keeps it.

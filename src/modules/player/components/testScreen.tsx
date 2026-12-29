@@ -25,3 +25,12 @@ export function setup(encounter = noPools) {
 }
 
 export const tankFrame = () => screen.getByRole('button', { name: /Tank/ });
+
+export const click = (name: string | RegExp) =>
+  fireEvent.click(screen.getByRole('button', { name }));
+
+/** Opens a dialog through the settings button, which a paused fight also has. */
+export function openSetting(name: string) {
+  click('Settings');
+  fireEvent.click(screen.getByRole('menuitem', { name }));
+}

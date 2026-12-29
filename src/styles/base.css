@@ -26,17 +26,12 @@ body {
   width: 100%;
 }
 
-.toolbar,
-.speeds {
+.toolbar {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
   align-items: center;
   gap: var(--spacingHorizontalS);
-}
-
-.speeds button {
-  min-width: 0;
 }
 
 .row {

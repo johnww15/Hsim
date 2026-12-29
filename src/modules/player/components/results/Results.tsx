@@ -30,9 +30,6 @@ export function Results({ report, open, onOpenChange }: ResultsProps) {
       open={open}
       onOpenChange={(_, data) => onOpenChange(data.open)}
     >
-      <DialogTrigger disableButtonEnhancement>
-        <Button appearance="subtle">Results</Button>
-      </DialogTrigger>
       <DialogSurface className="results">
         <DialogBody>
           <DialogTitle>Results</DialogTitle>
