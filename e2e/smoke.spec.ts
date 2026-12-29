@@ -102,3 +102,13 @@ test('a switched-off attack stays off after a reload', async ({ page }) => {
   await expect(page.getByRole('checkbox', { name: 'Inferno' })).not.toBeChecked();
   await expect(page.getByRole('checkbox', { name: 'Crush' })).toBeChecked();
 });
+
+test('a chosen theme is kept after a reload', async ({ page }) => {
+  await page.goto('/');
+  await page.getByRole('button', { name: 'Settings' }).click();
+  await page.getByRole('menuitem', { name: /^Theme/ }).click();
+  await page.getByRole('menuitemradio', { name: 'Meadow' }).click();
+  await page.reload();
+
+  await expect(page.locator('html')).toHaveAttribute('data-theme', 'meadow');
+});

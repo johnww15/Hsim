@@ -1,3 +1,8 @@
+/* Scrollbars and other browser controls follow this. */
+:root {
+  color-scheme: dark;
+}
+
 body {
   margin: 0;
 }

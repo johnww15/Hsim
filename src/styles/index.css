@@ -7,3 +7,7 @@
 @import './actionBar.css';
 @import './dialogs.css';
 @import './results.css';
+@import './themes/stronghold.css';
+@import './themes/starship.css';
+@import './themes/crystal.css';
+@import './themes/meadow.css';

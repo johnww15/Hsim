@@ -40,7 +40,8 @@ The browser test needs Chromium once: `pnpm exec playwright install chromium`.
 | `src/modules/analytics` | Statistics, the combat log and the graph data, worked out from events |
 | `src/modules/player` | The screen: components by screen area, the controller and what is saved |
 | `src/modules/input`, `persistence` | Key bindings, and saving to the browser |
-| `src/styles` | One stylesheet for each screen area |
+| `src/modules/themes` | The looks a player can choose |
+| `src/styles` | One stylesheet for each screen area, and one for each theme |
 
 ## Rules the tooling enforces
 

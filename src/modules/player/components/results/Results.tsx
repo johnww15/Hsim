@@ -12,6 +12,7 @@ import {
 } from '@fluentui/react-components';
 import { useState } from 'react';
 import type { FightReport } from '../../controller/fightController';
+import { useMoreBelow } from '../../hooks/useMoreBelow';
 import { FightLog } from './FightLog';
 import { FightStatistics } from './FightStatistics';
 
@@ -24,6 +25,7 @@ interface ResultsProps {
 /** What happened in a finished fight. */
 export function Results({ report, open, onOpenChange }: ResultsProps) {
   const [tab, setTab] = useState<'statistics' | 'log'>('statistics');
+  const { ref, moreBelow } = useMoreBelow();
 
   return (
     <Dialog
@@ -33,7 +35,10 @@ export function Results({ report, open, onOpenChange }: ResultsProps) {
       <DialogSurface className="results">
         <DialogBody>
           <DialogTitle>Results</DialogTitle>
-          <DialogContent>
+          <DialogContent
+            ref={ref}
+            className="results-content"
+          >
             <TabList
               selectedValue={tab}
               onTabSelect={(_, data) => setTab(data.value === 'log' ? 'log' : 'statistics')}
@@ -49,7 +54,14 @@ export function Results({ report, open, onOpenChange }: ResultsProps) {
                 <FightStatistics report={report()} />
               ))}
           </DialogContent>
-          <DialogActions>
+          <DialogActions fluid>
+            {/* Stands in for the scrollbar, which would cover the numbers. */}
+            <span
+              className="more-below"
+              aria-hidden="true"
+            >
+              {moreBelow && 'More below ↓'}
+            </span>
             <DialogTrigger disableButtonEnhancement>
               <Button appearance="primary">Done</Button>
             </DialogTrigger>
