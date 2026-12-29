@@ -295,3 +295,19 @@ describe('mechanics', () => {
     expect(unit(simulation, 'boss').health).toBe(2000);
   });
 });
+
+describe('bursts', () => {
+  const burst = {
+    ...strike('boss', 'tank', 10_000, 50),
+    firstMs: 2000,
+    burst: { durationMs: 3000, hitEveryMs: 1000 },
+  };
+  const hitTimes = (simulation: Fight) => eventsOf(simulation, 'damage').map((event) => event.time);
+
+  it('keeps hitting from its start until it ends, then comes round again', () => {
+    const simulation = fight({ mechanics: [burst] });
+    simulation.advance(13_000);
+
+    expect(hitTimes(simulation)).toEqual([2000, 3000, 4000, 12_000, 13_000]);
+  });
+});

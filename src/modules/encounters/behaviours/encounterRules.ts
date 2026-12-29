@@ -31,6 +31,25 @@ function targetsOf(context: Context<CombatState>, entry: Mechanic, turn: number)
   return order.filter(alive).slice(0, 1);
 }
 
+function hit(context: Context<CombatState>, entry: Mechanic, targetIds: string[]): void {
+  const { id: effectId, sourceId } = entry;
+  for (const targetId of targetIds) {
+    if (!isAlive(context.state.units[targetId]!)) continue;
+    for (const effect of entry.effects) {
+      performEffect(context, effect, { effectId, sourceId, targetId });
+    }
+  }
+}
+
+/** Targets are chosen once, as the burst starts. */
+function startBurst(context: Context<CombatState>, entry: Mechanic, targetIds: string[]): void {
+  const { durationMs, hitEveryMs } = entry.burst!;
+  hit(context, entry, targetIds);
+  for (let after = hitEveryMs; after < durationMs; after += hitEveryMs) {
+    context.schedule(after, () => hit(context, entry, targetIds));
+  }
+}
+
 function scheduleMechanic(context: Context<CombatState>, entry: Mechanic, turn: number): void {
   const { firstMs, everyMs, jitterMs = 0 } = entry;
   // Measured from the usual time, so early and late uses do not add up.
@@ -38,12 +57,9 @@ function scheduleMechanic(context: Context<CombatState>, entry: Mechanic, turn: 
   context.schedule(firstMs + turn * everyMs + shift - context.now, () => {
     const source = context.state.units[entry.sourceId];
     if (!source || !isAlive(source)) return;
-    const { id: effectId, sourceId } = entry;
-    for (const targetId of targetsOf(context, entry, turn)) {
-      for (const effect of entry.effects) {
-        performEffect(context, effect, { effectId, sourceId, targetId });
-      }
-    }
+    const targetIds = targetsOf(context, entry, turn);
+    if (entry.burst) startBurst(context, entry, targetIds);
+    else hit(context, entry, targetIds);
     scheduleMechanic(context, entry, turn + 1);
   });
 }

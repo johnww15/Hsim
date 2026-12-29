@@ -32,6 +32,19 @@ const mechanicSchema = z
     jitterMs: z.int().positive().optional(),
     /** The same effects abilities are made of. */
     effects: effectListSchema,
+    /** Makes each use a burst: it keeps hitting, from the start, for this long. */
+    burst: z
+      .strictObject({ durationMs: z.int().positive(), hitEveryMs: z.int().positive() })
+      .optional(),
+  })
+  .refine(({ burst }) => !burst || burst.durationMs % burst.hitEveryMs === 0, {
+    message: 'A burst must last a whole number of hits',
+    path: ['burst', 'durationMs'],
+  })
+  // Two uses of the same burst must not run into each other.
+  .refine(({ burst, everyMs, jitterMs = 0 }) => !burst || burst.durationMs <= everyMs - jitterMs * 2, {
+    message: 'A burst must end before the next one starts',
+    path: ['burst', 'durationMs'],
   })
   // The timeline would show the wrong time for an attack that moves.
   .refine((entry) => entry.jitterMs === undefined || entry.hidden === true, {

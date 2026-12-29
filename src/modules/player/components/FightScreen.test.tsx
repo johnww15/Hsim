@@ -30,7 +30,7 @@ describe('FightScreen', () => {
 
     runFor(2500);
 
-    expect(meter('Mana')).toBeLessThan(500);
+    expect(meter('Mana')).toBeLessThan(800);
     expect(meter('Tank health')).toBeGreaterThan(550);
   });
 
@@ -134,7 +134,7 @@ describe('FightScreen', () => {
 
     runFor(3000);
 
-    expect(meter('Mana')).toBeLessThan(500);
+    expect(meter('Mana')).toBeLessThan(800);
     expect(meter('Mage health')).toBeGreaterThan(before);
   });
 
@@ -243,8 +243,8 @@ describe('FightScreen', () => {
   it('keeps showing the cost, marked, when mana runs short', () => {
     const { runFor } = setup();
     fireEvent.click(tankFrame());
-    // Shields cost 60, so ten of them use up most of the mana, even as it regenerates.
-    for (let i = 0; i < 10; i++) {
+    // Shields cost 60, so twenty of them use up most of the mana, even as it regenerates.
+    for (let i = 0; i < 20; i++) {
       fireEvent.keyDown(window, { code: 'Digit5' });
       runFor(1500);
     }

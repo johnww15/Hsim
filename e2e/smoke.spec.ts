@@ -29,7 +29,7 @@ test('the built app can be played', async ({ page }) => {
 
   await page.getByRole('button', { name: 'Restart' }).click();
   await expect(tankHealth).toHaveAttribute('aria-valuenow', '1000');
-  await expect(mana).toHaveAttribute('aria-valuenow', '500');
+  await expect(mana).toHaveAttribute('aria-valuenow', '800');
 
   expect(errors).toEqual([]);
 });

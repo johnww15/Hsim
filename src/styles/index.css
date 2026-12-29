@@ -94,7 +94,7 @@ body {
 .timeline-event {
   position: absolute;
   inset-inline: 0;
-  top: calc((100% - 22px) * (1 - var(--away)));
+  top: calc((100% - 22px) * (1 - var(--until)));
   display: flex;
   justify-content: space-between;
   height: 22px;
@@ -106,6 +106,30 @@ body {
   font-size: var(--fontSizeBase200);
   line-height: 22px;
   font-variant-numeric: tabular-nums;
+}
+
+/* Bursts take the left lane, so a long one never covers another attack. */
+.timeline-attack,
+.timeline-enrage {
+  inset-inline-start: 28px;
+}
+
+.timeline-burst {
+  inset-inline-end: auto;
+  width: 24px;
+  gap: var(--spacingVerticalXS);
+  height: calc(22px + (100% - 22px) * (var(--until) - var(--away)));
+  align-items: center;
+  padding: var(--spacingVerticalXS) 0;
+  writing-mode: vertical-rl;
+  rotate: 180deg;
+  line-height: normal;
+  white-space: nowrap;
+}
+
+/* Near its end the block is shorter than its label, which then sticks out above. */
+.timeline-burst span {
+  flex-shrink: 0;
 }
 
 .timeline-enrage {
