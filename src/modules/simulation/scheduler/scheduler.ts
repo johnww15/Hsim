@@ -24,7 +24,9 @@ export class Scheduler {
   /** Returns false if the event already ran or was already cancelled. */
   cancel(id: EventId): boolean {
     const index = this.queue.findIndex((event) => event.id === id);
-    if (index === -1) return false;
+    if (index === -1) {
+      return false;
+    }
     this.queue.splice(index, 1);
     return true;
   }

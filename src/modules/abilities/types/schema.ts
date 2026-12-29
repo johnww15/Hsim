@@ -9,7 +9,9 @@ export const effectListSchema = z
     // A second of the same type would replace the first as soon as it landed.
     const lasting = new Set<string>();
     effects.forEach((effect, i) => {
-      if (!('durationMs' in effect)) return;
+      if (!('durationMs' in effect)) {
+        return;
+      }
       const key = 'stat' in effect ? `${effect.type}:${effect.stat}` : effect.type;
       if (lasting.has(key)) {
         const message = `There can be only one ${effect.type} effect`;

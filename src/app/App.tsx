@@ -28,7 +28,12 @@ export function App() {
   return (
     <main className="app">
       <Title3 as="h1">Healing Simulator</Title3>
-      {screen === 'fight' && <FightScreen controller={controller} bindingStore={bindingStore} />}
+      {screen === 'fight' && (
+        <FightScreen
+          controller={controller}
+          bindingStore={bindingStore}
+        />
+      )}
     </main>
   );
 }

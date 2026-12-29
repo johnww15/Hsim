@@ -1,0 +1,76 @@
+import type { Ability } from '../../../abilities';
+import type { Unit } from '../../../entities';
+import type { ActionBar } from '../../storage/barStore';
+import { AbilityButton } from './AbilityButton';
+import { SlotPicker } from './SlotPicker';
+
+interface AbilityBarProps {
+  bar: ActionBar;
+  /** Every ability on offer. */
+  abilities: Ability[];
+  hotkey: (slot: number) => string;
+  caster: Unit;
+  now: number;
+  gcdMs: number;
+  /** Slots cast during a round, and can be changed between rounds. */
+  inProgress: boolean;
+  onUse: (abilityId: string) => void;
+  onAssign: (slot: number, abilityId: string | null) => void;
+}
+
+export function AbilityBar(props: AbilityBarProps) {
+  const { bar, abilities, hotkey, caster, now, gcdMs, inProgress, onUse, onAssign } = props;
+  const gcdLeft = Math.max(0, caster.gcdEndsAt - now);
+  const filled = bar.filter((id) => id !== null).length;
+
+  return (
+    <div className="abilities">
+      {bar.map((abilityId, slot) => {
+        const ability = abilities.find((entry) => entry.id === abilityId);
+        const picker = (button: React.ReactElement) => (
+          <SlotPicker
+            abilities={abilities}
+            canEmpty={!ability || filled > 1}
+            onPick={(picked) => onAssign(slot, picked)}
+          >
+            {button}
+          </SlotPicker>
+        );
+        const wrap = inProgress ? undefined : picker;
+
+        if (!ability) {
+          const empty = (
+            <button
+              type="button"
+              className="ability ability-empty"
+              aria-label={`Empty slot, key ${hotkey(slot)}`}
+              disabled={inProgress}
+            >
+              <span className="ability-key">{hotkey(slot)}</span>
+            </button>
+          );
+          return <div key={slot}>{wrap ? wrap(empty) : empty}</div>;
+        }
+
+        const cooldownMs = inProgress ? Math.max(0, (caster.cooldowns[ability.id] ?? 0) - now) : 0;
+        // Show whichever wait ends last.
+        const waiting =
+          cooldownMs > gcdLeft ? cooldownMs / ability.cooldownMs : gcdLeft / (gcdMs || 1);
+        return (
+          <div key={slot}>
+            <AbilityButton
+              ability={ability}
+              hotkey={hotkey(slot)}
+              waiting={inProgress ? waiting : 0}
+              cooldownMs={cooldownMs}
+              affordable={caster.mana >= ability.manaCost}
+              queued={inProgress && caster.queued?.abilityId === ability.id}
+              onUse={inProgress ? () => onUse(ability.id) : undefined}
+              wrap={wrap}
+            />
+          </div>
+        );
+      })}
+    </div>
+  );
+}

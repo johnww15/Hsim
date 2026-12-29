@@ -47,23 +47,31 @@ export class Simulation<State, Action> {
   }
 
   start(): void {
-    if (this.currentStatus !== 'ready') return;
+    if (this.currentStatus !== 'ready') {
+      return;
+    }
     this.currentStatus = 'running';
     this.rules.start(this.context);
     this.runDueEvents(this.time);
   }
 
   pause(): void {
-    if (this.currentStatus === 'running') this.currentStatus = 'paused';
+    if (this.currentStatus === 'running') {
+      this.currentStatus = 'paused';
+    }
   }
 
   resume(): void {
-    if (this.currentStatus === 'paused') this.currentStatus = 'running';
+    if (this.currentStatus === 'paused') {
+      this.currentStatus = 'running';
+    }
   }
 
   /** Abandons the fight. It counts as failed and only a reset can follow. */
   stop(): void {
-    if (this.currentStatus === 'running' || this.currentStatus === 'paused') this.finish('failed');
+    if (this.currentStatus === 'running' || this.currentStatus === 'paused') {
+      this.finish('failed');
+    }
   }
 
   reset(): void {
@@ -72,13 +80,17 @@ export class Simulation<State, Action> {
   }
 
   setSpeed(speed: number): void {
-    if (!Number.isFinite(speed) || speed <= 0) throw new RangeError('Speed must be above zero.');
+    if (!Number.isFinite(speed) || speed <= 0) {
+      throw new RangeError('Speed must be above zero.');
+    }
     this.currentSpeed = speed;
   }
 
   /** Moves the fight forward by real elapsed time, scaled by the speed. */
   tick(realMs: number): void {
-    if (this.currentStatus !== 'running') return;
+    if (this.currentStatus !== 'running') {
+      return;
+    }
     const total = this.partialMs + realMs * this.currentSpeed;
     const whole = Math.floor(total);
     this.partialMs = total - whole;
@@ -87,17 +99,25 @@ export class Simulation<State, Action> {
 
   /** Moves the fight forward by simulation time, running events as they fall due. */
   advance(ms: number): void {
-    if (!Number.isInteger(ms) || ms < 0) throw new RangeError('Advance by whole milliseconds.');
-    if (this.currentStatus !== 'running') return;
+    if (!Number.isInteger(ms) || ms < 0) {
+      throw new RangeError('Advance by whole milliseconds.');
+    }
+    if (this.currentStatus !== 'running') {
+      return;
+    }
     const target = this.time + ms;
     this.playQueued(target);
     this.runDueEvents(target);
-    if (this.currentStatus === 'running') this.time = target;
+    if (this.currentStatus === 'running') {
+      this.time = target;
+    }
   }
 
   /** Records and applies a player action. Ignored unless the fight is running. */
   dispatch(action: Action): boolean {
-    if (this.currentStatus !== 'running' || this.queued) return false;
+    if (this.currentStatus !== 'running' || this.queued) {
+      return false;
+    }
     this.apply(action);
     return true;
   }
@@ -116,7 +136,9 @@ export class Simulation<State, Action> {
   private playQueued(until: number): void {
     while (this.queued?.[0] && this.queued[0].time <= until) {
       this.runDueEvents(this.queued[0].time);
-      if (this.currentStatus !== 'running') return;
+      if (this.currentStatus !== 'running') {
+        return;
+      }
       const { time, action } = this.queued.shift()!;
       this.time = time;
       this.apply(action);
@@ -132,7 +154,9 @@ export class Simulation<State, Action> {
   }
 
   private afterEvent(): void {
-    if (!isFinished(this.currentStatus)) this.rules.afterEvent?.(this.context);
+    if (!isFinished(this.currentStatus)) {
+      this.rules.afterEvent?.(this.context);
+    }
   }
 
   private prepare(): void {
@@ -169,7 +193,9 @@ export class Simulation<State, Action> {
     let atThisInstant = 0;
     while (!isFinished(this.currentStatus)) {
       const event = this.scheduler.takeDue(until);
-      if (!event) return;
+      if (!event) {
+        return;
+      }
       atThisInstant = event.time === this.time ? atThisInstant + 1 : 1;
       if (atThisInstant > MAX_EVENTS_PER_INSTANT) {
         throw new Error(`Too many events at ${event.time} ms: an effect is probably looping.`);
@@ -181,7 +207,9 @@ export class Simulation<State, Action> {
   }
 
   private finish(outcome: Outcome): void {
-    if (isFinished(this.currentStatus)) return;
+    if (isFinished(this.currentStatus)) {
+      return;
+    }
     this.currentStatus = outcome;
     this.scheduler.clear();
   }

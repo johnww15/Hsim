@@ -22,8 +22,12 @@ const healer = (simulation: Fight) => simulation.state.units.healer!;
 
 function walkTo(simulation: Fight, x: number, y: number) {
   const step = (direction: Direction) => simulation.dispatch({ type: 'move', direction });
-  while (healer(simulation).position.x !== x) step(healer(simulation).position.x > x ? 'left' : 'right');
-  while (healer(simulation).position.y !== y) step(healer(simulation).position.y > y ? 'up' : 'down');
+  while (healer(simulation).position.x !== x) {
+    step(healer(simulation).position.x > x ? 'left' : 'right');
+  }
+  while (healer(simulation).position.y !== y) {
+    step(healer(simulation).position.y > y ? 'up' : 'down');
+  }
 }
 
 describe('soak pool', () => {

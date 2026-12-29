@@ -21,7 +21,9 @@ function pickSquares(context: Context<CombatState>, healerId: string, pool: Pool
   })).filter((square) => !marked.some(same(square)));
 
   const picked: Position[] = [];
-  if (pool.kind === 'avoid' && free.some(same(at))) picked.push({ ...at });
+  if (pool.kind === 'avoid' && free.some(same(at))) {
+    picked.push({ ...at });
+  }
   const rest = free.filter((square) => !same(square)(at));
   while (picked.length < pool.squares && rest.length > 0) {
     picked.push(...rest.splice(Math.floor(context.random() * rest.length), 1));
@@ -47,6 +49,8 @@ export function startPool(
     const inside = pool.squares.some(same(context.state.units[healerId]!.position));
     const handled = kind === 'soak' ? inside : !inside;
     context.state.events.push({ type: 'pool', time: context.now, effectId: id, kind, handled });
-    if (!handled) punish();
+    if (!handled) {
+      punish();
+    }
   });
 }

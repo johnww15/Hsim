@@ -10,7 +10,9 @@ describe('fight controller', () => {
     const listener = vi.fn();
     controller.subscribe(listener);
 
-    for (let i = 0; i < 30; i++) controller.frame(100);
+    for (let i = 0; i < 30; i++) {
+      controller.frame(100);
+    }
 
     expect(listener).toHaveBeenCalledTimes(30);
   });
@@ -27,7 +29,9 @@ describe('fight controller', () => {
     const controller = createFightController(firstFight);
     controller.start();
     const before = controller.getSnapshot();
-    for (let i = 0; i < 20; i++) controller.frame(100);
+    for (let i = 0; i < 20; i++) {
+      controller.frame(100);
+    }
 
     expect(before.units.tank!.health).toBe(1000);
     expect(controller.getSnapshot().units.tank!.health).toBe(939);
@@ -54,7 +58,9 @@ describe('fight controller', () => {
 function playToTheEnd(controller: FightController) {
   controller.start();
   for (let frame = 0; controller.getSnapshot().status === 'running'; frame++) {
-    if (frame === 31 || frame === 33 || frame === 70) controller.cast('heal', 'tank');
+    if (frame === 31 || frame === 33 || frame === 70) {
+      controller.cast('heal', 'tank');
+    }
     controller.frame(16.7);
   }
   return controller.getSnapshot();
@@ -69,7 +75,9 @@ describe('replay', () => {
     expect(store.load()?.seed).toBe(41);
 
     controller.restart();
-    while (controller.getSnapshot().status === 'running') controller.frame(100);
+    while (controller.getSnapshot().status === 'running') {
+      controller.frame(100);
+    }
     expect(store.load()?.seed).toBe(42);
   });
 
@@ -79,7 +87,9 @@ describe('replay', () => {
     expect(original).toMatchObject({ status: 'failed', canReplay: true, replaying: false });
 
     controller.watchReplay();
-    while (controller.getSnapshot().status === 'running') controller.frame(33.3);
+    while (controller.getSnapshot().status === 'running') {
+      controller.frame(33.3);
+    }
     const replay = controller.getSnapshot();
 
     expect(replay).toMatchObject({ status: 'failed', replaying: true, skipped: [] });
@@ -133,8 +143,12 @@ describe('movement', () => {
     const controller = createFightController(firstFight, store);
     controller.start();
     controller.move('left');
-    for (let passed = 0; passed < 90_000; passed += 100) controller.frame(100);
-    expect(store.load()?.actions).toEqual([{ time: 0, action: { type: 'move', direction: 'left' } }]);
+    for (let passed = 0; passed < 90_000; passed += 100) {
+      controller.frame(100);
+    }
+    expect(store.load()?.actions).toEqual([
+      { time: 0, action: { type: 'move', direction: 'left' } },
+    ]);
 
     controller.restart();
     expect(controller.getSnapshot().units['healer']!.position).toEqual({ x: 1, y: 1 });

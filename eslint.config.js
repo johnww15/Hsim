@@ -1,4 +1,5 @@
 import js from '@eslint/js';
+import prettier from 'eslint-config-prettier/flat';
 import reactHooks from 'eslint-plugin-react-hooks';
 import { defineConfig, globalIgnores } from 'eslint/config';
 import globals from 'globals';
@@ -20,7 +21,7 @@ export default defineConfig(
   },
   {
     files: ['**/*.{js,ts,tsx}'],
-    rules: { 'max-lines': ['warn', 250] },
+    rules: { 'max-lines': ['warn', 300] },
   },
   {
     files: ['**/*.test.{ts,tsx}'],
@@ -52,5 +53,13 @@ export default defineConfig(
         { object: 'Date', property: 'now', message: 'Use simulation time.' },
       ],
     },
+  },
+  // Last, so no lint rule argues with the formatter about layout.
+  prettier,
+  {
+    // After prettier, which turns this off. Braces around every body put a
+    // condition and what it does on separate lines.
+    files: ['**/*.{js,ts,tsx}'],
+    rules: { curly: ['error', 'all'] },
   },
 );

@@ -10,7 +10,7 @@ export function strike(sourceId: string, targetId: string, everyMs: number, amou
     pick: 'all' as const,
     firstMs: everyMs,
     everyMs,
-    hidden: true,
+    steady: true,
     effects: [{ type: 'damage' as const, amount }],
   };
 }

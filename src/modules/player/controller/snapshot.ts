@@ -1,0 +1,75 @@
+import type { Ability } from '../../abilities';
+import type { CombatEvent, CombatState, Pool, RejectionReason } from '../../combat';
+import {
+  skippedCasts,
+  type Attempt,
+  type Encounter,
+  type FightAction,
+  type Refusal,
+} from '../../encounters';
+import type { Unit } from '../../entities';
+import type { LifecycleState, Simulation } from '../../simulation';
+import type { ActionBar } from '../storage/barStore';
+
+/** A copy of the fight for the screen to draw. It never changes once made. */
+export interface FightSnapshot {
+  status: LifecycleState;
+  now: number;
+  speed: number;
+  units: Record<string, Unit>;
+  enraged: boolean;
+  pools: Pool[];
+  /** The latest refused cast, so the screen can say why. */
+  rejection: { time: number; reason: RejectionReason } | null;
+  /** The encounter being shown, which during a replay is the saved one. */
+  encounter: Encounter;
+  replaying: boolean;
+  canReplay: boolean;
+  /** The player's action bar. Its abilities make up the next round. */
+  bar: ActionBar;
+  /** Mechanics the player has switched off for the next round. */
+  off: readonly string[];
+  /** Casts from the replayed attempt that were no longer possible. */
+  skipped: Refusal[];
+}
+
+/** What the results screen is worked out from. */
+export interface FightReport {
+  events: readonly CombatEvent[];
+  encounter: Encounter;
+  /** Every ability, so a replay of another setup can still be named. */
+  abilities: readonly Ability[];
+}
+
+/** The parts of a snapshot the simulation does not hold. */
+type Around = Pick<FightSnapshot, 'speed' | 'encounter' | 'canReplay' | 'bar' | 'off'> & {
+  replayed: Attempt | null;
+};
+
+export function takeSnapshot(
+  simulation: Simulation<CombatState, FightAction>,
+  { replayed, ...around }: Around,
+): FightSnapshot {
+  const { units, events, enraged, pools } = simulation.state;
+  const refused = events.findLast((event) => event.type === 'castRejected');
+  return {
+    ...around,
+    status: simulation.status,
+    now: simulation.now,
+    enraged,
+    pools: [...pools],
+    units: Object.fromEntries(
+      Object.entries(units).map(([id, unit]) => [
+        id,
+        {
+          ...unit,
+          cooldowns: { ...unit.cooldowns },
+          effects: unit.effects.map((effect) => ({ ...effect })),
+        },
+      ]),
+    ),
+    rejection: refused ? { time: refused.time, reason: refused.reason } : null,
+    replaying: replayed !== null,
+    skipped: replayed ? skippedCasts(replayed, events) : [],
+  };
+}

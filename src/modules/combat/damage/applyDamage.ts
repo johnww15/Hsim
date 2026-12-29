@@ -7,7 +7,9 @@ export interface DamageResult {
 
 /** Removes health. `amount` in the result excludes damage beyond zero health. */
 export function applyDamage(target: Unit, amount: number): DamageResult {
-  if (!isAlive(target)) return { amount: 0, killed: false };
+  if (!isAlive(target)) {
+    return { amount: 0, killed: false };
+  }
   const taken = Math.min(amount, target.health);
   target.health -= taken;
   return { amount: taken, killed: !isAlive(target) };

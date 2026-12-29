@@ -1,0 +1,99 @@
+.ability {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  /* Twelve across leaves little width, so none of it goes on side padding. */
+  padding: var(--spacingVerticalS) var(--spacingHorizontalXXS);
+}
+
+.abilities {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: var(--spacingHorizontalS);
+}
+
+.ability-cooldown {
+  position: absolute;
+  inset: auto 0 0;
+  background: rgb(0 0 0 / 55%);
+  pointer-events: none;
+}
+
+.ability-key,
+.ability-cost {
+  font-size: var(--fontSizeBase200);
+  color: var(--colorNeutralForeground3);
+}
+
+/* After .ability-cost, so the warning colour wins. */
+.ability-cost-short {
+  color: var(--colorPaletteRedForeground1);
+  font-weight: var(--fontWeightSemibold);
+}
+
+.ability-countdown {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: #ffd23f;
+  font-size: var(--fontSizeHero700);
+  font-weight: var(--fontWeightBold);
+  font-variant-numeric: tabular-nums;
+  text-shadow:
+    0 0 4px #000,
+    0 1px 2px #000;
+  pointer-events: none;
+}
+
+.ability-cooling {
+  border-style: dashed;
+  color: var(--colorNeutralForeground3);
+  background: var(--colorNeutralBackground5);
+}
+
+/* Drains the colour from everything except the countdown, red cost included. */
+.ability-cooling > :not(.ability-countdown) {
+  filter: grayscale(1);
+  opacity: 0.6;
+}
+
+.ability-tooltip {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacingVerticalXXS);
+  max-width: 240px;
+}
+
+/* Positioned, so the cooldown shade passes behind the words. */
+.ability-key,
+.ability-name,
+.ability-cost {
+  position: relative;
+}
+
+.action-bar {
+  width: min(920px, 100%);
+}
+
+.abilities > div {
+  display: grid;
+}
+
+.ability-empty {
+  min-height: 56px;
+  border-style: dotted;
+}
+
+.bar-hint {
+  margin: var(--spacingVerticalXS) 0 0;
+  text-align: center;
+  color: var(--colorNeutralForeground3);
+}
+
+@media (width < 800px) {
+  .abilities {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+}

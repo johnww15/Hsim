@@ -30,7 +30,12 @@ const mechanicSchema = z
     pick: z.enum(['all', 'inTurn', 'random']),
     /** The player can turn it off before a round. */
     switchable: z.boolean().optional(),
-    /** Left off the timeline. */
+    /**
+     * Damage that never stops. It is off the timeline, left out of the log and
+     * graph, and cannot be switched off.
+     */
+    steady: z.boolean().optional(),
+    /** A surprise: left off the timeline. */
     hidden: z.boolean().optional(),
     /** How far either side of its usual time it can happen. */
     jitterMs: z.int().positive().optional(),
@@ -71,19 +76,26 @@ const mechanicSchema = z
     path: ['burst', 'durationMs'],
   })
   // Two uses of the same burst must not run into each other.
-  .refine(({ burst, everyMs, jitterMs = 0 }) => !burst || burst.durationMs <= everyMs - jitterMs * 2, {
-    message: 'A burst must end before the next one starts',
-    path: ['burst', 'durationMs'],
+  .refine(
+    ({ burst, everyMs, jitterMs = 0 }) => !burst || burst.durationMs <= everyMs - jitterMs * 2,
+    {
+      message: 'A burst must end before the next one starts',
+      path: ['burst', 'durationMs'],
+    },
+  )
+  .refine(({ steady, switchable }) => !steady || !switchable, {
+    message: 'A steady attack cannot be switched off',
+    path: ['switchable'],
   })
   // The timeline would show the wrong time for an attack that moves.
   .refine((entry) => entry.jitterMs === undefined || entry.hidden === true, {
     message: 'Only a hidden attack can vary its timing',
     path: ['jitterMs'],
   })
-  .refine(
-    ({ jitterMs = 0, firstMs, everyMs }) => jitterMs < firstMs && jitterMs * 2 < everyMs,
-    { message: 'Too large for the timing', path: ['jitterMs'] },
-  );
+  .refine(({ jitterMs = 0, firstMs, everyMs }) => jitterMs < firstMs && jitterMs * 2 < everyMs, {
+    message: 'Too large for the timing',
+    path: ['jitterMs'],
+  });
 
 export const encounterSchema = z
   .strictObject({
@@ -108,7 +120,9 @@ export const encounterSchema = z
 
     const unitIds = new Set<string>();
     encounter.units.forEach((unit, i) => {
-      if (unitIds.has(unit.id)) problem(`Duplicate unit id "${unit.id}"`, ['units', i, 'id']);
+      if (unitIds.has(unit.id)) {
+        problem(`Duplicate unit id "${unit.id}"`, ['units', i, 'id']);
+      }
       unitIds.add(unit.id);
     });
 
@@ -121,14 +135,18 @@ export const encounterSchema = z
     });
 
     const mustExist = (unitId: string, path: (string | number)[]) => {
-      if (!unitIds.has(unitId)) problem(`No unit has the id "${unitId}"`, path);
+      if (!unitIds.has(unitId)) {
+        problem(`No unit has the id "${unitId}"`, path);
+      }
     };
     mustExist(encounter.healerId, ['healerId']);
     encounter.mustSurvive.forEach((unitId, i) => mustExist(unitId, ['mustSurvive', i]));
     // Effects are told apart by id, so a mechanic must not share one with an ability.
     const usedIds = new Set(abilityIds);
     encounter.mechanics.forEach((entry, i) => {
-      if (usedIds.has(entry.id)) problem(`Duplicate id "${entry.id}"`, ['mechanics', i, 'id']);
+      if (usedIds.has(entry.id)) {
+        problem(`Duplicate id "${entry.id}"`, ['mechanics', i, 'id']);
+      }
       usedIds.add(entry.id);
       mustExist(entry.sourceId, ['mechanics', i, 'sourceId']);
       entry.targetIds.forEach((unitId, j) => mustExist(unitId, ['mechanics', i, 'targetIds', j]));
@@ -143,6 +161,8 @@ export type Encounter = z.infer<typeof encounterSchema>;
 
 export function parseEncounter(data: unknown): Encounter {
   const result = encounterSchema.safeParse(data);
-  if (!result.success) throw new Error(`Invalid encounter:\n${z.prettifyError(result.error)}`);
+  if (!result.success) {
+    throw new Error(`Invalid encounter:\n${z.prettifyError(result.error)}`);
+  }
   return result.data;
 }

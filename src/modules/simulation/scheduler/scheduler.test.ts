@@ -2,7 +2,9 @@ import { describe, expect, it } from 'vitest';
 import { Scheduler } from './scheduler';
 
 function drain(scheduler: Scheduler, until: number): void {
-  for (let event = scheduler.takeDue(until); event; event = scheduler.takeDue(until)) event.run();
+  for (let event = scheduler.takeDue(until); event; event = scheduler.takeDue(until)) {
+    event.run();
+  }
 }
 
 describe('Scheduler', () => {

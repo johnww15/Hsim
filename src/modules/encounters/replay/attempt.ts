@@ -15,8 +15,8 @@ const refusalSchema = z.strictObject({
 
 /** A finished fight with everything needed to run it again. */
 export const attemptSchema = z.strictObject({
-  /** 2 since attacks became mechanics; older saves are not loaded. */
-  version: z.literal(2),
+  /** 3 since steady attacks are marked as such; older saves are not loaded. */
+  version: z.literal(3),
   seed: z.int(),
   encounter: encounterSchema,
   actions: z.array(z.strictObject({ time: z.int().nonnegative(), action: actionSchema })),
@@ -42,7 +42,9 @@ export function skippedCasts(attempt: Attempt, events: readonly CombatEvent[]): 
 
   return refusalsIn(events).filter((refusal) => {
     const index = expected.indexOf(key(refusal));
-    if (index === -1) return true;
+    if (index === -1) {
+      return true;
+    }
     expected.splice(index, 1);
     return false;
   });

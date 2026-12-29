@@ -48,14 +48,19 @@ export function applyEffect(
   setup: EffectSetup,
 ): void {
   const unit = context.state.units[targetId];
-  if (!unit || unit.health === 0) return;
+  if (!unit || unit.health === 0) {
+    return;
+  }
   const { id, kind, sourceId, amount, durationMs = Infinity, modifier, ticks } = setup;
   const { dispellable = false } = setup;
   // Modifiers of different stats are different effects, even from one source.
   const old = unit.effects.find(
-    (effect) => effect.id === id && effect.kind === kind && effect.modifier?.stat === modifier?.stat,
+    (effect) =>
+      effect.id === id && effect.kind === kind && effect.modifier?.stat === modifier?.stat,
   );
-  if (old) removeEffect(context, unit, old, 'refreshed');
+  if (old) {
+    removeEffect(context, unit, old, 'refreshed');
+  }
 
   const effect = {
     id,
@@ -75,9 +80,14 @@ export function applyEffect(
       effect.remaining -= perTick;
       ticks.run(perTick);
       // The tick itself may have killed the holder, which removes the effect.
-      if (!unit.effects.includes(effect)) return;
-      if (effect.remaining <= 0) expire();
-      else effect.eventId = context.schedule(ticks.everyMs, tick);
+      if (!unit.effects.includes(effect)) {
+        return;
+      }
+      if (effect.remaining <= 0) {
+        expire();
+      } else {
+        effect.eventId = context.schedule(ticks.everyMs, tick);
+      }
     };
     effect.eventId = context.schedule(ticks.everyMs, tick);
   } else if (durationMs !== Infinity) {
@@ -104,7 +114,9 @@ export function absorb(
 ): number {
   let left = amount;
   for (const shield of unit.effects.filter((effect) => STATUS_KINDS[effect.kind].absorbs)) {
-    if (left === 0) break;
+    if (left === 0) {
+      break;
+    }
     const used = Math.min(left, shield.remaining);
     shield.remaining -= used;
     left -= used;
@@ -117,7 +129,9 @@ export function absorb(
       attackId,
       amount: used,
     });
-    if (shield.remaining === 0) removeEffect(context, unit, shield, 'consumed');
+    if (shield.remaining === 0) {
+      removeEffect(context, unit, shield, 'consumed');
+    }
   }
   return left;
 }
@@ -133,5 +147,7 @@ export function dispel(context: Context<CombatState>, targetId: string): void {
 }
 
 export function removeAllEffects(context: Context<CombatState>, unit: Unit): void {
-  for (const effect of [...unit.effects]) removeEffect(context, unit, effect, 'death');
+  for (const effect of [...unit.effects]) {
+    removeEffect(context, unit, effect, 'death');
+  }
 }

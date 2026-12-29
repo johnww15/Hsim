@@ -24,10 +24,23 @@ The browser test needs Chromium once: `pnpm exec playwright install chromium`.
 
 | Command | What it does |
 |---|---|
-| `pnpm check` | Type check, lint and tests |
+| `pnpm check` | Type check, format check, lint and tests |
+| `pnpm format` | Formats every file |
 | `pnpm test:watch` | Tests, re-run on change |
 | `pnpm test:e2e` | Builds, then plays the app in a real browser |
 | `pnpm build` | Type check and production build |
+
+## Layout
+
+| Folder | What is in it |
+|---|---|
+| `src/modules/simulation` | The clock, scheduler and seeded randomness |
+| `src/modules/combat`, `entities`, `abilities` | Units, damage, healing, effects and casting |
+| `src/modules/encounters` | Fight definitions and the rules that run them. Each boss has its own folder under `definitions` |
+| `src/modules/analytics` | Statistics, the combat log and the graph data, worked out from events |
+| `src/modules/player` | The screen: components by screen area, the controller and what is saved |
+| `src/modules/input`, `persistence` | Key bindings, and saving to the browser |
+| `src/styles` | One stylesheet for each screen area |
 
 ## Rules the tooling enforces
 
@@ -35,9 +48,9 @@ The `simulation`, `combat`, `entities`, `abilities`, `encounters` and `analytics
 Lint and type check fail if they use React, Redux, Fluent UI or browser APIs.
 Lint also rejects `Math.random` and `Date.now` there, so fights can be replayed exactly.
 
-Lint warns when a source file passes 250 lines. Test and style files are exempt.
+Lint warns when a source file passes 300 lines. Test and style files are exempt.
 
 ## Changing `main`
 
-Work on a branch and open a pull request. The `checks` job runs the type check, lint, tests, build and browser test.
+Work on a branch and open a pull request. The `checks` job runs the type check, format check, lint, tests, build and browser test.
 Merge only when it passes.

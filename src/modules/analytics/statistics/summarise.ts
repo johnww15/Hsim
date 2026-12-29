@@ -55,20 +55,28 @@ export function summarise(
       ability(event.abilityId).uses += 1;
     } else if (event.type === 'healing' && event.sourceId === healerId) {
       for (const sum of [total, ability(event.effectId), units.get(event.targetId)]) {
-        if (!sum) continue;
+        if (!sum) {
+          continue;
+        }
         sum.effective += event.effective;
         sum.overheal += event.overheal;
       }
     } else if (event.type === 'absorbed' && event.sourceId === healerId) {
       for (const sum of [total, ability(event.effectId), units.get(event.targetId)]) {
-        if (sum) sum.absorbed += event.amount;
+        if (sum) {
+          sum.absorbed += event.amount;
+        }
       }
     } else if (event.type === 'damage') {
       const unit = units.get(event.targetId);
-      if (unit) unit.damageTaken += event.amount;
+      if (unit) {
+        unit.damageTaken += event.amount;
+      }
     } else if (event.type === 'death') {
       const unit = units.get(event.targetId);
-      if (unit) unit.diedAt = event.time;
+      if (unit) {
+        unit.diedAt = event.time;
+      }
     }
   }
   return { ...total, abilities: [...abilities.values()], units: [...units.values()] };

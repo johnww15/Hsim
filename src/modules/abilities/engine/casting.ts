@@ -19,9 +19,13 @@ export interface CastRequest {
 }
 
 function isValidTarget(source: Unit, target: Unit | undefined, ability: Ability): target is Unit {
-  if (!target || !isAlive(target)) return false;
+  if (!target || !isAlive(target)) {
+    return false;
+  }
   // A party ability is aimed at the caster, which stands for the whole team.
-  if (ability.target === 'party') return target.id === source.id;
+  if (ability.target === 'party') {
+    return target.id === source.id;
+  }
   return (ability.target === 'ally') === (source.team === target.team);
 }
 
@@ -31,12 +35,24 @@ function rejectionFor(
   target: Unit | undefined,
   ability: Ability,
 ): RejectionReason | null {
-  if (!isAlive(source)) return 'casterDead';
-  if (source.casting) return 'alreadyCasting';
-  if (now < source.gcdEndsAt) return 'onGlobalCooldown';
-  if (now < (source.cooldowns[ability.id] ?? 0)) return 'onCooldown';
-  if (!isValidTarget(source, target, ability)) return 'invalidTarget';
-  if (source.mana < ability.manaCost) return 'notEnoughMana';
+  if (!isAlive(source)) {
+    return 'casterDead';
+  }
+  if (source.casting) {
+    return 'alreadyCasting';
+  }
+  if (now < source.gcdEndsAt) {
+    return 'onGlobalCooldown';
+  }
+  if (now < (source.cooldowns[ability.id] ?? 0)) {
+    return 'onCooldown';
+  }
+  if (!isValidTarget(source, target, ability)) {
+    return 'invalidTarget';
+  }
+  if (source.mana < ability.manaCost) {
+    return 'notEnoughMana';
+  }
   return null;
 }
 
@@ -50,7 +66,9 @@ function pay(context: Context<CombatState>, source: Unit, ability: Ability): voi
     abilityId: ability.id,
     amount: ability.manaCost,
   });
-  if (ability.cooldownMs > 0) source.cooldowns[ability.id] = context.now + ability.cooldownMs;
+  if (ability.cooldownMs > 0) {
+    source.cooldowns[ability.id] = context.now + ability.cooldownMs;
+  }
 }
 
 /** Who is hit is decided as the effects land, not when the cast starts. */
@@ -83,7 +101,9 @@ function scheduleTick(
     const source = context.state.units[request.sourceId]!;
     applyEffects(context, request, ability);
     // The effects may have ended the channel, by killing someone.
-    if (!source.casting) return;
+    if (!source.casting) {
+      return;
+    }
     if (context.now < endsAt) {
       source.casting.eventId = scheduleTick(context, request, ability, endsAt);
       return;
@@ -97,7 +117,9 @@ function scheduleTick(
 function land(context: Context<CombatState>, request: CastRequest, ability: Ability): void {
   const { units, events } = context.state;
   const source = units[request.sourceId];
-  if (!source) return;
+  if (!source) {
+    return;
+  }
   source.casting = null;
   const { sourceId, targetId, abilityId } = request;
 
@@ -124,11 +146,19 @@ function queueCast(
   const source = units[request.sourceId]!;
   const freeAt = Math.max(source.casting?.endsAt ?? 0, source.gcdEndsAt);
   const wait = freeAt - context.now;
-  if (wait > rules.queueWindowMs) return false;
-  if ((source.cooldowns[ability.id] ?? 0) > freeAt) return false;
-  if (!isValidTarget(source, units[request.targetId], ability)) return false;
+  if (wait > rules.queueWindowMs) {
+    return false;
+  }
+  if ((source.cooldowns[ability.id] ?? 0) > freeAt) {
+    return false;
+  }
+  if (!isValidTarget(source, units[request.targetId], ability)) {
+    return false;
+  }
 
-  if (source.queued) context.cancel(source.queued.eventId);
+  if (source.queued) {
+    context.cancel(source.queued.eventId);
+  }
   const eventId = context.schedule(wait, () => {
     source.queued = null;
     startCast(context, request, rules);
@@ -163,7 +193,9 @@ export function startCast(
   }
   const reason = rejectionFor(time, source, units[targetId], ability);
   const busy = reason === 'alreadyCasting' || reason === 'onGlobalCooldown';
-  if (busy && queueCast(context, request, ability, rules)) return;
+  if (busy && queueCast(context, request, ability, rules)) {
+    return;
+  }
   if (reason) {
     refuse(reason);
     return;
@@ -178,10 +210,20 @@ export function startCast(
   const endsAt = time + ability.castMs;
   const channelled = ability.channel !== undefined;
   // A channel is paid for up front, since stopping it early keeps what it did.
-  if (channelled) pay(context, source, ability);
+  if (channelled) {
+    pay(context, source, ability);
+  }
   const eventId = channelled
     ? scheduleTick(context, request, ability, endsAt)
     : context.schedule(ability.castMs, () => land(context, request, ability));
   const stopsOnMove = ability.stopsOnMove ?? false;
-  source.casting = { abilityId, targetId, startedAt: time, endsAt, eventId, channelled, stopsOnMove };
+  source.casting = {
+    abilityId,
+    targetId,
+    startedAt: time,
+    endsAt,
+    eventId,
+    channelled,
+    stopsOnMove,
+  };
 }

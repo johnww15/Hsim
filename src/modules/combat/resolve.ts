@@ -15,14 +15,20 @@ export function damage(
 ): void {
   const { units, events } = context.state;
   const target = units[targetId];
-  if (!target || !isAlive(target)) return;
+  if (!target || !isAlive(target)) {
+    return;
+  }
   const dealt = modified(amount, units[sourceId], 'damageDealt');
   const incoming = modified(dealt, target, 'damageTaken');
   const result = applyDamage(target, absorb(context, target, incoming, effectId));
-  if (result.amount === 0) return;
+  if (result.amount === 0) {
+    return;
+  }
   const dealtBy = { sourceId, targetId, effectId };
   events.push({ type: 'damage', time: context.now, ...dealtBy, amount: result.amount });
-  if (result.killed) die(context, targetId);
+  if (result.killed) {
+    die(context, targetId);
+  }
 }
 
 export function heal(
@@ -34,9 +40,13 @@ export function heal(
 ): void {
   const { units, events } = context.state;
   const target = units[targetId];
-  if (!target) return;
+  if (!target) {
+    return;
+  }
   const result = applyHealing(target, modified(amount, target, 'healingReceived'));
-  if (result.effective === 0 && result.overheal === 0) return;
+  if (result.effective === 0 && result.overheal === 0) {
+    return;
+  }
   events.push({ type: 'healing', time: context.now, sourceId, targetId, effectId, ...result });
 }
 
@@ -45,7 +55,9 @@ export function heal(
  * channel has, and keeps the ticks already done.
  */
 export function cancelCast(context: Context<CombatState>, unit: Unit): void {
-  if (!unit.casting) return;
+  if (!unit.casting) {
+    return;
+  }
   context.cancel(unit.casting.eventId);
   context.state.events.push({
     type: 'castCancelled',
@@ -57,7 +69,9 @@ export function cancelCast(context: Context<CombatState>, unit: Unit): void {
 }
 
 function dropQueued(context: Context<CombatState>, unit: Unit): void {
-  if (!unit.queued) return;
+  if (!unit.queued) {
+    return;
+  }
   context.cancel(unit.queued.eventId);
   unit.queued = null;
 }
@@ -71,7 +85,11 @@ function die(context: Context<CombatState>, unitId: string): void {
   events.push({ type: 'death', time: context.now, targetId: unitId });
   removeAllEffects(context, units[unitId]!);
   for (const unit of Object.values(units)) {
-    if (unit.id === unitId || unit.queued?.targetId === unitId) dropQueued(context, unit);
-    if (unit.id === unitId || unit.casting?.targetId === unitId) cancelCast(context, unit);
+    if (unit.id === unitId || unit.queued?.targetId === unitId) {
+      dropQueued(context, unit);
+    }
+    if (unit.id === unitId || unit.casting?.targetId === unitId) {
+      cancelCast(context, unit);
+    }
   }
 }

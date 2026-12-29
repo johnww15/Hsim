@@ -14,7 +14,9 @@ const KEPT_BY_BROWSER = /^Ctrl\+(Shift\+)?Key[NTW]$/;
 
 /** Null while only modifiers are held, or with the Windows or Command key. */
 export function chordOf(press: KeyPress): Chord | null {
-  if (!press.code || press.metaKey || MODIFIER_KEY.test(press.code)) return null;
+  if (!press.code || press.metaKey || MODIFIER_KEY.test(press.code)) {
+    return null;
+  }
   const modifiers = [press.ctrlKey && 'Ctrl', press.altKey && 'Alt', press.shiftKey && 'Shift'];
   // The number pad counts as the number row.
   const code = press.code.replace(/^Numpad(?=\d$)/, 'Digit');
