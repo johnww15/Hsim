@@ -21,6 +21,8 @@ export interface Rules<State, Action> {
   createState(): State;
   start(context: Context<State>): void;
   applyAction(context: Context<State>, action: Action): void;
+  /** Runs after every action and scheduled event, to see whether the fight is over. */
+  afterEvent?(context: Context<State>): void;
 }
 
 /** Actions must be plain data so they can be saved and replayed. */
