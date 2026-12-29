@@ -1,14 +1,12 @@
 import { startCast } from '../../abilities';
-import { applyEffect, damage, type CombatState } from '../../combat';
+import { applyEffect, damage, move, type CombatState, type Direction } from '../../combat';
 import { createUnit, isAlive } from '../../entities';
 import type { Context, Rules } from '../../simulation';
 import type { Encounter } from '../definitions/schema';
 
-export interface FightAction {
-  type: 'cast';
-  abilityId: string;
-  targetId: string;
-}
+export type FightAction =
+  | { type: 'cast'; abilityId: string; targetId: string }
+  | { type: 'move'; direction: Direction };
 
 /** Ends the fight if this moment decided it. A loss takes precedence over a win. */
 function checkOutcome(context: Context<CombatState>, encounter: Encounter): void {
@@ -130,8 +128,13 @@ export function createEncounterRules(encounter: Encounter): Rules<CombatState, F
       for (const entry of encounter.script ?? []) scheduleScripted(context, encounter, entry, 0);
     },
     applyAction(context, action) {
-      const request = { ...action, sourceId: encounter.healerId };
-      startCast(context, request, casting);
+      const sourceId = encounter.healerId;
+      if (action.type === 'move') {
+        move(context, sourceId, action.direction);
+        return;
+      }
+      const { abilityId, targetId } = action;
+      startCast(context, { sourceId, abilityId, targetId }, casting);
     },
     afterEvent(context) {
       checkOutcome(context, encounter);

@@ -172,31 +172,47 @@ describe('FightScreen', () => {
     expect(meter('Mage health')).toBeGreaterThan(before);
   });
 
-  it('offers only the ticked abilities, on their usual keys', () => {
+  const pick = async (slot: RegExp, choice: string) => {
+    fireEvent.click(screen.getByRole('button', { name: slot }));
+    fireEvent.click(await screen.findByRole('menuitem', { name: choice }));
+  };
+
+  it('casts whatever was put on a slot, on the slot key', async () => {
     const controller = createFightController(firstFight);
     render(<FightScreen controller={controller} />);
-    fireEvent.click(screen.getByRole('checkbox', { name: 'Heal' }));
+    await pick(/^Heal, key 1,/, 'Empty');
+    await pick(/^Empty slot, key 7/, 'Heal');
 
-    expect(screen.queryByRole('button', { name: /^Heal, key/ })).not.toBeInTheDocument();
-    expect(screen.getByRole('button', { name: /^Mend, key 3/ })).toBeInTheDocument();
-
+    expect(screen.getByRole('button', { name: /^Heal, key 7,/ })).toBeInTheDocument();
     fireEvent.click(screen.getByRole('button', { name: 'Start' }));
-    expect(screen.queryByRole('checkbox')).not.toBeInTheDocument();
     fireEvent.click(tankFrame());
     fireEvent.keyDown(window, { code: 'Digit1' });
     expect(screen.queryByRole('meter', { name: 'Cast' })).not.toBeInTheDocument();
-    fireEvent.keyDown(window, { code: 'Digit2' });
+    fireEvent.keyDown(window, { code: 'Digit7' });
     expect(screen.getByRole('meter', { name: 'Cast' })).toBeInTheDocument();
   });
 
-  it('lets the choice change between rounds', () => {
+  it('lets the bar change between rounds but not during one', async () => {
     const { runFor } = setup();
+    fireEvent.click(screen.getByRole('button', { name: /^Shield, key 5/ }));
+    expect(screen.queryByRole('menuitem')).not.toBeInTheDocument();
+
     runFor(21_000);
-    fireEvent.click(screen.getByRole('checkbox', { name: 'Shield' }));
+    await pick(/^Soothe, key 6/, 'Shield');
     fireEvent.click(screen.getByRole('button', { name: 'Restart' }));
 
-    expect(screen.queryByRole('button', { name: /^Shield, key/ })).not.toBeInTheDocument();
-    expect(screen.getByRole('button', { name: /^Soothe, key 6/ })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /^Shield, key 6/ })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /^Soothe, key 5/ })).toBeInTheDocument();
+  });
+
+  it('moves on the grid with W, A, S and D and stops at the edge', () => {
+    setup();
+    const at = (row: number, column: number) =>
+      screen.getByRole('img', { name: `Your position: row ${row}, column ${column}` });
+    for (const code of ['KeyW', 'KeyW', 'KeyA']) fireEvent.keyDown(window, { code });
+    expect(at(1, 1)).toBeInTheDocument();
+    for (const code of ['KeyS', 'KeyD']) fireEvent.keyDown(window, { code });
+    expect(at(2, 2)).toBeInTheDocument();
   });
 
   it('keeps showing the cost, marked, when mana runs short', () => {

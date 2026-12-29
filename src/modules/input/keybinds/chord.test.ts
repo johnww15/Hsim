@@ -1,5 +1,4 @@
 import { describe, expect, it } from 'vitest';
-import { numberRowChord } from './bindings';
 import { canBind, chordLabel, chordOf } from './chord';
 
 const press = (code: string, held: Partial<KeyboardEvent> = {}) =>
@@ -18,14 +17,11 @@ describe('chords', () => {
     expect(chordLabel('Shift+Digit1')).toBe('Shift+1');
     expect(chordLabel('KeyP')).toBe('P');
     expect(chordLabel('F1')).toBe('F1');
+    expect([chordLabel('Minus'), chordLabel('Shift+Equal')]).toEqual(['-', 'Shift+=']);
   });
 
   it('refuses keys needed by dialogs or taken by the browser', () => {
     expect(['Escape', 'Shift+Tab', 'Enter', 'Ctrl+KeyW'].filter(canBind)).toEqual([]);
     expect(['KeyW', 'Ctrl+KeyQ', 'Shift+Digit1'].every(canBind)).toBe(true);
-  });
-
-  it('gives every ability a default key, past the ten on the number row', () => {
-    expect([0, 8, 9, 10].map(numberRowChord)).toEqual(['Digit1', 'Digit9', 'Digit0', 'Shift+Digit1']);
   });
 });

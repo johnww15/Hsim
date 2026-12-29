@@ -233,7 +233,7 @@ body {
 
 .abilities {
   display: grid;
-  grid-template-columns: repeat(6, 1fr);
+  grid-template-columns: repeat(12, minmax(0, 1fr));
   gap: var(--spacingHorizontalS);
 }
 
@@ -246,14 +246,6 @@ body {
 
 .party-debuff {
   color: var(--colorPaletteRedForeground1);
-}
-
-.ability-choice {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  border: 1px solid var(--colorNeutralStroke2);
-  border-radius: var(--borderRadiusMedium);
 }
 
 .ability-cooldown {
@@ -379,4 +371,34 @@ body {
   border-width: 4px;
   border-color: var(--colorPaletteRedForeground1);
   padding: calc(var(--spacingVerticalS) - 2px);
+}
+
+.action-bar {
+  width: min(920px, 100%);
+}
+
+.abilities > div {
+  display: grid;
+}
+
+.ability-empty {
+  min-height: 56px;
+  border-style: dotted;
+}
+
+.bar-hint {
+  margin: var(--spacingVerticalXS) 0 0;
+  text-align: center;
+  color: var(--colorNeutralForeground3);
+}
+
+@media (width < 800px) {
+  .abilities {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+}
+
+/* Twelve across leaves little width, so none of it goes on padding. */
+.ability {
+  padding-inline: var(--spacingHorizontalXXS);
 }

@@ -1,5 +1,14 @@
 export type Team = 'party' | 'enemy';
 
+/** Squares along each side of the grid a unit can stand on. */
+export const GRID_SIZE = 3;
+
+/** A square on the grid, counted from the top left. */
+export interface Position {
+  x: number;
+  y: number;
+}
+
 /** A cast in progress. */
 export interface Cast {
   abilityId: string;
@@ -35,6 +44,7 @@ export interface Unit {
   id: string;
   name: string;
   team: Team;
+  position: Position;
   health: number;
   maxHealth: number;
   mana: number;
@@ -61,6 +71,7 @@ export interface UnitSetup {
 export function createUnit(setup: UnitSetup): Unit {
   return {
     ...setup,
+    position: { x: Math.floor(GRID_SIZE / 2), y: Math.floor(GRID_SIZE / 2) },
     health: setup.maxHealth,
     mana: setup.maxMana,
     casting: null,

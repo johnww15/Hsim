@@ -4,7 +4,6 @@ import type { FightController } from '../controller/fightController';
 import { useFight } from '../hooks/useFight';
 import { useFightKeys } from '../hooks/useFightKeys';
 import { AbilityBar } from './AbilityBar';
-import { AbilityChoice } from './AbilityChoice';
 import { Bar } from './Bar';
 import { CastBar } from './CastBar';
 import { DodgeGrid } from './DodgeGrid';
@@ -37,16 +36,17 @@ export function FightScreen(props: FightScreenProps) {
 
   // Keys go to the frame under the pointer first, without changing the target.
   const keyTargetId = hoveredId || targetId;
+  function castFrom(abilityId: string | null, onTarget: string) {
+    // An empty slot, or an ability put there after this round began, does nothing.
+    if (encounter.abilities.some((ability) => ability.id === abilityId)) {
+      controller.cast(abilityId!, onTarget);
+    }
+  }
   const keys = useFightKeys({
-    abilities: controller.abilities,
     store: bindingStore,
     enabled: dialog === null,
-    onAbility: (abilityId) => {
-      // An ability left out of this round does nothing.
-      if (encounter.abilities.some((ability) => ability.id === abilityId)) {
-        controller.cast(abilityId, keyTargetId);
-      }
-    },
+    onSlot: (slot) => castFrom(snapshot.bar[slot] ?? null, keyTargetId),
+    onMove: (direction) => controller.move(direction),
     onTargetSelf: () => setTargetId(healer.id),
     onPause: () => controller.togglePause(),
   });
@@ -66,6 +66,7 @@ export function FightScreen(props: FightScreenProps) {
           encounter={{ ...encounter, abilities: controller.abilities }}
           pauseKey={keys.pauseKey}
           selfKey={keys.selfKey}
+          moveKeys={keys.moveKeys}
           open={dialog === 'tutorial'}
           onOpenChange={(open) => showDialog('tutorial', open)}
         />
@@ -103,29 +104,28 @@ export function FightScreen(props: FightScreenProps) {
             />
           ))}
         </div>
-        <DodgeGrid />
+        <DodgeGrid position={healer.position} />
         <Timeline encounter={encounter} now={now} />
       </div>
 
       <div className="fight">
         <CastBar snapshot={snapshot} healer={healer} abilityName={abilityName} />
         <Bar label="Mana" value={healer.mana} max={healer.maxMana} kind="mana" />
+      </div>
+
+      <div className="action-bar">
         <AbilityBar
-          abilities={encounter.abilities}
+          bar={snapshot.bar}
+          abilities={controller.abilities}
           hotkey={keys.hotkey}
           caster={healer}
           now={now}
           gcdMs={encounter.gcdMs}
           inProgress={inProgress}
-          onUse={(abilityId) => controller.cast(abilityId, targetId)}
+          onUse={(abilityId) => castFrom(abilityId, targetId)}
+          onAssign={(slot, abilityId) => controller.setSlot(slot, abilityId)}
         />
-        {!inProgress && (
-          <AbilityChoice
-            abilities={controller.abilities}
-            chosen={snapshot.chosen}
-            onChange={(abilityIds) => controller.chooseAbilities(abilityIds)}
-          />
-        )}
+        {!inProgress && <p className="bar-hint">Click a slot to change its ability.</p>}
         <SkippedCasts skipped={snapshot.skipped} abilityName={abilityName} />
       </div>
     </div>

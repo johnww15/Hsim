@@ -15,11 +15,12 @@ interface TutorialProps {
   encounter: Encounter;
   pauseKey: string;
   selfKey: string;
+  moveKeys: string;
   open: boolean;
   onOpenChange: (open: boolean) => void;
 }
 
-export function Tutorial({ encounter, pauseKey, selfKey, open, onOpenChange }: TutorialProps) {
+export function Tutorial({ encounter, pauseKey, selfKey, moveKeys, open, onOpenChange }: TutorialProps) {
   const { abilities, gcdMs, queueWindowMs, enrage } = encounter;
 
   return (
@@ -38,7 +39,9 @@ export function Tutorial({ encounter, pauseKey, selfKey, open, onOpenChange }: T
 
             <h3>Healing</h3>
             <ul>
-              <li>Click a party frame to target it, then press an ability key.</li>
+              <li>Click a party frame to target it, then press the key of an action bar slot.</li>
+              <li>Between rounds, click a slot to choose the ability in it.</li>
+              <li>{moveKeys} move you up, left, down and right on the grid.</li>
               <li>A key pressed while pointing at a frame heals that one instead.</li>
               <li>The striped part of a health bar is a shield.</li>
               <li>{selfKey} targets yourself.</li>

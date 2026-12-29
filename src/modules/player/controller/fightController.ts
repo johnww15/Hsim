@@ -1,4 +1,4 @@
-import type { RejectionReason } from '../../combat';
+import type { Direction, RejectionReason } from '../../combat';
 import {
   createEncounterRules,
   refusalsIn,
@@ -11,6 +11,13 @@ import {
 import type { Unit } from '../../entities';
 import { isFinished, Simulation, type LifecycleState } from '../../simulation';
 import { createMemoryAttemptStore, type AttemptStore } from '../storage/attemptStore';
+import {
+  assignSlot,
+  createMemoryBarStore,
+  restoreBar,
+  type ActionBar,
+  type BarStore,
+} from '../storage/barStore';
 
 /** A copy of the fight for the screen to draw. It never changes once made. */
 export interface FightSnapshot {
@@ -25,8 +32,8 @@ export interface FightSnapshot {
   encounter: Encounter;
   replaying: boolean;
   canReplay: boolean;
-  /** Abilities picked for the next round the player starts. */
-  chosen: string[];
+  /** The player's action bar. Its abilities make up the next round. */
+  bar: ActionBar;
   /** Casts from the replayed attempt that were no longer possible. */
   skipped: Refusal[];
 }
@@ -47,6 +54,7 @@ export function createFightController(
   encounter: Encounter,
   store: AttemptStore = createMemoryAttemptStore(),
   nextSeed: () => number = randomSeed,
+  barStore: BarStore = createMemoryBarStore(),
 ) {
   /** Kept from one fight to the next. */
   let speed = 1;
@@ -56,16 +64,17 @@ export function createFightController(
     return created;
   };
 
-  let chosen = encounter.abilities.map((ability) => ability.id);
-  /** The encounter with only the picked abilities, in their usual order. */
-  const withChosen = (): Encounter => ({
+  const abilityIds = encounter.abilities.map((ability) => ability.id);
+  let bar = restoreBar(barStore.load(), abilityIds);
+  /** The encounter with only the abilities on the bar, in their usual order. */
+  const withBar = (): Encounter => ({
     ...encounter,
-    abilities: encounter.abilities.filter((ability) => chosen.includes(ability.id)),
+    abilities: encounter.abilities.filter((ability) => bar.includes(ability.id)),
   });
 
   let seed = nextSeed();
-  let simulation = createSimulation(encounter, seed);
-  let shown = encounter;
+  let shown = withBar();
+  let simulation = createSimulation(shown, seed);
   let replayed: Attempt | null = null;
   let lastAttempt = store.load();
   const listeners = new Set<() => void>();
@@ -84,7 +93,7 @@ export function createFightController(
       encounter: shown,
       replaying: replayed !== null,
       canReplay: lastAttempt !== null,
-      chosen,
+      bar,
       skipped: replayed ? skippedCasts(replayed, events) : [],
     };
   }
@@ -123,14 +132,17 @@ export function createFightController(
       };
     },
     getSnapshot: () => snapshot,
-    /** Every ability on offer, whatever is picked. Its order gives the keys. */
+    /** Every ability on offer, whatever is on the bar. */
     abilities: encounter.abilities,
-    /** A round already under way keeps the abilities it started with. */
-    chooseAbilities(abilityIds: string[]) {
-      if (abilityIds.length === 0) return;
-      chosen = abilityIds;
+    /** Changes the bar between rounds. One ability always stays on it. */
+    setSlot(slot: number, abilityId: string | null) {
+      if (simulation.status === 'running' || simulation.status === 'paused') return;
+      const next = assignSlot(bar, slot, abilityId);
+      if (next.every((id) => id === null)) return;
+      bar = next;
+      barStore.save(bar);
       if (simulation.status === 'ready') {
-        shown = withChosen();
+        shown = withBar();
         simulation = createSimulation(shown, seed);
       }
       publish();
@@ -151,6 +163,10 @@ export function createFightController(
       speed = next;
       publish();
     },
+    move(direction: Direction) {
+      const action: FightAction = { type: 'move', direction };
+      update(() => simulation.dispatch(action));
+    },
     togglePause() {
       if (simulation.status === 'paused') simulation.resume();
       else simulation.pause();
@@ -159,7 +175,7 @@ export function createFightController(
     /** Starts a new attempt that the player controls. */
     restart() {
       replayed = null;
-      shown = withChosen();
+      shown = withBar();
       seed = nextSeed();
       simulation = createSimulation(shown, seed);
       update(() => simulation.start());

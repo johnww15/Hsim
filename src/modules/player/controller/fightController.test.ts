@@ -126,3 +126,17 @@ describe('speed', () => {
     expect(controller.getSnapshot()).toMatchObject({ now: 50, speed: 0.5 });
   });
 });
+
+describe('movement', () => {
+  it('is saved with the attempt and repeated in the replay', () => {
+    const store = createMemoryAttemptStore();
+    const controller = createFightController(firstFight, store);
+    controller.start();
+    controller.move('left');
+    for (let passed = 0; passed < 90_000; passed += 100) controller.frame(100);
+    expect(store.load()?.actions).toEqual([{ time: 0, action: { type: 'move', direction: 'left' } }]);
+
+    controller.restart();
+    expect(controller.getSnapshot().units['healer']!.position).toEqual({ x: 1, y: 1 });
+  });
+});

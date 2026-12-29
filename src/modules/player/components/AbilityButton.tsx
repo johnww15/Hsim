@@ -1,4 +1,5 @@
 import { Tooltip } from '@fluentui/react-components';
+import type { ReactElement } from 'react';
 import type { Ability } from '../../abilities';
 import { AbilityTooltip } from './AbilityTooltip';
 
@@ -11,11 +12,13 @@ interface AbilityButtonProps {
   cooldownMs: number;
   affordable: boolean;
   queued: boolean;
-  onUse: () => void;
+  onUse?: () => void;
+  /** Wraps the button, to open a menu from it. */
+  wrap?: (button: ReactElement) => ReactElement;
 }
 
 export function AbilityButton(props: AbilityButtonProps) {
-  const { ability, hotkey, waiting, cooldownMs, affordable, queued, onUse } = props;
+  const { ability, hotkey, waiting, cooldownMs, affordable, queued, onUse, wrap } = props;
   const coolingDown = cooldownMs > 0;
   const secondsLeft = Math.ceil(cooldownMs / 1000);
   // The cost stays in view, so the player can see how much mana to wait for.
@@ -25,7 +28,7 @@ export function AbilityButton(props: AbilityButtonProps) {
   let state = short ? `${cost}, not enough` : cost;
   if (coolingDown) state = `${secondsLeft}s`;
 
-  return (
+  const button = (
     <Tooltip content={<AbilityTooltip ability={ability} />} relationship="description">
       <button
         type="button"
@@ -41,4 +44,5 @@ export function AbilityButton(props: AbilityButtonProps) {
       </button>
     </Tooltip>
   );
+  return wrap ? wrap(button) : button;
 }
