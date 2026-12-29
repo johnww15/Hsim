@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { createEncounterRules, type FightAction } from '../encounters';
 import { testEncounter } from '../encounters/behaviours/testEncounter';
 import { Simulation } from '../simulation';
-import { combatLog, summarise } from './index';
+import { combatLog, fightSeries, summarise } from './index';
 
 /** Unhealed until 1s, then two instant heals, the second during the cooldown. */
 function played() {
@@ -24,6 +24,19 @@ describe('statistics', () => {
       expect.objectContaining({ id: 'quick', uses: 1, mana: 50, effective: 100 }),
     ]);
     expect(summary.units[0]).toMatchObject({ id: 'tank', damageTaken: 1100, diedAt: 6000 });
+  });
+});
+
+describe('fight over time', () => {
+  it('gives damage and healing per second, with what happened when', () => {
+    const series = fightSeries(played(), 'healer', ['tank', 'healer'], new Set());
+
+    expect(series.durationMs).toBe(6000);
+    // 1100 taken: 400 in the first three seconds, the rest in the last three.
+    expect(series.bins.map((bin) => Math.round(bin.damage))).toEqual([133, 233]);
+    expect(series.bins.map((bin) => Math.round(bin.healing))).toEqual([33, 0]);
+    expect(series.rows.map((row) => row.kind)).toEqual(['attack', 'cast', 'death']);
+    expect(series.rows[1]!.marks).toEqual([{ from: 1000, to: 1000, interrupted: false }]);
   });
 });
 

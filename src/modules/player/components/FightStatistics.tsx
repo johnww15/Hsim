@@ -1,5 +1,6 @@
 import { summarise } from '../../analytics';
 import type { FightReport } from '../controller/fightController';
+import { FightGraph } from './FightGraph';
 import { clock, namesIn } from './reportNames';
 
 const whole = (value: number) => Math.round(value);
@@ -23,6 +24,7 @@ export function FightStatistics({ report }: { report: FightReport }) {
 
   return (
     <>
+      <FightGraph report={report} />
       <dl className="totals">
         {totals.map(([name, value]) => (
           <div key={name}>

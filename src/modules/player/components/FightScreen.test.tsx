@@ -285,6 +285,11 @@ describe('FightScreen', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Results' }));
     expect(await screen.findByRole('table', { name: 'Abilities' })).toHaveTextContent('Mend140');
     expect(screen.getByRole('table', { name: 'Party' })).toHaveTextContent('Tank');
+    const graph = screen.getByRole('img', { name: 'Damage and healing over time' });
+    expect(graph).toHaveTextContent('Crush');
+    expect(graph).toHaveTextContent('Mend');
+    fireEvent.keyDown(graph, { key: 'ArrowRight' });
+    expect(screen.getByText(/^0 to 3s: damage \d+\/s/)).toHaveTextContent('Mend');
 
     fireEvent.click(screen.getByRole('tab', { name: 'Combat log' }));
     const log = screen.getByRole('list', { name: 'Combat log' });
