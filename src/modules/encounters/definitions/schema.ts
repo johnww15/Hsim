@@ -30,7 +30,12 @@ const mechanicSchema = z
     pick: z.enum(['all', 'inTurn', 'random']),
     /** The player can turn it off before a round. */
     switchable: z.boolean().optional(),
-    /** Left off the timeline. */
+    /**
+     * Damage that never stops. It is off the timeline, left out of the log and
+     * graph, and cannot be switched off.
+     */
+    steady: z.boolean().optional(),
+    /** A surprise: left off the timeline. */
     hidden: z.boolean().optional(),
     /** How far either side of its usual time it can happen. */
     jitterMs: z.int().positive().optional(),
@@ -78,6 +83,10 @@ const mechanicSchema = z
       path: ['burst', 'durationMs'],
     },
   )
+  .refine(({ steady, switchable }) => !steady || !switchable, {
+    message: 'A steady attack cannot be switched off',
+    path: ['switchable'],
+  })
   // The timeline would show the wrong time for an attack that moves.
   .refine((entry) => entry.jitterMs === undefined || entry.hidden === true, {
     message: 'Only a hidden attack can vary its timing',

@@ -22,7 +22,7 @@ export function upcomingEvents(
   const events: UpcomingEvent[] = [];
   for (const entry of encounter.mechanics) {
     // A pool gives its own warning, on the grid.
-    if (entry.hidden || entry.pool) continue;
+    if (entry.steady || entry.hidden || entry.pool) continue;
     const lastsMs = entry.burst?.durationMs ?? 0;
     const passed = Math.max(0, Math.floor((now - lastsMs - entry.firstMs) / entry.everyMs) + 1);
     for (let turn = passed; ; turn++) {

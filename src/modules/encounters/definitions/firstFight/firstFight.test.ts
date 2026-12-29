@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'vitest';
-import type { CombatState } from '../../combat';
-import type { Unit } from '../../entities';
-import { Simulation } from '../../simulation';
-import { createEncounterRules, type FightAction } from '../behaviours/encounterRules';
-import { firstFight } from './firstFight';
+import type { CombatState } from '../../../combat';
+import type { Unit } from '../../../entities';
+import { Simulation } from '../../../simulation';
+import { createEncounterRules, type FightAction } from '../../behaviours/encounterRules';
+import { firstFight } from '.';
 
 const missing = (unit: Unit) => unit.maxHealth - unit.health;
 const fraction = (unit: Unit) => unit.health / unit.maxHealth;

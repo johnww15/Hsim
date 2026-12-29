@@ -11,11 +11,9 @@ export function namesIn({ encounter, abilities }: FightReport) {
   };
 }
 
-/** Hidden and not switchable: the damage that never stops. */
+/** The damage that never stops. */
 export const steadyIds = ({ encounter }: FightReport) =>
-  new Set(
-    encounter.mechanics.filter((entry) => entry.hidden && !entry.switchable).map((e) => e.id),
-  );
+  new Set(encounter.mechanics.filter((entry) => entry.steady).map((entry) => entry.id));
 
 /** Seconds into the fight, to a tenth. */
 export const clock = (ms: number) => `${(ms / 1000).toFixed(1)}s`;
