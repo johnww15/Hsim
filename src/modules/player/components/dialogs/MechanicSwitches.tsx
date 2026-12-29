@@ -28,16 +28,13 @@ export function MechanicSwitches(props: MechanicSwitchesProps) {
       open={open}
       onOpenChange={(_, data) => onOpenChange(data.open)}
     >
-      <DialogTrigger disableButtonEnhancement>
-        <Button appearance="subtle">Mechanics</Button>
-      </DialogTrigger>
       <DialogSurface>
         <DialogBody>
           <DialogTitle>Mechanics</DialogTitle>
           <DialogContent>
             <p>
               {locked
-                ? 'These can be changed before a round starts or after it ends.'
+                ? 'To change these, quit to setup.'
                 : 'Untick an attack to leave it out of the next round.'}
             </p>
             <ul className="switches">

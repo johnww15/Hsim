@@ -1,55 +1,39 @@
 import { Button } from '@fluentui/react-components';
 import type { FightController, FightSnapshot } from '../../controller/fightController';
+import type { DialogName } from '../dialogs/dialogName';
+import { SettingsMenu } from '../dialogs/SettingsMenu';
 
 interface FightControlsProps {
   controller: FightController;
   snapshot: FightSnapshot;
   pauseKey: string;
+  onOpen: (dialog: DialogName) => void;
 }
 
-const SPEEDS = [0.5, 1, 1.5];
+/** Start and settings before a fight; only pause during one. */
+export function FightControls({ controller, snapshot, pauseKey, onOpen }: FightControlsProps) {
+  const { status, speed } = snapshot;
 
-export function FightControls({ controller, snapshot, pauseKey }: FightControlsProps) {
-  const { status, speed, replaying, canReplay } = snapshot;
-  const inProgress = status === 'running' || status === 'paused';
-
-  return (
-    <div className="row">
-      {status === 'ready' && (
+  if (status === 'ready') {
+    return (
+      <>
         <Button
           appearance="primary"
+          size="large"
           onClick={() => controller.start()}
         >
           Start
         </Button>
-      )}
-      {inProgress && (
-        <Button onClick={() => controller.togglePause()}>
-          {status === 'paused' ? 'Resume' : 'Pause'} ({pauseKey})
-        </Button>
-      )}
-      {status !== 'ready' && (
-        <Button onClick={() => controller.restart()}>{replaying ? 'Play again' : 'Restart'}</Button>
-      )}
-      {canReplay && !inProgress && (
-        <Button onClick={() => controller.watchReplay()}>Watch replay</Button>
-      )}
-      <div
-        className="speeds"
-        role="group"
-        aria-label="Speed"
-      >
-        {SPEEDS.map((option) => (
-          <Button
-            key={option}
-            appearance={option === speed ? 'primary' : 'secondary'}
-            aria-pressed={option === speed}
-            onClick={() => controller.setSpeed(option)}
-          >
-            {option}×
-          </Button>
-        ))}
-      </div>
-    </div>
-  );
+        <SettingsMenu
+          speed={speed}
+          onSpeed={(next) => controller.setSpeed(next)}
+          onOpen={onOpen}
+        />
+      </>
+    );
+  }
+  if (status !== 'running') {
+    return null;
+  }
+  return <Button onClick={() => controller.togglePause()}>Pause ({pauseKey})</Button>;
 }

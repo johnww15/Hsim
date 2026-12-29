@@ -5,6 +5,7 @@ import { firstFight } from '../../../encounters';
 import { createMemoryBindingStore } from '../../../input';
 import { createFightController } from '../../controller/fightController';
 import { FightScreen } from '../fight/FightScreen';
+import { click, openSetting } from '../testScreen';
 
 function setup(store = createMemoryBindingStore()) {
   const controller = createFightController(firstFight, undefined, () => 1);
@@ -17,13 +18,12 @@ function setup(store = createMemoryBindingStore()) {
   return { controller, store, view };
 }
 
-const click = (name: string | RegExp) => fireEvent.click(screen.getByRole('button', { name }));
 const press = (code: string, modifiers: KeyboardEventInit = {}) =>
   fireEvent.keyDown(window, { code, ...modifiers });
 const casting = () => screen.queryByRole('meter', { name: 'Cast' });
 
 function rebind(action: string, code: string, modifiers: KeyboardEventInit = {}) {
-  click('Key bindings');
+  openSetting('Key bindings');
   click(new RegExp(`^${action}:`));
   press(code, modifiers);
   click('Done');
@@ -49,7 +49,7 @@ describe('key bindings', () => {
 
   it('flags a shared key, which the first action in the list takes', () => {
     setup();
-    click('Key bindings');
+    openSetting('Key bindings');
     click(/^Pause or resume:/);
     press('Digit1');
 
@@ -62,7 +62,7 @@ describe('key bindings', () => {
 
   it('keeps the old key when the change is cancelled with Escape', () => {
     setup();
-    click('Key bindings');
+    openSetting('Key bindings');
     click('Slot 1: 1');
     press('Escape');
 

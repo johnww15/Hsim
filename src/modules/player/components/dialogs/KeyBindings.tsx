@@ -67,9 +67,6 @@ export function KeyBindings(props: KeyBindingsProps) {
         onOpenChange(data.open);
       }}
     >
-      <DialogTrigger disableButtonEnhancement>
-        <Button appearance="subtle">Key bindings</Button>
-      </DialogTrigger>
       <DialogSurface>
         <DialogBody>
           <DialogTitle>Key bindings</DialogTitle>

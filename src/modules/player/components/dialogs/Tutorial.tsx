@@ -35,9 +35,6 @@ export function Tutorial({
       open={open}
       onOpenChange={(_, data) => onOpenChange(data.open)}
     >
-      <DialogTrigger disableButtonEnhancement>
-        <Button appearance="subtle">Show tutorial</Button>
-      </DialogTrigger>
       <DialogSurface>
         <DialogBody>
           <DialogTitle>How to play</DialogTitle>
@@ -47,12 +44,12 @@ export function Tutorial({
             <h3>Healing</h3>
             <ul>
               <li>Click a party frame to target it, then press the key of an action bar slot.</li>
-              <li>Between rounds, click a slot to choose the ability in it.</li>
+              <li>Before a fight, click a slot to choose the ability in it.</li>
               <li>{moveKeys} move you up, left, down and right on the grid.</li>
               <li>A key pressed while pointing at a frame heals that one instead.</li>
               <li>The striped part of a health bar is a shield.</li>
               <li>{selfKey} targets yourself.</li>
-              <li>{pauseKey} pauses and resumes. All keys can be changed under Key bindings.</li>
+              <li>{pauseKey} pauses and resumes. All keys can be changed under Settings.</li>
             </ul>
 
             <h3>Abilities</h3>
