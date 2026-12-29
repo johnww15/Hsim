@@ -5,7 +5,7 @@ export const guide = {
   tips: [
     'The tank takes the most damage. Watch that frame first.',
     'The timeline shows the big attacks before they land, so shield the tank before a heavy blow.',
-    'A tall block on the timeline is a burst: heavy damage to everyone for as long as it lasts. Go into it with your party healthy.',
+    'Inferno keeps burning for as long as the boss’s cast bar takes to empty. Go into it with your party healthy.',
     'Small squares on a frame are effects: your shields and healing at the top right, harmful ones at the bottom left. A square turns grey as its time runs out.',
     'A tint along the bottom of a frame means Cleanse can remove the harmful effect. Choose whether to cleanse it or heal through it.',
     'Watch your grid. Stand in a blue pool before it lands, or the whole party is hurt. Get out of a red one. Neither is on the timeline, so watch for them.',

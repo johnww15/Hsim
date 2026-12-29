@@ -1,8 +1,10 @@
+import type { ReactNode } from 'react';
+
 interface BarProps {
   label: string;
   value: number;
   max: number;
-  text?: string;
+  text?: ReactNode;
   /** Damage a shield can still take, drawn on the same scale as the value. */
   shield?: number;
   kind: 'health' | 'mana' | 'cast' | 'enemy';

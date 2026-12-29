@@ -50,9 +50,3 @@
   --damage: #b4470c;
   --healing: #1a63b8;
 }
-
-/* Dark like the bar tracks, as pale bars fade into the sky. */
-:root[data-theme='meadow'] .timeline-event {
-  background-color: #4a3b2c;
-  color: #fff6e0;
-}

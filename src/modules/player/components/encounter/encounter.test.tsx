@@ -69,4 +69,63 @@ describe('grid and timeline', () => {
     expect(timeline).toHaveTextContent('Crush5s');
     expect(timeline).not.toHaveTextContent('Venom');
   });
+
+  it('shows the boss casting only just before an attack lands', () => {
+    const { runFor } = setup(firstFight);
+    const cast = () => screen.queryByRole('meter', { name: 'Boss cast' });
+    // The first Crush lands at 8 seconds.
+    runFor(4900);
+    expect(cast()).not.toBeInTheDocument();
+
+    runFor(1600);
+    expect(cast()).toHaveTextContent('Crush 1.5s');
+    expect(cast()).toHaveAttribute('aria-valuenow', '1500');
+
+    // As Crush lands, the next attack is three seconds off.
+    runFor(1500);
+    expect(cast()).toHaveTextContent('Ambush 3.0s');
+  });
+
+  it('drains the boss cast bar while a burst lasts', () => {
+    const inferno = firstFight.mechanics.filter((entry) => entry.id === 'inferno');
+    const { runFor } = setup({ ...firstFight, mechanics: inferno });
+    runFor(22_000);
+
+    const cast = screen.getByRole('meter', { name: 'Boss cast' });
+    expect(cast).toHaveTextContent('Inferno 6.0s');
+    expect(cast).toHaveAttribute('aria-valuenow', '6000');
+  });
+
+  it('keeps a burst on the cast bar while another attack is cast', () => {
+    const both = firstFight.mechanics.filter((entry) => ['inferno', 'ambush'].includes(entry.id));
+    const { runFor } = setup({ ...firstFight, mechanics: both });
+    // Inferno runs from 20 to 28 seconds, and Ambush lands at 25.
+    runFor(23_000);
+
+    const cast = screen.getByRole('meter', { name: 'Boss cast' });
+    expect(cast).toHaveTextContent('Inferno 5.0s');
+    expect(cast).toHaveTextContent('Ambush 2.0s');
+  });
+
+  it('gives a burst one line, shared with an attack landing with it', () => {
+    const both = firstFight.mechanics.filter((entry) => ['crush', 'inferno'].includes(entry.id));
+    const { runFor } = setup({ ...firstFight, mechanics: both });
+    const rows = () =>
+      [...screen.getByRole('complementary', { name: 'Timeline' }).querySelectorAll('li')]
+        .filter((row) => !row.textContent.includes('Enrage'))
+        .map((row) => [row.textContent, row.style.getPropertyValue('--away'), row.className]);
+
+    // Both land at 20 seconds, so their labels take a side each.
+    runFor(14_000);
+    const [crush, inferno] = rows();
+    expect(crush![0]).toContain('Crush6s');
+    expect(inferno![0]).toContain('Inferno6s');
+    expect(inferno![1]).toBe(crush![1]);
+    expect(crush![2]).toContain('timeline-right');
+    expect(inferno![2]).toContain('timeline-left');
+
+    // Once it starts, the cast bar takes over.
+    runFor(7000);
+    expect(rows().map(([text]) => text)).not.toContainEqual(expect.stringContaining('Inferno1'));
+  });
 });

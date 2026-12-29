@@ -45,6 +45,19 @@
   background: #a4262c;
 }
 
+/* Kept while empty, so nothing below jumps as a cast starts. */
+.boss-cast,
+.boss-cast .bar {
+  height: 20px;
+}
+
+.boss-cast .bar-text {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: var(--spacingHorizontalS);
+}
+
 .bar-shield {
   position: absolute;
   top: 0;

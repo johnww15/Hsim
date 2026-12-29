@@ -44,4 +44,27 @@ describe('upcoming events', () => {
       expect(at(now).map(([name]) => name)).not.toContain('Venom');
     }
   });
+
+  it('says who each attack is going to hurt', () => {
+    const threats = Object.fromEntries(
+      upcomingEvents(firstFight, 0, 20_000).map((event) => [event.name, event.threat]),
+    );
+    expect(threats).toEqual({
+      Crush: 'tank',
+      Ambush: 'single',
+      Shockwave: 'raid',
+      Inferno: 'raid',
+      Enrage: undefined,
+    });
+  });
+
+  it('tells apart an attack on a few and damage over time', () => {
+    const attack = firstFight.mechanics.find((entry) => entry.id === 'shockwave')!;
+    const poison = firstFight.mechanics.find((entry) => entry.id === 'venom')!;
+    const threat = (entry: typeof attack) =>
+      upcomingEvents({ ...firstFight, mechanics: [entry] }, 0, 20_000)[0]!.threat;
+
+    expect(threat({ ...attack, targetIds: ['mage', 'rogue'] })).toBe('several');
+    expect(threat({ ...poison, hidden: false })).toBe('overTime');
+  });
 });

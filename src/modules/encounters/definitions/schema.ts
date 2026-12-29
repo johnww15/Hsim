@@ -9,6 +9,8 @@ const unitSchema = z.strictObject({
   id,
   name: z.string().min(1),
   team: z.enum(['party', 'enemy']),
+  /** Attacks aimed at the tank are warned about differently. */
+  role: z.literal('tank').optional(),
   maxHealth: z.int().positive(),
   maxMana: z.int().nonnegative(),
   manaPerSecond: z.int().nonnegative(),
