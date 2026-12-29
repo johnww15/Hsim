@@ -63,7 +63,7 @@ function describe(event: CombatEvent, context: LogContext): string | null {
     }
     case 'enraged':
       return 'The boss is enraged';
-    case 'manaSpent':
+    case 'abilityPaid':
     case 'moved':
       return null;
   }

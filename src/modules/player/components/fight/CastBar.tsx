@@ -1,21 +1,27 @@
-import type { RejectionReason } from '../../../combat';
+import { RESOURCE_IDS, resourceOf, type RejectionReason, type ResourceId } from '../../../combat';
 import type { Unit } from '../../../entities';
 import type { FightSnapshot } from '../../controller/fightController';
 import { Bar } from './Bar';
 
 const MESSAGE_MS = 1500;
 
-const MESSAGES: Record<RejectionReason, string> = {
+const MESSAGES: Record<Exclude<RejectionReason, `notEnough:${ResourceId}`>, string> = {
   unknownAbility: 'Unknown ability',
   casterDead: 'You are dead',
   alreadyCasting: 'Already casting',
   onGlobalCooldown: 'Not ready yet',
   onCooldown: 'Still on cooldown',
   invalidTarget: 'Select a target',
-  notEnoughMana: 'Not enough mana',
   noHealingOverTime: 'No healing over time to use',
   nobodyHurt: 'Nobody is hurt',
 };
+
+function messageFor(reason: RejectionReason): string {
+  const id = RESOURCE_IDS.find((entry) => reason === `notEnough:${entry}`);
+  return id
+    ? `Not enough ${resourceOf(id).name.toLowerCase()}`
+    : MESSAGES[reason as keyof typeof MESSAGES];
+}
 
 interface CastBarProps {
   snapshot: FightSnapshot;
@@ -27,7 +33,8 @@ export function CastBar({ snapshot, healer, abilityName }: CastBarProps) {
   const { rejection, now, status } = snapshot;
   // A cast still in progress when the fight ends never lands, so it is not shown.
   const casting = status === 'running' || status === 'paused' ? healer.casting : null;
-  const message = rejection && now - rejection.time < MESSAGE_MS ? MESSAGES[rejection.reason] : '';
+  const message =
+    rejection && now - rejection.time < MESSAGE_MS ? messageFor(rejection.reason) : '';
 
   return (
     <div className="cast-area">

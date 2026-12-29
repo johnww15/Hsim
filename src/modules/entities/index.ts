@@ -11,3 +11,4 @@ export {
   type StatusKind,
   type Unit,
 } from './models/unit';
+export type { ResourceSettings, ResourceState } from './models/unit';

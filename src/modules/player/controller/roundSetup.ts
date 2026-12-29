@@ -24,6 +24,13 @@ export function createRoundSetup(
     const tips = HEALER_CLASSES.find((profile) => profile.id === classId)!.tips;
     return encounter.guide && { ...encounter.guide, tips: [...tips, ...encounter.guide.tips] };
   };
+  /** A class with resources of its own gives the healer those. */
+  const unitsOf = (classId: string) => {
+    const { resources } = HEALER_CLASSES.find((profile) => profile.id === classId)!;
+    return encounter.units.map((unit) =>
+      resources && unit.id === encounter.healerId ? { ...unit, resources } : unit,
+    );
+  };
   /** A saved class the game no longer has is ignored. */
   const saved = classStore.load();
   let classId = others.find((profile) => profile.id === saved)?.id ?? own!.id;
@@ -66,6 +73,7 @@ export function createRoundSetup(
      */
     encounter: (): Encounter => ({
       ...encounter,
+      units: unitsOf(classId),
       gridSize,
       classId,
       guide: guideOf(classId),

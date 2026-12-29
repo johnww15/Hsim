@@ -13,6 +13,7 @@ import { FightMenus } from '../dialogs/FightMenus';
 import { DodgeGrid } from '../encounter/DodgeGrid';
 import { FightControls } from './FightControls';
 import { FightStatus } from './FightStatus';
+import { ResourceBars } from './ResourceBars';
 import { PartyFrame } from '../party/PartyFrame';
 import { SkippedCasts } from './SkippedCasts';
 import { Timeline } from '../encounter/Timeline';
@@ -127,12 +128,7 @@ export function FightScreen(props: FightScreenProps) {
           healer={healer}
           abilityName={abilityName}
         />
-        <Bar
-          label="Mana"
-          value={healer.mana}
-          max={healer.maxMana}
-          kind="mana"
-        />
+        <ResourceBars healer={healer} />
       </div>
 
       <div className="action-bar">

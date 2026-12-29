@@ -5,7 +5,7 @@ import { damage, heal } from '../resolve';
 import type { CombatState } from '../types/state';
 import { applyEffect } from './statusEffects';
 
-const setup = { maxHealth: 1000, maxMana: 0, manaPerSecond: 0 };
+const setup = { maxHealth: 1000 };
 
 /** A fight with two units that does whatever `start` says. */
 function fight(start: (context: Context<CombatState>) => void) {

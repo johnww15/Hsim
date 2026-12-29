@@ -5,7 +5,15 @@ import { abilitySchema } from '../types/schema';
 
 // Made-up abilities, to show the mechanics belong to no class in particular.
 const spell = (id: string, target: 'ally' | 'self' | 'party', effects: object[]) =>
-  abilitySchema.parse({ id, name: id, target, manaCost: 0, castMs: 0, cooldownMs: 0, effects });
+  abilitySchema.parse({
+    id,
+    name: id,
+    target,
+    cost: { mana: 0 },
+    castMs: 0,
+    cooldownMs: 0,
+    effects,
+  });
 
 const hot = { type: 'healOverTime', amount: 10, durationMs: 10_000 };
 

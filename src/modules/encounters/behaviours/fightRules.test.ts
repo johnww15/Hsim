@@ -7,15 +7,15 @@ import { eventsOf, fight, heal, quick, unit } from './testFight';
 describe('mana regeneration', () => {
   it('restores mana every second up to the maximum', () => {
     const units = testEncounter.units.map((unit) =>
-      unit.id === 'healer' ? { ...unit, manaPerSecond: 30 } : unit,
+      unit.id === 'healer' ? { ...unit, resources: { mana: { max: 300, perSecond: 30 } } } : unit,
     );
     const simulation = fight({ units, mechanics: [] });
     simulation.dispatch(quick);
     simulation.advance(1000);
-    expect(unit(simulation, 'healer').mana).toBe(280);
+    expect(unit(simulation, 'healer').resources.mana!.amount).toBe(280);
 
     simulation.advance(5000);
-    expect(unit(simulation, 'healer').mana).toBe(300);
+    expect(unit(simulation, 'healer').resources.mana!.amount).toBe(300);
   });
 });
 
@@ -29,7 +29,7 @@ describe('death', () => {
 
     expect(simulation.status).toBe('failed');
     expect(unit(simulation, 'healer').casting).toBeNull();
-    expect(unit(simulation, 'healer').mana).toBe(300);
+    expect(unit(simulation, 'healer').resources.mana!.amount).toBe(300);
     expect(eventsOf(simulation, 'castCancelled')).toHaveLength(1);
     expect(eventsOf(simulation, 'healing')).toHaveLength(0);
   });
@@ -44,7 +44,7 @@ describe('death', () => {
 
     expect(eventsOf(simulation, 'castCancelled')).toHaveLength(1);
     expect(unit(simulation, 'tank').health).toBe(0);
-    expect(unit(simulation, 'healer').mana).toBe(300);
+    expect(unit(simulation, 'healer').resources.mana!.amount).toBe(300);
   });
 
   it('goes on when someone dies who does not have to survive', () => {
@@ -55,8 +55,6 @@ describe('death', () => {
         name: 'Mage',
         team: 'party' as const,
         maxHealth: 100,
-        maxMana: 0,
-        manaPerSecond: 0,
       },
     ];
     const mechanics = [strike('boss', 'mage', 500, 100)];

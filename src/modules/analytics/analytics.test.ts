@@ -19,9 +19,9 @@ describe('statistics', () => {
   it('adds up healing, mana, damage and deaths', () => {
     const summary = summarise(played(), 'healer', ['tank', 'healer']);
 
-    expect(summary).toMatchObject({ effective: 100, overheal: 0, mana: 50 });
+    expect(summary).toMatchObject({ effective: 100, overheal: 0, spent: { mana: 50 } });
     expect(summary.abilities).toEqual([
-      expect.objectContaining({ id: 'quick', uses: 1, mana: 50, effective: 100 }),
+      expect.objectContaining({ id: 'quick', uses: 1, spent: { mana: 50 }, effective: 100 }),
     ]);
     expect(summary.units[0]).toMatchObject({ id: 'tank', damageTaken: 1100, diedAt: 6000 });
   });

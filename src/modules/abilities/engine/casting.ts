@@ -1,7 +1,8 @@
-import type { CombatState, RejectionReason } from '../../combat';
+import { shortOf, type CombatState, type RejectionReason } from '../../combat';
 import { isAlive, type Unit } from '../../entities';
 import type { Context } from '../../simulation';
 import { actsOnce, performEffect, refusalOf } from '../effects';
+import { pay } from './costs';
 import { spreadTo } from './spread';
 import type { Ability } from '../types/schema';
 
@@ -61,8 +62,9 @@ function rejectionFor(
   if (!isValidTarget(source, target, ability)) {
     return 'invalidTarget';
   }
-  if (source.mana < ability.manaCost) {
-    return 'notEnoughMana';
+  const short = shortOf(source, ability.cost);
+  if (short) {
+    return short;
   }
   const cast = {
     sourceId: source.id,
@@ -76,21 +78,6 @@ function rejectionFor(
     }
   }
   return null;
-}
-
-/** Spends the mana and starts the ability's own cooldown. */
-function pay(context: Context<CombatState>, source: Unit, ability: Ability): void {
-  source.mana -= ability.manaCost;
-  context.state.events.push({
-    type: 'manaSpent',
-    time: context.now,
-    sourceId: source.id,
-    abilityId: ability.id,
-    amount: ability.manaCost,
-  });
-  if (ability.cooldownMs > 0) {
-    source.cooldowns[ability.id] = context.now + ability.cooldownMs;
-  }
 }
 
 /** Who is hit is decided as the effects land, not when the cast starts. */
@@ -132,7 +119,7 @@ function scheduleTick(
   });
 }
 
-/** Mana is paid when the cast lands, so a cancelled cast costs nothing. */
+/** The cost is paid when the cast lands, so a cancelled cast costs nothing. */
 function land(context: Context<CombatState>, request: CastRequest, ability: Ability): void {
   const { units, events } = context.state;
   const source = units[request.sourceId];

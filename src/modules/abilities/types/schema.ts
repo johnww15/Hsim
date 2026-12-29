@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import { costSchema } from '../../combat';
 import { effectSchema, leftBy } from '../effects';
 
 /** What an ability or an attack does. */
@@ -33,7 +34,8 @@ export const abilitySchema = z
      * Neither needs a target.
      */
     target: z.enum(['ally', 'enemy', 'self', 'party']),
-    manaCost: z.int().nonnegative(),
+    /** By resource. It is paid as the cast lands. */
+    cost: costSchema.default({}),
     /** Zero means instant. */
     castMs: z.int().nonnegative(),
     /** The ability's own cooldown, apart from the global one. Zero means none. */

@@ -1,3 +1,5 @@
+import { RESOURCE_IDS } from '../resources/ids';
+import type { Cost } from '../resources';
 import type { GridSize, Position, StatusKind, Unit } from '../../entities';
 
 /** Stand in a soak pool; keep out of one to avoid. */
@@ -22,9 +24,9 @@ export const REJECTION_REASONS = [
   'onGlobalCooldown',
   'onCooldown',
   'invalidTarget',
-  'notEnoughMana',
   'noHealingOverTime',
   'nobodyHurt',
+  ...RESOURCE_IDS.map((id) => `notEnough:${id}` as const),
 ] as const;
 
 export type RejectionReason = (typeof REJECTION_REASONS)[number];
@@ -43,7 +45,8 @@ type CombatEventData =
       effective: number;
       overheal: number;
     }
-  | { type: 'manaSpent'; sourceId: string; abilityId: string; amount: number }
+  /** Every cast that was paid for, whatever it cost. */
+  | { type: 'abilityPaid'; sourceId: string; abilityId: string; cost: Cost }
   | {
       type: 'effectApplied';
       sourceId: string;

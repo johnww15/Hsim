@@ -29,6 +29,7 @@ jobs:
       - run: pnpm install --frozen-lockfile
       - run: pnpm check
       - run: pnpm build
-      - run: pnpm exec playwright install --with-deps chromium
+      # No system packages: the runner has the libraries, and fetching more has hung.
+      - run: pnpm exec playwright install chromium
       # Plays the app just built in a real browser.
       - run: pnpm exec playwright test --forbid-only

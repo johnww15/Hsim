@@ -1,4 +1,5 @@
 import { summarise } from '../../../analytics';
+import { costsOf, resourceOf } from '../../../combat';
 import type { FightReport } from '../../controller/fightController';
 import { FightGraph } from './FightGraph';
 import { clock, namesIn } from './reportNames';
@@ -13,14 +14,16 @@ export function FightStatistics({ report }: { report: FightReport }) {
   const healing = summary.effective + summary.overheal;
   const wasted = healing === 0 ? 0 : whole((summary.overheal / healing) * 100);
   const deaths = summary.units.filter((unit) => unit.diedAt !== null).length;
+  // A column for each resource the healer actually paid from.
+  const spent = costsOf(summary.spent).map(([id]) => id);
   const totals = [
     ['Total healing', whole(healing)],
     ['Effective', whole(summary.effective)],
     ['Overhealing', `${whole(summary.overheal)} (${wasted}%)`],
     ['Shielded', whole(summary.absorbed)],
-    ['Mana spent', summary.mana],
+    ...spent.map((id) => [`${resourceOf(id).name} spent`, summary.spent[id]!] as const),
     ['Deaths', deaths],
-  ] as const;
+  ];
 
   return (
     <>
@@ -39,7 +42,14 @@ export function FightStatistics({ report }: { report: FightReport }) {
       >
         <thead>
           <tr>
-            {['Ability', 'Uses', 'Mana', 'Healed', 'Over', 'Shielded'].map((heading) => (
+            {[
+              'Ability',
+              'Uses',
+              ...spent.map((id) => resourceOf(id).name),
+              'Healed',
+              'Over',
+              'Shielded',
+            ].map((heading) => (
               <th key={heading}>{heading}</th>
             ))}
           </tr>
@@ -49,7 +59,9 @@ export function FightStatistics({ report }: { report: FightReport }) {
             <tr key={row.id}>
               <th>{actionName(row.id)}</th>
               <td>{row.uses}</td>
-              <td>{row.mana}</td>
+              {spent.map((id) => (
+                <td key={id}>{row.spent[id] ?? 0}</td>
+              ))}
               <td>{whole(row.effective)}</td>
               <td>{whole(row.overheal)}</td>
               <td>{whole(row.absorbed)}</td>

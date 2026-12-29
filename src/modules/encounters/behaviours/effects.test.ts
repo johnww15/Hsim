@@ -9,7 +9,7 @@ describe('shield', () => {
     id: 'shield',
     name: 'Shield',
     target: 'ally',
-    manaCost: 50,
+    cost: { mana: 50 },
     castMs: 0,
     cooldownMs: 0,
     effects: [{ type: 'shield', amount: 150, durationMs: 5000 }],
@@ -68,7 +68,7 @@ describe('heal over time', () => {
     id: 'soothe',
     name: 'Soothe',
     target: 'ally',
-    manaCost: 50,
+    cost: { mana: 50 },
     castMs: 0,
     cooldownMs: 0,
     effects: [{ type: 'healOverTime', amount: 40, everyMs: 2000, durationMs: 6000, onCast: false }],
@@ -96,7 +96,7 @@ describe('heal over time', () => {
       [6000, 0, 40],
     ]);
     expect(tank().effects).toEqual([]);
-    expect(simulation.state.units['healer']!.mana).toBe(250);
+    expect(simulation.state.units['healer']!.resources.mana!.amount).toBe(250);
   });
 
   it('starts over, without adding up, when applied again', () => {
@@ -124,7 +124,7 @@ describe('an ability with two lasting effects', () => {
     id: 'ward',
     name: 'Ward',
     target: 'ally' as const,
-    manaCost: 0,
+    cost: { mana: 0 },
     castMs: 0,
     cooldownMs: 0,
     effects: [
@@ -158,7 +158,7 @@ describe('dispel', () => {
     id: 'cleanse',
     name: 'Cleanse',
     target: 'ally' as const,
-    manaCost: 30,
+    cost: { mana: 30 },
     castMs: 0,
     cooldownMs: 8000,
     effects: [{ type: 'dispel' as const }],
