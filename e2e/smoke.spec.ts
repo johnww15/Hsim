@@ -39,10 +39,10 @@ test('keys can be rebound with modifiers, and are remembered', async ({ page }) 
   await page.getByRole('button', { name: 'Key bindings' }).click();
 
   for (const modifier of ['Shift', 'Control', 'Alt']) {
-    await page.getByRole('button', { name: /^Mend:/ }).click();
+    await page.getByRole('button', { name: /^Slot 3:/ }).click();
     await page.keyboard.press(`${modifier}+Digit1`);
     const shown = modifier === 'Control' ? 'Ctrl' : modifier;
-    await expect(page.getByRole('button', { name: `Mend: ${shown}+1` })).toBeVisible();
+    await expect(page.getByRole('button', { name: `Slot 3: ${shown}+1` })).toBeVisible();
   }
 
   await page.reload();
@@ -70,4 +70,18 @@ test('the fight fits a 1280 by 720 window without scrolling', async ({ page }) =
   await page.getByRole('button', { name: 'Start' }).click();
   await expect(page.getByRole('button', { name: /^Pause/ })).toBeVisible();
   expect(await overflow()).toEqual(fits);
+});
+
+test('the action bar is remembered, and W moves on the grid', async ({ page }) => {
+  await page.goto('/');
+  await page.getByRole('button', { name: /^Heal, key 1,/ }).click();
+  await page.getByRole('menuitem', { name: 'Empty' }).click();
+  await page.getByRole('button', { name: /^Empty slot, key =/ }).click();
+  await page.getByRole('menuitem', { name: 'Heal', exact: true }).click();
+  await page.reload();
+  await expect(page.getByRole('button', { name: /^Heal, key =,/ })).toBeVisible();
+
+  await page.getByRole('button', { name: 'Start' }).click();
+  await page.keyboard.press('w');
+  await expect(page.getByRole('img', { name: 'Your position: row 1, column 2' })).toBeVisible();
 });

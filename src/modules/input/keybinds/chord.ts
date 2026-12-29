@@ -27,5 +27,8 @@ export function canBind(chord: Chord): boolean {
 
 /** How a chord is shown, such as "Shift+1". */
 export function chordLabel(chord: Chord): string {
-  return chord.replace(/(Key|Digit)(?=\w$)/, '');
+  return chord
+    .replace(/(Key|Digit)(?=\w$)/, '')
+    .replace(/Minus$/, '-')
+    .replace(/Equal$/, '=');
 }

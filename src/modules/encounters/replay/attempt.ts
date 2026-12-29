@@ -1,12 +1,11 @@
 import { z } from 'zod';
-import { REJECTION_REASONS, type CombatEvent } from '../../combat';
+import { DIRECTIONS, REJECTION_REASONS, type CombatEvent } from '../../combat';
 import { encounterSchema } from '../definitions/schema';
 
-const actionSchema = z.strictObject({
-  type: z.literal('cast'),
-  abilityId: z.string(),
-  targetId: z.string(),
-});
+const actionSchema = z.discriminatedUnion('type', [
+  z.strictObject({ type: z.literal('cast'), abilityId: z.string(), targetId: z.string() }),
+  z.strictObject({ type: z.literal('move'), direction: z.enum(DIRECTIONS) }),
+]);
 
 const refusalSchema = z.strictObject({
   time: z.int().nonnegative(),

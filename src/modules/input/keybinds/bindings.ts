@@ -4,14 +4,6 @@ import type { Chord } from './chord';
 /** Which chord performs each action. */
 export type Bindings = Record<string, Chord>;
 
-const NUMBER_ROW = [1, 2, 3, 4, 5, 6, 7, 8, 9, 0];
-
-/** The default for the ability at this position: the number row, then with Shift. */
-export function numberRowChord(index: number): Chord {
-  const modifier = ['', 'Shift+', 'Ctrl+', 'Alt+'][Math.floor(index / NUMBER_ROW.length)] ?? '';
-  return `${modifier}Digit${NUMBER_ROW[index % NUMBER_ROW.length]}`;
-}
-
 /** Actions sharing a chord with another, in the order given. */
 export function conflictingActions(bindings: Bindings): string[] {
   const chords = Object.values(bindings);

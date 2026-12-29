@@ -1,62 +1,71 @@
-import type { Ability } from '../../abilities';
+import { DIRECTIONS, type Direction } from '../../combat';
 import {
   chordLabel,
-  numberRowChord,
   useBindings,
   useKeybinds,
   type Bindings,
   type BindingStore,
   type Chord,
 } from '../../input';
+import { SLOT_COUNT } from '../storage/barStore';
 
-const abilityAction = (abilityId: string) => `ability:${abilityId}`;
 const NOTHING: ReadonlyMap<Chord, () => void> = new Map();
+const SLOT_CHORDS = [...'1234567890'].map((digit) => `Digit${digit}`).concat('Minus', 'Equal');
+const MOVES: Record<Direction, { name: string; chord: Chord }> = {
+  up: { name: 'Move up', chord: 'KeyW' },
+  left: { name: 'Move left', chord: 'KeyA' },
+  down: { name: 'Move down', chord: 'KeyS' },
+  right: { name: 'Move right', chord: 'KeyD' },
+};
+
+const slotAction = (slot: number) => `slot:${slot}`;
+const moveAction = (direction: Direction) => `move:${direction}`;
 
 interface FightKeys {
-  /** Every ability on offer. Its order gives the default keys. */
-  abilities: Ability[];
   store: BindingStore;
   /** Off while a dialog is open, so keys do not act behind it. */
   enabled: boolean;
-  onAbility: (abilityId: string) => void;
+  onSlot: (slot: number) => void;
+  onMove: (direction: Direction) => void;
   onTargetSelf: () => void;
   onPause: () => void;
 }
 
 /** Everything the keyboard can do in a fight, and the keys that do it. */
 export function useFightKeys(keys: FightKeys) {
-  const { abilities, store, enabled, onAbility, onTargetSelf, onPause } = keys;
-  const actions = [
-    ...abilities.map(({ id, name }) => ({ id: abilityAction(id), name })),
-    { id: 'targetSelf', name: 'Target yourself' },
-    { id: 'pause', name: 'Pause or resume' },
+  const { store, enabled, onSlot, onMove, onTargetSelf, onPause } = keys;
+  const slots = Array.from({ length: SLOT_COUNT }, (_, slot) => slot);
+  const list = [
+    ...slots.map((slot) => ({
+      id: slotAction(slot),
+      name: `Slot ${slot + 1}`,
+      chord: SLOT_CHORDS[slot]!,
+      run: () => onSlot(slot),
+    })),
+    ...DIRECTIONS.map((direction) => ({
+      id: moveAction(direction),
+      ...MOVES[direction],
+      run: () => onMove(direction),
+    })),
+    { id: 'targetSelf', name: 'Target yourself', chord: 'F1', run: onTargetSelf },
+    { id: 'pause', name: 'Pause or resume', chord: 'KeyP', run: onPause },
   ];
-  const defaults: Bindings = {
-    ...Object.fromEntries(abilities.map(({ id }, i) => [abilityAction(id), numberRowChord(i)])),
-    targetSelf: 'F1',
-    pause: 'KeyP',
-  };
+  const defaults: Bindings = Object.fromEntries(list.map(({ id, chord }) => [id, chord]));
   const { bindings, rebind, reset } = useBindings(defaults, store);
 
-  const run: Record<string, () => void> = {
-    ...Object.fromEntries(abilities.map(({ id }) => [abilityAction(id), () => onAbility(id)])),
-    targetSelf: onTargetSelf,
-    pause: onPause,
-  };
   // Reversed, so the first action listed wins a shared key.
-  const handlers = new Map(
-    actions.toReversed().map(({ id }) => [bindings[id]!, run[id]!] as const),
-  );
+  const handlers = new Map(list.toReversed().map(({ id, run }) => [bindings[id]!, run] as const));
   useKeybinds(enabled ? handlers : NOTHING);
 
   const labelOf = (action: string) => chordLabel(bindings[action]!);
 
   return {
-    actions,
+    actions: list.map(({ id, name }) => ({ id, name })),
     bindings,
     rebind,
     reset,
-    hotkey: (abilityId: string) => labelOf(abilityAction(abilityId)),
+    hotkey: (slot: number) => labelOf(slotAction(slot)),
+    moveKeys: DIRECTIONS.map((direction) => labelOf(moveAction(direction))).join(', '),
     pauseKey: labelOf('pause'),
     selfKey: labelOf('targetSelf'),
   };

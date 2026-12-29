@@ -4,6 +4,7 @@ import { firstFight } from '../modules/encounters';
 import { createBrowserBindingStore } from '../modules/input';
 import {
   createBrowserAttemptStore,
+  createBrowserBarStore,
   createFightController,
   FightScreen,
 } from '../modules/player';
@@ -15,6 +16,8 @@ export function App() {
     createFightController(
       firstFight,
       createBrowserAttemptStore(() => window.localStorage),
+      undefined,
+      createBrowserBarStore(() => window.localStorage),
     ),
   );
 

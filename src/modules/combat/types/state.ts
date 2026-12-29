@@ -39,6 +39,7 @@ type CombatEventData =
   /** Damage a shield took instead of health. Kept apart from healing. */
   | { type: 'absorbed'; sourceId: string; targetId: string; effectId: string; amount: number }
   | { type: 'death'; targetId: string }
+  | { type: 'moved'; sourceId: string; x: number; y: number }
   | { type: 'enraged' };
 
 export type CombatEvent = CombatEventData & { time: number };

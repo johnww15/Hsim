@@ -27,7 +27,7 @@ function rebind(action: string, code: string, modifiers: KeyboardEventInit = {})
 describe('key bindings', () => {
   it('moves an ability to a key with a modifier and remembers it', () => {
     const { store, view } = setup();
-    rebind('Heal', 'KeyQ', { shiftKey: true });
+    rebind('Slot 1', 'KeyQ', { shiftKey: true });
     click('Start');
     click(/^Tank/);
 
@@ -58,10 +58,10 @@ describe('key bindings', () => {
   it('keeps the old key when the change is cancelled with Escape', () => {
     setup();
     click('Key bindings');
-    click('Heal: 1');
+    click('Slot 1: 1');
     press('Escape');
 
-    expect(screen.getByRole('button', { name: 'Heal: 1' })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Slot 1: 1' })).toBeInTheDocument();
   });
 
   it('targets yourself with F1', () => {

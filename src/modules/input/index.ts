@@ -2,7 +2,6 @@ export {
   conflictingActions,
   createBrowserBindingStore,
   createMemoryBindingStore,
-  numberRowChord,
   type Bindings,
   type BindingStore,
 } from './keybinds/bindings';
