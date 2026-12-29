@@ -12,6 +12,8 @@ export interface AbilityTotals extends Healed {
   uses: number;
   /** By resource. */
   spent: Cost;
+  /** Done to enemies by the healer's own attacks. */
+  damage: number;
 }
 
 export interface UnitTotals extends Healed {
@@ -48,6 +50,7 @@ export function summarise(
       id,
       uses: 0,
       spent: {},
+      damage: 0,
       ...nothing(),
     };
     abilities.set(id, found);
@@ -76,6 +79,8 @@ export function summarise(
           sum.absorbed += event.amount;
         }
       }
+    } else if (event.type === 'damage' && event.sourceId === healerId) {
+      ability(event.effectId).damage += event.amount;
     } else if (event.type === 'damage' || event.type === 'healthLost') {
       const unit = units.get(event.targetId);
       if (unit) {

@@ -4,6 +4,7 @@ import type { Context } from '../../simulation';
 import { actsOnce, performEffect, refusalOf } from '../effects';
 import { pay } from './costs';
 import { spreadTo } from './spread';
+import { aimedBy, isValidTarget, targetOf, teamOf } from './targeting';
 import type { Ability } from '../types/schema';
 
 /** What an encounter decides about casting. */
@@ -18,26 +19,6 @@ interface CastRequest {
   sourceId: string;
   targetId: string;
   abilityId: string;
-}
-
-/** For a party ability the caster stands for the whole team. */
-const aimsAtCaster = (ability: Ability) => ability.target === 'self' || ability.target === 'party';
-
-const teamOf = (units: CombatState['units'], sourceId: string) =>
-  Object.values(units).filter((unit) => unit.team === units[sourceId]!.team && isAlive(unit));
-
-/** The units an ability is aimed at. */
-const aimedBy = (units: CombatState['units'], ability: Ability, source: Unit, target: Unit) =>
-  ability.target === 'party' ? teamOf(units, source.id) : [target];
-
-function isValidTarget(source: Unit, target: Unit | undefined, ability: Ability): target is Unit {
-  if (!target || !isAlive(target)) {
-    return false;
-  }
-  if (aimsAtCaster(ability)) {
-    return target.id === source.id;
-  }
-  return (ability.target === 'ally') === (source.team === target.team);
 }
 
 function rejectionFor(
@@ -186,8 +167,9 @@ export function startCast(
   const { sourceId, abilityId } = pressed;
   const source = units[sourceId];
   const ability = rules.abilities.get(abilityId);
-  // Whatever was selected or hovered does not matter to one that needs no target.
-  const targetId = ability && aimsAtCaster(ability) ? sourceId : pressed.targetId;
+  const targetId = ability
+    ? targetOf(units, ability, sourceId, pressed.targetId)
+    : pressed.targetId;
   const request = { sourceId, targetId, abilityId };
   const time = context.now;
   const refuse = (reason: RejectionReason) =>
