@@ -18,7 +18,7 @@ export function spreadTo(
     return [];
   }
   const { units } = context.state;
-  let wanted = takeSpread(context, sourceId);
+  let wanted = (ability.extraTargets ?? 0) + takeSpread(context, sourceId);
   const free = Object.values(units).filter(
     (unit) =>
       unit.team === units[sourceId]!.team &&
