@@ -33,6 +33,10 @@
   background: #2e7d32;
 }
 
+.bar-debt .bar-fill {
+  background: #a3324a;
+}
+
 .bar-mana .bar-fill {
   background: #1f5fbf;
 }

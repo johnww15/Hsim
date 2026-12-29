@@ -75,6 +75,16 @@ type CombatEventData =
       attackId: string;
       amount: number;
     }
+  /** Health given up, to pay a cost or a debt. Shields do not stop it. */
+  | { type: 'healthLost'; targetId: string; effectId: string; amount: number }
+  /** A resource run up or restored. Draining and regeneration are not listed. */
+  | {
+      type: 'resourceChanged';
+      targetId: string;
+      resource: string;
+      effectId: string;
+      amount: number;
+    }
   | { type: 'death'; targetId: string }
   | { type: 'moved'; sourceId: string; x: number; y: number }
   | { type: 'enraged' }

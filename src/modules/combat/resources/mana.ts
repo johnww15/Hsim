@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import type { ResourceDefinition } from './resource';
+import { recordChange, type ResourceDefinition } from './resource';
 
 /** Spent to cast, and coming back over time. */
 export const mana: ResourceDefinition = {
@@ -10,6 +10,15 @@ export const mana: ResourceDefinition = {
   pay: (_context, unit, cost) => {
     unit.resources.mana!.amount -= cost;
   },
+  restore: (context, unit, amount, effectId) => {
+    const held = unit.resources.mana!;
+    const restored = Math.min(amount, held.settings.max! - held.amount);
+    if (restored > 0) {
+      held.amount += restored;
+      recordChange(context, unit, 'mana', effectId, restored);
+    }
+  },
+  describeRestore: (amount) => `Restores ${amount} mana`,
   everySecond: (_context, unit) => {
     const held = unit.resources.mana!;
     held.amount = Math.min(held.settings.max!, held.amount + held.settings.perSecond!);

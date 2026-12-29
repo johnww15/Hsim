@@ -21,7 +21,22 @@ export interface ResourceDefinition {
   /** Whether the unit cannot pay this much. Left out for one that can always be paid. */
   isShort?(unit: Unit, cost: number): boolean;
   pay(context: Context<CombatState>, unit: Unit, cost: number, abilityId: string): void;
+  /** Gives some back, in the holder's favour. */
+  restore?(context: Context<CombatState>, unit: Unit, amount: number, effectId: string): void;
+  /** For the tooltip of an ability that restores it. */
+  describeRestore?(amount: number): string;
   /** Run once a second on a living holder. */
   everySecond?(context: Context<CombatState>, unit: Unit): void;
   meter?(unit: Unit): Meter;
+}
+
+export function recordChange(
+  context: Context<CombatState>,
+  unit: Unit,
+  resource: string,
+  effectId: string,
+  amount: number,
+): void {
+  const change = { targetId: unit.id, resource, effectId, amount };
+  context.state.events.push({ type: 'resourceChanged', time: context.now, ...change });
 }

@@ -1,4 +1,4 @@
-import type { CombatEvent } from '../../combat';
+import { DEBT_ID, type CombatEvent } from '../../combat';
 
 export interface LogContext {
   unitName: (id: string) => string;
@@ -54,6 +54,11 @@ function describe(event: CombatEvent, context: LogContext): string | null {
         return null;
       }
       return `${action(event.effectId)} on ${unit(event.targetId)} ${REMOVED[event.reason]}`;
+    case 'healthLost':
+      // A debt takes its share every second, too often to list.
+      return event.effectId === DEBT_ID
+        ? null
+        : `${action(event.effectId)} costs ${unit(event.targetId)} ${whole(event.amount)} health`;
     case 'death':
       return `${unit(event.targetId)} dies`;
     case 'pool': {
@@ -64,6 +69,7 @@ function describe(event: CombatEvent, context: LogContext): string | null {
     case 'enraged':
       return 'The boss is enraged';
     case 'abilityPaid':
+    case 'resourceChanged':
     case 'moved':
       return null;
   }

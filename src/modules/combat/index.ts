@@ -8,6 +8,7 @@ export {
   payCost,
   resourceOf,
   resourceSettingsSchema,
+  restorableIds,
   shortOf,
   startingResources,
   tickResources,
@@ -16,7 +17,8 @@ export {
 } from './resources';
 export { STATUS_KINDS } from './effects/statusKinds';
 export { DIRECTIONS, move, type Direction } from './movement/move';
-export { damage, heal } from './resolve';
+export { DEBT_ID } from './resources/debt';
+export { damage, heal, loseHealth } from './resolve';
 export { POOL_KINDS, REJECTION_REASONS } from './types/state';
 export type { ModifiableStat } from '../entities';
 export type { CombatEvent, CombatState, Pool, PoolKind, RejectionReason } from './types/state';

@@ -76,7 +76,7 @@ export function summarise(
           sum.absorbed += event.amount;
         }
       }
-    } else if (event.type === 'damage') {
+    } else if (event.type === 'damage' || event.type === 'healthLost') {
       const unit = units.get(event.targetId);
       if (unit) {
         unit.damageTaken += event.amount;
