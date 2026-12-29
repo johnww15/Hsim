@@ -26,6 +26,8 @@ const mechanicSchema = z
     targetIds: z.array(id).min(1),
     /** Hit every target each time, or one of them: taking turns or at random. */
     pick: z.enum(['all', 'inTurn', 'random']),
+    /** The player can turn it off before a round. */
+    switchable: z.boolean().optional(),
     /** Left off the timeline. */
     hidden: z.boolean().optional(),
     /** How far either side of its usual time it can happen. */

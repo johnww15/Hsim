@@ -150,6 +150,7 @@ export const firstFight = parseEncounter({
     constant('rogue', 'boss', 'Rogue attacks', 1000, 30),
     {
       id: 'crush',
+      switchable: true,
       name: 'Crush',
       sourceId: 'boss',
       firstMs: 8000,
@@ -160,6 +161,7 @@ export const firstFight = parseEncounter({
     },
     {
       id: 'shockwave',
+      switchable: true,
       name: 'Shockwave',
       sourceId: 'boss',
       firstMs: 15_000,
@@ -170,6 +172,7 @@ export const firstFight = parseEncounter({
     },
     {
       id: 'ambush',
+      switchable: true,
       name: 'Ambush',
       sourceId: 'boss',
       firstMs: 11_000,
@@ -180,6 +183,7 @@ export const firstFight = parseEncounter({
     },
     {
       id: 'inferno',
+      switchable: true,
       name: 'Inferno',
       sourceId: 'boss',
       firstMs: 20_000,
@@ -191,6 +195,7 @@ export const firstFight = parseEncounter({
     },
     {
       id: 'venom',
+      switchable: true,
       name: 'Venom',
       sourceId: 'boss',
       firstMs: 6000,

@@ -254,6 +254,27 @@ describe('FightScreen', () => {
     expect(group).not.toHaveClass('ability-cooling');
   });
 
+  it('leaves a switched-off attack out of the round', async () => {
+    const { runFor } = setup();
+    const timeline = screen.getByRole('complementary', { name: 'Timeline' });
+    fireEvent.click(screen.getByRole('button', { name: 'Mechanics' }));
+    const crush = await screen.findByRole('checkbox', { name: 'Crush' });
+    // Locked during a round, which opening the dialog pauses.
+    expect(crush).toBeDisabled();
+    fireEvent.click(screen.getByRole('button', { name: 'Done' }));
+
+    // Unhealed, the round is lost well before this.
+    fireEvent.click(screen.getByRole('button', { name: /^Resume/ }));
+    runFor(60_000);
+    fireEvent.click(screen.getByRole('button', { name: 'Mechanics' }));
+    fireEvent.click(await screen.findByRole('checkbox', { name: 'Crush' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Done' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Restart' }));
+
+    expect(timeline).not.toHaveTextContent('Crush');
+    expect(timeline).toHaveTextContent('Ambush');
+  });
+
   it('moves attacks down the timeline and freezes on pause', () => {
     const { runFor } = setup();
     const timeline = screen.getByRole('complementary', { name: 'Timeline' });

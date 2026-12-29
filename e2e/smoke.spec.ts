@@ -85,3 +85,14 @@ test('the action bar is remembered, and W moves on the grid', async ({ page }) =
   await page.keyboard.press('w');
   await expect(page.getByRole('img', { name: 'Your position: row 1, column 2' })).toBeVisible();
 });
+
+test('a switched-off attack stays off after a reload', async ({ page }) => {
+  await page.goto('/');
+  await page.getByRole('button', { name: 'Mechanics' }).click();
+  await page.getByRole('checkbox', { name: 'Inferno' }).click();
+  await page.reload();
+
+  await page.getByRole('button', { name: 'Mechanics' }).click();
+  await expect(page.getByRole('checkbox', { name: 'Inferno' })).not.toBeChecked();
+  await expect(page.getByRole('checkbox', { name: 'Crush' })).toBeChecked();
+});

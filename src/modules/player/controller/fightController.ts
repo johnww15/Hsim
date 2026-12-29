@@ -18,6 +18,7 @@ import {
   type ActionBar,
   type BarStore,
 } from '../storage/barStore';
+import { createMemorySwitchStore, type SwitchStore } from '../storage/switchStore';
 
 /** A copy of the fight for the screen to draw. It never changes once made. */
 export interface FightSnapshot {
@@ -34,6 +35,8 @@ export interface FightSnapshot {
   canReplay: boolean;
   /** The player's action bar. Its abilities make up the next round. */
   bar: ActionBar;
+  /** Mechanics the player has switched off for the next round. */
+  off: readonly string[];
   /** Casts from the replayed attempt that were no longer possible. */
   skipped: Refusal[];
 }
@@ -55,6 +58,7 @@ export function createFightController(
   store: AttemptStore = createMemoryAttemptStore(),
   nextSeed: () => number = randomSeed,
   barStore: BarStore = createMemoryBarStore(),
+  switchStore: SwitchStore = createMemorySwitchStore(),
 ) {
   /** Kept from one fight to the next. */
   let speed = 1;
@@ -66,14 +70,22 @@ export function createFightController(
 
   const abilityIds = encounter.abilities.map((ability) => ability.id);
   let bar = restoreBar(barStore.load(), abilityIds);
-  /** The encounter with only the abilities on the bar, in their usual order. */
-  const withBar = (): Encounter => ({
+  const switchable = encounter.mechanics.filter((entry) => entry.switchable);
+  // A saved id that can no longer be switched is ignored.
+  const saved = switchStore.load() ?? [];
+  let off: readonly string[] = switchable.map((entry) => entry.id).filter((id) => saved.includes(id));
+  /**
+   * The encounter as the player set it up: the abilities on the bar, in their
+   * usual order, and the mechanics left on.
+   */
+  const setUp = (): Encounter => ({
     ...encounter,
     abilities: encounter.abilities.filter((ability) => bar.includes(ability.id)),
+    mechanics: encounter.mechanics.filter((entry) => !off.includes(entry.id)),
   });
 
   let seed = nextSeed();
-  let shown = withBar();
+  let shown = setUp();
   let simulation = createSimulation(shown, seed);
   let replayed: Attempt | null = null;
   let lastAttempt = store.load();
@@ -94,6 +106,7 @@ export function createFightController(
       replaying: replayed !== null,
       canReplay: lastAttempt !== null,
       bar,
+      off,
       skipped: replayed ? skippedCasts(replayed, events) : [],
     };
   }
@@ -124,6 +137,17 @@ export function createFightController(
     publish();
   }
 
+  const betweenRounds = () => simulation.status !== 'running' && simulation.status !== 'paused';
+
+  /** A round not yet started picks up a change at once. */
+  function applySetup(): void {
+    if (simulation.status === 'ready') {
+      shown = setUp();
+      simulation = createSimulation(shown, seed);
+    }
+    publish();
+  }
+
   return {
     subscribe(listener: () => void) {
       listeners.add(listener);
@@ -136,16 +160,21 @@ export function createFightController(
     abilities: encounter.abilities,
     /** Changes the bar between rounds. One ability always stays on it. */
     setSlot(slot: number, abilityId: string | null) {
-      if (simulation.status === 'running' || simulation.status === 'paused') return;
+      if (!betweenRounds()) return;
       const next = assignSlot(bar, slot, abilityId);
       if (next.every((id) => id === null)) return;
       bar = next;
       barStore.save(bar);
-      if (simulation.status === 'ready') {
-        shown = withBar();
-        simulation = createSimulation(shown, seed);
-      }
-      publish();
+      applySetup();
+    },
+    /** Every mechanic the player can switch, on or off. */
+    switchable,
+    /** Switches a mechanic on or off between rounds. */
+    setMechanic(id: string, on: boolean) {
+      if (!betweenRounds() || !switchable.some((entry) => entry.id === id)) return;
+      off = on ? off.filter((other) => other !== id) : [...off.filter((other) => other !== id), id];
+      switchStore.save(off);
+      applySetup();
     },
     frame(realMs: number) {
       if (simulation.status !== 'running') return;
@@ -175,7 +204,7 @@ export function createFightController(
     /** Starts a new attempt that the player controls. */
     restart() {
       replayed = null;
-      shown = withBar();
+      shown = setUp();
       seed = nextSeed();
       simulation = createSimulation(shown, seed);
       update(() => simulation.start());
