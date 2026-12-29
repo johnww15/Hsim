@@ -50,6 +50,26 @@ export function heal(
   events.push({ type: 'healing', time: context.now, sourceId, targetId, effectId, ...result });
 }
 
+/** Takes health directly: no shield or modifier touches it. It can kill. */
+export function loseHealth(
+  context: Context<CombatState>,
+  targetId: string,
+  amount: number,
+  effectId: string,
+): void {
+  const { units, events } = context.state;
+  const target = units[targetId];
+  if (!target || !isAlive(target) || amount <= 0) {
+    return;
+  }
+  const lost = Math.min(amount, target.health);
+  target.health -= lost;
+  events.push({ type: 'healthLost', time: context.now, targetId, effectId, amount: lost });
+  if (target.health === 0) {
+    die(context, targetId);
+  }
+}
+
 /**
  * Stops the cast in progress. An ordinary cast has not been paid for yet; a
  * channel has, and keeps the ticks already done.

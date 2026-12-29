@@ -139,7 +139,12 @@ export const encounterSchema = z
       }
       abilityIds.add(ability.id);
       const healer = encounter.units.find((unit) => unit.id === encounter.healerId);
-      const used = costsOf(ability.cost).flatMap(([id, amount]) => (amount > 0 ? [id] : []));
+      const used = [
+        ...costsOf(ability.cost).flatMap(([id, amount]) => (amount > 0 ? [id] : [])),
+        ...ability.effects.flatMap((effect) =>
+          effect.type === 'restoreResource' ? [effect.resource] : [],
+        ),
+      ];
       for (const id of used) {
         if (needsSettings(id) && !(healer?.resources as Record<string, unknown>)?.[id]) {
           problem(`The healer has no ${id}`, ['abilities', i]);

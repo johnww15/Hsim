@@ -83,6 +83,11 @@ export function fightSeries(
         bin.healing += event.amount;
       }
       attacked(event.attackId, event.time);
+    } else if (event.type === 'healthLost' && partyIds.includes(event.targetId)) {
+      // A cost or a debt: harm to make up, though no attack.
+      if (bin) {
+        bin.damage += event.amount;
+      }
     } else if (event.type === 'healing' && event.sourceId === healerId) {
       if (bin) {
         bin.healing += event.effective;

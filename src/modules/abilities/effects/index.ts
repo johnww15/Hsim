@@ -10,6 +10,7 @@ import { healEffect } from './heal';
 import { healOverTimeEffect } from './healOverTime';
 import { modifierEffect } from './modifier';
 import { redistributeEffect } from './redistribute';
+import { restoreResourceEffect } from './restoreResource';
 import { shieldEffect } from './shield';
 import { spreadNextEffect } from './spreadNext';
 
@@ -25,6 +26,7 @@ export const effectSchema = z.discriminatedUnion('type', [
   compressEffect.schema,
   redistributeEffect.schema,
   spreadNextEffect.schema,
+  restoreResourceEffect.schema,
 ]);
 
 type AbilityEffect = z.infer<typeof effectSchema>;
@@ -45,6 +47,7 @@ const definitions: {
   compress: compressEffect,
   redistribute: redistributeEffect,
   spreadNext: spreadNextEffect,
+  restoreResource: restoreResourceEffect,
 };
 
 const definitionOf = (effect: AbilityEffect) =>

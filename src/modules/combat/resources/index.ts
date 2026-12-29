@@ -2,12 +2,14 @@ import { z } from 'zod';
 import type { ResourceState, Unit } from '../../entities';
 import type { Context } from '../../simulation';
 import type { CombatState, RejectionReason } from '../types/state';
+import { debt } from './debt';
+import { health } from './health';
 import { RESOURCE_IDS, type ResourceId } from './ids';
 import { mana } from './mana';
 import type { ResourceDefinition } from './resource';
 
 /** A new resource is a new file, a line here and its id in the list. */
-const RESOURCES: Record<ResourceId, ResourceDefinition> = { mana };
+const RESOURCES: Record<ResourceId, ResourceDefinition> = { mana, debt, health };
 
 export type { ResourceId };
 
@@ -36,6 +38,8 @@ export const costSchema = z.strictObject(byId(IDS, () => z.int().nonnegative()))
 export const resourceSettingsSchema = z.strictObject(
   byId(IDS.filter(needsSettings), (id) => resourceOf(id).settings!),
 );
+
+export const restorableIds = IDS.filter((id) => resourceOf(id).restore);
 
 /** The entries of a cost, with the ids known to be resources. */
 export const costsOf = (cost: Cost) => Object.entries(cost) as [ResourceId, number][];
@@ -79,7 +83,10 @@ export function startingResources(
 export function tickResources(context: Context<CombatState>): void {
   for (const unit of Object.values(context.state.units)) {
     for (const id of Object.keys(unit.resources) as ResourceId[]) {
-      resourceOf(id).everySecond?.(context, unit);
+      // One resource can kill, which stops the rest.
+      if (unit.health > 0) {
+        resourceOf(id).everySecond?.(context, unit);
+      }
     }
   }
 }
