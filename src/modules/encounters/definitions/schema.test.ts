@@ -21,4 +21,11 @@ describe('parseEncounter', () => {
 
     expect(() => parseEncounter({ ...testEncounter, units })).toThrow(/Duplicate unit id "tank"/);
   });
+
+  it('rejects two lasting effects of one type on an ability', () => {
+    const shield = { type: 'shield' as const, amount: 100, durationMs: 8000 };
+    const abilities = [{ ...testEncounter.abilities[0]!, effects: [shield, shield] }];
+
+    expect(() => parseEncounter({ ...testEncounter, abilities })).toThrow(/only one shield/);
+  });
 });

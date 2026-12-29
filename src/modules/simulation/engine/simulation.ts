@@ -126,8 +126,13 @@ export class Simulation<State, Action> {
   private apply(action: Action): void {
     this.actions.push({ time: this.time, action });
     this.rules.applyAction(this.context, action);
+    this.afterEvent();
     // Anything the action made due now runs before the next action.
     this.runDueEvents(this.time);
+  }
+
+  private afterEvent(): void {
+    if (!isFinished(this.currentStatus)) this.rules.afterEvent?.(this.context);
   }
 
   private prepare(): void {
@@ -171,6 +176,7 @@ export class Simulation<State, Action> {
       }
       this.time = event.time;
       event.run();
+      this.afterEvent();
     }
   }
 

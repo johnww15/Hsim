@@ -1,4 +1,4 @@
-import type { Unit } from '../../entities';
+import type { StatusKind, Unit } from '../../entities';
 
 export const REJECTION_REASONS = [
   'unknownAbility',
@@ -19,11 +19,19 @@ type CombatEventData =
   | { type: 'castRejected'; sourceId: string; abilityId: string; reason: RejectionReason }
   | { type: 'damage'; sourceId: string; targetId: string; amount: number }
   | { type: 'healing'; sourceId: string; targetId: string; effective: number; overheal: number }
-  | { type: 'effectApplied'; sourceId: string; targetId: string; effectId: string; amount: number }
+  | {
+      type: 'effectApplied';
+      sourceId: string;
+      targetId: string;
+      effectId: string;
+      kind: StatusKind;
+      amount: number;
+    }
   | {
       type: 'effectRemoved';
       targetId: string;
       effectId: string;
+      kind: StatusKind;
       reason: 'expired' | 'consumed' | 'refreshed' | 'death';
       /** Left unused, which for a shield is wasted protection. */
       remaining: number;

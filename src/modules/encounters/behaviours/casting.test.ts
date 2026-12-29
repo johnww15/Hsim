@@ -304,3 +304,58 @@ describe('heal over time', () => {
   });
 });
 
+
+describe('an ability with two lasting effects', () => {
+  const ward = {
+    id: 'ward',
+    name: 'Ward',
+    target: 'ally' as const,
+    manaCost: 0,
+    castMs: 0,
+    cooldownMs: 0,
+    effects: [
+      { type: 'shield' as const, amount: 100, durationMs: 8000 },
+      { type: 'healOverTime' as const, amount: 10, everyMs: 1000, durationMs: 4000 },
+    ],
+  };
+  const action: FightAction = { type: 'cast', abilityId: 'ward', targetId: 'tank' };
+
+  it('keeps both, and refreshes each without adding up', () => {
+    const { simulation, castAt } = fight({ abilities: [ward] });
+    const lasting = () =>
+      simulation.state.units['tank']!.effects.map((effect) => [effect.kind, effect.remaining]);
+
+    castAt(0, action);
+    expect(lasting()).toEqual([
+      ['shield', 100],
+      ['healOverTime', 40],
+    ]);
+
+    castAt(1500, action);
+    expect(lasting()).toEqual([
+      ['shield', 100],
+      ['healOverTime', 40],
+    ]);
+  });
+});
+
+describe('a cast that decides the fight', () => {
+  const smite = {
+    id: 'smite',
+    name: 'Smite',
+    target: 'enemy' as const,
+    manaCost: 0,
+    castMs: 1000,
+    cooldownMs: 0,
+    effects: [{ type: 'damage' as const, amount: 2000 }],
+  };
+
+  it('ends it as the cast lands', () => {
+    const { simulation, castAt } = fight({ abilities: [smite] });
+    castAt(0, { type: 'cast', abilityId: 'smite', targetId: 'boss' });
+    simulation.advance(5000);
+
+    expect(simulation.status).toBe('completed');
+    expect(simulation.now).toBe(1000);
+  });
+});

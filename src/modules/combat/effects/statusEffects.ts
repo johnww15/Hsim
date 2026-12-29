@@ -29,14 +29,15 @@ function removeEffect(
     time: context.now,
     targetId: unit.id,
     effectId: effect.id,
+    kind: effect.kind,
     reason,
     remaining: effect.remaining,
   });
 }
 
 /**
- * Puts a timed effect on a unit. Applying one it already has replaces it, with
- * the full amount and duration. The two never add up.
+ * Puts a timed effect on a unit. Applying one it already has, of the same id and
+ * kind, replaces it with the full amount and duration. The two never add up.
  */
 export function applyEffect(
   context: Context<CombatState>,
@@ -46,7 +47,7 @@ export function applyEffect(
   const unit = context.state.units[targetId];
   if (!unit || unit.health === 0) return;
   const { id, kind, sourceId, amount, durationMs, ticks } = setup;
-  const old = unit.effects.find((effect) => effect.id === id);
+  const old = unit.effects.find((effect) => effect.id === id && effect.kind === kind);
   if (old) removeEffect(context, unit, old, 'refreshed');
 
   const effect = {
@@ -79,6 +80,7 @@ export function applyEffect(
     sourceId,
     targetId,
     effectId: id,
+    kind,
     amount,
   });
 }

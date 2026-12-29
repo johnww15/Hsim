@@ -63,10 +63,8 @@ function scheduleScripted(
       if (hit !== undefined) hurt(context, encounter, sourceId, targetId, hit);
       if (!debuff) continue;
       const { amount, everyMs, durationMs } = debuff;
-      const run = (tickAmount: number) => {
+      const run = (tickAmount: number) =>
         hurt(context, encounter, sourceId, targetId, tickAmount);
-        checkOutcome(context, encounter);
-      };
       applyEffect(context, targetId, {
         id: entry.id,
         kind: 'damageOverTime',
@@ -77,7 +75,6 @@ function scheduleScripted(
       });
     }
     scheduleScripted(context, encounter, entry, turn + 1);
-    checkOutcome(context, encounter);
   });
 }
 
@@ -91,7 +88,6 @@ function scheduleAttack(
     if (!source || !isAlive(source)) return;
     hurt(context, encounter, attack.sourceId, attack.targetId, attack.amount);
     scheduleAttack(context, encounter, attack);
-    checkOutcome(context, encounter);
   });
 }
 
@@ -136,6 +132,8 @@ export function createEncounterRules(encounter: Encounter): Rules<CombatState, F
     applyAction(context, action) {
       const request = { ...action, sourceId: encounter.healerId };
       startCast(context, request, casting);
+    },
+    afterEvent(context) {
       checkOutcome(context, encounter);
     },
   };

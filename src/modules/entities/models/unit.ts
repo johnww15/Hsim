@@ -16,11 +16,13 @@ export interface QueuedCast {
   eventId: number;
 }
 
+export type StatusKind = 'shield' | 'healOverTime' | 'damageOverTime';
+
 /** Something timed that sits on a unit. */
 export interface StatusEffect {
-  /** The ability that applied it. A unit holds one of each. */
+  /** What applied it. A unit holds one of each id and kind. */
   id: string;
-  kind: 'shield' | 'healOverTime' | 'damageOverTime';
+  kind: StatusKind;
   sourceId: string;
   /** What it has left to give: damage a shield can take, or healing or damage still to come. */
   remaining: number;
