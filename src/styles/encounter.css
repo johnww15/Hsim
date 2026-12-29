@@ -71,8 +71,40 @@
   --pool-fill: #d63b3c;
 }
 
+/* A light disc with a dark mark, the same size for every kind of attack. */
+.threat-icon {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+  margin-inline-end: var(--spacingHorizontalXS);
+  vertical-align: -5px;
+}
+
+/* Ringed, so the disc also stands out from a light background. */
+.threat-icon circle {
+  fill: #f5f5f5;
+  stroke: #1f1f1f;
+  stroke-width: 1px;
+}
+
+.threat-icon path {
+  fill: #1f1f1f;
+}
+
+.threat-tank path {
+  fill: #1f5fbf;
+}
+
+.threat-raid path {
+  fill: #c62828;
+}
+
+.threat-overTime path {
+  fill: #7b2fbf;
+}
+
 .timeline {
-  width: 160px;
+  width: 260px;
 }
 
 .timeline p {
@@ -91,48 +123,33 @@
   border-bottom: 3px solid var(--colorNeutralForeground1);
 }
 
-/* --away runs from 1, at the top of the track, down to 0 at the "now" line. */
+/*
+ * --away runs from 1, at the top of the track, down to 0 at the "now" line. The
+ * bottom edge is the line that marks the time; the label sits on top of it.
+ */
 .timeline-event {
   position: absolute;
-  inset-inline: 0;
-  top: calc((100% - 22px) * (1 - var(--until)));
+  bottom: calc((100% - 22px) * var(--away));
   display: flex;
-  justify-content: space-between;
-  height: 22px;
-  box-sizing: border-box;
-  padding: 0 var(--spacingHorizontalS);
-  border-radius: var(--borderRadiusMedium);
-  background: var(--colorNeutralBackground5);
-  border-left: 4px solid #d98c1f;
-  font-size: var(--fontSizeBase200);
-  line-height: 22px;
-  font-variant-numeric: tabular-nums;
-}
-
-/* Bursts take the left lane, so a long one never covers another attack. */
-.timeline-attack,
-.timeline-enrage {
-  inset-inline-start: 28px;
-}
-
-.timeline-burst {
-  inset-inline-end: auto;
-  width: 24px;
-  gap: var(--spacingVerticalXS);
-  height: calc(22px + (100% - 22px) * (var(--until) - var(--away)));
   align-items: center;
-  padding: var(--spacingVerticalXS) 0;
-  writing-mode: vertical-rl;
-  rotate: 180deg;
-  line-height: normal;
+  gap: var(--spacingHorizontalXS);
+  width: 50%;
+  height: 22px;
+  border-bottom: 1px solid var(--colorNeutralForeground3);
+  font-size: var(--fontSizeBase200);
+  font-variant-numeric: tabular-nums;
   white-space: nowrap;
 }
 
-/* Near its end the block is shorter than its label, which then sticks out above. */
-.timeline-burst span {
-  flex-shrink: 0;
+.timeline-left {
+  left: 0;
+}
+
+.timeline-right {
+  right: 0;
+  justify-content: flex-end;
 }
 
 .timeline-enrage {
-  border-left-color: var(--colorPaletteRedForeground1);
+  border-bottom-color: var(--colorPaletteRedForeground1);
 }

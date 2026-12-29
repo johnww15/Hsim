@@ -3,7 +3,7 @@ import type { Context } from '../../simulation';
 import type { CombatState } from '../types/state';
 import { STATUS_KINDS } from './statusKinds';
 
-export interface EffectSetup {
+interface EffectSetup {
   id: string;
   kind: StatusEffect['kind'];
   sourceId: string;

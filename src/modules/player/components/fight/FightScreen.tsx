@@ -5,6 +5,7 @@ import { useFight } from '../../hooks/useFight';
 import { useFightKeys } from '../../hooks/useFightKeys';
 import { AbilityBar } from '../actionBar/AbilityBar';
 import { Bar } from './Bar';
+import { BossCastBar } from './BossCastBar';
 import { CastBar } from './CastBar';
 import type { DialogName } from '../dialogs/dialogName';
 import { FightMenus } from '../dialogs/FightMenus';
@@ -83,6 +84,11 @@ export function FightScreen(props: FightScreenProps) {
             />
           </div>
         ))}
+        <BossCastBar
+          encounter={encounter}
+          now={now}
+          inProgress={inProgress}
+        />
         <FightStatus snapshot={snapshot} />
       </div>
 

@@ -12,7 +12,15 @@ export const firstFight = parseEncounter({
   enrage: { afterMs: 75_000, damageMultiplier: 3 },
   guide,
   units: [
-    { id: 'tank', name: 'Tank', team: 'party', maxHealth: 1000, maxMana: 0, manaPerSecond: 0 },
+    {
+      id: 'tank',
+      name: 'Tank',
+      team: 'party',
+      role: 'tank',
+      maxHealth: 1000,
+      maxMana: 0,
+      manaPerSecond: 0,
+    },
     { id: 'archer', name: 'Archer', team: 'party', maxHealth: 600, maxMana: 0, manaPerSecond: 0 },
     { id: 'mage', name: 'Mage', team: 'party', maxHealth: 600, maxMana: 0, manaPerSecond: 0 },
     { id: 'rogue', name: 'Rogue', team: 'party', maxHealth: 600, maxMana: 0, manaPerSecond: 0 },

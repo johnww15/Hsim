@@ -1,5 +1,8 @@
 import type { Encounter } from '../definitions/schema';
 
+/** Who an attack is going to hurt, and how. */
+export type Threat = 'tank' | 'single' | 'several' | 'raid' | 'overTime';
+
 export interface UpcomingEvent {
   key: string;
   name: string;
@@ -8,6 +11,23 @@ export interface UpcomingEvent {
   kind: 'attack' | 'burst' | 'enrage';
   /** When a burst stops. Absent for a single hit. */
   endsAt?: number;
+  /** Absent for enrage, which is not an attack. */
+  threat?: Threat;
+}
+
+function threatOf(encounter: Encounter, entry: Encounter['mechanics'][number]): Threat {
+  if (entry.effects.some((effect) => effect.type === 'damageOverTime')) {
+    return 'overTime';
+  }
+  const hits = entry.pick === 'all' ? entry.targetIds.length : 1;
+  if (hits === 1) {
+    const onTank =
+      entry.pick === 'all' &&
+      encounter.units.find((unit) => unit.id === entry.targetIds[0])?.role === 'tank';
+    return onTank ? 'tank' : 'single';
+  }
+  const partySize = encounter.units.filter((unit) => unit.team === 'party').length;
+  return hits >= partySize ? 'raid' : 'several';
 }
 
 /**
@@ -32,7 +52,8 @@ export function upcomingEvents(
       if (at > now + windowMs) {
         break;
       }
-      const event = { key: `${entry.id}-${turn}`, name: entry.name, at };
+      const threat = threatOf(encounter, entry);
+      const event = { key: `${entry.id}-${turn}`, name: entry.name, at, threat };
       events.push(
         entry.burst
           ? { ...event, kind: 'burst', endsAt: at + lastsMs }

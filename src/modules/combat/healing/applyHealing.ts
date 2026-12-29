@@ -1,6 +1,6 @@
 import { isAlive, type Unit } from '../../entities';
 
-export interface HealingResult {
+interface HealingResult {
   effective: number;
   overheal: number;
 }

@@ -9,6 +9,10 @@ export const noPools = {
   mechanics: firstFight.mechanics.filter((entry) => !entry.pool),
 };
 
+// Tests here do not wait (no findBy or waitFor) unless what they look for truly
+// arrives later. While a test waits, a dialog's timer can hide the wrong part of
+// the page, so it passes or fails with the speed of the machine.
+
 export function setup(encounter = noPools) {
   const controller = createFightController(encounter, undefined, () => 1);
   render(<FightScreen controller={controller} />);

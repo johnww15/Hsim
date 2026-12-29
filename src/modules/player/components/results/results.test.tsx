@@ -4,7 +4,7 @@ import { describe, expect, it } from 'vitest';
 import { setup, tankFrame } from '../testScreen';
 
 describe('results', () => {
-  it('shows statistics and the log once a fight is over', async () => {
+  it('shows statistics and the log once a fight is over', () => {
     const { runFor } = setup();
     expect(screen.queryByRole('button', { name: 'Results' })).not.toBeInTheDocument();
     fireEvent.click(tankFrame());
@@ -12,7 +12,7 @@ describe('results', () => {
     runFor(60_000);
 
     fireEvent.click(screen.getByRole('button', { name: 'Results' }));
-    expect(await screen.findByRole('table', { name: 'Abilities' })).toHaveTextContent('Mend140');
+    expect(screen.getByRole('table', { name: 'Abilities' })).toHaveTextContent('Mend140');
     expect(screen.getByRole('table', { name: 'Party' })).toHaveTextContent('Tank');
     const graph = screen.getByRole('img', { name: 'Damage and healing over time' });
     expect(graph).toHaveTextContent('Crush');
@@ -25,5 +25,24 @@ describe('results', () => {
     expect(log).toHaveTextContent('Crush hits Tank');
     expect(log).toHaveTextContent('Tank dies');
     expect(log).not.toHaveTextContent('Melee');
+  });
+
+  it('says there is more to scroll to until the end is reached', () => {
+    const { runFor } = setup();
+    runFor(60_000);
+    fireEvent.click(screen.getByRole('button', { name: 'Results' }));
+    const table = screen.getByRole('table', { name: 'Abilities' });
+    // Nothing is laid out here, so the sizes are given.
+    const content = table.closest<HTMLElement>('.results-content')!;
+    Object.defineProperties(content, {
+      scrollHeight: { value: 600 },
+      clientHeight: { value: 400 },
+    });
+
+    fireEvent.scroll(content);
+    expect(screen.getByText('More below ↓')).toBeInTheDocument();
+
+    fireEvent.scroll(content, { target: { scrollTop: 200 } });
+    expect(screen.queryByText('More below ↓')).not.toBeInTheDocument();
   });
 });

@@ -21,7 +21,7 @@ export const effectSchema = z.discriminatedUnion('type', [
   dispelEffect.schema,
 ]);
 
-export type AbilityEffect = z.infer<typeof effectSchema>;
+type AbilityEffect = z.infer<typeof effectSchema>;
 
 /** The compiler rejects this if an effect in the schema has no definition. */
 const definitions: {

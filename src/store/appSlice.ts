@@ -1,6 +1,6 @@
 import { createSlice, type PayloadAction } from '@reduxjs/toolkit';
 
-export type Screen = 'fight';
+type Screen = 'fight';
 
 interface AppState {
   screen: Screen;
