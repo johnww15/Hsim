@@ -44,6 +44,17 @@ describe('grid and timeline', () => {
     expect(grid()).not.toHaveAccessibleName(/pool to avoid/);
   });
 
+  it('shrinks the fill of a pool as its time runs out', () => {
+    const { runFor } = setup(firstFight);
+    const left = () =>
+      Number(document.querySelector<HTMLElement>('.pool')!.style.getPropertyValue('--left'));
+    // The first Eruption appears at 5 seconds and lands at 9.
+    runFor(6000);
+    expect(left()).toBeCloseTo(0.75);
+    runFor(2000);
+    expect(left()).toBeCloseTo(0.25);
+  });
+
   it('moves attacks down the timeline and freezes on pause', () => {
     const { runFor } = setup();
     const timeline = screen.getByRole('complementary', { name: 'Timeline' });

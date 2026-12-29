@@ -55,13 +55,23 @@ describe('soak pool', () => {
 });
 
 describe('pool to avoid', () => {
-  it('always lands on the player, and hurts only if they stay', () => {
-    const stayed = fight('avoid');
-    expect(stayed.state.pools[0]!.squares).toContainEqual({ x: 1, y: 1 });
+  const underPlayer = (simulation: Fight) =>
+    simulation.state.pools[0]!.squares.some(({ x, y }) => x === 1 && y === 1);
+  const seeds = Array.from({ length: 200 }, (_, i) => i + 1);
+  const aimed = seeds.find((seed) => underPlayer(fight('avoid', seed)))!;
+
+  it('lands on the player about half the time', () => {
+    const times = seeds.filter((seed) => underPlayer(fight('avoid', seed))).length;
+    expect(times).toBeGreaterThan(seeds.length * 0.4);
+    expect(times).toBeLessThan(seeds.length * 0.6);
+  });
+
+  it('hurts only a player left inside it', () => {
+    const stayed = fight('avoid', aimed);
     stayed.advance(2000);
     expect(healer(stayed).health).toBe(450);
 
-    const moved = fight('avoid');
+    const moved = fight('avoid', aimed);
     const bad = moved.state.pools[0]!.squares;
     const all = [0, 1, 2, 3, 4, 5, 6, 7, 8].map((i) => ({ x: i % 3, y: Math.floor(i / 3) }));
     const safe = all.find((square) => !bad.some((b) => b.x === square.x && b.y === square.y))!;

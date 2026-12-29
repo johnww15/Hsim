@@ -104,6 +104,7 @@ export function FightScreen(props: FightScreenProps) {
           size={encounter.gridSize}
           position={healer.position}
           pools={snapshot.pools}
+          now={now}
         />
         <Timeline
           encounter={encounter}

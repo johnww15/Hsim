@@ -126,7 +126,7 @@ const attacks = [
     everyMs: 20_000,
     targetIds: ['tank', 'archer', 'mage', 'rogue', 'healer'],
     pick: 'all' as const,
-    pool: { kind: 'soak' as const, warnMs: 3000, squares: 1 },
+    pool: { kind: 'soak' as const, warnMs: 5000, squares: 1 },
     effects: hit(100),
   },
   {
@@ -138,7 +138,7 @@ const attacks = [
     everyMs: 11_000,
     targetIds: ['healer'],
     pick: 'all' as const,
-    pool: { kind: 'avoid' as const, warnMs: 2500, squares: 3 },
+    pool: { kind: 'avoid' as const, warnMs: 4000, squares: 3 },
     effects: hit(200),
   },
   {

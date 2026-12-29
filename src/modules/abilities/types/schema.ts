@@ -37,7 +37,10 @@ export const abilitySchema = z
     effects: effectListSchema,
     /** Lands its effects every tick while being cast, instead of once at the end. */
     channel: z.strictObject({ tickMs: z.int().positive() }).optional(),
-    /** Moving interrupts the cast. Separate from being channelled. */
+    /**
+     * Moving interrupts a cast that takes time. Set to false for one that can be
+     * cast on the move. Separate from being channelled.
+     */
     stopsOnMove: z.boolean().optional(),
   })
   .refine(({ channel, castMs }) => !channel || (castMs > 0 && castMs % channel.tickMs === 0), {

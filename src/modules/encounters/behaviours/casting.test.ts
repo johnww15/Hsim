@@ -289,12 +289,26 @@ describe('channels', () => {
     expect(eventsOf(simulation, 'castCancelled')).toHaveLength(1);
   });
 
-  it('carries on through a step otherwise', () => {
-    const simulation = start();
+  it('carries on through a step if it can be cast on the move', () => {
+    const simulation = start({ stopsOnMove: false });
     simulation.dispatch(step);
     simulation.advance(4000);
 
     expect(healTimes(simulation)).toEqual([1000, 2000, 3000]);
+  });
+
+  it('stops any timed cast on a step, unless it says otherwise, at no cost', () => {
+    const slow = { ...channel, id: 'slow', channel: undefined };
+    const simulation = fight({ abilities: [...testEncounter.abilities, slow] });
+    simulation.dispatch({ type: 'cast', abilityId: 'slow', targetId: 'tank' });
+    simulation.advance(1000);
+    simulation.dispatch(step);
+    simulation.advance(3000);
+
+    expect(healTimes(simulation)).toEqual([]);
+    expect(unit(simulation, 'healer').mana).toBe(300);
+    expect(unit(simulation, 'healer').cooldowns.slow).toBeUndefined();
+    expect(eventsOf(simulation, 'castCancelled')).toHaveLength(1);
   });
 
   it('lets the next cast be queued as it finishes', () => {
