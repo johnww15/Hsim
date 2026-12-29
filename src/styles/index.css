@@ -10,17 +10,64 @@ body {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: var(--spacingVerticalL);
-  padding: var(--spacingVerticalXXL);
+  gap: var(--spacingVerticalS);
+  padding: var(--spacingVerticalXS);
+}
+
+.app h1 {
+  margin: 0;
 }
 
 .arena {
   display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--spacingVerticalS);
+  width: 100%;
+}
+
+.toolbar,
+.speeds {
+  display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  align-items: flex-start;
+  align-items: center;
+  gap: var(--spacingHorizontalS);
+}
+
+.speeds button {
+  min-width: 0;
+}
+
+/* Health and the floor side by side, so both are in view at once. */
+.battlefield {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
   gap: var(--spacingHorizontalXL);
-  width: 100%;
+}
+
+.dodge-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 72px);
+  grid-auto-rows: 72px;
+  gap: 4px;
+}
+
+.dodge-square {
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--colorNeutralStroke2);
+  border-radius: var(--borderRadiusMedium);
+  background: var(--colorNeutralBackground3);
+}
+
+.dodge-player {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--colorBrandForeground1);
 }
 
 .timeline {
@@ -36,7 +83,7 @@ body {
 
 .timeline-track {
   position: relative;
-  height: 440px;
+  height: 240px;
   margin: 0;
   padding: 0;
   list-style: none;
@@ -68,16 +115,25 @@ body {
 .fight {
   display: flex;
   flex-direction: column;
-  gap: var(--spacingVerticalM);
-  width: min(420px, 100%);
+  gap: var(--spacingVerticalXS);
+  width: min(660px, 100%);
 }
 
 .fight h2 {
   margin: 0;
 }
 
+.fight-status {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: baseline;
+  gap: var(--spacingHorizontalM);
+}
+
 .row {
   display: flex;
+  flex-wrap: wrap;
   justify-content: center;
   gap: var(--spacingHorizontalM);
 }
@@ -175,15 +231,15 @@ body {
   padding: var(--spacingVerticalS);
 }
 
-/* Three across, so keys 1 to 3 sit above 4 to 6. */
 .abilities {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(6, 1fr);
   gap: var(--spacingHorizontalS);
 }
 
 .party-effects {
   min-height: 1lh;
+  white-space: nowrap;
   font-size: var(--fontSizeBase200);
   color: var(--colorBrandForeground1);
 }
@@ -193,8 +249,9 @@ body {
 }
 
 .ability-choice {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
   border: 1px solid var(--colorNeutralStroke2);
   border-radius: var(--borderRadiusMedium);
 }
@@ -269,7 +326,7 @@ body {
 
 .party {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
+  grid-template-columns: repeat(2, 210px);
   gap: var(--spacingHorizontalS);
 }
 
@@ -302,4 +359,24 @@ body {
 
 .binding-conflict {
   color: var(--colorPaletteRedForeground1);
+}
+
+/* Positioned, so the cooldown shade passes behind the words. */
+.ability-key,
+.ability-name,
+.ability-cost {
+  position: relative;
+}
+
+/* A mark as well as the colour. */
+.ability-cost-short::before {
+  content: '✕ ';
+}
+
+/* The padding gives way to the border, so nothing moves. */
+.party-frame-low,
+.party-frame-low[aria-pressed='true'] {
+  border-width: 4px;
+  border-color: var(--colorPaletteRedForeground1);
+  padding: calc(var(--spacingVerticalS) - 2px);
 }

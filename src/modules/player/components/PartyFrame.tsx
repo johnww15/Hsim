@@ -14,13 +14,17 @@ interface PartyFrameProps {
   onHover: (unitId: string) => void;
 }
 
+/** Below this share of health a frame is marked, in words as well as looks. */
+const LOW_HEALTH = 0.35;
+
 export function PartyFrame({ unit, now, abilityName, selected, onSelect, onHover }: PartyFrameProps) {
   const alive = isAlive(unit);
+  const low = alive && unit.health < unit.maxHealth * LOW_HEALTH;
 
   return (
     <button
       type="button"
-      className={`party-frame${alive ? '' : ' party-frame-dead'}`}
+      className={`party-frame${alive ? '' : ' party-frame-dead'}${low ? ' party-frame-low' : ''}`}
       aria-pressed={selected}
       onClick={() => onSelect(unit.id)}
       onPointerEnter={() => onHover(unit.id)}
@@ -29,6 +33,7 @@ export function PartyFrame({ unit, now, abilityName, selected, onSelect, onHover
       <span>
         {unit.name}
         {selected && ' (target)'}
+        {low && <strong className="party-low"> LOW</strong>}
       </span>
       <Bar
         label={`${unit.name} health`}
@@ -47,6 +52,7 @@ export function PartyFrame({ unit, now, abilityName, selected, onSelect, onHover
           <Fragment key={`${effect.id}-${effect.kind}`}>
             {index > 0 && ' · '}
             <span className={STATUS_KINDS[effect.kind].harmful ? 'party-debuff' : undefined}>
+              {STATUS_KINDS[effect.kind].harmful && '⚠ '}
               {abilityName(effect.id)} {Math.ceil((effect.expiresAt - now) / 1000)}s
             </span>
           </Fragment>

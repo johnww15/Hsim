@@ -275,4 +275,13 @@ describe('FightScreen', () => {
 
     expect(meter('Tank health')).toBe(1000);
   });
+
+  it('marks a frame in words when health runs low', () => {
+    const { runFor, meter } = setup();
+    expect(screen.queryByText('LOW')).not.toBeInTheDocument();
+
+    for (let second = 0; second < 40 && meter('Tank health') >= 350; second++) runFor(1000);
+
+    expect(tankFrame()).toHaveTextContent('LOW');
+  });
 });

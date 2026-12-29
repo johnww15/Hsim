@@ -7,8 +7,10 @@ interface FightControlsProps {
   pauseKey: string;
 }
 
+const SPEEDS = [0.5, 1, 1.5];
+
 export function FightControls({ controller, snapshot, pauseKey }: FightControlsProps) {
-  const { status, replaying, canReplay } = snapshot;
+  const { status, speed, replaying, canReplay } = snapshot;
   const inProgress = status === 'running' || status === 'paused';
 
   return (
@@ -29,6 +31,18 @@ export function FightControls({ controller, snapshot, pauseKey }: FightControlsP
       {canReplay && !inProgress && (
         <Button onClick={() => controller.watchReplay()}>Watch replay</Button>
       )}
+      <div className="speeds" role="group" aria-label="Speed">
+        {SPEEDS.map((option) => (
+          <Button
+            key={option}
+            appearance={option === speed ? 'primary' : 'secondary'}
+            aria-pressed={option === speed}
+            onClick={() => controller.setSpeed(option)}
+          >
+            {option}×
+          </Button>
+        ))}
+      </div>
     </div>
   );
 }

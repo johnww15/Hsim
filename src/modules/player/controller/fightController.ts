@@ -16,6 +16,7 @@ import { createMemoryAttemptStore, type AttemptStore } from '../storage/attemptS
 export interface FightSnapshot {
   status: LifecycleState;
   now: number;
+  speed: number;
   units: Record<string, Unit>;
   enraged: boolean;
   /** The latest refused cast, so the screen can say why. */
@@ -47,8 +48,13 @@ export function createFightController(
   store: AttemptStore = createMemoryAttemptStore(),
   nextSeed: () => number = randomSeed,
 ) {
-  const createSimulation = (from: Encounter, withSeed: number) =>
-    new Simulation(createEncounterRules(from), withSeed);
+  /** Kept from one fight to the next. */
+  let speed = 1;
+  const createSimulation = (from: Encounter, withSeed: number) => {
+    const created = new Simulation(createEncounterRules(from), withSeed);
+    created.setSpeed(speed);
+    return created;
+  };
 
   let chosen = encounter.abilities.map((ability) => ability.id);
   /** The encounter with only the picked abilities, in their usual order. */
@@ -71,6 +77,7 @@ export function createFightController(
     return {
       status: simulation.status,
       now: simulation.now,
+      speed,
       enraged,
       units: Object.fromEntries(Object.entries(units).map(([id, unit]) => [id, { ...unit, cooldowns: { ...unit.cooldowns }, effects: unit.effects.map((effect) => ({ ...effect })) }])),
       rejection: refused ? { time: refused.time, reason: refused.reason } : null,
@@ -138,6 +145,11 @@ export function createFightController(
     cast(abilityId: string, targetId: string) {
       const action: FightAction = { type: 'cast', abilityId, targetId };
       update(() => simulation.dispatch(action));
+    },
+    setSpeed(next: number) {
+      simulation.setSpeed(next);
+      speed = next;
+      publish();
     },
     togglePause() {
       if (simulation.status === 'paused') simulation.resume();
