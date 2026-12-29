@@ -15,10 +15,10 @@ export const healOverTimeEffect = defineEffect({
       message: 'durationMs must be a whole number of ticks',
       path: ['durationMs'],
     }),
-  apply(context, effect, { abilityId, sourceId, targetId }) {
+  apply(context, effect, { effectId, sourceId, targetId }) {
     const { everyMs, durationMs } = effect;
     applyEffect(context, targetId, {
-      id: abilityId,
+      id: effectId,
       kind: 'healOverTime',
       sourceId,
       amount: effect.amount * (durationMs / everyMs),

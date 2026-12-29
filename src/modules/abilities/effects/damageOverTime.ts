@@ -1,0 +1,31 @@
+import { z } from 'zod';
+import { applyEffect, damage } from '../../combat';
+import { amount, defineEffect, seconds } from './effect';
+
+export const damageOverTimeEffect = defineEffect({
+  schema: z
+    .strictObject({
+      type: z.literal('damageOverTime'),
+      /** Dealt by each tick. */
+      amount,
+      everyMs: z.int().positive(),
+      durationMs: z.int().positive(),
+    })
+    .refine((effect) => effect.durationMs % effect.everyMs === 0, {
+      message: 'durationMs must be a whole number of ticks',
+      path: ['durationMs'],
+    }),
+  apply(context, effect, { effectId, sourceId, targetId }) {
+    const { everyMs, durationMs } = effect;
+    applyEffect(context, targetId, {
+      id: effectId,
+      kind: 'damageOverTime',
+      sourceId,
+      amount: effect.amount * (durationMs / everyMs),
+      durationMs,
+      ticks: { everyMs, run: (tick) => damage(context, sourceId, targetId, tick) },
+    });
+  },
+  describe: (effect, toParty) =>
+    `Deals ${effect.amount}${toParty ? ' to each party member' : ''} every ${seconds(effect.everyMs)} for ${seconds(effect.durationMs)}`,
+});

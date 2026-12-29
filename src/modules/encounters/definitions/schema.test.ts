@@ -11,7 +11,7 @@ describe('parseEncounter', () => {
     ['an unknown field', { extra: true }, /extra/],
     ['a negative number', { gcdMs: -1 }, /gcdMs/],
     ['a missing unit', { healerId: 'ghost' }, /No unit has the id "ghost"/],
-    ['no enemy', { units: testEncounter.units.slice(0, 2), attacks: [] }, /at least one enemy/],
+    ['no enemy', { units: testEncounter.units.slice(0, 2), mechanics: [] }, /at least one enemy/],
   ])('rejects %s with a readable message', (_, change, message) => {
     expect(() => parseEncounter({ ...testEncounter, ...change })).toThrow(message);
   });

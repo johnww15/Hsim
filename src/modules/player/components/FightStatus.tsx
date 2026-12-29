@@ -4,7 +4,7 @@ import { endReason } from './endReason';
 
 /** How the fight stands: the clock, the result and what decided it. */
 export function FightStatus({ snapshot }: { snapshot: FightSnapshot }) {
-  const { status, now, enraged, replaying } = snapshot;
+  const { status, now, enraged, replaying, units } = snapshot;
   const inProgress = status === 'running' || status === 'paused';
 
   return (
@@ -16,7 +16,13 @@ export function FightStatus({ snapshot }: { snapshot: FightSnapshot }) {
         {status === 'completed' && 'Victory'}
         {status === 'failed' && 'Defeat'}
       </Subtitle1>
-      {inProgress && enraged && <p className="enrage-active">The boss is enraged!</p>}
+      {inProgress && enraged && <p className="enrage-active">
+          {Object.values(units)
+            .filter((unit) => unit.team === 'enemy')
+            .map((unit) => unit.name)
+            .join(' and ')}{' '}
+          enraged!
+        </p>}
       {!inProgress && status !== 'ready' && <p className="end-reason">{endReason(snapshot)}</p>}
       {replaying && <p className="replay-note">Replay of your last attempt</p>}
     </div>

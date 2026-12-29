@@ -1,7 +1,7 @@
 import { type CombatState, type RejectionReason } from '../../combat';
 import { isAlive, type Unit } from '../../entities';
 import type { Context } from '../../simulation';
-import { applyAbilityEffect } from '../effects';
+import { performEffect } from '../effects';
 import type { Ability } from '../types/schema';
 
 /** What an encounter decides about casting. */
@@ -62,7 +62,7 @@ function land(context: Context<CombatState>, request: CastRequest, ability: Abil
       : [units[targetId]!];
   for (const effect of ability.effects) {
     for (const unit of hit) {
-      applyAbilityEffect(context, effect, { abilityId, sourceId, targetId: unit.id });
+      performEffect(context, effect, { effectId: abilityId, sourceId, targetId: unit.id });
     }
   }
 }

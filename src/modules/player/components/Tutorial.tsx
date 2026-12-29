@@ -21,7 +21,7 @@ interface TutorialProps {
 }
 
 export function Tutorial({ encounter, pauseKey, selfKey, moveKeys, open, onOpenChange }: TutorialProps) {
-  const { abilities, gcdMs, queueWindowMs, enrage } = encounter;
+  const { abilities, gcdMs, queueWindowMs, enrage, guide } = encounter;
 
   return (
     <Dialog open={open} onOpenChange={(_, data) => onOpenChange(data.open)}>
@@ -32,10 +32,7 @@ export function Tutorial({ encounter, pauseKey, selfKey, moveKeys, open, onOpenC
         <DialogBody>
           <DialogTitle>How to play</DialogTitle>
           <DialogContent>
-            <p>
-              You are the healer. Your party fights the boss on its own; keep them alive until the
-              boss falls. You lose if the tank or you die.
-            </p>
+            {guide && <p>{guide.briefing}</p>}
 
             <h3>Healing</h3>
             <ul>
@@ -59,28 +56,15 @@ export function Tutorial({ encounter, pauseKey, selfKey, moveKeys, open, onOpenC
 
             <h3>Ideas to play by</h3>
             <ul>
-              <li>The tank takes the most damage. Watch that frame first.</li>
-              <li>
-                The timeline shows the big attacks before they land, so shield the tank before a
-                heavy blow.
-              </li>
-              <li>
-                Red text on a frame is a debuff. It comes without warning and cannot be removed, so
-                heal through it.
-              </li>
-              <li>
-                Mana is limited. Healing someone at nearly full health wastes it, so use the cheaper
-                heal when there is time.
-              </li>
+              {guide?.tips.map((tip) => <li key={tip}>{tip}</li>)}
               <li>
                 Every ability starts a {gcdMs / 1000} s shared wait before the next one. A press in
                 the last {queueWindowMs / 1000} s is remembered and cast for you.
               </li>
-              <li>A damage dealer who dies stops hurting the boss, so the fight takes longer.</li>
               {enrage && (
                 <li>
-                  After {enrage.afterMs / 1000} s the boss enrages and hits {enrage.damageMultiplier}{' '}
-                  times as hard.
+                  After {enrage.afterMs / 1000} s enemies enrage and hit {enrage.damageMultiplier} times
+                  as hard.
                 </li>
               )}
             </ul>

@@ -18,7 +18,7 @@ function playAttempt(): Attempt {
   simulation.advance(60_000);
 
   return {
-    version: 1,
+    version: 2,
     seed: 1,
     encounter: testEncounter,
     actions: [...simulation.recording],

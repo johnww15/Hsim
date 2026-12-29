@@ -40,7 +40,7 @@ const idle: Player = () => null;
 const wholeKit: Player = (party, simulation) => {
   const healer = simulation.state.units.healer!;
   const tank = simulation.state.units.tank!;
-  const crush = firstFight.script!.find((entry) => entry.id === 'crush')!;
+  const crush = firstFight.mechanics.find((entry) => entry.id === 'crush')!;
   const sinceFirst = simulation.now - crush.firstMs;
   const crushIn =
     sinceFirst <= 0 ? -sinceFirst : (crush.everyMs - (sinceFirst % crush.everyMs)) % crush.everyMs;

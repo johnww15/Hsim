@@ -1,5 +1,28 @@
 import { parseEncounter } from './schema';
 
+/** Constant damage: always going, so the player is not warned about it. */
+function constant(
+  sourceId: string,
+  targetId: string,
+  name: string,
+  everyMs: number,
+  amount: number,
+) {
+  return {
+    id: `${sourceId}-${targetId}-${everyMs}`,
+    name,
+    sourceId,
+    targetIds: [targetId],
+    pick: 'all' as const,
+    firstMs: everyMs,
+    everyMs,
+    hidden: true,
+    effects: [{ type: 'damage' as const, amount }],
+  };
+}
+
+const hit = (amount: number) => [{ type: 'damage' as const, amount }];
+
 /** Placeholder numbers, to be tuned by playing. */
 export const firstFight = parseEncounter({
   gcdMs: 1500,
@@ -7,6 +30,17 @@ export const firstFight = parseEncounter({
   healerId: 'healer',
   mustSurvive: ['tank', 'healer'],
   enrage: { afterMs: 75_000, damageMultiplier: 3 },
+  guide: {
+    briefing:
+      'You are the healer. Your party fights the boss on its own; keep them alive until the boss falls. You lose if the tank or you die.',
+    tips: [
+      'The tank takes the most damage. Watch that frame first.',
+      'The timeline shows the big attacks before they land, so shield the tank before a heavy blow.',
+      'Red text on a frame is a debuff. It comes without warning and cannot be removed, so heal through it.',
+      'Mana is limited. Healing someone at nearly full health wastes it, so use the cheaper heal when there is time.',
+      'A damage dealer who dies stops hurting the boss, so the fight takes longer.',
+    ],
+  },
   units: [
     { id: 'tank', name: 'Tank', team: 'party', maxHealth: 1000, maxMana: 0, manaPerSecond: 0 },
     { id: 'archer', name: 'Archer', team: 'party', maxHealth: 600, maxMana: 0, manaPerSecond: 0 },
@@ -77,20 +111,18 @@ export const firstFight = parseEncounter({
       effects: [{ type: 'healOverTime', amount: 50, everyMs: 2000, durationMs: 10_000 }],
     },
   ],
-  // Constant damage, which the player is not warned about.
-  attacks: [
-    { sourceId: 'boss', targetId: 'tank', everyMs: 1500, amount: 55 },
-    { sourceId: 'boss', targetId: 'tank', everyMs: 2000, amount: 6 },
-    { sourceId: 'boss', targetId: 'archer', everyMs: 2000, amount: 6 },
-    { sourceId: 'boss', targetId: 'mage', everyMs: 2000, amount: 6 },
-    { sourceId: 'boss', targetId: 'rogue', everyMs: 2000, amount: 6 },
-    { sourceId: 'boss', targetId: 'healer', everyMs: 2000, amount: 6 },
-    { sourceId: 'tank', targetId: 'boss', everyMs: 1000, amount: 30 },
-    { sourceId: 'archer', targetId: 'boss', everyMs: 1000, amount: 30 },
-    { sourceId: 'mage', targetId: 'boss', everyMs: 1000, amount: 30 },
-    { sourceId: 'rogue', targetId: 'boss', everyMs: 1000, amount: 30 },
-  ],
-  script: [
+  // The order matters: things due at the same moment happen in this order.
+  mechanics: [
+    constant('boss', 'tank', 'Melee', 1500, 55),
+    constant('boss', 'tank', 'Aura', 2000, 6),
+    constant('boss', 'archer', 'Aura', 2000, 6),
+    constant('boss', 'mage', 'Aura', 2000, 6),
+    constant('boss', 'rogue', 'Aura', 2000, 6),
+    constant('boss', 'healer', 'Aura', 2000, 6),
+    constant('tank', 'boss', 'Tank attacks', 1000, 30),
+    constant('archer', 'boss', 'Archer attacks', 1000, 30),
+    constant('mage', 'boss', 'Mage attacks', 1000, 30),
+    constant('rogue', 'boss', 'Rogue attacks', 1000, 30),
     {
       id: 'crush',
       name: 'Crush',
@@ -99,7 +131,7 @@ export const firstFight = parseEncounter({
       everyMs: 12_000,
       targetIds: ['tank'],
       pick: 'all',
-      hit: 175,
+      effects: hit(175),
     },
     {
       id: 'shockwave',
@@ -109,7 +141,7 @@ export const firstFight = parseEncounter({
       everyMs: 20_000,
       targetIds: ['tank', 'archer', 'mage', 'rogue', 'healer'],
       pick: 'all',
-      hit: 85,
+      effects: hit(85),
     },
     {
       id: 'ambush',
@@ -119,7 +151,7 @@ export const firstFight = parseEncounter({
       everyMs: 14_000,
       targetIds: ['mage', 'archer', 'rogue', 'healer'],
       pick: 'inTurn',
-      hit: 210,
+      effects: hit(210),
     },
     {
       id: 'venom',
@@ -131,7 +163,7 @@ export const firstFight = parseEncounter({
       hidden: true,
       targetIds: ['rogue', 'mage', 'healer', 'archer'],
       pick: 'random',
-      debuff: { amount: 20, everyMs: 2000, durationMs: 12_000 },
+      effects: [{ type: 'damageOverTime', amount: 20, everyMs: 2000, durationMs: 12_000 }],
     },
   ],
 });

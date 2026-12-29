@@ -4,9 +4,9 @@ import { amount, defineEffect, seconds } from './effect';
 
 export const shieldEffect = defineEffect({
   schema: z.strictObject({ type: z.literal('shield'), amount, durationMs: z.int().positive() }),
-  apply(context, effect, { abilityId, sourceId, targetId }) {
+  apply(context, effect, { effectId, sourceId, targetId }) {
     const { durationMs } = effect;
-    const setup = { id: abilityId, kind: 'shield' as const, sourceId, durationMs };
+    const setup = { id: effectId, kind: 'shield' as const, sourceId, durationMs };
     applyEffect(context, targetId, { ...setup, amount: effect.amount });
   },
   describe: (effect, toParty) =>

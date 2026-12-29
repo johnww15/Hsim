@@ -56,7 +56,7 @@ export function FightScreen(props: FightScreenProps) {
     setDialog(open ? name : null);
   }
   const abilityName = (id: string) =>
-    [...encounter.abilities, ...(encounter.script ?? [])].find((entry) => entry.id === id)?.name ?? id;
+    [...encounter.abilities, ...encounter.mechanics].find((entry) => entry.id === id)?.name ?? id;
 
   return (
     <div className="arena">

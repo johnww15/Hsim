@@ -1,5 +1,5 @@
-import { startCast } from '../../abilities';
-import { applyEffect, damage, move, type CombatState, type Direction } from '../../combat';
+import { performEffect, startCast } from '../../abilities';
+import { applyEffect, move, type CombatState, type Direction } from '../../combat';
 import { createUnit, isAlive } from '../../entities';
 import type { Context, Rules } from '../../simulation';
 import type { Encounter } from '../definitions/schema';
@@ -16,10 +16,10 @@ function checkOutcome(context: Context<CombatState>, encounter: Encounter): void
   else if (units.every((unit) => unit.team !== 'enemy' || !isAlive(unit))) context.end('completed');
 }
 
-type Scripted = NonNullable<Encounter['script']>[number];
+type Mechanic = Encounter['mechanics'][number];
 
-/** Who this use of a scripted attack lands on. The dead lose their turn to the next. */
-function targetsOf(context: Context<CombatState>, entry: Scripted, turn: number): string[] {
+/** Who this use of a mechanic lands on. The dead lose their turn to the next. */
+function targetsOf(context: Context<CombatState>, entry: Mechanic, turn: number): string[] {
   const alive = (id: string) => isAlive(context.state.units[id]!);
   if (entry.pick === 'all') return entry.targetIds.filter(alive);
   if (entry.pick === 'random') {
@@ -31,51 +31,24 @@ function targetsOf(context: Context<CombatState>, entry: Scripted, turn: number)
   return order.filter(alive).slice(0, 1);
 }
 
-function scheduleScripted(
-  context: Context<CombatState>,
-  encounter: Encounter,
-  entry: Scripted,
-  turn: number,
-): void {
+function scheduleMechanic(context: Context<CombatState>, entry: Mechanic, turn: number): void {
   const { firstMs, everyMs, jitterMs = 0 } = entry;
   // Measured from the usual time, so early and late uses do not add up.
   const shift = jitterMs === 0 ? 0 : Math.round((context.random() * 2 - 1) * jitterMs);
   context.schedule(firstMs + turn * everyMs + shift - context.now, () => {
     const source = context.state.units[entry.sourceId];
     if (!source || !isAlive(source)) return;
-    const { sourceId, hit, debuff } = entry;
+    const { id: effectId, sourceId } = entry;
     for (const targetId of targetsOf(context, entry, turn)) {
-      if (hit !== undefined) damage(context, sourceId, targetId, hit);
-      if (!debuff) continue;
-      const { amount, everyMs, durationMs } = debuff;
-      const run = (tickAmount: number) => damage(context, sourceId, targetId, tickAmount);
-      applyEffect(context, targetId, {
-        id: entry.id,
-        kind: 'damageOverTime',
-        sourceId,
-        amount: amount * (durationMs / everyMs),
-        durationMs,
-        ticks: { everyMs, run },
-      });
+      for (const effect of entry.effects) {
+        performEffect(context, effect, { effectId, sourceId, targetId });
+      }
     }
-    scheduleScripted(context, encounter, entry, turn + 1);
+    scheduleMechanic(context, entry, turn + 1);
   });
 }
 
-function scheduleAttack(
-  context: Context<CombatState>,
-  encounter: Encounter,
-  attack: Encounter['attacks'][number],
-): void {
-  context.schedule(attack.everyMs, () => {
-    const source = context.state.units[attack.sourceId];
-    if (!source || !isAlive(source)) return;
-    damage(context, attack.sourceId, attack.targetId, attack.amount);
-    scheduleAttack(context, encounter, attack);
-  });
-}
-
-/** Scheduled before the attacks, so a hit due at the same moment is already enraged. */
+/** Scheduled before the mechanics, so a hit due at the same moment is already enraged. */
 function scheduleEnrage(context: Context<CombatState>, { enrage }: Encounter): void {
   if (!enrage) return;
   context.schedule(enrage.afterMs, () => {
@@ -120,8 +93,7 @@ export function createEncounterRules(encounter: Encounter): Rules<CombatState, F
     start(context) {
       scheduleEnrage(context, encounter);
       scheduleManaRegen(context);
-      for (const attack of encounter.attacks) scheduleAttack(context, encounter, attack);
-      for (const entry of encounter.script ?? []) scheduleScripted(context, encounter, entry, 0);
+      for (const entry of encounter.mechanics) scheduleMechanic(context, entry, 0);
     },
     applyAction(context, action) {
       const sourceId = encounter.healerId;

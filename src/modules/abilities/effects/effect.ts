@@ -2,9 +2,10 @@ import { z } from 'zod';
 import type { CombatState } from '../../combat';
 import type { Context } from '../../simulation';
 
-/** Where one effect of a landed cast is going. */
+/** Where one effect of an ability or attack is going. */
 export interface EffectTarget {
-  abilityId: string;
+  /** The ability or attack it comes from, which a lasting effect is known by. */
+  effectId: string;
   sourceId: string;
   targetId: string;
 }

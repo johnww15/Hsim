@@ -17,10 +17,10 @@ export const modifierEffect = defineEffect({
     multiplier: z.number().positive(),
     durationMs: z.int().positive(),
   }),
-  apply(context, effect, { abilityId, sourceId, targetId }) {
+  apply(context, effect, { effectId, sourceId, targetId }) {
     const { stat, multiplier, durationMs } = effect;
     const kind = isHarmful({ stat, multiplier }) ? 'debuff' : 'buff';
-    const setup = { id: abilityId, kind, sourceId, durationMs, amount: 0 } as const;
+    const setup = { id: effectId, kind, sourceId, durationMs, amount: 0 } as const;
     applyEffect(context, targetId, { ...setup, modifier: { stat, multiplier } });
   },
   describe: (effect, toParty) => {
