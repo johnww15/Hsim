@@ -36,7 +36,8 @@ export const firstFight = parseEncounter({
     tips: [
       'The tank takes the most damage. Watch that frame first.',
       'The timeline shows the big attacks before they land, so shield the tank before a heavy blow.',
-      'Red text on a frame is a debuff. It comes without warning and cannot be removed, so heal through it.',
+      'Small squares on a frame are effects: your shields and healing at the top right, harmful ones at the bottom left. A square turns grey as its time runs out.',
+      'A tint along the bottom of a frame means Cleanse can remove the harmful effect. Choose whether to cleanse it or heal through it.',
       'Mana is limited. Healing someone at nearly full health wastes it, so use the cheaper heal when there is time.',
       'A damage dealer who dies stops hurting the boss, so the fight takes longer.',
     ],
@@ -110,6 +111,16 @@ export const firstFight = parseEncounter({
       cooldownMs: 0,
       effects: [{ type: 'healOverTime', amount: 50, everyMs: 2000, durationMs: 10_000 }],
     },
+    {
+      id: 'cleanse',
+      name: 'Cleanse',
+      description: 'Takes a harmful effect off an ally. It cannot be used again for a while.',
+      target: 'ally',
+      manaCost: 30,
+      castMs: 0,
+      cooldownMs: 8000,
+      effects: [{ type: 'dispel' }],
+    },
   ],
   // The order matters: things due at the same moment happen in this order.
   mechanics: [
@@ -163,7 +174,7 @@ export const firstFight = parseEncounter({
       hidden: true,
       targetIds: ['rogue', 'mage', 'healer', 'archer'],
       pick: 'random',
-      effects: [{ type: 'damageOverTime', amount: 20, everyMs: 2000, durationMs: 12_000 }],
+      effects: [{ type: 'damageOverTime', amount: 20, everyMs: 2000, durationMs: 12_000, dispellable: true }],
     },
   ],
 });

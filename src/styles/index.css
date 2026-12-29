@@ -196,16 +196,113 @@ body {
   background: var(--colorNeutralBackground3);
 }
 
+/* The whole frame is the health bar, with everything else laid over it. */
 .party-frame {
+  position: relative;
+  height: 64px;
+  padding: 0;
+  overflow: hidden;
+}
+
+.party-frame .bar {
+  position: absolute;
+  inset: 0;
+  height: auto;
+  border-radius: 0;
+}
+
+.party-frame .bar-text {
+  place-items: end;
+  padding: 4px 6px;
+}
+
+.party-name,
+.party-buffs,
+.party-debuffs {
+  position: absolute;
   display: flex;
-  flex-direction: column;
-  gap: var(--spacingVerticalXS);
-  padding: var(--spacingVerticalS);
-  text-align: left;
+  /* Above the health bar, which comes after the name. */
+  z-index: 1;
+  gap: 3px;
+}
+
+.party-name {
+  top: 4px;
+  left: 6px;
+  white-space: pre;
+  color: #fff;
+  text-shadow: 0 1px 2px #000;
+}
+
+/* Fills from the corner inwards. */
+.party-buffs {
+  flex-direction: row-reverse;
+  top: 5px;
+  right: 5px;
+}
+
+.party-debuffs {
+  left: 5px;
+  bottom: 5px;
+}
+
+.effect-square {
+  position: relative;
+  width: 14px;
+  height: 14px;
+  border: 2px solid;
+  /* A dark ring, so the green border stands out from the health bar. */
+  box-shadow: 0 0 0 1px #000;
+  background: var(--effect-colour);
+}
+
+.effect-helpful {
+  border-color: #3dff6e;
+}
+
+.effect-harmful {
+  border-color: #ff2d2d;
+}
+
+/* The same colour drained of it, revealed clockwise from twelve. */
+.effect-square::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--effect-colour);
+  filter: grayscale(1) brightness(0.6);
+  mask-image: conic-gradient(#000 var(--elapsed), transparent 0);
+}
+
+.effect-shield {
+  --effect-colour: #4fc3f7;
+}
+
+.effect-healOverTime {
+  --effect-colour: #c6ff4d;
+}
+
+.effect-buff {
+  --effect-colour: #ffd23f;
+}
+
+.effect-damageOverTime {
+  --effect-colour: #d05ce3;
+}
+
+.effect-debuff {
+  --effect-colour: #ff5a4f;
+}
+
+.party-dispel {
+  position: absolute;
+  inset: 50% 0 0;
+  background: linear-gradient(transparent, var(--effect-colour));
+  opacity: 0.75;
+  pointer-events: none;
 }
 
 .party-frame:hover {
-  background: var(--colorNeutralBackground3Hover);
   box-shadow: 0 0 0 2px var(--colorNeutralStrokeAccessible);
 }
 
@@ -235,17 +332,6 @@ body {
   display: grid;
   grid-template-columns: repeat(12, minmax(0, 1fr));
   gap: var(--spacingHorizontalS);
-}
-
-.party-effects {
-  min-height: 1lh;
-  white-space: nowrap;
-  font-size: var(--fontSizeBase200);
-  color: var(--colorBrandForeground1);
-}
-
-.party-debuff {
-  color: var(--colorPaletteRedForeground1);
 }
 
 .ability-cooldown {
@@ -332,7 +418,6 @@ body {
 
 .party-frame-dead {
   border-style: dashed;
-  color: var(--colorNeutralForeground3);
 }
 
 .bindings {
@@ -360,12 +445,10 @@ body {
   position: relative;
 }
 
-/* The padding gives way to the border, so nothing moves. */
 .party-frame-low,
 .party-frame-low[aria-pressed='true'] {
   border-width: 4px;
   border-color: var(--colorPaletteRedForeground1);
-  padding: calc(var(--spacingVerticalS) - 2px);
 }
 
 .action-bar {

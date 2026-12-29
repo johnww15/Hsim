@@ -11,11 +11,12 @@ export interface EffectSetup {
   /** Left out for an effect that lasts until something removes it. */
   durationMs?: number;
   modifier?: Modifier;
+  dispellable?: boolean;
   /** For an effect that acts at intervals. The amount is shared between the ticks. */
   ticks?: { everyMs: number; run: (amount: number) => void };
 }
 
-type RemovalReason = 'expired' | 'consumed' | 'refreshed' | 'death';
+type RemovalReason = 'expired' | 'consumed' | 'refreshed' | 'dispelled' | 'death';
 
 /** Takes an effect off a unit and records what was left unused. */
 function removeEffect(
@@ -49,6 +50,7 @@ export function applyEffect(
   const unit = context.state.units[targetId];
   if (!unit || unit.health === 0) return;
   const { id, kind, sourceId, amount, durationMs = Infinity, modifier, ticks } = setup;
+  const { dispellable = false } = setup;
   // Modifiers of different stats are different effects, even from one source.
   const old = unit.effects.find(
     (effect) => effect.id === id && effect.kind === kind && effect.modifier?.stat === modifier?.stat,
@@ -61,6 +63,8 @@ export function applyEffect(
     sourceId,
     remaining: amount,
     expiresAt: context.now + durationMs,
+    durationMs,
+    dispellable,
     modifier,
     eventId: 0,
   };
@@ -110,6 +114,16 @@ export function absorb(context: Context<CombatState>, unit: Unit, amount: number
     if (shield.remaining === 0) removeEffect(context, unit, shield, 'consumed');
   }
   return left;
+}
+
+/** Takes off every harmful effect that can be dispelled. Helpful ones stay. */
+export function dispel(context: Context<CombatState>, targetId: string): void {
+  const unit = context.state.units[targetId];
+  for (const effect of [...(unit?.effects ?? [])]) {
+    if (effect.dispellable && STATUS_KINDS[effect.kind].harmful) {
+      removeEffect(context, unit!, effect, 'dispelled');
+    }
+  }
 }
 
 export function removeAllEffects(context: Context<CombatState>, unit: Unit): void {

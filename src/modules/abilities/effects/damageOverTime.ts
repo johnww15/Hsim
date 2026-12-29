@@ -10,6 +10,7 @@ export const damageOverTimeEffect = defineEffect({
       amount,
       everyMs: z.int().positive(),
       durationMs: z.int().positive(),
+      dispellable: z.boolean().optional(),
     })
     .refine((effect) => effect.durationMs % effect.everyMs === 0, {
       message: 'durationMs must be a whole number of ticks',
@@ -23,6 +24,7 @@ export const damageOverTimeEffect = defineEffect({
       sourceId,
       amount: effect.amount * (durationMs / everyMs),
       durationMs,
+      dispellable: effect.dispellable,
       ticks: { everyMs, run: (tick) => damage(context, sourceId, targetId, tick) },
     });
   },
