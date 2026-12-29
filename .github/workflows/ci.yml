@@ -28,7 +28,8 @@ jobs:
           cache: pnpm
       - run: pnpm install --frozen-lockfile
       - run: pnpm check
-      - run: pnpm build
+      # Types are already checked above.
+      - run: pnpm exec vite build
       # No system packages: the runner has the libraries, and fetching more has hung.
       - run: pnpm exec playwright install chromium
       # Plays the app just built in a real browser.

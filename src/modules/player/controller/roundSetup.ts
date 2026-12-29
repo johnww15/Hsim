@@ -1,4 +1,4 @@
-import { HEALER_CLASSES, type Encounter } from '../../encounters';
+import { classById, DEFAULT_CLASS, type Encounter } from '../../encounters';
 import type { GridSize } from '../../entities';
 import { assignSlot, restoreBar, type ActionBar, type BarStores } from '../storage/barStore';
 import type { ClassStore } from '../storage/classStore';
@@ -16,24 +16,23 @@ export function createRoundSetup(
   gridStore: GridStore,
   classStore: ClassStore,
 ) {
-  const [own, ...others] = HEALER_CLASSES;
-  /** The fight as written is played by the first class; the others bring their own. */
+  /** The default class plays the fight as written; the others bring their own. */
   const abilitiesOf = (classId: string) =>
-    others.find((profile) => profile.id === classId)?.abilities ?? encounter.abilities;
+    classId === DEFAULT_CLASS.id ? encounter.abilities : classById(classId)!.abilities;
   const guideOf = (classId: string) => {
-    const tips = HEALER_CLASSES.find((profile) => profile.id === classId)!.tips;
+    const { tips } = classById(classId)!;
     return encounter.guide && { ...encounter.guide, tips: [...tips, ...encounter.guide.tips] };
   };
   /** A class with resources of its own gives the healer those. */
   const unitsOf = (classId: string) => {
-    const { resources } = HEALER_CLASSES.find((profile) => profile.id === classId)!;
+    const { resources } = classById(classId)!;
     return encounter.units.map((unit) =>
       resources && unit.id === encounter.healerId ? { ...unit, resources } : unit,
     );
   };
   /** A saved class the game no longer has is ignored. */
   const saved = classStore.load();
-  let classId = others.find((profile) => profile.id === saved)?.id ?? own!.id;
+  let classId = classById(saved ?? '')?.id ?? DEFAULT_CLASS.id;
   const barOf = (id: string) =>
     restoreBar(
       barStores(id).load(),
@@ -58,7 +57,7 @@ export function createRoundSetup(
     /** The bar of the chosen class, or of another. */
     bar: (id = classId): ActionBar => (id === classId ? bar : barOf(id)),
     setClass(id: string) {
-      if (!HEALER_CLASSES.some((profile) => profile.id === id)) {
+      if (!classById(id)) {
         return;
       }
       classId = id;

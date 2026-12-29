@@ -1,4 +1,7 @@
+// @vitest-environment jsdom
 import { describe, expect, it } from 'vitest';
+import { firstFight, type Attempt } from '../../encounters';
+import { createBrowserAttemptStore } from './attemptStore';
 import { assignSlot, createBrowserBarStore, defaultBar, restoreBar } from './barStore';
 
 const ids = ['heal', 'shield'];
@@ -26,5 +29,37 @@ describe('action bar', () => {
       'baseHealer',
     );
     expect(garbled.load()).toBeNull();
+  });
+});
+
+const attempt: Attempt = {
+  version: 8,
+  seed: 1,
+  encounter: firstFight,
+  actions: [{ time: 100, action: { type: 'cast', abilityId: 'heal', targetId: 'tank' } }],
+  refused: [],
+};
+
+const attemptStore = () => createBrowserAttemptStore(() => window.localStorage);
+
+describe('browser attempt store', () => {
+  it('returns what was saved', () => {
+    attemptStore().save(attempt);
+
+    expect(attemptStore().load()).toEqual(attempt);
+  });
+
+  it.each(['not json', '{"version":99}'])('ignores unreadable data: %s', (text) => {
+    window.localStorage.setItem('healing-simulator:last-attempt', text);
+
+    expect(attemptStore().load()).toBeNull();
+  });
+
+  it('copes with storage being blocked', () => {
+    const blocked = createBrowserAttemptStore(() => {
+      throw new Error('blocked');
+    });
+
+    expect(blocked.load()).toBeNull();
   });
 });

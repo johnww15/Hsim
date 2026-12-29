@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { createEncounterRules, firstFight, HEALER_CLASSES, type FightAction } from '../..';
-import { Simulation } from '../../../simulation';
+import { firstFight, HEALER_CLASSES } from '../..';
+import { PARTY, spell, spellFight } from '../../behaviours/testSpellFight';
 
 const chronomender = HEALER_CLASSES.find((profile) => profile.id === 'chronomender')!;
 
@@ -18,34 +18,11 @@ const opening = [
   },
 ];
 
-const rulesWith = (mechanics: typeof opening) =>
-  createEncounterRules({
-    ...firstFight,
-    abilities: chronomender.abilities,
-    enrage: undefined,
-    mechanics,
-  });
-
 function fight(mechanics = opening) {
-  const simulation = new Simulation(rulesWith(mechanics), 1);
-  simulation.start();
-  const run = (ms: number) => {
-    for (let passed = 0; passed < ms; passed += 100) {
-      simulation.tick(100);
-    }
-  };
-  const cast = (abilityId: string, targetId = 'tank') => {
-    const action: FightAction = { type: 'cast', abilityId, targetId };
-    simulation.dispatch(action);
-  };
-  const health = () => simulation.state.units.tank!.health;
-  run(200);
-  const unit = (id: string) => simulation.state.units[id]!;
-  const refusals = () =>
-    simulation.state.events.flatMap((event) =>
-      event.type === 'castRejected' ? [event.reason] : [],
-    );
-  return { run, cast, health, unit, refusals };
+  const made = spellFight(chronomender.abilities, { mechanics });
+  const health = () => made.unit('tank').health;
+  made.run(200);
+  return { ...made, health };
 }
 
 describe('chronomender', () => {
@@ -164,5 +141,29 @@ describe('chronomender', () => {
     expect(unit('healer').effects.map((effect) => effect.kind)).toContain('spread');
     cast('echo');
     expect(refusals()).toEqual(['onCooldown']);
+  });
+});
+
+describe('its mechanics in other abilities', () => {
+  const hot = { type: 'healOverTime', amount: 10, durationMs: 10_000 };
+  const chorus = spell('chorus', 'party', [hot]);
+  const hasten = spell('hasten', 'party', [{ type: 'compress', durationMs: 2000 }]);
+
+  it('can compress a whole party at once', () => {
+    const { run, cast, unit, refusals } = spellFight([chorus, hasten]);
+    cast('hasten');
+    expect(refusals()).toEqual(['noHealingOverTime']);
+
+    cast('chorus');
+    run(1500);
+    cast('hasten');
+    const held = PARTY.map((id) => unit(id).effects.map((effect) => effect.id));
+    expect(held).toEqual(PARTY.map(() => ['hasten']));
+  });
+
+  it('are refused together where each would replace the other', () => {
+    expect(() => spell('clash', 'ally', [hot, { type: 'compress', durationMs: 2000 }])).toThrow(
+      'only one healOverTime effect',
+    );
   });
 });

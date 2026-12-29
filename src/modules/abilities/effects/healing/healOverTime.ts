@@ -1,6 +1,6 @@
 import { z } from 'zod';
-import { amount, defineEffect, eachMember, seconds } from './effect';
-import { applyHealing, WHOLE_TICKS, wholeTicks } from './healing';
+import { amount, defineEffect, eachMember, seconds } from '../effect';
+import { applyHealing, WHOLE_TICKS, wholeTicks } from './overTime';
 
 const tickCount = (effect: { durationMs: number; everyMs: number; onCast: boolean }) =>
   effect.durationMs / effect.everyMs + (effect.onCast ? 1 : 0);

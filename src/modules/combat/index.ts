@@ -18,7 +18,7 @@ export {
 export { STATUS_KINDS } from './effects/statusKinds';
 export { DIRECTIONS, move, type Direction } from './movement/move';
 export { DEBT_ID } from './resources/debt';
-export { damage, heal, loseHealth, moveHealth } from './resolve';
+export { damage, heal, moveHealth } from './resolve';
 export { POOL_KINDS, REJECTION_REASONS } from './types/state';
 export type { ModifiableStat } from '../entities';
-export type { CombatEvent, CombatState, Pool, PoolKind, RejectionReason } from './types/state';
+export type { CombatEvent, CombatState, Pool, RejectionReason } from './types/state';

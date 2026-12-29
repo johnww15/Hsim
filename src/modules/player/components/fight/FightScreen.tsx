@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { HEALER_CLASSES } from '../../../encounters';
+import { classById } from '../../../encounters';
 import { createMemoryBindingStore, type BindingStore } from '../../../input';
 import type { FightController } from '../../controller/fightController';
 import { useFight } from '../../hooks/useFight';
@@ -36,7 +36,7 @@ export function FightScreen(props: FightScreenProps) {
   const party = Object.values(units).filter((unit) => unit.team === 'party');
   const enemies = Object.values(units).filter((unit) => unit.team === 'enemy');
   const inProgress = status === 'running' || status === 'paused';
-  const profile = HEALER_CLASSES.find((entry) => entry.id === snapshot.classId)!;
+  const profile = classById(snapshot.classId)!;
 
   // Keys go to the frame under the pointer first, without changing the target.
   const keyTargetId = hoveredId || targetId;

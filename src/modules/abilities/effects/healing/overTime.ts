@@ -1,7 +1,7 @@
-import { applyEffect, heal, type CombatState } from '../../combat';
-import type { StatusEffect } from '../../entities';
-import type { Context } from '../../simulation';
-import type { EffectTarget } from './effect';
+import { applyEffect, heal, type CombatState } from '../../../combat';
+import type { StatusEffect } from '../../../entities';
+import type { Context } from '../../../simulation';
+import type { EffectTarget } from '../effect';
 
 /** Healing over time to put on one unit: one amount for each tick, in turn. */
 interface HealingOverTime {

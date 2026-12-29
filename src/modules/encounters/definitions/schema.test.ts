@@ -43,4 +43,10 @@ describe('parseEncounter', () => {
 
     expect(() => parseEncounter({ ...testEncounter, abilities })).toThrow(/only one shield/);
   });
+
+  it('rejects a cost the healer has no resource for', () => {
+    const units = testEncounter.units.map((unit) => ({ ...unit, resources: undefined }));
+
+    expect(() => parseEncounter({ ...testEncounter, units })).toThrow(/The healer has no mana/);
+  });
 });

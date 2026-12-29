@@ -1,6 +1,6 @@
 import { z } from 'zod';
-import { applyEffect } from '../../combat';
-import { amount, defineEffect, seconds } from './effect';
+import { applyEffect } from '../../../combat';
+import { amount, defineEffect, seconds } from '../effect';
 
 export const shieldEffect = defineEffect({
   schema: z.strictObject({ type: z.literal('shield'), amount, durationMs: z.int().positive() }),

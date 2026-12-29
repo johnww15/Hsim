@@ -11,10 +11,8 @@ import {
   createFightController,
   FightScreen,
 } from '../modules/player';
-import { useAppSelector } from '../store/hooks';
 
 export function App() {
-  const screen = useAppSelector((state) => state.app.screen);
   const [controller] = useState(() =>
     createFightController(
       firstFight,
@@ -32,12 +30,10 @@ export function App() {
   return (
     <main className="app">
       <Title3 as="h1">Healing Simulator</Title3>
-      {screen === 'fight' && (
-        <FightScreen
-          controller={controller}
-          bindingStore={bindingStore}
-        />
-      )}
+      <FightScreen
+        controller={controller}
+        bindingStore={bindingStore}
+      />
     </main>
   );
 }

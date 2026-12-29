@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { HEALER_CLASSES } from '../../encounters';
+import { DEFAULT_CLASS } from '../../encounters';
 import { createBrowserStore, createMemoryStore, type Store } from '../../persistence';
 
 export const SLOT_COUNT = 12;
@@ -40,8 +40,8 @@ export type BarStores = (classId: string) => BarStore;
 export const createBrowserBarStore =
   (storage: () => Storage): BarStores =>
   (classId) => {
-    // The first class keeps the name its bar was saved under before there were others.
-    const suffix = classId === HEALER_CLASSES[0]!.id ? '' : `:${classId}`;
+    // The default class keeps the name its bar was saved under before there were others.
+    const suffix = classId === DEFAULT_CLASS.id ? '' : `:${classId}`;
     const key = `healing-simulator:action-bar${suffix}`;
     return createBrowserStore<ActionBar>(storage, key, savedSchema, 'action bar');
   };

@@ -1,7 +1,7 @@
 import { z } from 'zod';
-import { consumeHealing } from '../../combat';
-import { defineEffect, inParts, seconds } from './effect';
-import { applyHealing, isHealingFrom, WHOLE_TICKS, wholeTicks } from './healing';
+import { consumeHealing } from '../../../combat';
+import { defineEffect, inParts, seconds } from '../effect';
+import { applyHealing, isHealingFrom, WHOLE_TICKS, wholeTicks } from './overTime';
 
 /** Gathers the healing over time still to come on a target into a shorter spell of it. */
 export const compressEffect = defineEffect({

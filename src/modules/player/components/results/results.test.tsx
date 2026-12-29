@@ -1,7 +1,38 @@
 // @vitest-environment jsdom
 import { fireEvent, screen } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
-import { setup, tankFrame } from '../testScreen';
+import { abilitySchema } from '../../../abilities';
+import { click, noPools, setup, tankFrame } from '../testScreen';
+
+const smite = abilitySchema.parse({
+  id: 'smite',
+  name: 'Smite',
+  target: 'enemy',
+  castMs: 0,
+  cooldownMs: 0,
+  effects: [{ type: 'damage', amount: 50 }],
+});
+
+const transfer = abilitySchema.parse({
+  id: 'transfer',
+  name: 'Transfer',
+  target: 'ally',
+  castMs: 0,
+  cooldownMs: 0,
+  effects: [{ type: 'transferHealth', amount: 100 }],
+});
+
+/** One hit on the tank, so there is something to make up. */
+const blow = {
+  id: 'blow',
+  name: 'Blow',
+  sourceId: 'boss',
+  firstMs: 100,
+  everyMs: 600_000,
+  targetIds: ['tank'],
+  pick: 'all' as const,
+  effects: [{ type: 'damage' as const, amount: 500 }],
+};
 
 describe('results', () => {
   it('shows statistics and the log once a fight is over', () => {
@@ -44,5 +75,31 @@ describe('results', () => {
 
     fireEvent.scroll(content, { target: { scrollTop: 200 } });
     expect(screen.queryByText('More below ↓')).not.toBeInTheDocument();
+  });
+
+  it('hits with nothing selected, and gets a damage column in the results', () => {
+    const { runFor, meter } = setup({ ...noPools, abilities: [smite] });
+    fireEvent.keyDown(window, { code: 'Digit1' });
+    expect(meter('Boss health')).toBe(7150);
+
+    runFor(60_000);
+    click('Results');
+    expect(screen.getByRole('table', { name: 'Abilities' })).toHaveTextContent('Damage');
+    expect(screen.getByRole('table', { name: 'Abilities' })).toHaveTextContent('Smite100050');
+  });
+
+  it('gets a moved column in the results, and no damage column', () => {
+    const { runFor, meter } = setup({ ...noPools, abilities: [transfer], mechanics: [blow] });
+    fireEvent.click(tankFrame());
+    runFor(200);
+    fireEvent.keyDown(window, { code: 'Digit1' });
+    expect(meter('Tank health')).toBe(600);
+
+    // The second blow, after the enrage, kills the tank and ends the fight.
+    runFor(600_000);
+    click('Results');
+    const table = screen.getByRole('table', { name: 'Abilities' });
+    expect(table).toHaveTextContent('Moved');
+    expect(table).not.toHaveTextContent('Damage');
   });
 });

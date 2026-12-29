@@ -1,8 +1,8 @@
 import { z } from 'zod';
-import { consumeHealing } from '../../combat';
-import { isAlive } from '../../entities';
-import { defineEffect, inParts, seconds } from './effect';
-import { applyHealing, isHealingFrom, WHOLE_TICKS, wholeTicks } from './healing';
+import { consumeHealing } from '../../../combat';
+import { isAlive } from '../../../entities';
+import { defineEffect, inParts, seconds } from '../effect';
+import { applyHealing, isHealingFrom, WHOLE_TICKS, wholeTicks } from './overTime';
 
 /**
  * Gathers all the caster's healing over time still to come, from everyone, and

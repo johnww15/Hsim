@@ -1,6 +1,6 @@
 import { z } from 'zod';
-import { heal } from '../../combat';
-import { amount, defineEffect, eachMember } from './effect';
+import { heal } from '../../../combat';
+import { amount, defineEffect, eachMember } from '../effect';
 
 export const healEffect = defineEffect({
   schema: z.strictObject({ type: z.literal('heal'), amount }),
