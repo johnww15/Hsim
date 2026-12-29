@@ -1,6 +1,8 @@
 export {
   createUnit,
-  GRID_SIZE,
+  DEFAULT_GRID_SIZE,
+  GRID_SIZES,
+  type GridSize,
   isAlive,
   type ModifiableStat,
   type Modifier,

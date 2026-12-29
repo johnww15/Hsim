@@ -1,4 +1,4 @@
-import type { Position, StatusKind, Unit } from '../../entities';
+import type { GridSize, Position, StatusKind, Unit } from '../../entities';
 
 /** Stand in a soak pool; keep out of one to avoid. */
 export const POOL_KINDS = ['soak', 'avoid'] as const;
@@ -82,6 +82,7 @@ export interface CombatState {
   units: Record<string, Unit>;
   enraged: boolean;
   pools: Pool[];
+  gridSize: GridSize;
   /** Everything that has happened, oldest first. */
   events: CombatEvent[];
 }

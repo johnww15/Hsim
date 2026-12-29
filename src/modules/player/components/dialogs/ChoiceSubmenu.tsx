@@ -12,17 +12,18 @@ interface ChoiceSubmenuProps {
   value: string;
   options: { value: string; name: string }[];
   onChoose: (value: string) => void;
+  disabled?: boolean;
 }
 
 /** A menu entry that shows the current choice and opens the others. */
-export function ChoiceSubmenu({ label, value, options, onChoose }: ChoiceSubmenuProps) {
+export function ChoiceSubmenu({ label, value, options, onChoose, disabled }: ChoiceSubmenuProps) {
   return (
     <Menu
       checkedValues={{ choice: [value] }}
       onCheckedValueChange={(_, data) => onChoose(data.checkedItems[0]!)}
     >
       <MenuTrigger disableButtonEnhancement>
-        <MenuItem>
+        <MenuItem disabled={disabled}>
           {label}: {options.find((option) => option.value === value)?.name}
         </MenuItem>
       </MenuTrigger>

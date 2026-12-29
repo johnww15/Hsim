@@ -101,6 +101,7 @@ export function FightScreen(props: FightScreenProps) {
           ))}
         </div>
         <DodgeGrid
+          size={encounter.gridSize}
           position={healer.position}
           pools={snapshot.pools}
         />

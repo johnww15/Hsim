@@ -6,9 +6,11 @@ import {
   type Encounter,
   type FightAction,
 } from '../../encounters';
+import type { GridSize } from '../../entities';
 import { isFinished, Simulation } from '../../simulation';
 import { createMemoryAttemptStore, type AttemptStore } from '../storage/attemptStore';
 import { createMemoryBarStore, type BarStore } from '../storage/barStore';
+import { createMemoryGridStore, type GridStore } from '../storage/gridStore';
 import { createMemorySwitchStore, type SwitchStore } from '../storage/switchStore';
 import { createRoundSetup } from './roundSetup';
 import { takeSnapshot, type FightReport } from './snapshot';
@@ -33,6 +35,7 @@ export function createFightController(
   nextSeed: () => number = randomSeed,
   barStore: BarStore = createMemoryBarStore(),
   switchStore: SwitchStore = createMemorySwitchStore(),
+  gridStore: GridStore = createMemoryGridStore(),
 ) {
   /** Kept from one fight to the next. */
   let speed = 1;
@@ -42,7 +45,7 @@ export function createFightController(
     return created;
   };
 
-  const round = createRoundSetup(encounter, barStore, switchStore);
+  const round = createRoundSetup(encounter, barStore, switchStore, gridStore);
 
   let seed = nextSeed();
   let shown = round.encounter();
@@ -58,6 +61,7 @@ export function createFightController(
       canReplay: lastAttempt !== null,
       bar: round.bar(),
       off: round.off(),
+      gridSize: round.gridSize(),
     });
   let snapshot = snap();
 
@@ -74,7 +78,7 @@ export function createFightController(
       return;
     }
     lastAttempt = {
-      version: 3,
+      version: 4,
       seed,
       encounter: shown,
       actions: [...simulation.recording],
@@ -126,6 +130,13 @@ export function createFightController(
       }
     },
     switchable: round.switchable,
+    /** Changes the size of the grid between rounds. */
+    setGridSize(size: GridSize) {
+      if (betweenRounds()) {
+        round.setGridSize(size);
+        applySetup();
+      }
+    },
     /** Switches a mechanic on or off between rounds. */
     setMechanic(id: string, on: boolean) {
       if (betweenRounds() && round.setMechanic(id, on)) {

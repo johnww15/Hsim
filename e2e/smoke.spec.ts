@@ -87,7 +87,7 @@ test('the action bar is remembered, and W moves on the grid', async ({ page }) =
 
   await page.getByRole('button', { name: 'Start' }).click();
   await page.keyboard.press('w');
-  await expect(page.getByRole('img', { name: 'Your position: row 1, column 2' })).toBeVisible();
+  await expect(page.getByRole('img', { name: 'Your position: row 2, column 3' })).toBeVisible();
 });
 
 test('a switched-off attack stays off after a reload', async ({ page }) => {

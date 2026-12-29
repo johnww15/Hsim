@@ -19,6 +19,7 @@ export function strike(sourceId: string, targetId: string, everyMs: number, amou
 export const testEncounter: Encounter = {
   gcdMs: 1500,
   queueWindowMs: 300,
+  gridSize: 3,
   healerId: 'healer',
   mustSurvive: ['tank', 'healer'],
   units: [

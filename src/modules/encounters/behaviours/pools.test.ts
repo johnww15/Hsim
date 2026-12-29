@@ -1,16 +1,17 @@
 import { describe, expect, it } from 'vitest';
 import type { Direction } from '../../combat';
+import type { GridSize } from '../../entities';
 import { Simulation } from '../../simulation';
 import { createEncounterRules } from './encounterRules';
 import { strike, testEncounter } from './testEncounter';
 
-function fight(kind: 'soak' | 'avoid', seed = 1) {
+function fight(kind: 'soak' | 'avoid', seed = 1, gridSize: GridSize = 3) {
   const mechanic = {
     ...strike('boss', 'healer', 10_000, 50),
     firstMs: 3000,
     pool: { kind, warnMs: 2000, squares: kind === 'soak' ? 1 : 3 },
   };
-  const rules = createEncounterRules({ ...testEncounter, mechanics: [mechanic] });
+  const rules = createEncounterRules({ ...testEncounter, gridSize, mechanics: [mechanic] });
   const simulation = new Simulation(rules, seed);
   simulation.start();
   simulation.advance(1000);
@@ -68,5 +69,22 @@ describe('pool to avoid', () => {
     moved.advance(2000);
     expect(healer(moved).health).toBe(500);
     expect(moved.state.events.at(-1)).toMatchObject({ type: 'pool', handled: true });
+  });
+});
+
+describe('a larger grid', () => {
+  it('covers the same share of squares with a pool to avoid', () => {
+    expect(fight('avoid', 1, 3).state.pools[0]!.squares).toHaveLength(3);
+    expect(fight('avoid', 1, 5).state.pools[0]!.squares).toHaveLength(8);
+    expect(fight('avoid', 1, 7).state.pools[0]!.squares).toHaveLength(16);
+  });
+
+  it('keeps a soak pool within four steps of the player', () => {
+    for (let seed = 1; seed <= 50; seed += 1) {
+      const { x, y } = fight('soak', seed, 7).state.pools[0]!.squares[0]!;
+      const steps = Math.abs(x - 3) + Math.abs(y - 3);
+      expect(steps).toBeGreaterThan(0);
+      expect(steps).toBeLessThanOrEqual(4);
+    }
   });
 });

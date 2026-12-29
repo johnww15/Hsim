@@ -1,9 +1,17 @@
 import type { CombatState, Pool } from '../../combat';
-import { GRID_SIZE, type Position } from '../../entities';
+import type { Position } from '../../entities';
 import type { Context } from '../../simulation';
 import type { Encounter } from '../definitions/schema';
 
 type PoolSetup = NonNullable<Encounter['mechanics'][number]['pool']>;
+
+/** A soak pool lands within this many steps, so a large grid does not put it out of reach. */
+const SOAK_REACH = 4;
+
+/** The smallest grid's area. A pool to avoid is written for it and grows with larger ones. */
+const BASE_AREA = 9;
+
+const stepsBetween = (a: Position, b: Position) => Math.abs(a.x - b.x) + Math.abs(a.y - b.y);
 
 const same = (a: Position) => (b: Position) => a.x === b.x && a.y === b.y;
 
@@ -14,18 +22,24 @@ const same = (a: Position) => (b: Position) => a.x === b.x && a.y === b.y;
  */
 function pickSquares(context: Context<CombatState>, healerId: string, pool: PoolSetup): Position[] {
   const at = context.state.units[healerId]!.position;
+  const size = context.state.gridSize;
   const marked = context.state.pools.flatMap((other) => other.squares);
-  const free = Array.from({ length: GRID_SIZE * GRID_SIZE }, (_, i) => ({
-    x: i % GRID_SIZE,
-    y: Math.floor(i / GRID_SIZE),
+  const free = Array.from({ length: size * size }, (_, i) => ({
+    x: i % size,
+    y: Math.floor(i / size),
   })).filter((square) => !marked.some(same(square)));
 
   const picked: Position[] = [];
   if (pool.kind === 'avoid' && free.some(same(at))) {
     picked.push({ ...at });
   }
-  const rest = free.filter((square) => !same(square)(at));
-  while (picked.length < pool.squares && rest.length > 0) {
+  const count =
+    pool.kind === 'avoid' ? Math.round((pool.squares * size * size) / BASE_AREA) : pool.squares;
+  const rest = free.filter(
+    (square) =>
+      !same(square)(at) && (pool.kind === 'avoid' || stepsBetween(square, at) <= SOAK_REACH),
+  );
+  while (picked.length < count && rest.length > 0) {
     picked.push(...rest.splice(Math.floor(context.random() * rest.length), 1));
   }
   return picked;

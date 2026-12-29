@@ -1,7 +1,7 @@
 import { z } from 'zod';
 import { abilitySchema, effectListSchema } from '../../abilities';
 import { POOL_KINDS } from '../../combat';
-import { GRID_SIZE } from '../../entities';
+import { DEFAULT_GRID_SIZE, GRID_SIZES } from '../../entities';
 
 const id = z.string().min(1);
 
@@ -49,11 +49,11 @@ const mechanicSchema = z
       .strictObject({
         kind: z.enum(POOL_KINDS),
         warnMs: z.int().positive(),
-        /** At least one square is always left free. */
-        squares: z
-          .int()
-          .min(1)
-          .max(GRID_SIZE * GRID_SIZE - 1),
+        /**
+         * Squares on a 3 by 3 grid. A pool to avoid covers the same share of a
+         * larger one. At least one square is always left free.
+         */
+        squares: z.int().min(1).max(8),
       })
       .optional(),
     /** Makes each use a burst: it keeps hitting, from the start, for this long. */
@@ -101,6 +101,8 @@ export const encounterSchema = z
   .strictObject({
     gcdMs: z.int().nonnegative(),
     queueWindowMs: z.int().nonnegative(),
+    /** Squares along each side. The player can change it before a round. */
+    gridSize: z.literal(GRID_SIZES).default(DEFAULT_GRID_SIZE),
     healerId: id,
     /** The fight is lost when any of these units dies. */
     mustSurvive: z.array(id).min(1),

@@ -5,6 +5,7 @@ import { createBrowserBindingStore } from '../modules/input';
 import {
   createBrowserAttemptStore,
   createBrowserBarStore,
+  createBrowserGridStore,
   createBrowserSwitchStore,
   createFightController,
   FightScreen,
@@ -20,6 +21,7 @@ export function App() {
       undefined,
       createBrowserBarStore(() => window.localStorage),
       createBrowserSwitchStore(() => window.localStorage),
+      createBrowserGridStore(() => window.localStorage),
     ),
   );
 
