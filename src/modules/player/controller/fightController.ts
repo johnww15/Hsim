@@ -1,5 +1,5 @@
 import type { Ability } from '../../abilities';
-import type { CombatEvent, Direction, RejectionReason } from '../../combat';
+import type { CombatEvent, Direction, Pool, RejectionReason } from '../../combat';
 import {
   createEncounterRules,
   refusalsIn,
@@ -28,6 +28,7 @@ export interface FightSnapshot {
   speed: number;
   units: Record<string, Unit>;
   enraged: boolean;
+  pools: Pool[];
   /** The latest refused cast, so the screen can say why. */
   rejection: { time: number; reason: RejectionReason } | null;
   /** The encounter being shown, which during a replay is the saved one. */
@@ -102,13 +103,14 @@ export function createFightController(
   let snapshot = takeSnapshot();
 
   function takeSnapshot(): FightSnapshot {
-    const { units, events, enraged } = simulation.state;
+    const { units, events, enraged, pools } = simulation.state;
     const refused = events.findLast((event) => event.type === 'castRejected');
     return {
       status: simulation.status,
       now: simulation.now,
       speed,
       enraged,
+      pools: [...pools],
       units: Object.fromEntries(Object.entries(units).map(([id, unit]) => [id, { ...unit, cooldowns: { ...unit.cooldowns }, effects: unit.effects.map((effect) => ({ ...effect })) }])),
       rejection: refused ? { time: refused.time, reason: refused.reason } : null,
       encounter: shown,

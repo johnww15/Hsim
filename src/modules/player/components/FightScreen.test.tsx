@@ -5,8 +5,11 @@ import { firstFight } from '../../encounters';
 import { createFightController } from '../controller/fightController';
 import { FightScreen } from './FightScreen';
 
-function setup() {
-  const controller = createFightController(firstFight, undefined, () => 1);
+/** Pools need stepping out of the way, which most of these tests are not about. */
+const noPools = { ...firstFight, mechanics: firstFight.mechanics.filter((entry) => !entry.pool) };
+
+function setup(encounter = noPools) {
+  const controller = createFightController(encounter, undefined, () => 1);
   render(<FightScreen controller={controller} />);
   fireEvent.click(screen.getByRole('button', { name: 'Start' }));
   const runFor = (ms: number) =>
@@ -296,6 +299,17 @@ describe('FightScreen', () => {
     expect(log).toHaveTextContent('Crush hits Tank');
     expect(log).toHaveTextContent('Tank dies');
     expect(log).not.toHaveTextContent('Melee');
+  });
+
+  it('marks a pool on the grid until it lands', () => {
+    const { runFor } = setup(firstFight);
+    const grid = () => screen.getByRole('img', { name: /^Your position/ });
+    // The first Eruption lands at 9 seconds, after 2.5 seconds of warning.
+    runFor(7000);
+    expect(grid()).toHaveAccessibleName(/pool to avoid at row 2, column 2/);
+
+    runFor(2500);
+    expect(grid()).not.toHaveAccessibleName(/pool to avoid/);
   });
 
   it('moves attacks down the timeline and freezes on pause', () => {

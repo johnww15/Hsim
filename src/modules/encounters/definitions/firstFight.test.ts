@@ -13,6 +13,33 @@ type Choice = [abilityId: string, targetId: string] | null;
 type Fight = Simulation<CombatState, FightAction>;
 type Player = (party: Unit[], simulation: Fight) => Choice;
 
+/** One step towards a soak pool, or off a pool to avoid. */
+function stepAround(simulation: Fight) {
+  const { position } = simulation.state.units.healer!;
+  const { pools } = simulation.state;
+  const on = (x: number, y: number) => (at: { x: number; y: number }) => at.x === x && at.y === y;
+  const bad = pools.flatMap((pool) => (pool.kind === 'avoid' ? pool.squares : []));
+  const soak = pools.find((pool) => pool.kind === 'soak')?.squares[0];
+  const goal =
+    soak ??
+    (bad.some(on(position.x, position.y))
+      ? [0, 1, 2, 3, 4, 5, 6, 7, 8]
+          .map((i) => ({ x: i % 3, y: Math.floor(i / 3) }))
+          .filter((square) => !bad.some(on(square.x, square.y)))
+          .sort(
+            (a, b) =>
+              Math.abs(a.x - position.x) +
+              Math.abs(a.y - position.y) -
+              Math.abs(b.x - position.x) -
+              Math.abs(b.y - position.y),
+          )[0]
+      : undefined);
+  if (!goal || (goal.x === position.x && goal.y === position.y)) return;
+  const direction =
+    goal.x < position.x ? 'left' : goal.x > position.x ? 'right' : goal.y < position.y ? 'up' : 'down';
+  simulation.dispatch({ type: 'move', direction });
+}
+
 /** Lets an automated player act whenever the healer is free. */
 function play(choose: Player, seed = 1) {
   const simulation = new Simulation(createEncounterRules(firstFight), seed);
@@ -21,6 +48,7 @@ function play(choose: Player, seed = 1) {
     const units = Object.values(simulation.state.units);
     const healer = simulation.state.units.healer!;
     const party = units.filter((unit) => unit.team === 'party' && unit.health > 0);
+    if (choose !== idle) stepAround(simulation);
     const free = !healer.casting && simulation.now >= healer.gcdEndsAt;
     const choice = free ? choose(party, simulation) : null;
     if (choice) {
@@ -36,6 +64,14 @@ const mostHurt = (party: Unit[]) => [...party].sort((a, b) => fraction(a) - frac
 
 const idle: Player = () => null;
 
+/** Whether a pool will ask for a step soon, which would cut a channel short. */
+const poolDue = (now: number, withinMs: number) =>
+  firstFight.mechanics.some(({ pool, firstMs, everyMs }) => {
+    if (!pool) return false;
+    const next = firstMs + Math.max(0, Math.ceil((now - firstMs) / everyMs)) * everyMs;
+    return next - pool.warnMs < now + withinMs;
+  });
+
 /** Uses every ability for its purpose, and knows when the heavy tank blow comes. */
 const wholeKit: Player = (party, simulation) => {
   const healer = simulation.state.units.healer!;
@@ -46,7 +82,7 @@ const wholeKit: Player = (party, simulation) => {
     sinceFirst <= 0 ? -sinceFirst : (crush.everyMs - (sinceFirst % crush.everyMs)) % crush.everyMs;
   const worst = mostHurt(party);
   const radianceReady = (healer.cooldowns.radiance ?? 0) <= simulation.now;
-  if (radianceReady && party.filter((unit) => missing(unit) >= 150).length >= 4) {
+  if (radianceReady && !poolDue(simulation.now, 6000) && party.filter((unit) => missing(unit) >= 150).length >= 4) {
     return ['radiance', healer.id];
   }
 

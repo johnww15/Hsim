@@ -50,6 +50,11 @@ function describe(event: CombatEvent, context: LogContext): string | null {
       return `${action(event.effectId)} on ${unit(event.targetId)} ${REMOVED[event.reason]}`;
     case 'death':
       return `${unit(event.targetId)} dies`;
+    case 'pool': {
+      const [did, failed] =
+        event.kind === 'soak' ? ['You soak', 'You miss'] : ['You avoid', 'You stand in'];
+      return `${event.handled ? did : failed} ${action(event.effectId)}`;
+    }
     case 'enraged':
       return 'The boss is enraged';
     case 'manaSpent':

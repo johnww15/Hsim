@@ -1,5 +1,7 @@
 import { z } from 'zod';
 import { abilitySchema, effectListSchema } from '../../abilities';
+import { POOL_KINDS } from '../../combat';
+import { GRID_SIZE } from '../../entities';
 
 const id = z.string().min(1);
 
@@ -34,11 +36,36 @@ const mechanicSchema = z
     jitterMs: z.int().positive().optional(),
     /** The same effects abilities are made of. */
     effects: effectListSchema,
+    /**
+     * Marks squares of the grid ahead of each use. The effects then depend on
+     * where the healer stands as it lands.
+     */
+    pool: z
+      .strictObject({
+        kind: z.enum(POOL_KINDS),
+        warnMs: z.int().positive(),
+        /** At least one square is always left free. */
+        squares: z
+          .int()
+          .min(1)
+          .max(GRID_SIZE * GRID_SIZE - 1),
+      })
+      .optional(),
     /** Makes each use a burst: it keeps hitting, from the start, for this long. */
     burst: z
       .strictObject({ durationMs: z.int().positive(), hitEveryMs: z.int().positive() })
       .optional(),
   })
+  .refine(({ pool, burst }) => !pool || !burst, {
+    message: 'A pool cannot also be a burst',
+    path: ['pool'],
+  })
+  // The warning has to fit before the first use and between uses.
+  .refine(
+    ({ pool, firstMs, everyMs, jitterMs = 0 }) =>
+      !pool || (pool.warnMs < firstMs - jitterMs && pool.warnMs < everyMs - jitterMs * 2),
+    { message: 'Too long a warning for the timing', path: ['pool', 'warnMs'] },
+  )
   .refine(({ burst }) => !burst || burst.durationMs % burst.hitEveryMs === 0, {
     message: 'A burst must last a whole number of hits',
     path: ['burst', 'durationMs'],

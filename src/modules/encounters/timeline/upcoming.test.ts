@@ -8,16 +8,19 @@ describe('upcoming events', () => {
   it('lists attacks within the window in order, then enrage', () => {
     expect(at(0)).toEqual([
       ['Crush', 8000],
+      ['Eruption', 9000],
       ['Ambush', 11_000],
+      ['Meteor', 13_000],
       ['Shockwave', 15_000],
       ['Crush', 20_000],
       ['Inferno', 20_000],
+      ['Eruption', 20_000],
       ['Enrage', 75_000],
     ]);
   });
 
   it('drops an attack the moment it happens', () => {
-    expect(at(8000)[0]).toEqual(['Ambush', 11_000]);
+    expect(at(8000)[0]).toEqual(['Eruption', 9000]);
   });
 
   it('shows a burst from the warning until it ends', () => {

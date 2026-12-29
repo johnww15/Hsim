@@ -3,6 +3,7 @@ import { applyEffect, move, type CombatState, type Direction } from '../../comba
 import { createUnit, isAlive } from '../../entities';
 import type { Context, Rules } from '../../simulation';
 import type { Encounter } from '../definitions/schema';
+import { startPool } from './pools';
 
 export type FightAction =
   | { type: 'cast'; abilityId: string; targetId: string }
@@ -50,17 +51,26 @@ function startBurst(context: Context<CombatState>, entry: Mechanic, targetIds: s
   }
 }
 
-function scheduleMechanic(context: Context<CombatState>, entry: Mechanic, turn: number): void {
+function scheduleMechanic(
+  context: Context<CombatState>,
+  entry: Mechanic,
+  turn: number,
+  healerId: string,
+): void {
   const { firstMs, everyMs, jitterMs = 0 } = entry;
   // Measured from the usual time, so early and late uses do not add up.
   const shift = jitterMs === 0 ? 0 : Math.round((context.random() * 2 - 1) * jitterMs);
-  context.schedule(firstMs + turn * everyMs + shift - context.now, () => {
+  // A pool appears its warning time before it lands.
+  const warnMs = entry.pool?.warnMs ?? 0;
+  context.schedule(firstMs + turn * everyMs + shift - warnMs - context.now, () => {
     const source = context.state.units[entry.sourceId];
     if (!source || !isAlive(source)) return;
     const targetIds = targetsOf(context, entry, turn);
     if (entry.burst) startBurst(context, entry, targetIds);
-    else hit(context, entry, targetIds);
-    scheduleMechanic(context, entry, turn + 1);
+    else if (entry.pool) {
+      startPool(context, entry.id, entry.pool, healerId, () => hit(context, entry, targetIds));
+    } else hit(context, entry, targetIds);
+    scheduleMechanic(context, entry, turn + 1, healerId);
   });
 }
 
@@ -105,11 +115,14 @@ export function createEncounterRules(encounter: Encounter): Rules<CombatState, F
       units: Object.fromEntries(encounter.units.map((unit) => [unit.id, createUnit(unit)])),
       events: [],
       enraged: false,
+      pools: [],
     }),
     start(context) {
       scheduleEnrage(context, encounter);
       scheduleManaRegen(context);
-      for (const entry of encounter.mechanics) scheduleMechanic(context, entry, 0);
+      for (const entry of encounter.mechanics) {
+        scheduleMechanic(context, entry, 0, encounter.healerId);
+      }
     },
     applyAction(context, action) {
       const sourceId = encounter.healerId;

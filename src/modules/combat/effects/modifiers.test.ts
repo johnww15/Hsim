@@ -16,7 +16,7 @@ function fight(start: (context: Context<CombatState>) => void) {
         tank: createUnit({ ...setup, id: 'tank', name: 'Tank', team: 'party' }),
       },
       events: [],
-      enraged: false,
+      enraged: false,pools: [],
     }),
     start,
     applyAction: () => {},

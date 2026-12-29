@@ -3,6 +3,6 @@ export { applyEffect, dispel } from './effects/statusEffects';
 export { STATUS_KINDS } from './effects/statusKinds';
 export { DIRECTIONS, move, type Direction } from './movement/move';
 export { damage, heal } from './resolve';
-export { REJECTION_REASONS } from './types/state';
+export { POOL_KINDS, REJECTION_REASONS } from './types/state';
 export type { ModifiableStat } from '../entities';
-export type { CombatEvent, CombatState, RejectionReason } from './types/state';
+export type { CombatEvent, CombatState, Pool, PoolKind, RejectionReason } from './types/state';

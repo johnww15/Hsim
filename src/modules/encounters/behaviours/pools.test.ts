@@ -1,0 +1,68 @@
+import { describe, expect, it } from 'vitest';
+import type { Direction } from '../../combat';
+import { Simulation } from '../../simulation';
+import { createEncounterRules } from './encounterRules';
+import { strike, testEncounter } from './testEncounter';
+
+function fight(kind: 'soak' | 'avoid', seed = 1) {
+  const mechanic = {
+    ...strike('boss', 'healer', 10_000, 50),
+    firstMs: 3000,
+    pool: { kind, warnMs: 2000, squares: kind === 'soak' ? 1 : 3 },
+  };
+  const rules = createEncounterRules({ ...testEncounter, mechanics: [mechanic] });
+  const simulation = new Simulation(rules, seed);
+  simulation.start();
+  simulation.advance(1000);
+  return simulation;
+}
+
+type Fight = ReturnType<typeof fight>;
+const healer = (simulation: Fight) => simulation.state.units.healer!;
+
+function walkTo(simulation: Fight, x: number, y: number) {
+  const step = (direction: Direction) => simulation.dispatch({ type: 'move', direction });
+  while (healer(simulation).position.x !== x) step(healer(simulation).position.x > x ? 'left' : 'right');
+  while (healer(simulation).position.y !== y) step(healer(simulation).position.y > y ? 'up' : 'down');
+}
+
+describe('soak pool', () => {
+  it('appears away from the player, its warning ahead of landing', () => {
+    const [pool] = fight('soak').state.pools;
+
+    expect(pool).toMatchObject({ kind: 'soak', appearedAt: 1000, landsAt: 3000 });
+    expect(pool!.squares).toHaveLength(1);
+    expect(pool!.squares[0]).not.toEqual({ x: 1, y: 1 });
+  });
+
+  it('hurts unless the player is in it as it lands', () => {
+    const missed = fight('soak');
+    missed.advance(2000);
+    expect(healer(missed).health).toBe(450);
+    expect(missed.state.pools).toEqual([]);
+
+    const soaked = fight('soak');
+    const { x, y } = soaked.state.pools[0]!.squares[0]!;
+    walkTo(soaked, x, y);
+    soaked.advance(2000);
+    expect(healer(soaked).health).toBe(500);
+  });
+});
+
+describe('pool to avoid', () => {
+  it('always lands on the player, and hurts only if they stay', () => {
+    const stayed = fight('avoid');
+    expect(stayed.state.pools[0]!.squares).toContainEqual({ x: 1, y: 1 });
+    stayed.advance(2000);
+    expect(healer(stayed).health).toBe(450);
+
+    const moved = fight('avoid');
+    const bad = moved.state.pools[0]!.squares;
+    const all = [0, 1, 2, 3, 4, 5, 6, 7, 8].map((i) => ({ x: i % 3, y: Math.floor(i / 3) }));
+    const safe = all.find((square) => !bad.some((b) => b.x === square.x && b.y === square.y))!;
+    walkTo(moved, safe.x, safe.y);
+    moved.advance(2000);
+    expect(healer(moved).health).toBe(500);
+    expect(moved.state.events.at(-1)).toMatchObject({ type: 'pool', handled: true });
+  });
+});
