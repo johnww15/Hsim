@@ -36,6 +36,8 @@ export const abilitySchema = z
     target: z.enum(['ally', 'enemy', 'self', 'party']),
     /** By resource. It is paid as the cast lands. */
     cost: costSchema.default({}),
+    /** A heal over time on one ally also reaches this many who do not have it. */
+    extraTargets: z.int().positive().optional(),
     /** Zero means instant. */
     castMs: z.int().nonnegative(),
     /** The ability's own cooldown, apart from the global one. Zero means none. */
@@ -51,6 +53,11 @@ export const abilitySchema = z
     /** Neither waits for the shared cooldown nor starts it. */
     offGcd: z.boolean().optional(),
   })
+  .refine(
+    ({ extraTargets, target, effects }) =>
+      !extraTargets || (target === 'ally' && effects.some(({ type }) => type === 'healOverTime')),
+    { message: 'Only a heal over time on one ally can reach more', path: ['extraTargets'] },
+  )
   .refine(({ offGcd, castMs }) => !offGcd || castMs === 0, {
     message: 'Only an instant ability can be off the shared cooldown',
     path: ['offGcd'],
