@@ -36,7 +36,8 @@ export const firstFight = parseEncounter({
     tips: [
       'The tank takes the most damage. Watch that frame first.',
       'The timeline shows the big attacks before they land, so shield the tank before a heavy blow.',
-      'Red text on a frame is a debuff. It comes without warning and cannot be removed, so heal through it.',
+      'Small squares on a frame are effects: your shields and healing at the top right, harmful ones at the bottom left. A square turns grey as its time runs out.',
+      'Harmful effects cannot be removed yet, so heal through them.',
       'Mana is limited. Healing someone at nearly full health wastes it, so use the cheaper heal when there is time.',
       'A damage dealer who dies stops hurting the boss, so the fight takes longer.',
     ],
