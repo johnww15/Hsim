@@ -46,7 +46,7 @@ The browser test needs Chromium once: `pnpm exec playwright install chromium`.
 ## Rules the tooling enforces
 
 The `simulation`, `combat`, `entities`, `abilities`, `encounters` and `analytics` modules run without a screen.
-Lint and type check fail if they use React, Redux, Fluent UI or browser APIs.
+Lint and type check fail if they use React, Fluent UI or browser APIs.
 Lint also rejects `Math.random` and `Date.now` there, so fights can be replayed exactly.
 
 Lint warns when a source file passes 300 lines. Test and style files are exempt.

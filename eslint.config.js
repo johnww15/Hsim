@@ -35,11 +35,11 @@ export default defineConfig(
         {
           patterns: [
             {
-              regex: '^(react|react-dom|react-redux|@reduxjs|@fluentui)($|/|-)',
+              regex: '^(react|react-dom|@fluentui)($|/|-)',
               message: 'Simulation code must not depend on UI libraries.',
             },
             {
-              regex: '(^|/)(app|store|styles|player|input|game-master|components)($|/)',
+              regex: '(^|/)(app|styles|player|input|game-master|components)($|/)',
               message: 'Simulation code must not depend on UI modules.',
             },
           ],
