@@ -17,7 +17,7 @@ export const baseHealer = defineClass({
     },
     {
       id: 'quickHeal',
-      name: 'Quick Heal',
+      name: 'Fast Heal',
       description: 'A faster heal that costs more. Use it when someone is in danger.',
       target: 'ally',
       manaCost: 80,
@@ -27,7 +27,7 @@ export const baseHealer = defineClass({
     },
     {
       id: 'mend',
-      name: 'Mend',
+      name: 'Instant Heal',
       description: 'An instant heal. Save it for moments when you cannot wait.',
       target: 'ally',
       manaCost: 40,
@@ -57,7 +57,7 @@ export const baseHealer = defineClass({
     },
     {
       id: 'soothe',
-      name: 'Soothe',
+      name: 'Regen',
       description: 'Heals a little at a time. Place it early and cast other things while it works.',
       target: 'ally',
       manaCost: 50,
@@ -77,7 +77,7 @@ export const baseHealer = defineClass({
     },
     {
       id: 'radiance',
-      name: 'Radiance',
+      name: 'Big Heal',
       description:
         'Your big cooldown: heals the whole party while you hold still. Save it for a burst.',
       target: 'party',

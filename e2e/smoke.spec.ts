@@ -24,7 +24,7 @@ test('the built app can be played', async ({ page }) => {
   await expect.poll(() => valueOf(tankHealth), { timeout: 15_000 }).toBeLessThanOrEqual(850);
   const healthBefore = await valueOf(tankHealth);
   const manaBefore = await valueOf(mana);
-  await page.keyboard.press('3'); // Mend, the instant heal
+  await page.keyboard.press('3'); // Instant Heal, the instant heal
 
   await expect.poll(() => valueOf(tankHealth)).toBeGreaterThan(healthBefore);
   await expect.poll(() => valueOf(mana)).toBeLessThan(manaBefore);
@@ -50,7 +50,7 @@ test('keys can be rebound with modifiers, and are remembered', async ({ page }) 
   }
 
   await page.reload();
-  await expect(page.getByRole('button', { name: /^Mend, key Alt\+1,/ })).toBeVisible();
+  await expect(page.getByRole('button', { name: /^Instant Heal, key Alt\+1,/ })).toBeVisible();
   await page.getByRole('button', { name: 'Start' }).click();
   await page.keyboard.press('F1');
   await expect(page.locator('.party-frame', { hasText: 'You' })).toHaveAttribute(
@@ -58,7 +58,7 @@ test('keys can be rebound with modifiers, and are remembered', async ({ page }) 
     'true',
   );
   await page.keyboard.press('Alt+Digit1');
-  await expect(page.getByRole('button', { name: /^Mend, key Alt\+1, \d+s/ })).toBeVisible();
+  await expect(page.getByRole('button', { name: /^Instant Heal, key Alt\+1, \d+s/ })).toBeVisible();
 });
 
 test('the fight fits a 1280 by 720 window without scrolling', async ({ page }) => {

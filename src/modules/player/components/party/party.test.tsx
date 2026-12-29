@@ -91,7 +91,7 @@ describe('party frames', () => {
     fireEvent.keyDown(window, { code: 'Digit5' });
     runFor(100);
 
-    expect(screen.getByRole('img', { name: 'Soothe 8s' })).toBeInTheDocument();
+    expect(screen.getByRole('img', { name: 'Regen 8s' })).toBeInTheDocument();
     expect(screen.getByRole('img', { name: 'Shield 8s' })).toBeInTheDocument();
     const before = meter('Tank health');
     runFor(500);
