@@ -1,4 +1,5 @@
 import type { CSSProperties } from 'react';
+import { STATUS_KINDS } from '../../combat';
 import type { StatusEffect } from '../../entities';
 
 interface EffectSquareProps {
@@ -15,9 +16,11 @@ export function EffectSquare({ effect, name, now }: EffectSquareProps) {
   const elapsed = lasting ? 0 : 1 - left / effect.durationMs;
   const label = lasting ? name : `${name} ${Math.ceil(left / 1000)}s`;
 
+  const side = STATUS_KINDS[effect.kind].harmful ? 'harmful' : 'helpful';
+
   return (
     <span
-      className={`effect-square effect-${effect.kind}`}
+      className={`effect-square effect-${side} effect-${effect.kind}`}
       role="img"
       aria-label={label}
       title={label}
