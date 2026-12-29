@@ -17,7 +17,8 @@ export interface UpcomingEvent {
 export function upcomingEvents(encounter: Encounter, now: number, windowMs: number): UpcomingEvent[] {
   const events: UpcomingEvent[] = [];
   for (const entry of encounter.mechanics) {
-    if (entry.hidden) continue;
+    // A pool gives its own warning, on the grid.
+    if (entry.hidden || entry.pool) continue;
     const lastsMs = entry.burst?.durationMs ?? 0;
     const passed = Math.max(0, Math.floor((now - lastsMs - entry.firstMs) / entry.everyMs) + 1);
     for (let turn = passed; ; turn++) {
