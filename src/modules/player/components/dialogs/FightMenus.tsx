@@ -37,10 +37,12 @@ export function FightMenus(props: FightMenusProps) {
         onQuit={() => controller.toSetup()}
       >
         <SettingsMenu
+          classId={snapshot.classId}
+          onClass={(id) => controller.setClass(id)}
           speed={snapshot.speed}
           onSpeed={(speed) => controller.setSpeed(speed)}
           gridSize={snapshot.gridSize}
-          gridLocked={status === 'paused'}
+          locked={status === 'paused'}
           onGridSize={(size) => controller.setGridSize(size)}
           onOpen={onDialog}
         />
@@ -67,7 +69,7 @@ export function FightMenus(props: FightMenusProps) {
         onOpenChange={toggle('results')}
       />
       <Tutorial
-        encounter={{ ...encounter, abilities: controller.abilities }}
+        encounter={{ ...encounter, abilities: snapshot.abilities }}
         pauseKey={keys.pauseKey}
         selfKey={keys.selfKey}
         moveKeys={keys.moveKeys}

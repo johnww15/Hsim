@@ -23,6 +23,8 @@ export const REJECTION_REASONS = [
   'onCooldown',
   'invalidTarget',
   'notEnoughMana',
+  'noHealingOverTime',
+  'nobodyHurt',
 ] as const;
 
 export type RejectionReason = (typeof REJECTION_REASONS)[number];

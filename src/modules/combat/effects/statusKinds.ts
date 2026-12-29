@@ -11,6 +11,8 @@ export const STATUS_KINDS: Record<
   }
 > = {
   shield: { absorbs: true, harmful: false },
+  /** Spreads the holder's next heal over time to more allies. */
+  spread: { absorbs: false, harmful: false },
   healOverTime: { absorbs: false, harmful: false },
   damageOverTime: { absorbs: false, harmful: true },
   buff: { absorbs: false, harmful: false },

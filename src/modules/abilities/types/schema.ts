@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { effectSchema } from '../effects';
+import { effectSchema, leftBy } from '../effects';
 
 /** What an ability or an attack does. */
 export const effectListSchema = z
@@ -12,9 +12,10 @@ export const effectListSchema = z
       if (!('durationMs' in effect)) {
         return;
       }
-      const key = 'stat' in effect ? `${effect.type}:${effect.stat}` : effect.type;
+      const kind = leftBy(effect);
+      const key = 'stat' in effect ? `${kind}:${effect.stat}` : kind;
       if (lasting.has(key)) {
-        const message = `There can be only one ${effect.type} effect`;
+        const message = `There can be only one ${kind} effect`;
         context.addIssue({ code: 'custom', message, path: [i, 'type'] });
       }
       lasting.add(key);
@@ -27,8 +28,11 @@ export const abilitySchema = z
     name: z.string().min(1),
     /** When to use it. Numbers are added by the screen, so they stay correct. */
     description: z.string().optional(),
-    /** 'party' covers every living member of the caster's team, so needs no target. */
-    target: z.enum(['ally', 'enemy', 'party']),
+    /**
+     * 'self' is the caster, and 'party' every living member of their team.
+     * Neither needs a target.
+     */
+    target: z.enum(['ally', 'enemy', 'self', 'party']),
     manaCost: z.int().nonnegative(),
     /** Zero means instant. */
     castMs: z.int().nonnegative(),
@@ -42,6 +46,12 @@ export const abilitySchema = z
      * cast on the move. Separate from being channelled.
      */
     stopsOnMove: z.boolean().optional(),
+    /** Neither waits for the shared cooldown nor starts it. */
+    offGcd: z.boolean().optional(),
+  })
+  .refine(({ offGcd, castMs }) => !offGcd || castMs === 0, {
+    message: 'Only an instant ability can be off the shared cooldown',
+    path: ['offGcd'],
   })
   .refine(({ channel, castMs }) => !channel || (castMs > 0 && castMs % channel.tickMs === 0), {
     message: 'A channel must last a whole number of ticks',

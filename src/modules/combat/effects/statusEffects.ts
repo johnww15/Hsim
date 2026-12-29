@@ -13,7 +13,14 @@ interface EffectSetup {
   modifier?: Modifier;
   dispellable?: boolean;
   /** For an effect that acts at intervals. The amount is shared between the ticks. */
-  ticks?: { everyMs: number; run: (amount: number) => void };
+  ticks?: {
+    everyMs: number;
+    run: (amount: number) => void;
+    /** What each tick is worth, in order. Left out, the amount is split evenly. */
+    amounts?: readonly number[];
+    /** Ticks once as it is applied, as well as at each interval after. */
+    onApply?: boolean;
+  };
 }
 
 type RemovalReason = 'expired' | 'consumed' | 'refreshed' | 'dispelled' | 'death';
@@ -74,9 +81,12 @@ export function applyEffect(
     eventId: 0,
   };
   const expire = () => removeEffect(context, unit, effect, 'expired');
+  let firstTick: (() => void) | undefined;
   if (ticks) {
-    const perTick = amount / (durationMs / ticks.everyMs);
+    const even = amount / (durationMs / ticks.everyMs + (ticks.onApply ? 1 : 0));
+    let done = 0;
     const tick = () => {
+      const perTick = ticks.amounts?.[done++] ?? even;
       effect.remaining -= perTick;
       ticks.run(perTick);
       // The tick itself may have killed the holder, which removes the effect.
@@ -89,7 +99,10 @@ export function applyEffect(
         effect.eventId = context.schedule(ticks.everyMs, tick);
       }
     };
-    effect.eventId = context.schedule(ticks.everyMs, tick);
+    if (!ticks.onApply) {
+      effect.eventId = context.schedule(ticks.everyMs, tick);
+    }
+    firstTick = ticks.onApply ? tick : undefined;
   } else if (durationMs !== Infinity) {
     effect.eventId = context.schedule(durationMs, expire);
   }
@@ -103,6 +116,8 @@ export function applyEffect(
     kind,
     amount,
   });
+  // Last, so the effect is in place and recorded before it acts.
+  firstTick?.();
 }
 
 /** Uses up shields, oldest first, and returns the damage that gets through. */
@@ -150,4 +165,35 @@ export function removeAllEffects(context: Context<CombatState>, unit: Unit): voi
   for (const effect of [...unit.effects]) {
     removeEffect(context, unit, effect, 'death');
   }
+}
+
+/**
+ * Takes away the healing over time one unit has put on another, and returns what
+ * was still to come from it.
+ */
+export function consumeHealing(
+  context: Context<CombatState>,
+  targetId: string,
+  sourceId: string,
+): number {
+  const unit = context.state.units[targetId];
+  let total = 0;
+  for (const effect of [...(unit?.effects ?? [])]) {
+    if (effect.kind === 'healOverTime' && effect.sourceId === sourceId) {
+      total += effect.remaining;
+      removeEffect(context, unit!, effect, 'consumed');
+    }
+  }
+  return total;
+}
+
+/** Uses up a unit's spread, and returns how many more allies it reaches. Zero without one. */
+export function takeSpread(context: Context<CombatState>, unitId: string): number {
+  const unit = context.state.units[unitId];
+  const spread = unit?.effects.find((effect) => effect.kind === 'spread');
+  if (!spread) {
+    return 0;
+  }
+  removeEffect(context, unit!, spread, 'consumed');
+  return spread.remaining;
 }

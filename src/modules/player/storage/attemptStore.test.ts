@@ -4,7 +4,7 @@ import { firstFight, type Attempt } from '../../encounters';
 import { createBrowserAttemptStore } from './attemptStore';
 
 const attempt: Attempt = {
-  version: 6,
+  version: 7,
   seed: 1,
   encounter: firstFight,
   actions: [{ time: 100, action: { type: 'cast', abilityId: 'heal', targetId: 'tank' } }],

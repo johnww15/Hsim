@@ -13,6 +13,8 @@ const MESSAGES: Record<RejectionReason, string> = {
   onCooldown: 'Still on cooldown',
   invalidTarget: 'Select a target',
   notEnoughMana: 'Not enough mana',
+  noHealingOverTime: 'No healing over time to use',
+  nobodyHurt: 'Nobody is hurt',
 };
 
 interface CastBarProps {

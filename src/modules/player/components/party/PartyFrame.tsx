@@ -1,4 +1,5 @@
 import { STATUS_KINDS } from '../../../combat';
+import type { ClassProfile } from '../../../encounters';
 import { isAlive, type StatusEffect, type Unit } from '../../../entities';
 import { Bar } from '../fight/Bar';
 import { EffectSquare } from './EffectSquare';
@@ -8,6 +9,8 @@ interface PartyFrameProps {
   /** Simulation time, to count effects down. */
   now: number;
   abilityName: (abilityId: string) => string;
+  /** The chosen class, for where its effects sit and how they look. */
+  profile: ClassProfile;
   selected: boolean;
   onSelect: (unitId: string) => void;
   /** Called with the unit under the pointer, or an empty string when it leaves. */
@@ -24,6 +27,7 @@ export function PartyFrame({
   unit,
   now,
   abilityName,
+  profile,
   selected,
   onSelect,
   onHover,
@@ -31,17 +35,21 @@ export function PartyFrame({
   const alive = isAlive(unit);
   const low = alive && unit.health < unit.maxHealth * LOW_HEALTH;
   const dispellable = unit.effects.find((effect) => effect.dispellable);
-  const squares = (harmful: boolean) =>
-    unit.effects
-      .filter((effect) => STATUS_KINDS[effect.kind].harmful === harmful)
-      .map((effect) => (
-        <EffectSquare
-          key={keyOf(effect)}
-          effect={effect}
-          name={abilityName(effect.id)}
-          now={now}
-        />
-      ));
+  const squareOf = (effect: StatusEffect) => (
+    <EffectSquare
+      key={keyOf(effect)}
+      effect={effect}
+      name={abilityName(effect.id)}
+      now={now}
+      look={profile.looks[effect.id]}
+    />
+  );
+  const harmful = unit.effects.filter((effect) => STATUS_KINDS[effect.kind].harmful);
+  const helpful = unit.effects.filter((effect) => !STATUS_KINDS[effect.kind].harmful);
+  const placed = profile.places.map((abilityId) =>
+    helpful.find((effect) => effect.id === abilityId),
+  );
+  const others = helpful.filter((effect) => !placed.includes(effect));
 
   return (
     <button
@@ -71,8 +79,20 @@ export function PartyFrame({
       />
       {/* The middle is left clear, for the player's own buffs later. */}
       {dispellable && <span className={`party-dispel effect-${dispellable.kind}`} />}
-      <span className="party-buffs">{squares(false)}</span>
-      <span className="party-debuffs">{squares(true)}</span>
+      <span className="party-buffs">
+        {placed.map((effect, place) =>
+          effect ? (
+            squareOf(effect)
+          ) : (
+            <span
+              key={profile.places[place]}
+              className="effect-place"
+            />
+          ),
+        )}
+        {others.map(squareOf)}
+      </span>
+      <span className="party-debuffs">{harmful.map(squareOf)}</span>
     </button>
   );
 }

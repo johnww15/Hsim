@@ -71,7 +71,7 @@ describe('heal over time', () => {
     manaCost: 50,
     castMs: 0,
     cooldownMs: 0,
-    effects: [{ type: 'healOverTime', amount: 40, everyMs: 2000, durationMs: 6000 }],
+    effects: [{ type: 'healOverTime', amount: 40, everyMs: 2000, durationMs: 6000, onCast: false }],
   };
   const cast: FightAction = { type: 'cast', abilityId: 'soothe', targetId: 'tank' };
   const run = (health: number, mechanics: Encounter['mechanics'] = []) => {
@@ -129,7 +129,7 @@ describe('an ability with two lasting effects', () => {
     cooldownMs: 0,
     effects: [
       { type: 'shield' as const, amount: 100, durationMs: 8000 },
-      { type: 'healOverTime' as const, amount: 10, everyMs: 1000, durationMs: 4000 },
+      { type: 'healOverTime' as const, amount: 10, everyMs: 1000, durationMs: 4000, onCast: false },
     ],
   };
   const action: FightAction = { type: 'cast', abilityId: 'ward', targetId: 'tank' };

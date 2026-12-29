@@ -1,7 +1,8 @@
-import { type CombatState, type RejectionReason } from '../../combat';
+import type { CombatState, RejectionReason } from '../../combat';
 import { isAlive, type Unit } from '../../entities';
 import type { Context } from '../../simulation';
-import { performEffect } from '../effects';
+import { actsOnce, performEffect, refusalOf } from '../effects';
+import { spreadTo } from './spread';
 import type { Ability } from '../types/schema';
 
 /** What an encounter decides about casting. */
@@ -18,12 +19,21 @@ interface CastRequest {
   abilityId: string;
 }
 
+/** For a party ability the caster stands for the whole team. */
+const aimsAtCaster = (ability: Ability) => ability.target === 'self' || ability.target === 'party';
+
+const teamOf = (units: CombatState['units'], sourceId: string) =>
+  Object.values(units).filter((unit) => unit.team === units[sourceId]!.team && isAlive(unit));
+
+/** The units an ability is aimed at. */
+const aimedBy = (units: CombatState['units'], ability: Ability, source: Unit, target: Unit) =>
+  ability.target === 'party' ? teamOf(units, source.id) : [target];
+
 function isValidTarget(source: Unit, target: Unit | undefined, ability: Ability): target is Unit {
   if (!target || !isAlive(target)) {
     return false;
   }
-  // A party ability is aimed at the caster, which stands for the whole team.
-  if (ability.target === 'party') {
+  if (aimsAtCaster(ability)) {
     return target.id === source.id;
   }
   return (ability.target === 'ally') === (source.team === target.team);
@@ -34,6 +44,7 @@ function rejectionFor(
   source: Unit,
   target: Unit | undefined,
   ability: Ability,
+  units: CombatState['units'],
 ): RejectionReason | null {
   if (!isAlive(source)) {
     return 'casterDead';
@@ -41,7 +52,7 @@ function rejectionFor(
   if (source.casting) {
     return 'alreadyCasting';
   }
-  if (now < source.gcdEndsAt) {
+  if (!ability.offGcd && now < source.gcdEndsAt) {
     return 'onGlobalCooldown';
   }
   if (now < (source.cooldowns[ability.id] ?? 0)) {
@@ -52,6 +63,17 @@ function rejectionFor(
   }
   if (source.mana < ability.manaCost) {
     return 'notEnoughMana';
+  }
+  const cast = {
+    sourceId: source.id,
+    aimed: aimedBy(units, ability, source, target),
+    team: teamOf(units, source.id),
+  };
+  for (const effect of ability.effects) {
+    const reason = refusalOf(effect, cast);
+    if (reason) {
+      return reason;
+    }
   }
   return null;
 }
@@ -75,13 +97,10 @@ function pay(context: Context<CombatState>, source: Unit, ability: Ability): voi
 function applyEffects(context: Context<CombatState>, request: CastRequest, ability: Ability): void {
   const { units } = context.state;
   const { sourceId, targetId, abilityId } = request;
-  const team = units[sourceId]!.team;
-  const hit =
-    ability.target === 'party'
-      ? Object.values(units).filter((unit) => unit.team === team && isAlive(unit))
-      : [units[targetId]!];
+  const aimed = aimedBy(units, ability, units[sourceId]!, units[targetId]!);
+  const hit = [...aimed, ...spreadTo(context, request, ability)];
   for (const effect of ability.effects) {
-    for (const unit of hit) {
+    for (const unit of actsOnce(effect) ? [units[sourceId]!] : hit) {
       performEffect(context, effect, { effectId: abilityId, sourceId, targetId: unit.id });
     }
   }
@@ -180,8 +199,8 @@ export function startCast(
   const { sourceId, abilityId } = pressed;
   const source = units[sourceId];
   const ability = rules.abilities.get(abilityId);
-  // Whatever was selected or hovered does not matter to a party ability.
-  const targetId = ability?.target === 'party' ? sourceId : pressed.targetId;
+  // Whatever was selected or hovered does not matter to one that needs no target.
+  const targetId = ability && aimsAtCaster(ability) ? sourceId : pressed.targetId;
   const request = { sourceId, targetId, abilityId };
   const time = context.now;
   const refuse = (reason: RejectionReason) =>
@@ -191,7 +210,7 @@ export function startCast(
     refuse('unknownAbility');
     return;
   }
-  const reason = rejectionFor(time, source, units[targetId], ability);
+  const reason = rejectionFor(time, source, units[targetId], ability, units);
   const busy = reason === 'alreadyCasting' || reason === 'onGlobalCooldown';
   if (busy && queueCast(context, request, ability, rules)) {
     return;
@@ -201,7 +220,9 @@ export function startCast(
     return;
   }
 
-  source.gcdEndsAt = time + rules.gcdMs;
+  if (!ability.offGcd) {
+    source.gcdEndsAt = time + rules.gcdMs;
+  }
   events.push({ type: 'castStarted', time, sourceId, targetId, abilityId });
   if (ability.castMs === 0) {
     land(context, request, ability);

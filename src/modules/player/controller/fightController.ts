@@ -1,6 +1,7 @@
 import type { Direction } from '../../combat';
 import {
   createEncounterRules,
+  HEALER_CLASSES,
   refusalsIn,
   type Attempt,
   type Encounter,
@@ -9,7 +10,8 @@ import {
 import type { GridSize } from '../../entities';
 import { isFinished, Simulation } from '../../simulation';
 import { createMemoryAttemptStore, type AttemptStore } from '../storage/attemptStore';
-import { createMemoryBarStore, type BarStore } from '../storage/barStore';
+import { createMemoryBarStore, type BarStores } from '../storage/barStore';
+import { createMemoryClassStore, type ClassStore } from '../storage/classStore';
 import { createMemoryGridStore, type GridStore } from '../storage/gridStore';
 import { createMemorySwitchStore, type SwitchStore } from '../storage/switchStore';
 import { createRoundSetup } from './roundSetup';
@@ -33,9 +35,10 @@ export function createFightController(
   encounter: Encounter,
   store: AttemptStore = createMemoryAttemptStore(),
   nextSeed: () => number = randomSeed,
-  barStore: BarStore = createMemoryBarStore(),
+  barStores: BarStores = createMemoryBarStore(),
   switchStore: SwitchStore = createMemorySwitchStore(),
   gridStore: GridStore = createMemoryGridStore(),
+  classStore: ClassStore = createMemoryClassStore(),
 ) {
   /** Kept from one fight to the next. */
   let speed = 1;
@@ -45,7 +48,9 @@ export function createFightController(
     return created;
   };
 
-  const round = createRoundSetup(encounter, barStore, switchStore, gridStore);
+  const round = createRoundSetup(encounter, barStores, switchStore, gridStore, classStore);
+  /** The class a fight was set up for. One as written belongs to the first. */
+  const classOf = (from: Encounter) => from.classId ?? HEALER_CLASSES[0]!.id;
 
   let seed = nextSeed();
   let shown = round.encounter();
@@ -53,16 +58,21 @@ export function createFightController(
   let replayed: Attempt | null = null;
   let lastAttempt = store.load();
   const listeners = new Set<() => void>();
-  const snap = () =>
-    takeSnapshot(simulation, {
+  const snap = () => {
+    // A replay shows the bar of the class it was played with.
+    const classId = replayed ? classOf(shown) : round.classId();
+    return takeSnapshot(simulation, {
       speed,
       replayed,
       encounter: shown,
       canReplay: lastAttempt !== null,
-      bar: round.bar(),
+      classId,
+      abilities: round.abilitiesOf(classId),
+      bar: round.bar(classId),
       off: round.off(),
       gridSize: round.gridSize(),
     });
+  };
   let snapshot = snap();
 
   function publish(): void {
@@ -78,7 +88,7 @@ export function createFightController(
       return;
     }
     lastAttempt = {
-      version: 6,
+      version: 7,
       seed,
       encounter: shown,
       actions: [...simulation.recording],
@@ -119,10 +129,15 @@ export function createFightController(
     report: (): FightReport => ({
       events: simulation.state.events,
       encounter: shown,
-      abilities: encounter.abilities,
+      abilities: round.abilitiesOf(classOf(shown)),
     }),
-    /** Every ability on offer, whatever is on the bar. */
-    abilities: encounter.abilities,
+    /** Changes healer class between rounds. */
+    setClass(classId: string) {
+      if (betweenRounds()) {
+        round.setClass(classId);
+        applySetup();
+      }
+    },
     /** Changes the bar between rounds. */
     setSlot(slot: number, abilityId: string | null) {
       if (betweenRounds() && round.setSlot(slot, abilityId)) {

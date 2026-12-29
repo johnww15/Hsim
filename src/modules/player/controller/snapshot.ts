@@ -25,6 +25,10 @@ export interface FightSnapshot {
   encounter: Encounter;
   replaying: boolean;
   canReplay: boolean;
+  /** The healer class in view: the chosen one, or the one a replay was played with. */
+  classId: string;
+  /** Every ability of that class, whatever is on the bar. */
+  abilities: Ability[];
   /** The player's action bar. Its abilities make up the next round. */
   bar: ActionBar;
   /** Mechanics the player has switched off for the next round. */
@@ -40,13 +44,13 @@ export interface FightReport {
   events: readonly CombatEvent[];
   encounter: Encounter;
   /** Every ability, so a replay of another setup can still be named. */
-  abilities: readonly Ability[];
+  abilities: Ability[];
 }
 
 /** The parts of a snapshot the simulation does not hold. */
 type Around = Pick<
   FightSnapshot,
-  'speed' | 'encounter' | 'canReplay' | 'bar' | 'off' | 'gridSize'
+  'speed' | 'encounter' | 'canReplay' | 'classId' | 'abilities' | 'bar' | 'off' | 'gridSize'
 > & {
   replayed: Attempt | null;
 };

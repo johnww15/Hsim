@@ -4,7 +4,7 @@ import { describeEffect, seconds, type Ability } from '../../../abilities';
 function statsOf(ability: Ability): string {
   const toParty = ability.target === 'party';
   const effects = ability.effects.map((effect) => describeEffect(effect, toParty));
-  const { castMs, channel, stopsOnMove } = ability;
+  const { castMs, channel, stopsOnMove, offGcd } = ability;
   const cast =
     castMs === 0
       ? 'Instant'
@@ -12,9 +12,12 @@ function statsOf(ability: Ability): string {
         ? `${seconds(castMs)} channel, every ${seconds(channel.tickMs)}`
         : `${seconds(castMs)} cast`;
   const moving = castMs > 0 && stopsOnMove !== false ? ['stops if you move'] : [];
+  const shared = offGcd ? ['no shared wait'] : [];
   const cooldown = ability.cooldownMs === 0 ? [] : [`${seconds(ability.cooldownMs)} cooldown`];
 
-  return [...effects, `${ability.manaCost} mana`, cast, ...cooldown, ...moving].join(' · ');
+  return [...effects, `${ability.manaCost} mana`, cast, ...cooldown, ...shared, ...moving].join(
+    ' · ',
+  );
 }
 
 export function AbilityTooltip({ ability }: { ability: Ability }) {

@@ -1,6 +1,7 @@
-import type { Encounter } from '../../encounters';
+import { HEALER_CLASSES, type Encounter } from '../../encounters';
 import type { GridSize } from '../../entities';
-import { assignSlot, restoreBar, type ActionBar, type BarStore } from '../storage/barStore';
+import { assignSlot, restoreBar, type ActionBar, type BarStores } from '../storage/barStore';
+import type { ClassStore } from '../storage/classStore';
 import type { GridStore } from '../storage/gridStore';
 import type { SwitchStore } from '../storage/switchStore';
 
@@ -10,25 +11,53 @@ import type { SwitchStore } from '../storage/switchStore';
  */
 export function createRoundSetup(
   encounter: Encounter,
-  barStore: BarStore,
+  barStores: BarStores,
   switchStore: SwitchStore,
   gridStore: GridStore,
+  classStore: ClassStore,
 ) {
-  const abilityIds = encounter.abilities.map((ability) => ability.id);
-  let bar = restoreBar(barStore.load(), abilityIds);
+  const [own, ...others] = HEALER_CLASSES;
+  /** The fight as written is played by the first class; the others bring their own. */
+  const abilitiesOf = (classId: string) =>
+    others.find((profile) => profile.id === classId)?.abilities ?? encounter.abilities;
+  const guideOf = (classId: string) => {
+    const tips = HEALER_CLASSES.find((profile) => profile.id === classId)!.tips;
+    return encounter.guide && { ...encounter.guide, tips: [...tips, ...encounter.guide.tips] };
+  };
+  /** A saved class the game no longer has is ignored. */
+  const saved = classStore.load();
+  let classId = others.find((profile) => profile.id === saved)?.id ?? own!.id;
+  const barOf = (id: string) =>
+    restoreBar(
+      barStores(id).load(),
+      abilitiesOf(id).map((ability) => ability.id),
+    );
+  let bar = barOf(classId);
   const switchable = encounter.mechanics.filter((entry) => entry.switchable);
   // A saved id that can no longer be switched is ignored.
-  const saved = switchStore.load() ?? [];
+  const savedOff = switchStore.load() ?? [];
   let off: readonly string[] = switchable
     .map((entry) => entry.id)
-    .filter((id) => saved.includes(id));
+    .filter((id) => savedOff.includes(id));
 
   let gridSize = gridStore.load() ?? encounter.gridSize;
 
   return {
     /** Every mechanic the player can switch, on or off. */
     switchable,
-    bar: (): ActionBar => bar,
+    classId: () => classId,
+    /** Every ability of the chosen class, or of the class a replay was played with. */
+    abilitiesOf,
+    /** The bar of the chosen class, or of another. */
+    bar: (id = classId): ActionBar => (id === classId ? bar : barOf(id)),
+    setClass(id: string) {
+      if (!HEALER_CLASSES.some((profile) => profile.id === id)) {
+        return;
+      }
+      classId = id;
+      bar = barOf(id);
+      classStore.save(id);
+    },
     off: () => off,
     gridSize: () => gridSize,
     /**
@@ -38,7 +67,9 @@ export function createRoundSetup(
     encounter: (): Encounter => ({
       ...encounter,
       gridSize,
-      abilities: encounter.abilities.filter((ability) => bar.includes(ability.id)),
+      classId,
+      guide: guideOf(classId),
+      abilities: abilitiesOf(classId).filter((ability) => bar.includes(ability.id)),
       mechanics: encounter.mechanics.filter((entry) => !off.includes(entry.id)),
     }),
     /** Returns whether anything changed. One ability always stays on the bar. */
@@ -48,7 +79,7 @@ export function createRoundSetup(
         return false;
       }
       bar = next;
-      barStore.save(bar);
+      barStores(classId).save(bar);
       return true;
     },
     setGridSize(size: GridSize) {

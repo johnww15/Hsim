@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import { HEALER_CLASSES } from '../../encounters';
 import { createBrowserStore, createMemoryStore, type Store } from '../../persistence';
 
 export const SLOT_COUNT = 12;
@@ -33,7 +34,23 @@ export type BarStore = Store<ActionBar>;
 
 const savedSchema = z.array(z.string().nullable());
 
-export const createBrowserBarStore = (storage: () => Storage): BarStore =>
-  createBrowserStore<ActionBar>(storage, 'healing-simulator:action-bar', savedSchema, 'action bar');
+/** Each healer class keeps its own bar. */
+export type BarStores = (classId: string) => BarStore;
 
-export const createMemoryBarStore = (): BarStore => createMemoryStore<ActionBar>();
+export const createBrowserBarStore =
+  (storage: () => Storage): BarStores =>
+  (classId) => {
+    // The first class keeps the name its bar was saved under before there were others.
+    const suffix = classId === HEALER_CLASSES[0]!.id ? '' : `:${classId}`;
+    const key = `healing-simulator:action-bar${suffix}`;
+    return createBrowserStore<ActionBar>(storage, key, savedSchema, 'action bar');
+  };
+
+export function createMemoryBarStore(): BarStores {
+  const stores = new Map<string, BarStore>();
+  return (classId) => {
+    const store = stores.get(classId) ?? createMemoryStore<ActionBar>();
+    stores.set(classId, store);
+    return store;
+  };
+}

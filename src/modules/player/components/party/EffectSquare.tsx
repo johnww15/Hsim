@@ -1,16 +1,20 @@
 import type { CSSProperties } from 'react';
 import { STATUS_KINDS } from '../../../combat';
+import type { Look } from '../../../encounters';
 import type { StatusEffect } from '../../../entities';
+import { HealIcon } from './HealIcon';
 
 interface EffectSquareProps {
   effect: StatusEffect;
   name: string;
   /** Simulation time, to work out how much of the effect has passed. */
   now: number;
+  /** The class's own colour and icon for it, if it has them. */
+  look: Look | undefined;
 }
 
 /** One effect on a party frame, losing its colour clockwise as its time runs out. */
-export function EffectSquare({ effect, name, now }: EffectSquareProps) {
+export function EffectSquare({ effect, name, now, look }: EffectSquareProps) {
   const left = effect.expiresAt - now;
   const lasting = effect.durationMs === Infinity;
   const elapsed = lasting ? 0 : 1 - left / effect.durationMs;
@@ -20,11 +24,13 @@ export function EffectSquare({ effect, name, now }: EffectSquareProps) {
 
   return (
     <span
-      className={`effect-square effect-${side} effect-${effect.kind}`}
+      className={`effect-square effect-${side} effect-${effect.kind}${look ? ` tone-${look.tone}` : ''}`}
       role="img"
       aria-label={label}
       title={label}
       style={{ '--elapsed': `${elapsed * 360}deg` } as CSSProperties}
-    />
+    >
+      {look?.shape && <HealIcon shape={look.shape} />}
+    </span>
   );
 }

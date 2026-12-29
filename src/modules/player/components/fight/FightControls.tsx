@@ -25,10 +25,12 @@ export function FightControls({ controller, snapshot, pauseKey, onOpen }: FightC
           Start
         </Button>
         <SettingsMenu
+          classId={snapshot.classId}
+          onClass={(id) => controller.setClass(id)}
           speed={speed}
           onSpeed={(next) => controller.setSpeed(next)}
           gridSize={snapshot.gridSize}
-          gridLocked={false}
+          locked={false}
           onGridSize={(size) => controller.setGridSize(size)}
           onOpen={onOpen}
         />
