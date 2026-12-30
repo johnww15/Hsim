@@ -45,6 +45,17 @@ describe('action bar', () => {
     expect(screen.getByRole('meter', { name: 'Cast' })).toBeInTheDocument();
   });
 
+  it('flashes a button on each press of its key, during a fight', () => {
+    setup();
+    const flash = () => document.querySelector('.ability-press');
+    fireEvent.keyDown(window, { code: 'Digit1' });
+    const first = flash();
+    expect(first).not.toBeNull();
+    fireEvent.keyDown(window, { code: 'Digit1' });
+    expect(flash()).not.toBe(first);
+    expect(document.querySelectorAll('.ability-press')).toHaveLength(1);
+  });
+
   it('lets the bar change between rounds but not during one', () => {
     const { runFor } = setup();
     fireEvent.click(screen.getByRole('button', { name: /^Shield, key 5/ }));

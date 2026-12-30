@@ -57,6 +57,23 @@
   pointer-events: none;
 }
 
+.ability-press {
+  position: absolute;
+  inset: -1px;
+  border: 2px solid #fff;
+  border-radius: inherit;
+  background: rgb(255 255 255 / 35%);
+  opacity: 0;
+  pointer-events: none;
+  animation: ability-press 250ms ease-out;
+}
+
+@keyframes ability-press {
+  from {
+    opacity: 1;
+  }
+}
+
 .ability-cooling {
   border-style: dashed;
   color: var(--colorNeutralForeground3);
@@ -64,7 +81,7 @@
 }
 
 /* Drains the colour from everything except the countdown, red cost included. */
-.ability-cooling > :not(.ability-countdown) {
+.ability-cooling > :not(.ability-countdown, .ability-press) {
   filter: grayscale(1);
   opacity: 0.6;
 }

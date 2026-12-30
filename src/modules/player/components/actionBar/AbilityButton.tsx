@@ -16,13 +16,16 @@ interface AbilityButtonProps {
   cooldownMs: number;
   affordable: boolean;
   queued: boolean;
+  /** A change flashes the button. */
+  presses: number;
   onUse?: () => void;
   /** Wraps the button, to open a menu from it. */
   wrap?: (button: ReactElement) => ReactElement;
 }
 
 export function AbilityButton(props: AbilityButtonProps) {
-  const { ability, look, hotkey, waiting, cooldownMs, affordable, queued, onUse, wrap } = props;
+  const { ability, look, hotkey, waiting, cooldownMs, affordable, queued, presses, onUse, wrap } =
+    props;
   const coolingDown = cooldownMs > 0;
   const secondsLeft = Math.ceil(cooldownMs / 1000);
   // The cost stays in view, so the player can see what to wait for.
@@ -58,6 +61,13 @@ export function AbilityButton(props: AbilityButtonProps) {
         <span className="ability-name">{ability.name}</span>
         <span className={short ? 'ability-cost ability-cost-short' : 'ability-cost'}>{cost}</span>
         {coolingDown && <span className="ability-countdown">{secondsLeft}</span>}
+        {/* A new one for each press, so the animation starts again. */}
+        {presses > 0 && (
+          <span
+            key={presses}
+            className="ability-press"
+          />
+        )}
       </button>
     </Tooltip>
   );

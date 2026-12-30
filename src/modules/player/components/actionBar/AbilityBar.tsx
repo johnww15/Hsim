@@ -17,12 +17,26 @@ interface AbilityBarProps {
   gcdMs: number;
   /** Slots cast during a round, and can be changed between rounds. */
   inProgress: boolean;
-  onUse: (abilityId: string) => void;
+  /** How often each slot has been used. */
+  presses: Record<number, number>;
+  onUse: (slot: number) => void;
   onAssign: (slot: number, abilityId: string | null) => void;
 }
 
 export function AbilityBar(props: AbilityBarProps) {
-  const { bar, abilities, looks, hotkey, caster, now, gcdMs, inProgress, onUse, onAssign } = props;
+  const {
+    bar,
+    abilities,
+    looks,
+    hotkey,
+    caster,
+    now,
+    gcdMs,
+    inProgress,
+    presses,
+    onUse,
+    onAssign,
+  } = props;
   const gcdLeft = Math.max(0, caster.gcdEndsAt - now);
   const filled = bar.filter((id) => id !== null).length;
 
@@ -70,7 +84,8 @@ export function AbilityBar(props: AbilityBarProps) {
               cooldownMs={cooldownMs}
               affordable={shortOf(caster, ability.cost) === null}
               queued={inProgress && caster.queued?.abilityId === ability.id}
-              onUse={inProgress ? () => onUse(ability.id) : undefined}
+              presses={presses[slot] ?? 0}
+              onUse={inProgress ? () => onUse(slot) : undefined}
               wrap={wrap}
             />
           </div>
