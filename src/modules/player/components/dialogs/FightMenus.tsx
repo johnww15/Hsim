@@ -24,8 +24,8 @@ export function FightMenus(props: FightMenusProps) {
   return (
     <>
       <PauseMenu
-        open={status === 'paused' && dialog === null}
-        replaying={replaying}
+        // A replay is paused without it, so its timeline can still be pointed at.
+        open={status === 'paused' && dialog === null && !replaying}
         onResume={() => controller.togglePause()}
         onRestart={() => controller.restart()}
         onQuit={() => controller.toSetup()}

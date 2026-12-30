@@ -35,6 +35,33 @@ export function refusalsIn(events: readonly CombatEvent[]): Refusal[] {
   );
 }
 
+/** One press of an ability in an attempt, and why it did nothing if it did. */
+export interface Press {
+  time: number;
+  abilityId: string;
+  targetId: string;
+  refused?: Refusal['reason'];
+}
+
+export function pressesIn(attempt: Attempt): Press[] {
+  const presses: Press[] = attempt.actions.flatMap(({ time, action }) =>
+    action.type === 'cast'
+      ? [{ time, abilityId: action.abilityId, targetId: action.targetId }]
+      : [],
+  );
+  // A press held in the queue can be refused later than it was made.
+  for (const refusal of attempt.refused) {
+    const press = presses.findLast(
+      (entry) =>
+        entry.abilityId === refusal.abilityId && entry.time <= refusal.time && !entry.refused,
+    );
+    if (press) {
+      press.refused = refusal.reason;
+    }
+  }
+  return presses;
+}
+
 /** Casts that worked the first time but were refused in the replay. */
 export function skippedCasts(attempt: Attempt, events: readonly CombatEvent[]): Refusal[] {
   const key = (refusal: Refusal) => `${refusal.time}:${refusal.abilityId}`;

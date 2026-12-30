@@ -10,7 +10,6 @@ import type { ReactNode } from 'react';
 
 interface PauseMenuProps {
   open: boolean;
-  replaying: boolean;
   onResume: () => void;
   onRestart: () => void;
   onQuit: () => void;
@@ -19,7 +18,7 @@ interface PauseMenuProps {
 }
 
 export function PauseMenu(props: PauseMenuProps) {
-  const { open, replaying, onResume, onRestart, onQuit, children } = props;
+  const { open, onResume, onRestart, onQuit, children } = props;
 
   return (
     <Dialog
@@ -41,7 +40,7 @@ export function PauseMenu(props: PauseMenuProps) {
             >
               Resume
             </Button>
-            <Button onClick={onRestart}>{replaying ? 'Play again' : 'Restart'}</Button>
+            <Button onClick={onRestart}>Restart</Button>
             {children}
             <Button onClick={onQuit}>Quit to setup</Button>
           </DialogContent>

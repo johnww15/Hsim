@@ -1,10 +1,12 @@
 import type { Ability } from '../../abilities';
 import type { CombatEvent, CombatState, Pool, RejectionReason } from '../../combat';
 import {
+  pressesIn,
   skippedCasts,
   type Attempt,
   type Encounter,
   type FightAction,
+  type Press,
   type Refusal,
 } from '../../encounters';
 import type { Unit } from '../../entities';
@@ -38,6 +40,8 @@ export interface FightSnapshot {
   grid: GridChoice;
   /** Casts from the replayed attempt that were no longer possible. */
   skipped: Refusal[];
+  /** Every press of the replayed attempt, past and still to come. */
+  presses: Press[];
 }
 
 /** What the results screen is worked out from. */
@@ -81,5 +85,6 @@ export function takeSnapshot(
     rejection: refused ? { time: refused.time, reason: refused.reason } : null,
     replaying: replayed !== null,
     skipped: replayed ? skippedCasts(replayed, events) : [],
+    presses: replayed ? pressesIn(replayed) : [],
   };
 }

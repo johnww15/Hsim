@@ -26,8 +26,11 @@ export function FightControls({ controller, snapshot, pauseKey, asInFight }: Fig
   }
   // It stays while paused, so nothing below it moves.
   return (
-    <Button onClick={() => controller.togglePause()}>
-      {status === 'paused' ? 'Resume' : 'Pause'} ({pauseKey})
-    </Button>
+    <>
+      <Button onClick={() => controller.togglePause()}>
+        {status === 'paused' ? 'Resume' : 'Pause'} ({pauseKey})
+      </Button>
+      {snapshot.replaying && <Button onClick={() => controller.endReplay()}>End replay</Button>}
+    </>
   );
 }

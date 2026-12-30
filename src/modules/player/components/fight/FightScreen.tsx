@@ -19,6 +19,7 @@ import { Tour } from '../tour/Tour';
 import { endReason } from './endReason';
 import { FightControls } from './FightControls';
 import { FightStatus } from './FightStatus';
+import { ReplayTimeline } from './ReplayTimeline';
 import { ResourceBars } from './ResourceBars';
 import { SkippedCasts } from './SkippedCasts';
 
@@ -193,18 +194,12 @@ export function FightScreen(props: FightScreenProps) {
             <OutcomePanel
               won={status === 'completed'}
               reason={endReason(snapshot)}
-              replaying={snapshot.replaying}
               canReplay={snapshot.canReplay}
               onPlayAgain={() => controller.restart()}
               onWatchReplay={() => controller.watchReplay()}
               onResults={() => openDialog('results')}
               onChangeSetup={() => controller.toSetup()}
-            >
-              <SkippedCasts
-                skipped={snapshot.skipped}
-                abilityName={abilityName}
-              />
-            </OutcomePanel>
+            />
           )}
         </div>
       )}
@@ -213,19 +208,27 @@ export function FightScreen(props: FightScreenProps) {
         className="action-bar"
         data-tour="action-bar"
       >
-        <AbilityBar
-          bar={snapshot.bar}
-          abilities={snapshot.abilities}
-          looks={profile.looks}
-          hotkey={keys.hotkey}
-          caster={healer}
-          now={now}
-          gcdMs={encounter.gcdMs}
-          inProgress={inProgress}
-          presses={presses}
-          onUse={(slot) => pressSlot(slot, targetId)}
-          onAssign={(slot, abilityId) => controller.setSlot(slot, abilityId)}
-        />
+        {snapshot.replaying ? (
+          <ReplayTimeline
+            snapshot={snapshot}
+            looks={profile.looks}
+            onSpeed={(speed) => controller.setSpeed(speed)}
+          />
+        ) : (
+          <AbilityBar
+            bar={snapshot.bar}
+            abilities={snapshot.abilities}
+            looks={profile.looks}
+            hotkey={keys.hotkey}
+            caster={healer}
+            now={now}
+            gcdMs={encounter.gcdMs}
+            inProgress={inProgress}
+            presses={presses}
+            onUse={(slot) => pressSlot(slot, targetId)}
+            onAssign={(slot, abilityId) => controller.setSlot(slot, abilityId)}
+          />
+        )}
         {status === 'ready' && <p className="bar-hint">Click a slot to change its ability.</p>}
         <SkippedCasts
           skipped={snapshot.skipped}

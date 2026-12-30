@@ -56,6 +56,8 @@ export function createFightController(
   let simulation = createSimulation(shown, seed);
   let replayed: Attempt | null = null;
   let lastAttempt = store.load();
+  /** The screen a replay was started from, to go back to. */
+  let behind: { simulation: typeof simulation; shown: Encounter } | null = null;
   const listeners = new Set<() => void>();
   const snap = () => {
     // A replay shows the bar of the class it was played with.
@@ -117,6 +119,17 @@ export function createFightController(
     publish();
   }
 
+  function endReplay(): void {
+    if (!behind) {
+      return;
+    }
+    ({ simulation, shown } = behind);
+    simulation.setSpeed(speed);
+    behind = null;
+    replayed = null;
+    publish();
+  }
+
   return {
     subscribe(listener: () => void) {
       listeners.add(listener);
@@ -162,6 +175,9 @@ export function createFightController(
         return;
       }
       update(() => simulation.tick(Math.min(realMs, MAX_FRAME_MS)));
+      if (replayed && isFinished(simulation.status)) {
+        endReplay();
+      }
     },
     start() {
       update(() => simulation.start());
@@ -193,6 +209,7 @@ export function createFightController(
     },
     /** Starts a new attempt that the player controls. */
     restart() {
+      behind = null;
       replayed = null;
       shown = round.encounter();
       seed = nextSeed();
@@ -201,6 +218,7 @@ export function createFightController(
     },
     /** Leaves the round, or its result, for the screen before a fight. */
     toSetup() {
+      behind = null;
       replayed = null;
       shown = round.encounter();
       seed = nextSeed();
@@ -212,11 +230,13 @@ export function createFightController(
       if (!attempt) {
         return;
       }
+      behind ??= { simulation, shown };
       replayed = attempt;
       shown = attempt.encounter;
       simulation = createSimulation(attempt.encounter, attempt.seed);
       simulation.startReplay(attempt.actions);
       publish();
     },
+    endReplay,
   };
 }
