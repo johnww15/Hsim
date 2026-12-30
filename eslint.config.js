@@ -10,6 +10,23 @@ const headless = '{rules,content}';
 
 const browserOnly = Object.keys(globals.browser).filter((name) => !(name in globals.builtin));
 
+const noScreen = [
+  {
+    regex: '^(react|react-dom|@fluentui)($|/|-)',
+    message: 'Simulation code must not depend on UI libraries.',
+  },
+  {
+    regex: '(^|/)(app|styles|screens|browser)($|/)',
+    message: 'Simulation code must not depend on UI modules.',
+  },
+];
+
+// How combat works must not depend on what is tuned and added to it.
+const noContent = {
+  regex: '(^|/)content($|/)',
+  message: 'Rules must not depend on content.',
+};
+
 export default defineConfig(
   globalIgnores(['dist', 'test-results', 'playwright-report']),
   js.configs.recommended,
@@ -30,21 +47,7 @@ export default defineConfig(
   {
     files: [`src/${headless}/**/*.{ts,tsx}`],
     rules: {
-      'no-restricted-imports': [
-        'error',
-        {
-          patterns: [
-            {
-              regex: '^(react|react-dom|@fluentui)($|/|-)',
-              message: 'Simulation code must not depend on UI libraries.',
-            },
-            {
-              regex: '(^|/)(app|styles|screens|browser)($|/)',
-              message: 'Simulation code must not depend on UI modules.',
-            },
-          ],
-        },
-      ],
+      'no-restricted-imports': ['error', { patterns: noScreen }],
       'no-restricted-globals': ['error', ...browserOnly],
       // Real time and unseeded randomness would break identical replays.
       'no-restricted-properties': [
@@ -52,6 +55,14 @@ export default defineConfig(
         { object: 'Math', property: 'random', message: 'Use the seeded random source.' },
         { object: 'Date', property: 'now', message: 'Use simulation time.' },
       ],
+    },
+  },
+  {
+    // Tests and their helpers may fight a real boss with a real class.
+    files: ['src/rules/**/*.ts'],
+    ignores: ['**/*.test.ts', 'src/rules/**/testing/**'],
+    rules: {
+      'no-restricted-imports': ['error', { patterns: [...noScreen, noContent] }],
     },
   },
   // Last, so no lint rule argues with the formatter about layout.

@@ -42,14 +42,13 @@ The browser test needs Chromium once: `pnpm exec playwright install chromium`.
 | `src/app` | Puts it all together |
 
 Each folder under `rules` and `browser` is entered through its `index.ts`. Tests sit beside the
-code they test, and browser tests are in `e2e`. `rules` and `content` use no React or browser
-features, which the lint and type check enforce.
+code they test, and browser tests are in `e2e`.
 
 ## Rules the tooling enforces
 
-The `simulation`, `combat`, `entities`, `abilities`, `encounters` and `analytics` modules run without a screen.
-Lint and type check fail if they use React, Fluent UI or browser APIs.
-Lint also rejects `Math.random` and `Date.now` there, so fights can be replayed exactly.
+`rules` and `content` run without a screen. Lint and type check fail if they use React, Fluent UI,
+`screens`, `browser` or browser APIs. Lint also rejects `Math.random` and `Date.now` there, so fights
+can be replayed exactly, and stops `rules` from importing `content` outside tests.
 
 Lint warns when a source file passes 300 lines. Test and style files are exempt.
 
