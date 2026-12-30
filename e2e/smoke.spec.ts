@@ -168,3 +168,25 @@ test('a chosen theme is kept after a reload', async ({ page }) => {
 
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'minimal');
 });
+
+test('a window below the smallest size scrolls, and nothing shrinks or wraps', async ({ page }) => {
+  const layout = () =>
+    page.evaluate(() => {
+      const slots = [...document.querySelectorAll('.ability')].map((el) =>
+        el.getBoundingClientRect(),
+      );
+      return {
+        rows: new Set(slots.map((slot) => slot.top)).size,
+        slot: slots[0]!.width,
+        leftmost: slots[0]!.left >= 0,
+        across: document.documentElement.scrollWidth,
+      };
+    });
+  await page.setViewportSize({ width: 1088, height: 720 });
+  await page.goto('/');
+  const smallest = await layout();
+  expect(smallest).toMatchObject({ rows: 1, across: 1088 });
+
+  await page.setViewportSize({ width: 500, height: 400 });
+  expect(await layout()).toEqual(smallest);
+});

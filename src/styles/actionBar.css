@@ -137,7 +137,7 @@
 
 /* Room for the hint under it, or a centred page would shift when it goes. */
 .action-bar {
-  width: min(1080px, 100%);
+  width: 1080px;
   min-height: 132px;
 }
 
@@ -156,8 +156,15 @@
   color: var(--colorNeutralForeground3);
 }
 
-@media (width < 800px) {
-  .abilities {
-    grid-template-columns: repeat(6, minmax(0, 1fr));
+/* Room to breathe, where the window is tall enough not to scroll for it. */
+@media (height >= 740px) {
+  .action-bar {
+    /* With the page's own gap, as far below Start as Start is below the panel. */
+    margin-top: var(--spacingVerticalXS);
+    min-height: 140px;
+  }
+
+  .bar-hint {
+    margin-top: var(--spacingVerticalS);
   }
 }
