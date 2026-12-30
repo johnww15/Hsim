@@ -30,6 +30,9 @@ export type IconName =
 export type Tone =
   'amber' | 'rose' | 'cyan' | 'white' | 'violet' | 'green' | 'blue' | 'red' | 'gold';
 
+/** The large picture of a class, drawn by the interface. */
+export type EmblemName = 'chalice' | 'timeglass' | 'heart';
+
 /** How one ability is told apart, on its button and as an effect on a frame. */
 export interface Look {
   tone: Tone;
@@ -45,6 +48,18 @@ export interface ClassProfile {
   name: string;
   /** How it plays, for choosing between classes. */
   description: string;
+  /** Its mechanics and style of play, a few words each. */
+  traits: string[];
+  /** For a player who wants to know what they are taking on. */
+  advanced: {
+    /** Out of 3. */
+    difficulty: 1 | 2 | 3;
+    /** What makes it easy or hard to play. */
+    points: string[];
+  };
+  emblem: EmblemName;
+  /** The colour of its emblem and its page. */
+  tone: Tone;
   /** What the healer casts from, in place of the encounter's. */
   resources?: z.infer<typeof resourceSettingsSchema>;
   /** In the order they first take their places on the action bar. */

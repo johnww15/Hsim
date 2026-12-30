@@ -1,0 +1,96 @@
+import type { EmblemName } from '../../../encounters';
+
+/** Points round the middle of the emblem, for rays and clock marks. */
+const around = (count: number) => Array.from({ length: count }, (_, i) => (360 / count) * i);
+
+const rays = (count: number, from: number, to: number) =>
+  around(count).map((angle) => (
+    <path
+      key={angle}
+      d={`M100 ${100 - from}V${100 - to}`}
+      transform={`rotate(${angle} 100 100)`}
+    />
+  ));
+
+/** Each drawn in a box 200 across: faint surrounds first, then the thing itself. */
+const ART: Record<EmblemName, { behind: React.ReactNode; front: React.ReactNode }> = {
+  chalice: {
+    behind: rays(16, 70, 92),
+    front: (
+      <>
+        <path d="M58 62h84c0 34-18 52-42 52S58 96 58 62z" />
+        <path d="M93 112h14v30l22 12v10H71v-10l22-12z" />
+        <path
+          className="emblem-cut"
+          d="M94 70h12v11h11v12h-11v11H94V93H83V81h11z"
+        />
+        <path d="M100 22c8 11 13 18 13 24a13 13 0 0 1-26 0c0-6 5-13 13-24z" />
+      </>
+    ),
+  },
+  timeglass: {
+    behind: (
+      <>
+        <circle
+          cx="100"
+          cy="100"
+          r="86"
+        />
+        {rays(12, 72, 86)}
+      </>
+    ),
+    front: (
+      <>
+        <path d="M58 40h84v14H58zM58 146h84v14H58z" />
+        <path d="M66 54h68c0 24-18 34-28 46 10 12 28 22 28 46H66c0-24 18-34 28-46-10-12-28-22-28-46z" />
+        <path
+          className="emblem-cut"
+          d="M80 68h40c-4 11-13 17-20 25-7-8-16-14-20-25zM100 112l24 26H76z"
+        />
+      </>
+    ),
+  },
+  heart: {
+    behind: (
+      <>
+        <ellipse
+          cx="100"
+          cy="100"
+          rx="92"
+          ry="34"
+          transform="rotate(-28 100 100)"
+        />
+        <ellipse
+          cx="100"
+          cy="100"
+          rx="92"
+          ry="34"
+          transform="rotate(28 100 100)"
+        />
+      </>
+    ),
+    front: (
+      <>
+        <path d="M100 164C62 136 36 112 36 82a34 34 0 0 1 64-16 34 34 0 0 1 64 16c0 30-26 54-64 82z" />
+        <path
+          className="emblem-cut"
+          d="M44 96h32l10-24 16 46 12-32 7 10h35v10h-41l-3-4-12 34-16-46-4 16H44z"
+        />
+      </>
+    ),
+  },
+};
+
+export function ClassEmblem({ emblem }: { emblem: EmblemName }) {
+  const { behind, front } = ART[emblem];
+  return (
+    <svg
+      className="class-emblem"
+      viewBox="0 0 200 200"
+      aria-hidden="true"
+    >
+      <g className="emblem-behind">{behind}</g>
+      <g className="emblem-front">{front}</g>
+    </svg>
+  );
+}

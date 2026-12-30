@@ -1,5 +1,8 @@
 import { defineClass } from './classProfile';
 
+/** The share of strain taken from health each second. The class card quotes it too. */
+const STRAIN_DRAIN = 0.05;
+
 /**
  * A healer who pays with their own health: casting builds up strain that drains
  * into it, and striking the boss eases some. Placeholder numbers, to be
@@ -9,8 +12,20 @@ export const vitalist = defineClass({
   id: 'vitalist',
   name: 'Vitalist',
   description:
-    'Has no mana. Builds up strain that drains into their own health, and strikes the boss to ease it.',
-  resources: { strain: { drain: 0.05 } },
+    'Pays for heals with their own health. Staying alive is as much the job as keeping the group alive.',
+  resources: { strain: { drain: STRAIN_DRAIN } },
+  traits: ['Strain', 'Health as a price'],
+  advanced: {
+    difficulty: 3,
+    points: [
+      'Healing builds up strain that hurts you',
+      `You lose ${Math.round(STRAIN_DRAIN * 100)}% of your strain as health every second`,
+      'Ease your strain before it gets the better of you',
+      'Choose between healing others and saving yourself',
+    ],
+  },
+  emblem: 'heart',
+  tone: 'red',
   abilities: [
     {
       id: 'strike',

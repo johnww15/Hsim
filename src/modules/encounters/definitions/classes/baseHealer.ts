@@ -6,6 +6,19 @@ export const baseHealer = defineClass({
   name: 'Base Healer',
   description:
     'Heals directly from a pool of mana, with a shield and a big cooldown for bursts. The place to start.',
+  traits: ['Direct heals', 'Shields', 'Mana budget', 'Burst cooldown'],
+  advanced: {
+    difficulty: 1,
+    points: [
+      'React to damage after you see it',
+      'Put a shield up before a heavy hit lands',
+      'Place heals over time early and keep casting',
+      'Pick cheaper heals when you can to save mana',
+      'Moving stops a heal you are still casting',
+    ],
+  },
+  emblem: 'chalice',
+  tone: 'green',
   abilities: [
     {
       id: 'heal',

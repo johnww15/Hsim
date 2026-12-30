@@ -4,7 +4,7 @@ import type { FightController, FightSnapshot } from '../../controller/fightContr
 import type { useFightKeys } from '../../hooks/useFightKeys';
 import { KeyList } from '../dialogs/KeyBindings';
 import { MechanicList } from '../dialogs/MechanicSwitches';
-import { ClassCards } from './ClassCards';
+import { ClassCarousel } from './ClassCarousel';
 import { OptionsForm } from './OptionsForm';
 
 const TABS = [
@@ -50,7 +50,7 @@ export function SetupPanel({ controller, snapshot, keys, preview, onTutorial }: 
       </div>
       <div className="setup-body">
         {tab === 'class' && (
-          <ClassCards
+          <ClassCarousel
             classId={snapshot.classId}
             onClass={(id) => controller.setClass(id)}
           />
