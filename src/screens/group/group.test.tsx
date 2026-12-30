@@ -4,6 +4,14 @@ import { describe, expect, it } from 'vitest';
 import { setup, tankFrame } from '../testing/testScreen';
 
 describe('group frames', () => {
+  it('shows what each member does beside their name', () => {
+    setup();
+
+    const roles = ['Tank', 'Ranged DPS', 'Ranged DPS', 'Melee DPS', 'Healer'];
+    expect(screen.getAllByRole('img', { name: /DPS|^Tank$|^Healer$/ })).toHaveLength(roles.length);
+    expect(screen.getByRole('button', { name: /^Rogue.*Melee DPS/ })).toBeInTheDocument();
+  });
+
   it('shows five group members and heals the one clicked', () => {
     const { runFor, meter } = setup();
     for (const name of ['Tank', 'Archer', 'Mage', 'Rogue', 'You']) {

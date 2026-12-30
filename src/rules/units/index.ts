@@ -7,6 +7,8 @@ export {
   type ModifiableStat,
   type Modifier,
   type Position,
+  type Role,
+  ROLES,
   type StatusEffect,
   type StatusKind,
   type Unit,

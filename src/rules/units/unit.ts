@@ -6,6 +6,11 @@
  */
 type Team = 'group' | 'enemy';
 
+/** What a unit of the group does in a fight. */
+export const ROLES = ['tank', 'healer', 'ranged', 'melee'] as const;
+
+export type Role = (typeof ROLES)[number];
+
 /** The sizes the grid can be, in squares along each side. All are odd, so there is a middle. */
 export const GRID_SIZES = [3, 5, 7] as const;
 
@@ -80,6 +85,8 @@ export interface Unit {
   id: string;
   name: string;
   team: Team;
+  /** Left out for enemies. */
+  role?: Role;
   position: Position;
   health: number;
   maxHealth: number;
@@ -98,6 +105,7 @@ interface UnitSetup {
   id: string;
   name: string;
   team: Team;
+  role?: Role;
   maxHealth: number;
 }
 
