@@ -82,6 +82,22 @@ test('nothing moves as a fight starts and pauses, centred in a tall window', asy
   expect((await clock.boundingBox())!.y).toBe(clockAt);
 });
 
+test('a long ability name stays inside its square', async ({ page }) => {
+  await page.setViewportSize({ width: 820, height: 720 });
+  await page.goto('/');
+  const square = page.locator('.ability').first();
+  const name = square.locator('.ability-name');
+  const before = (await square.boundingBox())!;
+
+  await name.evaluate((el) => (el.textContent = 'Transubstantiation of the Grove'));
+
+  const after = (await square.boundingBox())!;
+  const words = (await name.boundingBox())!;
+  expect(after).toEqual(before);
+  expect(words.x).toBeGreaterThanOrEqual(after.x);
+  expect(words.x + words.width).toBeLessThanOrEqual(after.x + after.width);
+});
+
 test('the fight fits a 1280 by 720 window without scrolling', async ({ page }) => {
   await page.goto('/');
   const overflow = () =>

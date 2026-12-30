@@ -4,13 +4,13 @@
   flex-direction: column;
   align-items: center;
   /* Twelve across leaves little width, so none of it goes on side padding. */
-  padding: var(--spacingVerticalS) var(--spacingHorizontalXXS);
+  padding: var(--spacingVerticalS) 0;
 }
 
 .abilities {
   display: grid;
   grid-template-columns: repeat(12, minmax(0, 1fr));
-  gap: var(--spacingHorizontalS);
+  gap: var(--spacingHorizontalXS);
 }
 
 .ability-shape {
@@ -40,6 +40,21 @@
 .ability-cost-short {
   color: var(--colorPaletteRedForeground1);
   font-weight: var(--fontWeightSemibold);
+}
+
+/* Always two lines, so a longer name never changes the size of the bar. A word
+   too long for the square is broken, and the tooltip has the whole name. */
+.ability-name {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  overflow: hidden;
+  width: 100%;
+  min-height: calc(2 * var(--lineHeightBase300));
+  line-height: var(--lineHeightBase300);
+  overflow-wrap: anywhere;
+  hyphens: auto;
 }
 
 .ability-countdown {
@@ -102,12 +117,20 @@
 
 /* Room for the hint under it, or a centred page would shift when it goes. */
 .action-bar {
-  width: min(920px, 100%);
+  width: min(1080px, 100%);
   min-height: 124px;
 }
 
 .abilities > div {
   display: grid;
+  container-type: inline-size;
+}
+
+/* Smaller words in a narrow square, so the names in use stay on one line. */
+@container (width < 76px) {
+  .ability-name {
+    font-size: var(--fontSizeBase200);
+  }
 }
 
 .ability-empty {
