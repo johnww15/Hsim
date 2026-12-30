@@ -1,5 +1,5 @@
 import { createContext, useContext } from 'react';
-import type { ThemeId } from './themes';
+import { DEFAULT_THEME, type ThemeId } from './themes';
 
 interface ThemeChoice {
   themeId: ThemeId;
@@ -7,6 +7,9 @@ interface ThemeChoice {
 }
 
 /** Without a provider the look cannot be changed, which suits screens shown in tests. */
-export const ThemeContext = createContext<ThemeChoice>({ themeId: 'classic', choose: () => {} });
+export const ThemeContext = createContext<ThemeChoice>({
+  themeId: DEFAULT_THEME,
+  choose: () => {},
+});
 
 export const useThemeChoice = () => useContext(ThemeContext);

@@ -1,0 +1,28 @@
+/* Torchlight underground: black stone, old blood and bone-coloured lettering. */
+:root[data-theme='catacomb'] #root > div {
+  background: radial-gradient(ellipse at 50% 30%, #2a1b16, #120e0d 55%, #050303);
+}
+
+:root[data-theme='catacomb'] :is(.app h1, .fui-DialogTitle) {
+  color: #c9372c;
+  font-family: Cambria, Georgia, serif;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  text-shadow: 0 3px 0 #000;
+}
+
+:root[data-theme='catacomb'] :is(.fui-DialogSurface, .fui-MenuPopover) {
+  border: 2px solid #8a6a3a;
+  outline: 4px solid #000;
+  box-shadow: 0 8px 32px #000;
+}
+
+:root[data-theme='catacomb'] .fui-Button {
+  border: 1px solid #8a6a3a;
+  box-shadow: inset 0 0 0 2px #000;
+}
+
+/* Fresh blood. */
+:root[data-theme='catacomb'] {
+  --free-glow: #e0392c;
+}

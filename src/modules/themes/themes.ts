@@ -1,7 +1,6 @@
 import {
   createDarkTheme,
   createLightTheme,
-  webDarkTheme,
   type BrandVariants,
   type Theme,
 } from '@fluentui/react-components';
@@ -10,7 +9,10 @@ import {
  * The looks a player can choose. A theme colours the page, menus and buttons.
  * Colours that mean something in a fight stay the same in all of them.
  */
-export const THEME_IDS = ['classic', 'stronghold', 'starship', 'crystal', 'meadow'] as const;
+/** In the order they are offered. */
+export const THEME_IDS = ['minimal', 'stronghold', 'starship', 'crystal', 'catacomb'] as const;
+
+export const DEFAULT_THEME: ThemeId = 'minimal';
 
 export type ThemeId = (typeof THEME_IDS)[number];
 
@@ -73,7 +75,18 @@ function build(look: Look): Theme {
 }
 
 export const THEMES: Record<ThemeId, { name: string; theme: Theme }> = {
-  classic: { name: 'Classic', theme: webDarkTheme },
+  minimal: {
+    name: 'Minimal',
+    theme: build({
+      accent: '#5b6472',
+      surfaces: ['#111113', '#17171a', '#0b0b0c'],
+      stroke: '#2f2f35',
+      text: '#ececee',
+      mutedText: '#92929b',
+      font: "'Segoe UI', system-ui, sans-serif",
+      radius: '6px',
+    }),
+  },
   stronghold: {
     name: 'Stronghold',
     theme: build({
@@ -82,7 +95,7 @@ export const THEMES: Record<ThemeId, { name: string; theme: Theme }> = {
       stroke: '#7a5c2e',
       text: '#f3e6c8',
       mutedText: '#bfa981',
-      font: "'Palatino Linotype', 'Book Antiqua', Palatino, serif",
+      font: 'Cambria, Georgia, serif',
       radius: '3px',
     }),
   },
@@ -106,21 +119,20 @@ export const THEMES: Record<ThemeId, { name: string; theme: Theme }> = {
       stroke: '#9fb0e8',
       text: '#f2f4ff',
       mutedText: '#b3bce6',
-      font: 'Constantia, Cambria, Georgia, serif',
+      font: "'Segoe UI', system-ui, sans-serif",
       radius: '8px',
     }),
   },
-  meadow: {
-    name: 'Meadow',
+  catacomb: {
+    name: 'Catacomb',
     theme: build({
-      accent: '#b85300',
-      light: true,
-      surfaces: ['#bfdbe8', '#ecdcb8', '#d9c497'],
-      stroke: '#7a5a34',
-      text: '#3a2a18',
-      mutedText: '#55432a',
-      font: "'Trebuchet MS', 'Segoe UI', sans-serif",
-      radius: '12px',
+      accent: '#96201a',
+      surfaces: ['#120e0d', '#1d1614', '#080606'],
+      stroke: '#6d352a',
+      text: '#e8ddc2',
+      mutedText: '#ac9c7e',
+      font: "'Segoe UI', system-ui, sans-serif",
+      radius: '2px',
     }),
   },
 };

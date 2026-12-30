@@ -28,10 +28,15 @@
   background: var(--effect-colour);
 }
 
+/* Each theme can give the glow its own colour. */
+:root {
+  --free-glow: #ffd23f;
+}
+
 /* Off the shared cooldown: ready to press at any moment. */
 .ability.ability-free {
-  border-color: #ffd23f;
-  box-shadow: 0 0 8px 2px rgb(255 210 63 / 65%);
+  border-color: var(--free-glow);
+  box-shadow: 0 0 8px 2px color-mix(in srgb, var(--free-glow) 65%, transparent);
 }
 
 .ability.ability-free.ability-cooling {

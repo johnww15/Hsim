@@ -1,0 +1,14 @@
+/* Flat and quiet: thin grey lines, no shadows, and colour left to the fight. */
+:root[data-theme='minimal'] {
+  --free-glow: #fff;
+}
+
+:root[data-theme='minimal'] .app h1 {
+  font-weight: 300;
+  letter-spacing: 0.04em;
+}
+
+/* A plain edge in place of the glow. */
+:root[data-theme='minimal'] .ability.ability-free {
+  box-shadow: none;
+}
