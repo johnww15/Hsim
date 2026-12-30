@@ -190,3 +190,13 @@ test('a window below the smallest size scrolls, and nothing shrinks or wraps', a
   await page.setViewportSize({ width: 500, height: 400 });
   expect(await layout()).toEqual(smallest);
 });
+
+test('the grid sits in the middle of the screen', async ({ page }) => {
+  await page.goto('/');
+  await page.getByRole('button', { name: 'Start' }).click();
+  const offCentre = await page.locator('.dodge-grid').evaluate((grid) => {
+    const { left, width } = grid.getBoundingClientRect();
+    return left + width / 2 - document.documentElement.clientWidth / 2;
+  });
+  expect(Math.abs(offCentre)).toBeLessThan(1);
+});

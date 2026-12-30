@@ -1,7 +1,7 @@
 /* The whole frame is the health bar, with everything else laid over it. */
 .party-frame {
   position: relative;
-  height: 64px;
+  height: 52px;
   padding: 0;
   overflow: hidden;
 }
@@ -169,10 +169,13 @@
   border-color: var(--colorBrandStroke1);
 }
 
+/* Down in fives, so a larger group would add columns beside the first. */
 .party {
   display: grid;
-  grid-template-columns: repeat(2, 210px);
-  gap: var(--spacingHorizontalS);
+  grid-auto-flow: column;
+  grid-template-rows: repeat(5, auto);
+  grid-auto-columns: 210px;
+  gap: var(--spacingVerticalXS);
 }
 
 .party-frame-dead {
