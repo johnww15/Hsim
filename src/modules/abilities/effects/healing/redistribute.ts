@@ -45,5 +45,5 @@ export const redistributeEffect = defineEffect({
       applyHealing(context, target, { ...effect, amounts, onCast: true });
     });
   },
-  stats: (effect) => [['Delivered over', seconds(effect.durationMs)]],
+  stats: (effect) => [['Duration', seconds(effect.durationMs)]],
 });

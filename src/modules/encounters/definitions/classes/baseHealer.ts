@@ -45,7 +45,7 @@ export const baseHealer = defineClass({
     {
       id: 'mend',
       name: 'Instant Heal',
-      description: 'Heals one ally immediately.',
+      description: 'Heals one ally instantly.',
       tip: 'Save it for when you cannot wait.',
       target: 'ally',
       cost: { mana: 40 },
@@ -79,7 +79,7 @@ export const baseHealer = defineClass({
       id: 'soothe',
       name: 'Regen',
       description: 'Heals one ally a little at a time.',
-      tip: 'Place it early and cast other things while it works.',
+      tip: 'Place it early and cast other things while it heals.',
       target: 'ally',
       cost: { mana: 50 },
       castMs: 0,
@@ -100,8 +100,8 @@ export const baseHealer = defineClass({
     {
       id: 'radiance',
       name: 'Big Heal',
-      description: 'Heals everyone in your party again and again while you keep casting.',
-      tip: 'Save it for a burst of damage.',
+      description: 'Heals everyone in your party again and again while you keep channelling.',
+      tip: 'Save it for large sustained damage.',
       target: 'party',
       cost: { mana: 150 },
       castMs: 6000,

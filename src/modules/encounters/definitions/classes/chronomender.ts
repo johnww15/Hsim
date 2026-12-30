@@ -26,7 +26,7 @@ export const chronomender = defineClass({
     {
       id: 'quicken',
       name: 'Quicken',
-      description: 'Heals one ally over time, mostly at the start.',
+      description: 'Heals one ally over time, starting strong and gradually decreasing in output.',
       tip: 'For a hit about to land.',
       target: 'ally',
       cost: { mana: 50 },
@@ -72,7 +72,7 @@ export const chronomender = defineClass({
       id: 'aeon',
       name: 'Aeon',
       description: 'Heals one ally slowly for a long time.',
-      tip: 'Lay it early and forget it for a while.',
+      tip: 'Lay it early as long term maintenance.',
       target: 'ally',
       cost: { mana: 50 },
       castMs: 0,
@@ -82,8 +82,9 @@ export const chronomender = defineClass({
     {
       id: 'collapse',
       name: 'Collapse',
-      description: 'Takes the healing your heals still owe one ally and gives it within moments.',
-      tip: 'For emergencies. They need one of your heals on them.',
+      description:
+        'Consumes all active heals over time on one ally and releases their remaining healing as a short burst.',
+      tip: 'For single target burst heals.',
       target: 'ally',
       cost: { mana: 30 },
       castMs: 0,
@@ -105,8 +106,8 @@ export const chronomender = defineClass({
       id: 'ripple',
       name: 'Ripple',
       description:
-        'Gathers the healing your heals still owe and shares it between allies who are hurt.',
-      tip: 'Use it when your heals are on the wrong people.',
+        'Consumes all active heals over time in the group and shares their remaining healing between allies who are hurt.',
+      tip: 'Turns your active heals into group wide coverage.',
       target: 'party',
       cost: { mana: 40 },
       castMs: 0,
@@ -116,7 +117,7 @@ export const chronomender = defineClass({
     {
       id: 'echo',
       name: 'Echo',
-      description: 'Your next heal over time also lands on other allies who do not have it.',
+      description: 'Your next heal over time also applies to other allies who do not have it.',
       tip: 'Cast it just before a heal.',
       target: 'self',
       cost: { mana: 0 },

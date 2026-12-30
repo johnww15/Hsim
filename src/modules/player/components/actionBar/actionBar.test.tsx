@@ -41,7 +41,7 @@ describe('action bar', () => {
 
     const tooltip = await screen.findByRole('tooltip');
     expect(tooltip).toHaveTextContent('Target: One ally');
-    expect(tooltip).toHaveTextContent('Heals one ally immediately.');
+    expect(tooltip).toHaveTextContent('Heals one ally instantly.');
     expect(tooltip).toHaveTextContent('Heal: 200');
     expect(tooltip).toHaveTextContent('Cooldown: 8 s');
     expect(tooltip).toHaveTextContent('Cost: 40 mana');
@@ -62,7 +62,7 @@ describe('action bar', () => {
     fireEvent.pointerEnter(screen.getByRole('menuitem', { name: 'Instant Heal' }));
 
     const hint = await screen.findByRole('tooltip');
-    expect(hint).toHaveTextContent('Heals one ally immediately.');
+    expect(hint).toHaveTextContent('Heals one ally instantly.');
     expect(hint).toHaveTextContent('40 mana · Instant · 8 s cooldown');
   });
 

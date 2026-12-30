@@ -18,5 +18,5 @@ export const spreadNextEffect = defineEffect({
       amount: effect.extraTargets,
     });
   },
-  stats: (effect) => [['Extra allies', `+${effect.extraTargets}`]],
+  stats: (effect) => [['Additional targets', `+${effect.extraTargets}`]],
 });
