@@ -8,11 +8,10 @@ const CAST_MS = 3000;
 interface BossCastBarProps {
   encounter: Encounter;
   now: number;
-  inProgress: boolean;
 }
 
-export function BossCastBar({ encounter, now, inProgress }: BossCastBarProps) {
-  const events = inProgress ? upcomingEvents(encounter, now, CAST_MS) : [];
+export function BossCastBar({ encounter, now }: BossCastBarProps) {
+  const events = upcomingEvents(encounter, now, CAST_MS);
   const coming = events.filter((event) => event.at > now && event.at - now <= CAST_MS);
   // Attacks landing at the same moment share the bar.
   const casting = coming.filter((event) => event.at === coming[0]!.at);

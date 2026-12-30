@@ -15,20 +15,66 @@ body {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: var(--spacingVerticalS);
+  /* Centred in a tall window. "safe" keeps the top in reach in a short one. */
+  justify-content: safe center;
+  box-sizing: border-box;
+  min-height: 100vh;
+  gap: var(--spacingVerticalXS);
   padding: var(--spacingVerticalXS);
 }
 
-.app h1 {
+.title h1,
+.title p {
+  display: block;
   margin: 0;
+  text-align: center;
+}
+
+.title p {
+  color: var(--colorNeutralForeground3);
 }
 
 .arena {
   display: flex;
   flex-direction: column;
   align-items: center;
+  gap: var(--spacingVerticalXS);
+  width: 100%;
+}
+
+/* The three slots of a fight, and one that is as tall as all of them. */
+.stage-top,
+.stage-centre,
+.stage-bottom,
+.stage-full {
+  --stage-top: 140px;
+  --stage-centre: 291px;
+  --stage-bottom: 84px;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
   gap: var(--spacingVerticalS);
   width: 100%;
+}
+
+.stage-top {
+  min-height: var(--stage-top);
+}
+
+.stage-centre {
+  min-height: var(--stage-centre);
+}
+
+.stage-bottom {
+  min-height: var(--stage-bottom);
+}
+
+/* The two further gaps are those the arena puts between the three slots. */
+.stage-full {
+  height: calc(
+    var(--stage-top) + var(--stage-centre) + var(--stage-bottom) + 2 * var(--spacingVerticalXS)
+  );
 }
 
 .toolbar {

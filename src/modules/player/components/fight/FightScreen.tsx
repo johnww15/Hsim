@@ -87,88 +87,89 @@ export function FightScreen(props: FightScreenProps) {
 
   return (
     <div className="arena">
-      {/* Before a fight there is only the heading; Start is below the setup. */}
-      {status === 'ready' ? (
-        <FightStatus snapshot={snapshot} />
-      ) : (
-        <>
-          <div className="toolbar">{controls}</div>
-          <div className="fight">
-            {enemies.map((enemy) => (
-              <div key={enemy.id}>
-                <span>{enemy.name}</span>
-                <Bar
-                  label={`${enemy.name} health`}
-                  value={enemy.health}
-                  max={enemy.maxHealth}
-                  kind="enemy"
-                />
-              </div>
-            ))}
-            <BossCastBar
-              encounter={encounter}
-              now={now}
-              inProgress={inProgress}
-            />
-            <FightStatus snapshot={snapshot} />
-          </div>
-        </>
-      )}
-
+      {/* Before and after a fight, one panel takes the height of all three slots,
+          so the action bar never moves. */}
       {inProgress ? (
-        <Battlefield
-          {...battlefield}
-          targetId={targetId}
-          onSelect={setTargetId}
-          onHover={setHoveredId}
-        />
-      ) : status === 'ready' ? (
-        <SetupPanel
-          controller={controller}
-          snapshot={snapshot}
-          keys={keys}
-          preview={
+        <>
+          <div className="stage-top">
+            <div className="toolbar">{controls}</div>
+            <div className="fight">
+              {enemies.map((enemy) => (
+                <div key={enemy.id}>
+                  <span>{enemy.name}</span>
+                  <Bar
+                    label={`${enemy.name} health`}
+                    value={enemy.health}
+                    max={enemy.maxHealth}
+                    kind="enemy"
+                  />
+                </div>
+              ))}
+              <BossCastBar
+                encounter={encounter}
+                now={now}
+              />
+              <FightStatus snapshot={snapshot} />
+            </div>
+          </div>
+          <div className="stage-centre">
             <Battlefield
               {...battlefield}
-              targetId=""
-              onSelect={ignore}
-              onHover={ignore}
+              targetId={targetId}
+              onSelect={setTargetId}
+              onHover={setHoveredId}
             />
-          }
-          onTutorial={() => openDialog('tutorial')}
-        />
+          </div>
+          <div className="stage-bottom">
+            <div className="fight">
+              <CastBar
+                snapshot={snapshot}
+                healer={healer}
+                abilityName={abilityName}
+              />
+              <ResourceBars healer={healer} />
+            </div>
+          </div>
+        </>
       ) : (
-        <OutcomePanel
-          won={status === 'completed'}
-          reason={endReason(snapshot)}
-          replaying={snapshot.replaying}
-          canReplay={snapshot.canReplay}
-          onPlayAgain={() => controller.restart()}
-          onWatchReplay={() => controller.watchReplay()}
-          onResults={() => openDialog('results')}
-          onChangeSetup={() => controller.toSetup()}
-        >
-          <SkippedCasts
-            skipped={snapshot.skipped}
-            abilityName={abilityName}
-          />
-        </OutcomePanel>
+        <div className="stage-full">
+          {status === 'ready' ? (
+            <>
+              <SetupPanel
+                controller={controller}
+                snapshot={snapshot}
+                keys={keys}
+                preview={
+                  <Battlefield
+                    {...battlefield}
+                    targetId=""
+                    onSelect={ignore}
+                    onHover={ignore}
+                  />
+                }
+                onTutorial={() => openDialog('tutorial')}
+              />
+              <div className="toolbar">{controls}</div>
+            </>
+          ) : (
+            <OutcomePanel
+              won={status === 'completed'}
+              reason={endReason(snapshot)}
+              replaying={snapshot.replaying}
+              canReplay={snapshot.canReplay}
+              onPlayAgain={() => controller.restart()}
+              onWatchReplay={() => controller.watchReplay()}
+              onResults={() => openDialog('results')}
+              onChangeSetup={() => controller.toSetup()}
+            >
+              <SkippedCasts
+                skipped={snapshot.skipped}
+                abilityName={abilityName}
+              />
+            </OutcomePanel>
+          )}
+        </div>
       )}
-
-      <div className="fight">
-        {status === 'ready' ? (
-          <div className="toolbar">{controls}</div>
-        ) : (
-          <>
-            <CastBar
-              snapshot={snapshot}
-              healer={healer}
-              abilityName={abilityName}
-            />
-            <ResourceBars healer={healer} />
-          </>
-        )}
-      </div>
 
       <div className="action-bar">
         <AbilityBar

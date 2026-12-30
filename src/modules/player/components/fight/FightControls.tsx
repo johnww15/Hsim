@@ -7,7 +7,7 @@ interface FightControlsProps {
   pauseKey: string;
 }
 
-/** Start before a fight, and pause during one. */
+/** Start before a fight, and pause or resume during one. */
 export function FightControls({ controller, snapshot, pauseKey }: FightControlsProps) {
   const { status } = snapshot;
 
@@ -22,8 +22,10 @@ export function FightControls({ controller, snapshot, pauseKey }: FightControlsP
       </Button>
     );
   }
-  if (status !== 'running') {
-    return null;
-  }
-  return <Button onClick={() => controller.togglePause()}>Pause ({pauseKey})</Button>;
+  // It stays while paused, so nothing below it moves.
+  return (
+    <Button onClick={() => controller.togglePause()}>
+      {status === 'paused' ? 'Resume' : 'Pause'} ({pauseKey})
+    </Button>
+  );
 }

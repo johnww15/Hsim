@@ -50,17 +50,20 @@ describe('FightScreen', () => {
     expect(screen.queryByRole('button', { name: 'Watch replay' })).not.toBeInTheDocument();
     fireEvent.click(tankFrame());
     fireEvent.keyDown(window, { code: 'Digit1' });
-    runFor(30_000);
+    // The boss is shown only during a fight, so the two are compared part way.
     const bossHealth = () =>
       screen.getByRole('meter', { name: 'Boss health' }).getAttribute('aria-valuenow');
+    runFor(15_000);
     const before = bossHealth();
+    runFor(15_000);
 
     fireEvent.click(screen.getByRole('button', { name: 'Watch replay' }));
     expect(screen.getByText('Replay of your last attempt')).toBeInTheDocument();
-    runFor(30_000);
+    runFor(15_000);
+    expect(bossHealth()).toBe(before);
+    runFor(15_000);
 
     expect(screen.getByRole('heading', { name: 'Defeat' })).toBeInTheDocument();
-    expect(bossHealth()).toBe(before);
   });
 
   it('shows defeat when the tank dies and can restart', () => {
@@ -68,6 +71,9 @@ describe('FightScreen', () => {
     runFor(21_000);
     expect(screen.getByRole('heading', { name: 'Defeat' })).toBeInTheDocument();
     expect(screen.getByText('The tank died')).toBeInTheDocument();
+    expect(screen.queryByRole('meter', { name: 'Boss health' })).not.toBeInTheDocument();
+    expect(screen.queryByRole('meter', { name: 'Mana' })).not.toBeInTheDocument();
+    expect(screen.queryByRole('heading', { name: /^\d+s$/ })).not.toBeInTheDocument();
 
     fireEvent.click(screen.getByRole('button', { name: 'Play again' }));
     expect(screen.getByText('Enrage in 75s')).toBeInTheDocument();
