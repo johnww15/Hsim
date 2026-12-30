@@ -105,6 +105,8 @@ export const encounterSchema = z
     queueWindowMs: z.int().nonnegative(),
     /** Squares along each side. The player can change it before a round. */
     gridSize: z.literal(GRID_SIZES).default(DEFAULT_GRID_SIZE),
+    /** Set when the player turns the grid off: there is nowhere to move. */
+    noGrid: z.boolean().optional(),
     healerId: id,
     /** The healer class the player set up. Left out in a fight as written. */
     classId: z.string().optional(),
@@ -114,7 +116,14 @@ export const encounterSchema = z
     abilities: z.array(abilitySchema).min(1),
     mechanics: z.array(mechanicSchema),
     /** What the tutorial says about this fight in particular. */
-    guide: z.strictObject({ briefing: z.string(), tips: z.array(z.string()) }).optional(),
+    guide: z
+      .strictObject({
+        briefing: z.string(),
+        tips: z.array(z.string()),
+        /** Left out when the grid is off. */
+        gridTips: z.array(z.string()).optional(),
+      })
+      .optional(),
     /** After this long, enemies hit harder. */
     enrage: z
       .strictObject({ afterMs: z.int().positive(), damageMultiplier: z.int().min(2) })

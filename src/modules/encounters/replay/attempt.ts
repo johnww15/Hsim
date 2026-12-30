@@ -15,8 +15,8 @@ const refusalSchema = z.strictObject({
 
 /** A finished fight with everything needed to run it again. */
 export const attemptSchema = z.strictObject({
-  /** 8 since costs and resources are listed by kind; older saves are not loaded. */
-  version: z.literal(8),
+  /** 9 since the grid can be off; older saves are not loaded. */
+  version: z.literal(9),
   seed: z.int(),
   encounter: encounterSchema,
   actions: z.array(z.strictObject({ time: z.int().nonnegative(), action: actionSchema })),

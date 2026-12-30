@@ -1,8 +1,7 @@
 import { classById, DEFAULT_CLASS, type Encounter } from '../../encounters';
-import type { GridSize } from '../../entities';
 import { assignSlot, restoreBar, type ActionBar, type BarStores } from '../storage/barStore';
 import type { ClassStore } from '../storage/classStore';
-import type { GridStore } from '../storage/gridStore';
+import type { GridChoice, GridStore } from '../storage/gridStore';
 import type { SwitchStore } from '../storage/switchStore';
 
 /**
@@ -46,7 +45,7 @@ export function createRoundSetup(
     .map((entry) => entry.id)
     .filter((id) => savedOff.includes(id));
 
-  let gridSize = gridStore.load() ?? encounter.gridSize;
+  let grid: GridChoice = gridStore.load() ?? encounter.gridSize;
 
   return {
     /** Every mechanic the player can switch, on or off. */
@@ -65,19 +64,22 @@ export function createRoundSetup(
       classStore.save(id);
     },
     off: () => off,
-    gridSize: () => gridSize,
+    grid: () => grid,
     /**
      * The encounter as the player set it up: the abilities on the bar, in their
-     * usual order, the mechanics left on and the chosen grid.
+     * usual order, the mechanics left on and the chosen grid. With no grid there are no pools.
      */
     encounter: (): Encounter => ({
       ...encounter,
       units: unitsOf(classId),
-      gridSize,
+      gridSize: grid === 'off' ? encounter.gridSize : grid,
+      noGrid: grid === 'off' || undefined,
       classId,
       guide: guideOf(classId),
       abilities: abilitiesOf(classId).filter((ability) => bar.includes(ability.id)),
-      mechanics: encounter.mechanics.filter((entry) => !off.includes(entry.id)),
+      mechanics: encounter.mechanics.filter(
+        (entry) => !off.includes(entry.id) && !(grid === 'off' && entry.pool),
+      ),
     }),
     /** Returns whether anything changed. One ability always stays on the bar. */
     setSlot(slot: number, abilityId: string | null): boolean {
@@ -89,9 +91,9 @@ export function createRoundSetup(
       barStores(classId).save(bar);
       return true;
     },
-    setGridSize(size: GridSize) {
-      gridSize = size;
-      gridStore.save(size);
+    setGrid(choice: GridChoice) {
+      grid = choice;
+      gridStore.save(choice);
     },
     /** Returns whether anything changed. */
     setMechanic(id: string, on: boolean): boolean {
