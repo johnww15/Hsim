@@ -1,18 +1,20 @@
 import { describe, expect, it } from 'vitest';
 import { combatLog, fightSeries, summarise } from '../../reports';
 import { firstFight } from '../../../content';
-import { spell, spellFight } from '../../fight/testing/testSpellFight';
+import { testSpell, spellFight } from '../../fight/testing/testSpellFight';
 import { encounterSchema } from '../../fight/schema';
 import type { Unit } from '../../units';
 
 // Made-up abilities, to show the mechanics belong to no class in particular.
 const abilities = [
-  spell('strike', 'enemy', [
+  testSpell('testStrainStrike', 'enemy', [
     { type: 'damage', amount: 50 },
     { type: 'restoreResource', resource: 'strain', amount: 40 },
   ]),
-  spell('borrow', 'ally', [{ type: 'heal', amount: 100 }], { cost: { strain: 100 } }),
-  spell('give', 'ally', [{ type: 'heal', amount: 200 }], { cost: { health: 150 } }),
+  testSpell('testStrainHeal', 'ally', [{ type: 'heal', amount: 100 }], { cost: { strain: 100 } }),
+  testSpell('testHealthCostHeal', 'ally', [{ type: 'heal', amount: 200 }], {
+    cost: { health: 150 },
+  }),
 ];
 
 const encounter = {
@@ -35,7 +37,7 @@ const strainAndHealth = (unit: Unit) => [unit.resources.strain!.amount, unit.hea
 describe('strain', () => {
   it('is taken from health a share at a time, until it is gone', () => {
     const { run, cast, unit } = fight();
-    cast('borrow');
+    cast('testStrainHeal');
     expect(strainAndHealth(unit('healer'))).toEqual([100, 600]);
 
     run(1000);
@@ -46,17 +48,17 @@ describe('strain', () => {
 
   it('is eased by an ability that restores it', () => {
     const { run, cast, unit } = fight();
-    cast('borrow');
+    cast('testStrainHeal');
     run(1500);
     const before = unit('healer').resources.strain!.amount;
-    cast('strike', 'boss');
+    cast('testStrainStrike', 'boss');
     expect(unit('healer').resources.strain!.amount).toBe(before - 40);
   });
 
   it('loses the fight if it takes the last of the healer', () => {
     const { run, cast, unit, status } = fight();
     for (let i = 0; i < 8; i++) {
-      cast('borrow');
+      cast('testStrainHeal');
       run(1500);
     }
     run(30_000);
@@ -74,7 +76,7 @@ describe('a health cost', () => {
   it('is paid at once, but never with the last of it', () => {
     const { run, cast, unit, refusals } = fight();
     for (let i = 0; i < 4; i++) {
-      cast('give');
+      cast('testHealthCostHeal');
       run(1500);
     }
     expect(unit('healer').health).toBe(150);
@@ -83,7 +85,7 @@ describe('a health cost', () => {
 
   it('counts as harm in the results, though not as healing', () => {
     const { cast, events } = fight();
-    cast('give');
+    cast('testHealthCostHeal');
     const party = ['tank', 'healer'];
     const { units } = summarise(events(), 'healer', party);
     expect(units.find((entry) => entry.id === 'healer')!.damageTaken).toBe(150);
@@ -94,16 +96,18 @@ describe('a health cost', () => {
 
 describe('restoring mana', () => {
   it('gives back no more than was spent', () => {
-    const spend = spell('spend', 'ally', [{ type: 'heal', amount: 1 }], { cost: { mana: 100 } });
-    const recover = spell('recover', 'self', [
+    const spend = testSpell('testManaHeal', 'ally', [{ type: 'heal', amount: 1 }], {
+      cost: { mana: 100 },
+    });
+    const recover = testSpell('testRestoreMana', 'self', [
       { type: 'restoreResource', resource: 'mana', amount: 500 },
     ]);
     const { run, cast, unit } = spellFight([spend, recover]);
     const held = () => unit('healer').resources.mana!.amount;
-    cast('spend');
+    cast('testManaHeal');
     expect(held()).toBe(700);
     run(1500);
-    cast('recover', 'healer');
+    cast('testRestoreMana', 'healer');
     expect(held()).toBe(800);
   });
 });
@@ -111,9 +115,9 @@ describe('restoring mana', () => {
 describe('the combat log', () => {
   it('lists a health cost, but not each share strain takes', () => {
     const { run, cast, events } = fight();
-    cast('give');
+    cast('testHealthCostHeal');
     run(1500);
-    cast('borrow');
+    cast('testStrainHeal');
     run(3000);
     const lines = combatLog(events(), {
       unitName: (id) => id,
@@ -122,7 +126,7 @@ describe('the combat log', () => {
       steadyIds: new Set(),
     }).map((entry) => entry.text);
     expect(lines.filter((line) => line.includes('health'))).toEqual([
-      'give costs healer 150 health',
+      'testHealthCostHeal costs healer 150 health',
     ]);
   });
 });

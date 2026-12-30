@@ -1,11 +1,11 @@
 import { describe, expect, it } from 'vitest';
 import { combatLog, summarise } from '../../reports';
-import { PARTY, spell, spellFight } from '../../fight/testing/testSpellFight';
+import { PARTY, testSpell, spellFight } from '../../fight/testing/testSpellFight';
 
 // Made-up abilities, to show the mechanics belong to no class in particular.
 const abilities = [
-  spell('transfer', 'ally', [{ type: 'transferHealth', amount: 100 }]),
-  spell('level', 'party', [{ type: 'equaliseHealth' }]),
+  testSpell('testTransferHealth', 'ally', [{ type: 'transferHealth', amount: 100 }]),
+  testSpell('testEqualiseHealth', 'party', [{ type: 'equaliseHealth' }]),
 ];
 
 /** Everyone starts on the health given, so no test depends on an earlier step. */
@@ -24,7 +24,7 @@ describe('transferring health', () => {
   it('takes it from the healthiest ally, creating none', () => {
     const { cast, unit, total } = fight(hurt);
     const before = total();
-    cast('transfer');
+    cast('testTransferHealth');
     expect(unit('tank').health).toBe(600);
     // The mage, the only one full.
     expect(unit('mage').health).toBe(500);
@@ -33,13 +33,13 @@ describe('transferring health', () => {
 
   it('gives no more than the target can hold', () => {
     const { cast, unit } = fight({ tank: 970, archer: 300 });
-    cast('transfer');
+    cast('testTransferHealth');
     expect(unit('tank').health).toBe(1000);
   });
 
   it('is refused for whoever is already best off', () => {
     const { cast, refusals } = fight(hurt);
-    cast('transfer', 'mage');
+    cast('testTransferHealth', 'mage');
     expect(refusals()).toEqual(['nobodyHealthier']);
   });
 });
@@ -48,7 +48,7 @@ describe('equalising health', () => {
   it('brings the living to the same share of their health', () => {
     const { cast, unit, total } = fight({ ...hurt, mage: 0 });
     const before = total();
-    cast('level');
+    cast('testEqualiseHealth');
     const living = PARTY.filter((id) => id !== 'mage');
     const shares = living.map((id) => unit(id).health / unit(id).maxHealth);
     for (const share of shares) {
@@ -60,7 +60,7 @@ describe('equalising health', () => {
 
   it('is refused when everyone is already even', () => {
     const { cast, refusals } = fight({});
-    cast('level');
+    cast('testEqualiseHealth');
     expect(refusals()).toEqual(['nothingToBalance']);
   });
 });
@@ -68,9 +68,9 @@ describe('equalising health', () => {
 describe('moved health', () => {
   it('is listed, and counted apart from healing', () => {
     const { cast, events } = fight(hurt);
-    cast('transfer');
+    cast('testTransferHealth');
     const { abilities: rows, effective } = summarise(events(), 'healer', PARTY);
-    expect(rows).toEqual([expect.objectContaining({ id: 'transfer', moved: 100 })]);
+    expect(rows).toEqual([expect.objectContaining({ id: 'testTransferHealth', moved: 100 })]);
     expect(effective).toBe(0);
     const lines = combatLog(events(), {
       unitName: (id) => id,
@@ -78,6 +78,6 @@ describe('moved health', () => {
       channelledIds: new Set(),
       steadyIds: new Set(),
     }).map((entry) => entry.text);
-    expect(lines).toContain('transfer moves 100 health from mage to tank');
+    expect(lines).toContain('testTransferHealth moves 100 health from mage to tank');
   });
 });
