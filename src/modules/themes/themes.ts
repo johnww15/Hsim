@@ -12,7 +12,7 @@ import {
 /** In the order they are offered. */
 export const THEME_IDS = ['minimal', 'stronghold', 'starship', 'crystal', 'catacomb'] as const;
 
-export const DEFAULT_THEME: ThemeId = 'minimal';
+export const DEFAULT_THEME: ThemeId = 'starship';
 
 export type ThemeId = (typeof THEME_IDS)[number];
 
@@ -37,6 +37,12 @@ function ramp(accent: string): BrandVariants {
   ) as BrandVariants;
 }
 
+/**
+ * One face for every theme, so text takes the same room in all of them. Windows
+ * has Bahnschrift; elsewhere the next one that is installed stands in.
+ */
+const FONT = "Bahnschrift, 'Segoe UI', sans-serif";
+
 interface Look {
   accent: string;
   light?: boolean;
@@ -45,7 +51,6 @@ interface Look {
   stroke: string;
   text: string;
   mutedText: string;
-  font: string;
   radius: string;
 }
 
@@ -66,7 +71,7 @@ function build(look: Look): Theme {
     colorNeutralForeground1: look.text,
     colorNeutralForeground2: look.text,
     colorNeutralForeground3: look.mutedText,
-    fontFamilyBase: look.font,
+    fontFamilyBase: FONT,
     borderRadiusSmall: look.radius,
     borderRadiusMedium: look.radius,
     borderRadiusLarge: look.radius,
@@ -83,7 +88,6 @@ export const THEMES: Record<ThemeId, { name: string; theme: Theme }> = {
       stroke: '#2f2f35',
       text: '#ececee',
       mutedText: '#92929b',
-      font: "'Segoe UI', system-ui, sans-serif",
       radius: '6px',
     }),
   },
@@ -95,7 +99,6 @@ export const THEMES: Record<ThemeId, { name: string; theme: Theme }> = {
       stroke: '#7a5c2e',
       text: '#f3e6c8',
       mutedText: '#bfa981',
-      font: 'Cambria, Georgia, serif',
       radius: '3px',
     }),
   },
@@ -107,7 +110,6 @@ export const THEMES: Record<ThemeId, { name: string; theme: Theme }> = {
       stroke: '#3a4a60',
       text: '#e4edf7',
       mutedText: '#8a9bb0',
-      font: "Bahnschrift, 'Segoe UI', sans-serif",
       radius: '0px',
     }),
   },
@@ -119,7 +121,6 @@ export const THEMES: Record<ThemeId, { name: string; theme: Theme }> = {
       stroke: '#9fb0e8',
       text: '#f2f4ff',
       mutedText: '#b3bce6',
-      font: "'Segoe UI', system-ui, sans-serif",
       radius: '8px',
     }),
   },
@@ -131,7 +132,6 @@ export const THEMES: Record<ThemeId, { name: string; theme: Theme }> = {
       stroke: '#6d352a',
       text: '#e8ddc2',
       mutedText: '#ac9c7e',
-      font: "'Segoe UI', system-ui, sans-serif",
       radius: '2px',
     }),
   },

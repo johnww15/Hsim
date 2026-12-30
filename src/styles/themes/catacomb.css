@@ -5,7 +5,6 @@
 
 :root[data-theme='catacomb'] :is(.app h1, .fui-DialogTitle) {
   color: #c9372c;
-  font-family: Cambria, Georgia, serif;
   letter-spacing: 0.14em;
   text-transform: uppercase;
   text-shadow: 0 3px 0 #000;
