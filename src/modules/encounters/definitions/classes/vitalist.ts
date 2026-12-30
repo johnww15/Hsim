@@ -32,7 +32,7 @@ export const vitalist = defineClass({
       extraTargets: 1,
       castMs: 0,
       cooldownMs: 0,
-      effects: [{ type: 'healOverTime', amount: 40, durationMs: 8000 }],
+      effects: [{ type: 'healOverTime', amount: 40, durationMs: 9000 }],
     },
     {
       id: 'sacrifice',
