@@ -5,13 +5,15 @@ interface FightControlsProps {
   controller: FightController;
   snapshot: FightSnapshot;
   pauseKey: string;
+  /** Show the buttons of a fight before there is one, for the tutorial. */
+  asInFight?: boolean;
 }
 
 /** Start before a fight, and pause or resume during one. */
-export function FightControls({ controller, snapshot, pauseKey }: FightControlsProps) {
+export function FightControls({ controller, snapshot, pauseKey, asInFight }: FightControlsProps) {
   const { status } = snapshot;
 
-  if (status === 'ready') {
+  if (status === 'ready' && !asInFight) {
     return (
       <Button
         appearance="primary"

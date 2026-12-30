@@ -18,10 +18,6 @@ export function createRoundSetup(
   /** The default class plays the fight as written; the others bring their own. */
   const abilitiesOf = (classId: string) =>
     classId === DEFAULT_CLASS.id ? encounter.abilities : classById(classId)!.abilities;
-  const guideOf = (classId: string) => {
-    const { tips } = classById(classId)!;
-    return encounter.guide && { ...encounter.guide, tips: [...tips, ...encounter.guide.tips] };
-  };
   /** A class with resources of its own gives the healer those. */
   const unitsOf = (classId: string) => {
     const { resources } = classById(classId)!;
@@ -75,7 +71,6 @@ export function createRoundSetup(
       gridSize: grid === 'off' ? encounter.gridSize : grid,
       noGrid: grid === 'off' || undefined,
       classId,
-      guide: guideOf(classId),
       abilities: abilitiesOf(classId).filter((ability) => bar.includes(ability.id)),
       mechanics: encounter.mechanics.filter(
         (entry) => !off.includes(entry.id) && !(grid === 'off' && entry.pool),

@@ -117,15 +117,6 @@ export const encounterSchema = z
     units: z.array(unitSchema).min(2),
     abilities: z.array(abilitySchema).min(1),
     mechanics: z.array(mechanicSchema),
-    /** What the tutorial says about this fight in particular. */
-    guide: z
-      .strictObject({
-        briefing: z.string(),
-        tips: z.array(z.string()),
-        /** Left out when the grid is off. */
-        gridTips: z.array(z.string()).optional(),
-      })
-      .optional(),
     /** After this long, enemies hit harder. */
     enrage: z
       .strictObject({ afterMs: z.int().positive(), damageMultiplier: z.int().min(2) })

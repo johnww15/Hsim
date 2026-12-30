@@ -1,0 +1,141 @@
+/* Over everything, and taking the clicks, so nothing behind it can be changed. */
+.tour {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  overflow: hidden;
+}
+
+.tour-dim {
+  background: rgb(0 0 0 / 65%);
+}
+
+/* The lit part, with the dimming spread out from its edges. */
+.tour-light {
+  position: fixed;
+  border: 2px solid var(--colorBrandStroke1);
+  border-radius: var(--borderRadiusLarge);
+  box-shadow: 0 0 0 100vmax rgb(0 0 0 / 65%);
+}
+
+.tour-card {
+  position: fixed;
+  box-sizing: border-box;
+  /* As wide as its longest point, so none of them wraps. */
+  width: max-content;
+  min-width: 340px;
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacingVerticalM);
+  padding: var(--spacingVerticalL) var(--spacingHorizontalXL) var(--spacingVerticalM);
+  border: 1px solid var(--colorNeutralStroke1);
+  border-radius: var(--borderRadiusXLarge);
+  background: var(--colorNeutralBackground1);
+  box-shadow: var(--shadow28);
+}
+
+.tour-card header > span {
+  color: var(--colorNeutralForeground3);
+  font-size: var(--fontSizeBase100);
+  letter-spacing: 0.08em;
+}
+
+.tour-card h2 {
+  margin: 0;
+  font-size: var(--fontSizeBase600);
+  line-height: var(--lineHeightBase600);
+}
+
+.tour-card ul {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacingVerticalS);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--fontSizeBase300);
+  line-height: var(--lineHeightBase300);
+}
+
+.tour-card li {
+  position: relative;
+  padding-left: var(--spacingHorizontalL);
+  white-space: nowrap;
+}
+
+/* A small mark beside each point, level with its first line. */
+.tour-card li::before {
+  content: '';
+  position: absolute;
+  top: 0.55em;
+  left: 0;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--colorBrandStroke1);
+}
+
+/* A square on its corner, half out of the card. */
+.tour-pointer {
+  position: absolute;
+  box-sizing: border-box;
+  width: 12px;
+  height: 12px;
+  border: 0 solid var(--colorNeutralStroke1);
+  background: var(--colorNeutralBackground1);
+  rotate: 45deg;
+}
+
+.tour-pointer-top {
+  top: -7px;
+  left: calc(var(--along) - 6px);
+  border-width: 1px 0 0 1px;
+}
+
+.tour-pointer-bottom {
+  bottom: -7px;
+  left: calc(var(--along) - 6px);
+  border-width: 0 1px 1px 0;
+}
+
+.tour-pointer-left {
+  top: calc(var(--along) - 6px);
+  left: -7px;
+  border-width: 0 0 1px 1px;
+}
+
+.tour-pointer-right {
+  top: calc(var(--along) - 6px);
+  right: -7px;
+  border-width: 1px 1px 0 0;
+}
+
+.tour-actions {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: var(--spacingHorizontalXS);
+}
+
+.tour-actions .tour-skip {
+  margin-right: auto;
+}
+
+/* Plain words, whatever the theme does to buttons, so only Next stands out. */
+.tour-card .tour-actions button.tour-quiet {
+  min-width: 0;
+  padding-inline: var(--spacingHorizontalS);
+  border: none;
+  box-shadow: none;
+  background: transparent;
+  color: var(--colorNeutralForeground3);
+  font-weight: var(--fontWeightRegular);
+}
+
+.tour-card .tour-actions button.tour-quiet:hover {
+  color: var(--colorNeutralForeground1);
+}
+
+.tour-card .tour-actions button.tour-quiet:disabled {
+  visibility: hidden;
+}

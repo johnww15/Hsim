@@ -42,6 +42,7 @@ export function Timeline({ encounter, now }: { encounter: Encounter; now: number
   return (
     <aside
       className="timeline"
+      data-tour="timeline"
       aria-label="Timeline"
     >
       <p className="timeline-waiting">

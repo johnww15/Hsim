@@ -64,8 +64,6 @@ export interface ClassProfile {
   resources?: z.infer<typeof resourceSettingsSchema>;
   /** In the order they first take their places on the action bar. */
   abilities: Ability[];
-  /** Added to what the tutorial says about a fight. */
-  tips: string[];
   /**
    * Abilities whose effects keep a place on a party frame, in order from the
    * left. Other effects fill in after them.

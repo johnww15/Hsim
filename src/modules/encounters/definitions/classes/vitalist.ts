@@ -121,10 +121,4 @@ export const vitalist = defineClass({
     cleanse: { tone: 'violet', icon: 'drop' },
     revitalise: { tone: 'green', icon: 'renew' },
   },
-  tips: [
-    'You have no mana. Casting builds up strain, which drains into your health, and it can kill you.',
-    'Strike eases strain and heals you. Use it whenever nobody needs you.',
-    'Bloodrush heals most when your heals over time are on many allies.',
-    'A tint along the bottom of a frame means Cleanse can remove the harmful effect.',
-  ],
 });

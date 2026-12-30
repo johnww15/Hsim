@@ -137,12 +137,4 @@ export const chronomender = defineClass({
     ripple: { tone: 'violet', icon: 'ripple' },
     echo: { tone: 'gold', icon: 'chevrons' },
   },
-  tips: [
-    'Each heal gives a little at once and the rest over time, so place it before the damage.',
-    'Each ally can hold one of each heal. Casting the same one again replaces it, losing what was left.',
-    'Collapse needs your healing already on the ally, so keep something on whoever may be hit.',
-    'Echo then a heal covers three allies for the price of one.',
-    'Ripple takes healing from those who do not need it and gives it to those who do.',
-    'A tint along the bottom of a frame means Cleanse can remove the harmful effect.',
-  ],
 });

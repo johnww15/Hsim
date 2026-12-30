@@ -1,6 +1,5 @@
 import { parseEncounter } from '../schema';
 import { baseHealer } from '../classes/baseHealer';
-import { guide } from './guide';
 import { mechanics } from './mechanics';
 
 /** Placeholder numbers, to be tuned by playing. */
@@ -10,7 +9,6 @@ export const firstFight = parseEncounter({
   healerId: 'healer',
   mustSurvive: ['tank', 'healer'],
   enrage: { afterMs: 75_000, damageMultiplier: 3 },
-  guide,
   units: [
     {
       id: 'tank',
