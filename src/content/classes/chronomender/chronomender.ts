@@ -6,10 +6,10 @@ import { defineClass } from '../classProfile';
  */
 export const chronomender = defineClass({
   id: 'chronomender',
-  name: 'Chronomender',
+  name: 'The Chronomender',
   description:
     'Prepares ahead with heals that arrive on their own schedules, then squeezes or moves them when things go wrong.',
-  traits: ['Heals over time', 'Plans ahead', 'Speeds up and shares heals'],
+  traits: ['Heals over time', 'Speeds up and shares heals'],
   advanced: {
     difficulty: 2,
     points: [
