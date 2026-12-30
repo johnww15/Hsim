@@ -56,6 +56,16 @@ describe('action bar', () => {
     expect(tooltip).toHaveTextContent('Heal per ally: 60 every 1 s');
   });
 
+  it('hints at each ability in the list for a slot', async () => {
+    render(<FightScreen controller={createFightController(firstFight)} />);
+    fireEvent.click(screen.getByRole('button', { name: /^Heal, key 1,/ }));
+    fireEvent.pointerEnter(screen.getByRole('menuitem', { name: 'Instant Heal' }));
+
+    const hint = await screen.findByRole('tooltip');
+    expect(hint).toHaveTextContent('Heals one ally immediately.');
+    expect(hint).toHaveTextContent('40 mana · Instant · 8 s cooldown');
+  });
+
   it('casts whatever was put on a slot, on the slot key', () => {
     const controller = createFightController(firstFight);
     render(<FightScreen controller={controller} />);
