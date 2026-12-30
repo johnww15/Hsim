@@ -106,11 +106,40 @@ describe('menus', () => {
     expect(screen.getByRole('region', { name: 'Setup' })).toBeInTheDocument();
   });
 
+  it('goes through the classes one at a time, round from either end', () => {
+    render(<FightScreen controller={createFightController(firstFight)} />);
+    const shown = () => screen.getByRole('article');
+
+    click('Previous class');
+    expect(shown()).toHaveTextContent('Staying alive is as much the job');
+    // The class on show is the one the action bar is for.
+    expect(screen.getByRole('button', { name: /^Strike, key 1,/ })).toBeInTheDocument();
+    click('Next class');
+    expect(shown()).toHaveTextContent('Base Healer');
+  });
+
+  it('swaps the abilities for how hard the class is, when asked', () => {
+    render(<FightScreen controller={createFightController(firstFight)} />);
+    const slide = () => screen.getByRole('article');
+    const toggle = () => screen.getByRole('switch', { name: 'Advanced description' });
+
+    fireEvent.click(toggle());
+    expect(slide()).toHaveTextContent('Difficulty Easy');
+    expect(document.querySelectorAll('.rating-filled')).toHaveLength(1);
+    expect(screen.queryByRole('list', { name: 'Abilities' })).not.toBeInTheDocument();
+    // It stays on for the next class.
+    click('Next class');
+    expect(slide()).toHaveTextContent('Moderate');
+
+    fireEvent.click(toggle());
+    expect(screen.getByRole('list', { name: 'Abilities' })).toBeInTheDocument();
+  });
+
   it('offers the classes before a fight, and the battlefield once it starts', () => {
     render(<FightScreen controller={createFightController(firstFight)} />);
-    const card = (name: string) => screen.getByRole('button', { name });
-    expect(card('Base Healer')).toHaveAttribute('aria-pressed', 'true');
-    expect(card('Vitalist')).toHaveAccessibleDescription(/Has no mana/);
+    const dot = (name: string) => screen.getByRole('button', { name });
+    expect(dot('Base Healer')).toHaveAttribute('aria-pressed', 'true');
+    expect(screen.getByRole('article', { name: 'Base Healer' })).toBeInTheDocument();
     expect(screen.queryByRole('complementary', { name: 'Timeline' })).not.toBeInTheDocument();
 
     expect(screen.queryByRole('meter', { name: 'Boss health' })).not.toBeInTheDocument();

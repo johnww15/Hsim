@@ -9,6 +9,19 @@ export const chronomender = defineClass({
   name: 'Chronomender',
   description:
     'Prepares ahead with heals that arrive on their own schedules, then squeezes or moves them when things go wrong.',
+  traits: ['Heals over time', 'Plans ahead', 'Speeds up and shares heals'],
+  advanced: {
+    difficulty: 2,
+    points: [
+      'Prepare your healing before the damage lands',
+      'Each heal over time follows its own rhythm',
+      'Match the rhythm to when the damage comes',
+      'Renewing a heal too soon wastes what was left',
+      'Reshape healing already out when plans change',
+    ],
+  },
+  emblem: 'timeglass',
+  tone: 'cyan',
   abilities: [
     {
       id: 'quicken',

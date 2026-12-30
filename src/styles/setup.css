@@ -51,52 +51,6 @@
   grid-column: -2 / -1;
 }
 
-.class-cards {
-  display: flex;
-  gap: var(--spacingHorizontalM);
-  height: 100%;
-  margin: 0;
-  padding: 0;
-  overflow-x: auto;
-  scroll-snap-type: x proximity;
-  list-style: none;
-}
-
-.class-cards li {
-  display: grid;
-  flex: 1 0 280px;
-  scroll-snap-align: start;
-}
-
-.class-card {
-  display: flex;
-  flex-direction: column;
-  gap: var(--spacingVerticalS);
-  padding: var(--spacingVerticalM) var(--spacingHorizontalM);
-  overflow-y: auto;
-  border: 2px solid var(--colorNeutralStroke1);
-  border-radius: var(--borderRadiusLarge);
-  background: var(--colorNeutralBackground1);
-  color: var(--colorNeutralForeground1);
-  font: inherit;
-  text-align: left;
-  cursor: pointer;
-}
-
-.class-card:hover {
-  background: var(--colorNeutralBackground1Hover);
-}
-
-.class-card[aria-pressed='true'] {
-  border-color: var(--colorBrandStroke1);
-  background: var(--colorNeutralBackground1Selected);
-}
-
-.class-abilities {
-  color: var(--colorNeutralForeground3);
-  font-size: var(--fontSizeBase200);
-}
-
 .options {
   display: grid;
   grid-template-columns: 160px minmax(0, 1fr);

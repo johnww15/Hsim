@@ -1,0 +1,186 @@
+.class-carousel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacingVerticalS);
+  height: 100%;
+}
+
+/* An arrow each side of the slide. */
+.class-stage {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+  gap: var(--spacingHorizontalS);
+}
+
+.class-stage > button {
+  min-width: 40px;
+  font-size: var(--fontSizeHero800);
+}
+
+/* Lit from behind the emblem in the colour of the class. */
+.class-slide {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  flex: 1;
+  min-width: 0;
+  gap: var(--spacingHorizontalL);
+  padding: var(--spacingVerticalM) var(--spacingHorizontalL);
+  overflow-y: auto;
+  border: 2px solid var(--effect-colour);
+  border-radius: var(--borderRadiusXLarge);
+  background:
+    radial-gradient(
+      circle at 20% 50%,
+      color-mix(in srgb, var(--effect-colour) 28%, transparent),
+      transparent 55%
+    ),
+    var(--colorNeutralBackground1);
+}
+
+.class-art {
+  display: grid;
+  place-items: center;
+  min-height: 0;
+}
+
+.class-emblem {
+  width: min(100%, 260px);
+  max-height: 100%;
+  fill: var(--effect-colour);
+}
+
+.emblem-behind {
+  fill: none;
+  stroke: var(--effect-colour);
+  stroke-width: 3;
+  stroke-linecap: round;
+  opacity: 0.4;
+}
+
+.emblem-cut {
+  fill: var(--colorNeutralBackground1);
+}
+
+.class-about {
+  display: flex;
+  flex-direction: column;
+  /* From the top, so the switch stays put when what is under it changes. */
+  padding-top: var(--spacingVerticalL);
+  gap: var(--spacingVerticalS);
+}
+
+.class-about h2 {
+  margin: 0;
+  font-size: var(--fontSizeHero800);
+  line-height: var(--lineHeightHero800);
+}
+
+.class-about p {
+  margin: 0;
+}
+
+.class-traits,
+.class-kit {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacingHorizontalXS);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.class-traits li {
+  padding: 0 var(--spacingHorizontalS);
+  border: 1px solid var(--effect-colour);
+  border-radius: var(--borderRadiusCircular);
+  font-size: var(--fontSizeBase200);
+}
+
+.class-kit {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--spacingVerticalS) var(--spacingHorizontalS);
+  margin-top: var(--spacingVerticalS);
+}
+
+.class-kit li {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--spacingVerticalXXS);
+  font-size: var(--fontSizeBase200);
+  text-align: center;
+}
+
+.kit-icon {
+  box-sizing: border-box;
+  width: 36px;
+  height: 36px;
+  padding: 4px;
+  border-radius: var(--borderRadiusMedium);
+  background: var(--effect-colour);
+}
+
+.class-about > .fui-Switch {
+  align-self: flex-start;
+}
+
+.class-depth {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacingVerticalXS);
+}
+
+.class-depth ul {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacingVerticalXS);
+  margin: 0;
+  padding-left: var(--spacingHorizontalL);
+}
+
+/* Drawn rather than typed, as a font's full and hollow circles differ in size. */
+.class-rating {
+  display: inline-flex;
+  gap: 3px;
+}
+
+.class-rating span {
+  box-sizing: border-box;
+  width: 10px;
+  height: 10px;
+  border: 2px solid var(--effect-colour);
+  border-radius: 50%;
+}
+
+.class-rating .rating-filled {
+  background: var(--effect-colour);
+}
+
+.class-dots {
+  display: flex;
+  justify-content: center;
+  gap: var(--spacingHorizontalS);
+}
+
+.class-dots button {
+  width: 12px;
+  height: 12px;
+  padding: 0;
+  border: 2px solid var(--colorNeutralStrokeAccessible);
+  border-radius: 50%;
+  background: transparent;
+  cursor: pointer;
+}
+
+.class-dots button[aria-pressed='true'] {
+  border-color: var(--colorBrandStroke1);
+  background: var(--colorBrandStroke1);
+}
+
+@media (width < 700px) {
+  .class-slide {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
