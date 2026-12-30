@@ -5,8 +5,8 @@ import { defineConfig, globalIgnores } from 'eslint/config';
 import globals from 'globals';
 import tseslint from 'typescript-eslint';
 
-// Modules that must run without a screen: no UI libraries, no browser.
-const headless = '{simulation,combat,entities,abilities,encounters,analytics}';
+// Code that must run without a screen: no UI libraries, no browser.
+const headless = '{rules,content}';
 
 const browserOnly = Object.keys(globals.browser).filter((name) => !(name in globals.builtin));
 
@@ -28,7 +28,7 @@ export default defineConfig(
     rules: { 'max-lines': 'off' },
   },
   {
-    files: [`src/modules/${headless}/**/*.{ts,tsx}`],
+    files: [`src/${headless}/**/*.{ts,tsx}`],
     rules: {
       'no-restricted-imports': [
         'error',
@@ -39,7 +39,7 @@ export default defineConfig(
               message: 'Simulation code must not depend on UI libraries.',
             },
             {
-              regex: '(^|/)(app|styles|player|input|game-master|components)($|/)',
+              regex: '(^|/)(app|styles|screens|browser)($|/)',
               message: 'Simulation code must not depend on UI modules.',
             },
           ],
