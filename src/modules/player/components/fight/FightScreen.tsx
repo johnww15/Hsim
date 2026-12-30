@@ -30,6 +30,8 @@ export function FightScreen(props: FightScreenProps) {
   const [targetId, setTargetId] = useState('');
   const [hoveredId, setHoveredId] = useState('');
   const [dialog, setDialog] = useState<DialogName | null>(null);
+  /** How often each slot has been used, so its button can flash each time. */
+  const [presses, setPresses] = useState<Record<number, number>>({});
   const { encounter, status, units, now } = snapshot;
 
   const healer = units[encounter.healerId]!;
@@ -46,10 +48,17 @@ export function FightScreen(props: FightScreenProps) {
       controller.cast(abilityId!, onTarget);
     }
   }
+  /** By key or by click. The flash shows the press arrived, even if the cast is refused. */
+  function pressSlot(slot: number, onTarget: string) {
+    if (status === 'running' && snapshot.bar[slot]) {
+      setPresses((counts) => ({ ...counts, [slot]: (counts[slot] ?? 0) + 1 }));
+    }
+    castFrom(snapshot.bar[slot] ?? null, onTarget);
+  }
   const keys = useFightKeys({
     store: bindingStore,
     enabled: dialog === null,
-    onSlot: (slot) => castFrom(snapshot.bar[slot] ?? null, keyTargetId),
+    onSlot: (slot) => pressSlot(slot, keyTargetId),
     onMove: (direction) => controller.move(direction),
     onTargetSelf: () => setTargetId(healer.id),
     onPause: () => controller.togglePause(),
@@ -143,7 +152,8 @@ export function FightScreen(props: FightScreenProps) {
           now={now}
           gcdMs={encounter.gcdMs}
           inProgress={inProgress}
-          onUse={(abilityId) => castFrom(abilityId, targetId)}
+          presses={presses}
+          onUse={(slot) => pressSlot(slot, targetId)}
           onAssign={(slot, abilityId) => controller.setSlot(slot, abilityId)}
         />
         {status === 'ready' && <p className="bar-hint">Click a slot to change its ability.</p>}
