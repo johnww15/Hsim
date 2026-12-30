@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { firstFight, HEALER_CLASSES } from '../..';
-import { PARTY, testSpell, spellFight } from '../../../rules/fight/testing/testSpellFight';
+import { GROUP, testSpell, spellFight } from '../../../rules/fight/testing/testSpellFight';
 
 const chronomender = HEALER_CLASSES.find((profile) => profile.id === 'chronomender')!;
 
@@ -146,21 +146,21 @@ describe('chronomender', () => {
 
 describe('its mechanics in other abilities', () => {
   const hot = { type: 'healOverTime', amount: 10, durationMs: 10_000 };
-  const partyHot = testSpell('testPartyHot', 'party', [hot]);
-  const partyCompress = testSpell('testPartyCompress', 'party', [
+  const groupHot = testSpell('testGroupHot', 'group', [hot]);
+  const groupCompress = testSpell('testGroupCompress', 'group', [
     { type: 'compress', durationMs: 2000 },
   ]);
 
-  it('can compress a whole party at once', () => {
-    const { run, cast, unit, refusals } = spellFight([partyHot, partyCompress]);
-    cast('testPartyCompress');
+  it('can compress a whole group at once', () => {
+    const { run, cast, unit, refusals } = spellFight([groupHot, groupCompress]);
+    cast('testGroupCompress');
     expect(refusals()).toEqual(['noHealingOverTime']);
 
-    cast('testPartyHot');
+    cast('testGroupHot');
     run(1500);
-    cast('testPartyCompress');
-    const held = PARTY.map((id) => unit(id).effects.map((effect) => effect.id));
-    expect(held).toEqual(PARTY.map(() => ['testPartyCompress']));
+    cast('testGroupCompress');
+    const held = GROUP.map((id) => unit(id).effects.map((effect) => effect.id));
+    expect(held).toEqual(GROUP.map(() => ['testGroupCompress']));
   });
 
   it('are refused together where each would replace the other', () => {

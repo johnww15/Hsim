@@ -77,7 +77,7 @@ export const leftBy = (effect: AbilityEffect) => definitionOf(effect).leaves ?? 
 export const refusalOf = (effect: AbilityEffect, cast: CastCheck) =>
   definitionOf(effect).refusal?.(cast) ?? null;
 
-export const statsOf = (effect: AbilityEffect, toParty: boolean) =>
-  definitionOf(effect).stats(effect, toParty);
+export const statsOf = (effect: AbilityEffect, toGroup: boolean) =>
+  definitionOf(effect).stats(effect, toGroup);
 
 export { seconds, type Stat } from './effect';

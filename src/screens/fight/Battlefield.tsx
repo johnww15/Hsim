@@ -2,7 +2,7 @@ import type { ClassProfile } from '../../content';
 import type { FightSnapshot } from '../controller/fightController';
 import { DodgeGrid } from '../grid/DodgeGrid';
 import { Timeline } from '../attackTimeline/Timeline';
-import { PartyFrame } from '../party/PartyFrame';
+import { GroupFrame } from '../group/GroupFrame';
 
 interface BattlefieldProps {
   snapshot: FightSnapshot;
@@ -13,20 +13,20 @@ interface BattlefieldProps {
   onHover: (unitId: string) => void;
 }
 
-/** The party, the grid unless it is off, and what is coming. */
+/** The group, the grid unless it is off, and what is coming. */
 export function Battlefield(props: BattlefieldProps) {
   const { snapshot, profile, abilityName, targetId, onSelect, onHover } = props;
   const { encounter, units, now } = snapshot;
-  const party = Object.values(units).filter((unit) => unit.team === 'party');
+  const group = Object.values(units).filter((unit) => unit.team === 'group');
 
   return (
     <div className="battlefield">
       <div
-        className="party"
-        data-tour="party"
+        className="group"
+        data-tour="group"
       >
-        {party.map((unit) => (
-          <PartyFrame
+        {group.map((unit) => (
+          <GroupFrame
             key={unit.id}
             unit={unit}
             now={now}

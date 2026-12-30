@@ -35,16 +35,16 @@ const nothing = () => ({ effective: 0, overheal: 0, absorbed: 0 });
 
 /**
  * How well the healer did, worked out from what happened. Only the healer's
- * healing counts, and only the party's members are listed.
+ * healing counts, and only the group's members are listed.
  */
 export function summarise(
   events: readonly CombatEvent[],
   healerId: string,
-  partyIds: string[],
+  groupIds: string[],
 ): Summary {
   const total: Healed & { spent: Cost } = { ...nothing(), spent: {} };
   const units = new Map<string, UnitTotals>(
-    partyIds.map((id) => [id, { id, ...nothing(), damageTaken: 0, diedAt: null }]),
+    groupIds.map((id) => [id, { id, ...nothing(), damageTaken: 0, diedAt: null }]),
   );
   const abilities = new Map<string, AbilityTotals>();
   const ability = (id: string) => {

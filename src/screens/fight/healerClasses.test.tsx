@@ -59,7 +59,7 @@ describe('healer classes', () => {
     click('Start');
     fireEvent.click(tankFrame());
     const places = () =>
-      [...tankFrame().querySelector('.party-buffs')!.children].map(
+      [...tankFrame().querySelector('.group-buffs')!.children].map(
         (place) => place.getAttribute('aria-label')?.split(' ')[0] ?? '',
       );
 

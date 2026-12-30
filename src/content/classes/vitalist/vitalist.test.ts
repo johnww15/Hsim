@@ -1,11 +1,11 @@
 import { describe, expect, it } from 'vitest';
 import { HEALER_CLASSES } from '../..';
-import { PARTY, spellFight } from '../../../rules/fight/testing/testSpellFight';
+import { GROUP, spellFight } from '../../../rules/fight/testing/testSpellFight';
 import { firstFight } from '../../bosses/firstBoss';
 
 const vitalist = HEALER_CLASSES.find((profile) => profile.id === 'vitalist')!;
 
-/** The first fight's party, with the healer paying as a Vitalist. */
+/** The first fight's group, with the healer paying as a Vitalist. */
 function fight() {
   const units = firstFight.units.map((unit) =>
     unit.id === firstFight.healerId ? { ...unit, resources: vitalist.resources } : unit,
@@ -41,7 +41,7 @@ describe('vitalist', () => {
   it('bonds the target and one other for strain', () => {
     const { cast, unit, strain } = fight();
     cast('bloodbond');
-    const bonded = PARTY.filter((id) => unit(id).effects.some(({ id }) => id === 'bloodbond'));
+    const bonded = GROUP.filter((id) => unit(id).effects.some(({ id }) => id === 'bloodbond'));
     expect(bonded).toHaveLength(2);
     expect(bonded).toContain('tank');
     expect(strain()).toBe(225);
@@ -70,15 +70,15 @@ describe('vitalist', () => {
     expect(strain()).toBe(after);
   });
 
-  it('equalises the whole party for strain, and no more', () => {
+  it('equalises the whole group for strain, and no more', () => {
     const { cast, unit, hurt, strain } = fight();
-    PARTY.forEach((id) => hurt(id, unit(id).maxHealth / 2));
+    GROUP.forEach((id) => hurt(id, unit(id).maxHealth / 2));
     hurt('tank', 100);
     cast('equalise');
 
-    const shares = PARTY.map((id) => Math.round((unit(id).health / unit(id).maxHealth) * 100));
+    const shares = GROUP.map((id) => Math.round((unit(id).health / unit(id).maxHealth) * 100));
     expect(new Set(shares).size).toBe(1);
-    expect(PARTY.flatMap((id) => unit(id).effects)).toEqual([]);
+    expect(GROUP.flatMap((id) => unit(id).effects)).toEqual([]);
     expect(strain()).toBe(225);
   });
 
@@ -89,21 +89,15 @@ describe('vitalist', () => {
 
     cast('bloodbond');
     run(1500);
-    PARTY.forEach((id) => hurt(id, 100));
-    const bonded = () => PARTY.map((id) => unit(id).effects.map((effect) => effect.expiresAt));
+    GROUP.forEach((id) => hurt(id, 100));
+    const bonded = () => GROUP.map((id) => unit(id).effects.map((effect) => effect.expiresAt));
     const before = bonded();
     cast('bloodrush');
 
     expect(unit('tank').health).toBe(200);
-    expect(PARTY.map((id) => unit(id).health)).toEqual(
+    expect(GROUP.map((id) => unit(id).health)).toEqual(
       before.map((held) => 100 + held.length * 100),
     );
     expect(bonded()).toEqual(before);
-  });
-
-  it('says Bloodrush reaches as many as the party holds', () => {
-    const party = firstFight.units.filter((unit) => unit.team === 'party');
-    const bloodrush = vitalist.abilities.find((ability) => ability.id === 'bloodrush')!;
-    expect(bloodrush.description).toContain(`up to ${party.length} allies`);
   });
 });

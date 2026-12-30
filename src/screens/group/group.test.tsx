@@ -3,8 +3,8 @@ import { fireEvent, screen } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
 import { setup, tankFrame } from '../testing/testScreen';
 
-describe('party frames', () => {
-  it('shows five party members and heals the one clicked', () => {
+describe('group frames', () => {
+  it('shows five group members and heals the one clicked', () => {
     const { runFor, meter } = setup();
     for (const name of ['Tank', 'Archer', 'Mage', 'Rogue', 'You']) {
       expect(screen.getByRole('meter', { name: `${name} health` })).toBeInTheDocument();

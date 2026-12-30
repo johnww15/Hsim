@@ -1,7 +1,7 @@
 import type { Encounter } from './schema';
 
 /** Who an attack is going to hurt, and how. */
-export type Threat = 'tank' | 'single' | 'several' | 'raid' | 'overTime' | 'soak' | 'avoid';
+export type Threat = 'tank' | 'single' | 'several' | 'everyone' | 'overTime' | 'soak' | 'avoid';
 
 export interface UpcomingEvent {
   key: string;
@@ -31,8 +31,8 @@ export function threatOf(encounter: Encounter, entry: Encounter['mechanics'][num
       encounter.units.find((unit) => unit.id === entry.targetIds[0])?.role === 'tank';
     return onTank ? 'tank' : 'single';
   }
-  const partySize = encounter.units.filter((unit) => unit.team === 'party').length;
-  return hits >= partySize ? 'raid' : 'several';
+  const groupSize = encounter.units.filter((unit) => unit.team === 'group').length;
+  return hits >= groupSize ? 'everyone' : 'several';
 }
 
 /**

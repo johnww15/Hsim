@@ -99,7 +99,7 @@ body {
   gap: var(--spacingHorizontalM);
 }
 
-.party-frame,
+.group-frame,
 .ability {
   color: inherit;
   font: inherit;

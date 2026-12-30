@@ -9,8 +9,8 @@ const whole = (value: number) => Math.round(value);
 export function FightStatistics({ report }: { report: FightReport }) {
   const { events, encounter } = report;
   const { unitName, actionName } = namesIn(report);
-  const partyIds = encounter.units.filter((unit) => unit.team === 'party').map((unit) => unit.id);
-  const summary = summarise(events, encounter.healerId, partyIds);
+  const groupIds = encounter.units.filter((unit) => unit.team === 'group').map((unit) => unit.id);
+  const summary = summarise(events, encounter.healerId, groupIds);
   const healing = summary.effective + summary.overheal;
   const wasted = healing === 0 ? 0 : whole((summary.overheal / healing) * 100);
   const deaths = summary.units.filter((unit) => unit.diedAt !== null).length;
@@ -81,7 +81,7 @@ export function FightStatistics({ report }: { report: FightReport }) {
       </table>
       <table
         className="stats"
-        aria-label="Party"
+        aria-label="Group"
       >
         <thead>
           <tr>

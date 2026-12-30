@@ -52,8 +52,8 @@ describe('upcoming events', () => {
     expect(threats).toEqual({
       Crush: 'tank',
       Ambush: 'single',
-      Shockwave: 'raid',
-      Inferno: 'raid',
+      Shockwave: 'everyone',
+      Inferno: 'everyone',
       Enrage: undefined,
     });
   });
@@ -78,9 +78,9 @@ describe('attack icons', () => {
     );
     expect(threats).toEqual({
       crush: 'tank',
-      shockwave: 'raid',
+      shockwave: 'everyone',
       ambush: 'single',
-      inferno: 'raid',
+      inferno: 'everyone',
       rift: 'soak',
       eruption: 'avoid',
       venom: 'overTime',

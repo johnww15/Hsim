@@ -31,14 +31,14 @@ export const healOverTimeEffect = defineEffect({
       : Array<number>(tickCount(effect)).fill(effect.amount);
     applyHealing(context, target, { ...effect, amounts });
   },
-  stats: (effect, toParty) => {
+  stats: (effect, toGroup) => {
     const { amount: each } = effect;
     const amounts = Array.isArray(each) ? each : Array<number>(tickCount(effect)).fill(each);
     // Too many numbers to list, so where they start and end.
     const tick = Array.isArray(each) ? `${each[0]} → ${each.at(-1)}` : `${each}`;
     const total = amounts.reduce((sum, part) => sum + part, 0);
     return [
-      [toParty ? 'Heal per ally' : 'Heal', `${tick} every ${seconds(effect.everyMs)}`],
+      [toGroup ? 'Heal per ally' : 'Heal', `${tick} every ${seconds(effect.everyMs)}`],
       ['Duration', seconds(effect.durationMs)],
       ['Total', `${total}`],
     ];

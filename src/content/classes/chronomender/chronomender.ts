@@ -108,7 +108,7 @@ export const chronomender = defineClass({
       description:
         'Consumes all active heals over time in the group and shares their remaining healing between allies who are hurt.',
       tip: 'Turns your active heals into group wide coverage.',
-      target: 'party',
+      target: 'group',
       cost: { mana: 40 },
       castMs: 0,
       cooldownMs: 12_000,

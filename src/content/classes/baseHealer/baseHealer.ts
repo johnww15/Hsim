@@ -56,9 +56,9 @@ export const baseHealer = defineClass({
     {
       id: 'groupHeal',
       name: 'Group Heal',
-      description: 'Heals everyone in your party at the end of the cast.',
+      description: 'Heals everyone in your group at the end of the cast.',
       tip: 'Worth it when several are hurt.',
-      target: 'party',
+      target: 'group',
       cost: { mana: 120 },
       castMs: 3000,
       cooldownMs: 0,
@@ -100,9 +100,9 @@ export const baseHealer = defineClass({
     {
       id: 'radiance',
       name: 'Big Heal',
-      description: 'Heals everyone in your party again and again while you keep channelling.',
+      description: 'Heals everyone in your group again and again while you keep channelling.',
       tip: 'Save it for large sustained damage.',
-      target: 'party',
+      target: 'group',
       cost: { mana: 150 },
       castMs: 6000,
       cooldownMs: 30_000,

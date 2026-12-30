@@ -86,10 +86,10 @@ describe('a health cost', () => {
   it('counts as harm in the results, though not as healing', () => {
     const { cast, events } = fight();
     cast('testHealthCostHeal');
-    const party = ['tank', 'healer'];
-    const { units } = summarise(events(), 'healer', party);
+    const group = ['tank', 'healer'];
+    const { units } = summarise(events(), 'healer', group);
     expect(units.find((entry) => entry.id === 'healer')!.damageTaken).toBe(150);
-    const { bins } = fightSeries(events(), 'healer', party, new Set());
+    const { bins } = fightSeries(events(), 'healer', group, new Set());
     expect(bins.some((bin) => bin.damage > 0)).toBe(true);
   });
 });

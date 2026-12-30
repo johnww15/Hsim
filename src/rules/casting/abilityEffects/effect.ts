@@ -30,7 +30,7 @@ export type Stat = [label: string, value: string];
 /** Everything one kind of ability effect needs to say about itself. */
 export interface EffectDefinition<Schema extends z.ZodType> {
   schema: Schema;
-  /** Acts once for the whole cast, not once for each unit a party ability hits. */
+  /** Acts once for the whole cast, not once for each unit a group ability hits. */
   once?: boolean;
   /**
    * The kind of lasting effect it leaves, where that is not its own type. An
@@ -40,8 +40,8 @@ export interface EffectDefinition<Schema extends z.ZodType> {
   /** Why casting it now would do nothing, so the cast is refused and costs nothing. */
   refusal?(cast: CastCheck): RejectionReason | null;
   apply(context: Context<CombatState>, effect: z.infer<Schema>, target: EffectTarget): void;
-  /** Its numbers, for the tooltip. `toParty` is true when every party member gets it. */
-  stats(effect: z.infer<Schema>, toParty: boolean): Stat[];
+  /** Its numbers, for the tooltip. `toGroup` is true when every group member gets it. */
+  stats(effect: z.infer<Schema>, toGroup: boolean): Stat[];
 }
 
 export function defineEffect<Schema extends z.ZodType>(

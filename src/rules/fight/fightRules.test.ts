@@ -53,7 +53,7 @@ describe('death', () => {
       {
         id: 'mage',
         name: 'Mage',
-        team: 'party' as const,
+        team: 'group' as const,
         maxHealth: 100,
       },
     ];

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { summarise } from '../reports';
-import { PARTY, testSpell, spellFight } from '../fight/testing/testSpellFight';
+import { GROUP, testSpell, spellFight } from '../fight/testing/testSpellFight';
 
 const bossHit = testSpell('testBossHit', 'enemy', [{ type: 'damage', amount: 50 }]);
 
@@ -31,7 +31,7 @@ describe('an attack', () => {
     expect(lost()).toBe(100);
   });
 
-  it('counts as damage in the results, apart from what the party takes', () => {
+  it('counts as damage in the results, apart from what the group takes', () => {
     const { cast, events } = fight();
     cast('');
     const { abilities, units } = summarise(events(), 'healer', ['tank', 'healer']);
@@ -46,7 +46,7 @@ const hot = { type: 'healOverTime', amount: 10, durationMs: 30_000 };
 
 const spreading = [
   testSpell('testAllyHot', 'ally', [hot]),
-  testSpell('testPartyHot', 'party', [hot]),
+  testSpell('testGroupHot', 'group', [hot]),
   testSpell('testReachingHot', 'ally', [hot], { extraTargets: 2 }),
   testSpell('testReadySpread', 'self', [{ type: 'spreadNext', extraTargets: 1 }]),
   // A direct heal that also readies the next heal over time to spread.
@@ -66,7 +66,7 @@ function spreadFight() {
       run(1500);
     },
     effectsOn,
-    holders: (abilityId: string) => PARTY.filter((id) => effectsOn(id).includes(abilityId)),
+    holders: (abilityId: string) => GROUP.filter((id) => effectsOn(id).includes(abilityId)),
   };
 }
 
@@ -95,15 +95,15 @@ describe('a heal over time that reaches further', () => {
     expect(holders('testAllyHot')).toHaveLength(2);
   });
 
-  it('keeps a spread through a heal that already reaches the party', () => {
+  it('keeps a spread through a heal that already reaches the group', () => {
     const { cast, effectsOn } = spreadFight();
     cast('testHealThenSpread');
-    cast('testPartyHot');
+    cast('testGroupHot');
     expect(effectsOn('healer')).toContain('testHealThenSpread');
   });
 
   it.each([
-    ['aimed at the party', 'party', [hot]],
+    ['aimed at the group', 'group', [hot]],
     ['without healing over time', 'ally', [{ type: 'heal', amount: 10 }]],
   ])('cannot be asked of an ability %s', (_, target, effects) => {
     expect(() => testSpell('testInvalid', target, effects, { extraTargets: 2 })).toThrow(

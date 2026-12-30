@@ -4,8 +4,8 @@ import type { Encounter } from '../schema';
 import { firstFight } from '../../../content/bosses/firstBoss';
 import { createEncounterRules, type FightAction } from '../encounterRules';
 
-/** The first fight's party, for tests of what an ability does to them. */
-export const PARTY = ['tank', 'archer', 'mage', 'rogue', 'healer'];
+/** The first fight's group, for tests of what an ability does to them. */
+export const GROUP = ['tank', 'archer', 'mage', 'rogue', 'healer'];
 
 /**
  * A made-up instant ability, free unless a test gives it a cost. No player can

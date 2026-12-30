@@ -28,8 +28,8 @@ export const damageOverTimeEffect = defineEffect({
       ticks: { everyMs, run: (tick) => damage(context, sourceId, targetId, tick, effectId) },
     });
   },
-  stats: (effect, toParty) => [
-    [toParty ? 'Damage per ally' : 'Damage', `${effect.amount} every ${seconds(effect.everyMs)}`],
+  stats: (effect, toGroup) => [
+    [toGroup ? 'Damage per ally' : 'Damage', `${effect.amount} every ${seconds(effect.everyMs)}`],
     ['Duration', seconds(effect.durationMs)],
   ],
 });
