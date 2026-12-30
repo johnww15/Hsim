@@ -88,7 +88,15 @@ export const vitalist = defineClass({
     },
   ],
   places: ['bloodbond'],
-  looks: { bloodbond: { tone: 'rose' } },
+  looks: {
+    strike: { tone: 'white', icon: 'sword' },
+    bloodbond: { tone: 'rose', icon: 'link' },
+    sacrifice: { tone: 'red', icon: 'heart' },
+    bloodrush: { tone: 'amber', icon: 'surge' },
+    equalise: { tone: 'cyan', icon: 'equals' },
+    cleanse: { tone: 'violet', icon: 'drop' },
+    revitalise: { tone: 'green', icon: 'renew' },
+  },
   tips: [
     'You have no mana. Casting builds up strain, which drains into your health, and it can kill you.',
     'Strike eases strain and heals you. Use it whenever nobody needs you.',

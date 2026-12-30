@@ -91,7 +91,16 @@ export const baseHealer = defineClass({
     },
   ],
   places: ['soothe', 'shield'],
-  looks: {},
+  looks: {
+    heal: { tone: 'green', icon: 'cross' },
+    quickHeal: { tone: 'gold', icon: 'bolt' },
+    mend: { tone: 'cyan', icon: 'spark' },
+    groupHeal: { tone: 'white', icon: 'group' },
+    shield: { tone: 'blue', icon: 'shield' },
+    soothe: { tone: 'green', icon: 'leaf' },
+    cleanse: { tone: 'violet', icon: 'drop' },
+    radiance: { tone: 'amber', icon: 'sun' },
+  },
   tips: [
     'The timeline shows the big attacks before they land, so shield the tank before a heavy blow.',
     'A tint along the bottom of a frame means Cleanse can remove the harmful effect. Choose whether to cleanse it or heal through it.',

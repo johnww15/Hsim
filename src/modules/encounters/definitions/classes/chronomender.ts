@@ -75,7 +75,7 @@ export const chronomender = defineClass({
     },
     {
       id: 'rewind',
-      name: 'Rewind',
+      name: 'Cleanse',
       description: 'Takes a harmful effect off an ally. It cannot be used again for a while.',
       target: 'ally',
       cost: { mana: 30 },
@@ -107,11 +107,14 @@ export const chronomender = defineClass({
   ],
   places: ['quicken', 'foresight', 'tempo', 'aeon'],
   looks: {
-    quicken: { tone: 'amber', shape: 'falling' },
-    foresight: { tone: 'rose', shape: 'rising' },
-    tempo: { tone: 'cyan', shape: 'level' },
-    aeon: { tone: 'white', shape: 'long' },
-    ripple: { tone: 'violet' },
+    quicken: { tone: 'amber', icon: 'falling' },
+    foresight: { tone: 'rose', icon: 'rising' },
+    tempo: { tone: 'cyan', icon: 'level' },
+    aeon: { tone: 'white', icon: 'long' },
+    collapse: { tone: 'red', icon: 'hourglass' },
+    rewind: { tone: 'violet', icon: 'drop' },
+    ripple: { tone: 'violet', icon: 'ripple' },
+    echo: { tone: 'gold', icon: 'chevrons' },
   },
   tips: [
     'Each heal gives a little at once and the rest over time, so place it before the damage.',
@@ -119,6 +122,6 @@ export const chronomender = defineClass({
     'Collapse needs your healing already on the ally, so keep something on whoever may be hit.',
     'Echo then a heal covers three allies for the price of one.',
     'Ripple takes healing from those who do not need it and gives it to those who do.',
-    'A tint along the bottom of a frame means Rewind can remove the harmful effect.',
+    'A tint along the bottom of a frame means Cleanse can remove the harmful effect.',
   ],
 });

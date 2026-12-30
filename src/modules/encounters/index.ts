@@ -4,7 +4,7 @@ export {
   DEFAULT_CLASS,
   HEALER_CLASSES,
   type ClassProfile,
-  type HealShape,
+  type IconName,
   type Look,
 } from './definitions/classes';
 export { firstFight } from './definitions/firstFight';

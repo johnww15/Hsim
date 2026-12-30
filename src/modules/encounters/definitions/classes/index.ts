@@ -2,7 +2,7 @@ import { baseHealer } from './baseHealer';
 import { chronomender } from './chronomender';
 import { vitalist } from './vitalist';
 
-export type { ClassProfile, HealShape, Look } from './classProfile';
+export type { ClassProfile, IconName, Look } from './classProfile';
 
 /** The class a fight is written for: it casts the encounter's own abilities. */
 export const DEFAULT_CLASS = baseHealer;

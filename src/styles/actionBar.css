@@ -3,8 +3,11 @@
   display: flex;
   flex-direction: column;
   align-items: center;
+  /* One height for all, with room for a name on two lines. */
+  box-sizing: border-box;
+  min-height: 112px;
   /* Twelve across leaves little width, so none of it goes on side padding. */
-  padding: var(--spacingVerticalS) 0;
+  padding: var(--spacingVerticalXXS) 0;
 }
 
 .abilities {
@@ -13,14 +16,26 @@
   gap: var(--spacingHorizontalXS);
 }
 
-.ability-shape {
-  position: absolute;
-  top: 4px;
-  right: 4px;
-  width: 14px;
-  height: 14px;
-  border-radius: var(--borderRadiusSmall);
+.ability-tile {
+  position: relative;
+  /* Midway between the key and the name. */
+  margin-block: auto;
+  box-sizing: border-box;
+  width: min(40px, 80%);
+  aspect-ratio: 1;
+  padding: 3px;
+  border-radius: var(--borderRadiusMedium);
   background: var(--effect-colour);
+}
+
+/* Off the shared cooldown: ready to press at any moment. */
+.ability.ability-free {
+  border-color: #ffd23f;
+  box-shadow: 0 0 8px 2px rgb(255 210 63 / 65%);
+}
+
+.ability.ability-free.ability-cooling {
+  box-shadow: none;
 }
 
 .ability-cooldown {
@@ -33,6 +48,7 @@
 .ability-key,
 .ability-cost {
   font-size: var(--fontSizeBase200);
+  line-height: var(--lineHeightBase200);
   color: var(--colorNeutralForeground3);
 }
 
@@ -42,8 +58,8 @@
   font-weight: var(--fontWeightSemibold);
 }
 
-/* Always two lines, so a longer name never changes the size of the bar. A word
-   too long for the square is broken, and the tooltip has the whole name. */
+/* Sits on the cost. Two lines at most; a word too long for the square is
+   broken, and the tooltip has the whole name. */
 .ability-name {
   display: -webkit-box;
   -webkit-box-orient: vertical;
@@ -51,8 +67,8 @@
   line-clamp: 2;
   overflow: hidden;
   width: 100%;
-  min-height: calc(2 * var(--lineHeightBase300));
-  line-height: var(--lineHeightBase300);
+  font-size: var(--fontSizeBase200);
+  line-height: var(--lineHeightBase200);
   overflow-wrap: anywhere;
   hyphens: auto;
 }
@@ -95,10 +111,16 @@
   background: var(--colorNeutralBackground5);
 }
 
-/* Drains the colour from everything except the countdown, red cost included. */
-.ability-cooling > :not(.ability-countdown, .ability-press) {
+/* Can't be pressed yet, for the shared cooldown or its own: drains the colour
+   from everything except the countdown, red cost included. */
+.ability-waiting > :not(.ability-cooldown, .ability-countdown, .ability-press) {
   filter: grayscale(1);
   opacity: 0.6;
+}
+
+/* The icon carries the most colour, so it fades the furthest. */
+.ability-waiting > .ability-tile {
+  filter: grayscale(1) brightness(0.6);
 }
 
 .ability-tooltip {
@@ -118,19 +140,11 @@
 /* Room for the hint under it, or a centred page would shift when it goes. */
 .action-bar {
   width: min(1080px, 100%);
-  min-height: 124px;
+  min-height: 132px;
 }
 
 .abilities > div {
   display: grid;
-  container-type: inline-size;
-}
-
-/* Smaller words in a narrow square, so the names in use stay on one line. */
-@container (width < 76px) {
-  .ability-name {
-    font-size: var(--fontSizeBase200);
-  }
 }
 
 .ability-empty {
@@ -139,7 +153,7 @@
 }
 
 .bar-hint {
-  margin: var(--spacingVerticalXS) 0 0;
+  margin: 0;
   text-align: center;
   color: var(--colorNeutralForeground3);
 }

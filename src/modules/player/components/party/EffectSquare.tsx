@@ -2,14 +2,14 @@ import type { CSSProperties } from 'react';
 import { STATUS_KINDS } from '../../../combat';
 import type { Look } from '../../../encounters';
 import type { StatusEffect } from '../../../entities';
-import { HealIcon } from './HealIcon';
+import { AbilityIcon } from '../icons/AbilityIcon';
 
 interface EffectSquareProps {
   effect: StatusEffect;
   name: string;
   /** Simulation time, to work out how much of the effect has passed. */
   now: number;
-  /** The class's own colour and icon for it, if it has them. */
+  /** The colour and icon of the ability that left it, if the class has that ability. */
   look: Look | undefined;
 }
 
@@ -30,7 +30,7 @@ export function EffectSquare({ effect, name, now, look }: EffectSquareProps) {
       title={label}
       style={{ '--elapsed': `${elapsed * 360}deg` } as CSSProperties}
     >
-      {look?.shape && <HealIcon shape={look.shape} />}
+      {look && <AbilityIcon icon={look.icon} />}
     </span>
   );
 }

@@ -47,7 +47,7 @@ body {
 .stage-centre,
 .stage-bottom,
 .stage-full {
-  --stage-top: 140px;
+  --stage-top: 134px;
   --stage-centre: 291px;
   --stage-bottom: 84px;
 
@@ -59,6 +59,7 @@ body {
 }
 
 .stage-top {
+  gap: var(--spacingVerticalXXS);
   min-height: var(--stage-top);
 }
 
