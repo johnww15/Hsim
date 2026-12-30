@@ -18,7 +18,7 @@ interface ReplayTimelineProps {
 const ENTRY = 40;
 
 function targetName(ability: Ability | undefined, target: Unit | undefined) {
-  return ability?.target === 'party' ? 'Group' : (target?.name ?? '');
+  return ability?.target === 'group' ? 'Group' : (target?.name ?? '');
 }
 
 /** The presses of the attempt as the replay makes them, newest on the right. */

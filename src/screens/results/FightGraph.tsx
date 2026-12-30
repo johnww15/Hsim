@@ -18,8 +18,8 @@ const SERIES = [
 export function FightGraph({ report }: { report: FightReport }) {
   const { events, encounter } = report;
   const { unitName, actionName } = namesIn(report);
-  const partyIds = encounter.units.filter((unit) => unit.team === 'party').map((unit) => unit.id);
-  const series = fightSeries(events, encounter.healerId, partyIds, steadyIds(report));
+  const groupIds = encounter.units.filter((unit) => unit.team === 'group').map((unit) => unit.id);
+  const series = fightSeries(events, encounter.healerId, groupIds, steadyIds(report));
   /** The step being looked at. */
   const [at, setAt] = useState<number | null>(null);
   const { bins, rows, durationMs } = series;

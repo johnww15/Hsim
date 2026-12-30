@@ -70,7 +70,7 @@ export interface ClassProfile {
   /** In the order they first take their places on the action bar. */
   abilities: Ability[];
   /**
-   * Abilities whose effects keep a place on a party frame, in order from the
+   * Abilities whose effects keep a place on a group frame, in order from the
    * left. Other effects fill in after them.
    */
   places: string[];

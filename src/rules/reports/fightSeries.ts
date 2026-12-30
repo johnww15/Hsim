@@ -6,7 +6,7 @@ export const BIN_MS = 3000;
 export interface Bin {
   from: number;
   to: number;
-  /** Per second, aimed at the party, whether a shield took it or not. */
+  /** Per second, aimed at the group, whether a shield took it or not. */
   damage: number;
   /** Per second, from the healer: health restored plus damage shielded. */
   healing: number;
@@ -39,7 +39,7 @@ export interface FightSeries {
 export function fightSeries(
   events: readonly CombatEvent[],
   healerId: string,
-  partyIds: string[],
+  groupIds: string[],
   steadyIds: ReadonlySet<string>,
 ): FightSeries {
   const durationMs = events.at(-1)?.time ?? 0;
@@ -70,12 +70,12 @@ export function fightSeries(
 
   for (const event of events) {
     const bin = binAt(event.time);
-    if (event.type === 'damage' && partyIds.includes(event.targetId)) {
+    if (event.type === 'damage' && groupIds.includes(event.targetId)) {
       if (bin) {
         bin.damage += event.amount;
       }
       attacked(event.effectId, event.time);
-    } else if (event.type === 'absorbed' && partyIds.includes(event.targetId)) {
+    } else if (event.type === 'absorbed' && groupIds.includes(event.targetId)) {
       if (bin) {
         bin.damage += event.amount;
       }
@@ -83,7 +83,7 @@ export function fightSeries(
         bin.healing += event.amount;
       }
       attacked(event.attackId, event.time);
-    } else if (event.type === 'healthLost' && partyIds.includes(event.targetId)) {
+    } else if (event.type === 'healthLost' && groupIds.includes(event.targetId)) {
       // A cost or strain: harm to make up, though no attack.
       if (bin) {
         bin.damage += event.amount;
@@ -103,7 +103,7 @@ export function fightSeries(
       casting.to = event.time;
       casting.interrupted = event.type === 'castCancelled';
       casting = null;
-    } else if (event.type === 'death' && partyIds.includes(event.targetId)) {
+    } else if (event.type === 'death' && groupIds.includes(event.targetId)) {
       row('death', '').marks.push({ from: event.time, to: event.time, unitId: event.targetId });
     }
   }

@@ -13,7 +13,7 @@ export function spreadTo(
   ability: Ability,
 ): Unit[] {
   const heals = ability.effects.some((effect) => effect.type === 'healOverTime');
-  // One aimed at the party already reaches everyone, so the spread is kept.
+  // One aimed at the group already reaches everyone, so the spread is kept.
   if (ability.target !== 'ally' || !heals) {
     return [];
   }

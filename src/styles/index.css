@@ -4,7 +4,7 @@
  */
 @import './base.css';
 @import '../screens/fight/fight.css';
-@import '../screens/party/party.css';
+@import '../screens/group/group.css';
 @import '../screens/shared/colours.css';
 @import '../screens/fight/battlefield.css';
 @import '../screens/grid/grid.css';

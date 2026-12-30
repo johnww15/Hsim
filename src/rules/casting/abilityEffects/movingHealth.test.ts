@@ -1,20 +1,20 @@
 import { describe, expect, it } from 'vitest';
 import { combatLog, summarise } from '../../reports';
-import { PARTY, testSpell, spellFight } from '../../fight/testing/testSpellFight';
+import { GROUP, testSpell, spellFight } from '../../fight/testing/testSpellFight';
 
 // Made-up abilities, to show the mechanics belong to no class in particular.
 const abilities = [
   testSpell('testTransferHealth', 'ally', [{ type: 'transferHealth', amount: 100 }]),
-  testSpell('testEqualiseHealth', 'party', [{ type: 'equaliseHealth' }]),
+  testSpell('testEqualiseHealth', 'group', [{ type: 'equaliseHealth' }]),
 ];
 
 /** Everyone starts on the health given, so no test depends on an earlier step. */
 function fight(health: Record<string, number>) {
   const made = spellFight(abilities);
-  for (const id of PARTY) {
+  for (const id of GROUP) {
     made.unit(id).health = health[id] ?? made.unit(id).maxHealth;
   }
-  const total = () => PARTY.reduce((sum, id) => sum + made.unit(id).health, 0);
+  const total = () => GROUP.reduce((sum, id) => sum + made.unit(id).health, 0);
   return { ...made, total };
 }
 
@@ -49,7 +49,7 @@ describe('equalising health', () => {
     const { cast, unit, total } = fight({ ...hurt, mage: 0 });
     const before = total();
     cast('testEqualiseHealth');
-    const living = PARTY.filter((id) => id !== 'mage');
+    const living = GROUP.filter((id) => id !== 'mage');
     const shares = living.map((id) => unit(id).health / unit(id).maxHealth);
     for (const share of shares) {
       expect(share).toBeCloseTo(shares[0]!);
@@ -69,7 +69,7 @@ describe('moved health', () => {
   it('is listed, and counted apart from healing', () => {
     const { cast, events } = fight(hurt);
     cast('testTransferHealth');
-    const { abilities: rows, effective } = summarise(events(), 'healer', PARTY);
+    const { abilities: rows, effective } = summarise(events(), 'healer', GROUP);
     expect(rows).toEqual([expect.objectContaining({ id: 'testTransferHealth', moved: 100 })]);
     expect(effective).toBe(0);
     const lines = combatLog(events(), {

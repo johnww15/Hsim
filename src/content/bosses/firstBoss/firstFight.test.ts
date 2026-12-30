@@ -11,7 +11,7 @@ const has = (unit: Unit, effectId: string) => unit.effects.some((effect) => effe
 
 type Choice = [abilityId: string, targetId: string] | null;
 type Fight = Simulation<CombatState, FightAction>;
-type Player = (party: Unit[], simulation: Fight) => Choice;
+type Player = (group: Unit[], simulation: Fight) => Choice;
 
 /** Time left over for the walk after finishing a cast. */
 const WALK_MS = 500;
@@ -67,11 +67,11 @@ function play(choose: Player, seed = 1) {
   while (simulation.status === 'running') {
     const units = Object.values(simulation.state.units);
     const healer = simulation.state.units.healer!;
-    const party = units.filter((unit) => unit.team === 'party' && unit.health > 0);
+    const group = units.filter((unit) => unit.team === 'group' && unit.health > 0);
     // A cast begun mid-walk would only be dropped by the next step.
     const walking = choose !== idle && stepAround(simulation);
     const free = !walking && !healer.casting && simulation.now >= healer.gcdEndsAt;
-    const choice = free ? choose(party, simulation) : null;
+    const choice = free ? choose(group, simulation) : null;
     if (choice) {
       const [abilityId, targetId] = choice;
       simulation.dispatch({ type: 'cast', abilityId, targetId });
@@ -81,7 +81,7 @@ function play(choose: Player, seed = 1) {
   return simulation;
 }
 
-const mostHurt = (party: Unit[]) => [...party].sort((a, b) => fraction(a) - fraction(b))[0]!;
+const mostHurt = (group: Unit[]) => [...group].sort((a, b) => fraction(a) - fraction(b))[0]!;
 
 const idle: Player = () => null;
 
@@ -96,19 +96,19 @@ const poolDue = (now: number, withinMs: number) =>
   });
 
 /** Uses every ability for its purpose, and knows when the heavy tank blow comes. */
-const wholeKit: Player = (party, simulation) => {
+const wholeKit: Player = (group, simulation) => {
   const healer = simulation.state.units.healer!;
   const tank = simulation.state.units.tank!;
   const crush = firstFight.mechanics.find((entry) => entry.id === 'crush')!;
   const sinceFirst = simulation.now - crush.firstMs;
   const crushIn =
     sinceFirst <= 0 ? -sinceFirst : (crush.everyMs - (sinceFirst % crush.everyMs)) % crush.everyMs;
-  const worst = mostHurt(party);
+  const worst = mostHurt(group);
   const radianceReady = (healer.cooldowns.radiance ?? 0) <= simulation.now;
   if (
     radianceReady &&
     !poolDue(simulation.now, 6000) &&
-    party.filter((unit) => missing(unit) >= 150).length >= 4
+    group.filter((unit) => missing(unit) >= 150).length >= 4
   ) {
     return ['radiance', healer.id];
   }
@@ -120,10 +120,10 @@ const wholeKit: Player = (party, simulation) => {
   if (crushIn <= 2000 && !has(tank, 'shield')) {
     return ['shield', tank.id];
   }
-  if (party.filter((unit) => missing(unit) >= 120).length >= 4) {
+  if (group.filter((unit) => missing(unit) >= 120).length >= 4) {
     return ['groupHeal', healer.id];
   }
-  const soothe = party.find(
+  const soothe = group.find(
     (unit) => (unit === tank || has(unit, 'venom')) && !has(unit, 'soothe') && missing(unit) > 100,
   );
   if (soothe) {

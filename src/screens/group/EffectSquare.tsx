@@ -13,7 +13,7 @@ interface EffectSquareProps {
   look: Look | undefined;
 }
 
-/** One effect on a party frame, losing its colour clockwise as its time runs out. */
+/** One effect on a group frame, losing its colour clockwise as its time runs out. */
 export function EffectSquare({ effect, name, now, look }: EffectSquareProps) {
   const left = effect.expiresAt - now;
   const lasting = effect.durationMs === Infinity;

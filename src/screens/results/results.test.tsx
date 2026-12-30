@@ -44,7 +44,7 @@ describe('results', () => {
 
     fireEvent.click(screen.getByRole('button', { name: 'Results' }));
     expect(screen.getByRole('table', { name: 'Abilities' })).toHaveTextContent('Instant Heal140');
-    expect(screen.getByRole('table', { name: 'Party' })).toHaveTextContent('Tank');
+    expect(screen.getByRole('table', { name: 'Group' })).toHaveTextContent('Tank');
     const graph = screen.getByRole('img', { name: 'Damage and healing over time' });
     expect(graph).toHaveTextContent('Crush');
     expect(graph).toHaveTextContent('Instant Heal');

@@ -94,12 +94,12 @@ export function tourSteps({ moveKeys, hasGrid, enrageMs }: TourFacts): TourStep[
       'The clock shows how long you have lasted',
       ...enrage,
     ]),
-    fight('Your group', at('party'), [
+    fight('Your group', at('group'), [
       'Watch who is losing health',
       'Click someone and press a key to heal them',
       'Or hover over the target and press a key',
     ]),
-    fight('Reading a frame', at('party'), [
+    fight('Reading a frame', at('group'), [
       'Green outlined boxes are helping them',
       'Red outlined boxes are harming them',
       'A striped health bar means a shield',

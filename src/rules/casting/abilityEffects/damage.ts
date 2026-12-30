@@ -6,5 +6,5 @@ export const damageEffect = defineEffect({
   schema: z.strictObject({ type: z.literal('damage'), amount }),
   apply: (context, effect, { effectId, sourceId, targetId }) =>
     damage(context, sourceId, targetId, effect.amount, effectId),
-  stats: (effect, toParty) => [[toParty ? 'Damage per ally' : 'Damage', `${effect.amount}`]],
+  stats: (effect, toGroup) => [[toGroup ? 'Damage per ally' : 'Damage', `${effect.amount}`]],
 });

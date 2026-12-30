@@ -148,11 +148,11 @@ describe('ability cooldown', () => {
   });
 });
 
-describe('party abilities', () => {
+describe('group abilities', () => {
   const group: Encounter['abilities'][number] = {
     id: 'group',
     name: 'Group Heal',
-    target: 'party',
+    target: 'group',
     cost: { mana: 100 },
     castMs: 1000,
     cooldownMs: 0,
@@ -160,7 +160,7 @@ describe('party abilities', () => {
   };
   const cast: FightAction = { type: 'cast', abilityId: 'group', targetId: '' };
 
-  it('heals each living party member and reports overheal', () => {
+  it('heals each living group member and reports overheal', () => {
     const { simulation, castAt } = script({ abilities: [group] });
     simulation.state.units['tank']!.health = 850;
     simulation.state.units['healer']!.health = 460;

@@ -13,7 +13,7 @@ function fight(start: (context: Context<CombatState>) => void) {
     createState: () => ({
       units: {
         boss: createUnit({ ...setup, id: 'boss', name: 'Boss', team: 'enemy' }),
-        tank: createUnit({ ...setup, id: 'tank', name: 'Tank', team: 'party' }),
+        tank: createUnit({ ...setup, id: 'tank', name: 'Tank', team: 'group' }),
       },
       events: [],
       enraged: false,

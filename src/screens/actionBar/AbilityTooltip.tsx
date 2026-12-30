@@ -5,7 +5,7 @@ import { costText } from './costText';
 
 const TARGETS: Record<Ability['target'], string> = {
   ally: 'One ally',
-  party: 'Whole party',
+  group: 'Whole group',
   self: 'Yourself',
   enemy: 'Enemy',
 };
@@ -24,12 +24,12 @@ function costLine(cost: Ability['cost']): string {
 
 /** The numbers come from the definition, so edited settings show correctly. */
 function rowsOf(ability: Ability) {
-  const toParty = ability.target === 'party';
+  const toGroup = ability.target === 'group';
   const { channel } = ability;
   // A channel lands its numbers again and again, so each says how often.
   const often = channel ? ` every ${seconds(channel.tickMs)}` : '';
   const rows = ability.effects
-    .flatMap((effect) => statsOf(effect, toParty))
+    .flatMap((effect) => statsOf(effect, toGroup))
     .map(([label, value]): Stat => [label, `${value}${often}`]);
   if (ability.extraTargets) {
     rows.push(['Additional targets', `+${ability.extraTargets}`]);

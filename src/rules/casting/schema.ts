@@ -31,6 +31,7 @@ export const abilitySchema = z
      * What it does. Numbers are added by the screen, so they stay correct.
      *
      * Use these words, so every tooltip reads alike:
+     * - "group" for everyone on your side, however many there are
      * - "reduce" strain, not "ease" or "remove"
      * - "consume" heals over time when the ability takes them away
      * - "heal over time", written in full
@@ -44,10 +45,11 @@ export const abilitySchema = z
     /** When to use it, in one sentence about its purpose. */
     tip: z.string().optional(),
     /**
-     * 'self' is the caster, and 'party' every living member of their team.
+     * 'self' is the caster, and 'group' every living member of their team,
+     * however many that is (see Team).
      * Neither needs a target.
      */
-    target: z.enum(['ally', 'enemy', 'self', 'party']),
+    target: z.enum(['ally', 'enemy', 'self', 'group']),
     /** By resource. It is paid as the cast lands. */
     cost: costSchema.default({}),
     /** A heal over time on one ally also reaches this many who do not have it. */

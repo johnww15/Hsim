@@ -1,4 +1,10 @@
-type Team = 'party' | 'enemy';
+/**
+ * The group is every ally in the fight, the player included, however many there
+ * are: all five today, and all ten or twenty in a larger fight. It never means a
+ * part of them. Use "group" for this in code and on screen, not "party" or
+ * "raid". An attack that hits all of them "hits everyone".
+ */
+type Team = 'group' | 'enemy';
 
 /** The sizes the grid can be, in squares along each side. All are odd, so there is a middle. */
 export const GRID_SIZES = [3, 5, 7] as const;

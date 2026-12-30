@@ -4,7 +4,7 @@ import { isAlive, type StatusEffect, type Unit } from '../../rules/units';
 import { Bar } from '../shared/Bar';
 import { EffectSquare } from './EffectSquare';
 
-interface PartyFrameProps {
+interface GroupFrameProps {
   unit: Unit;
   /** Simulation time, to count effects down. */
   now: number;
@@ -23,7 +23,7 @@ const keyOf = (effect: StatusEffect) => `${effect.id}-${effect.kind}-${effect.mo
 /** Below this share of health a frame is marked, in words as well as looks. */
 const LOW_HEALTH = 0.35;
 
-export function PartyFrame({
+export function GroupFrame({
   unit,
   now,
   abilityName,
@@ -31,7 +31,7 @@ export function PartyFrame({
   selected,
   onSelect,
   onHover,
-}: PartyFrameProps) {
+}: GroupFrameProps) {
   const alive = isAlive(unit);
   const low = alive && unit.health < unit.maxHealth * LOW_HEALTH;
   const dispellable = unit.effects.find((effect) => effect.dispellable);
@@ -54,17 +54,17 @@ export function PartyFrame({
   return (
     <button
       type="button"
-      className={`party-frame${alive ? '' : ' party-frame-dead'}${low ? ' party-frame-low' : ''}`}
+      className={`group-frame${alive ? '' : ' group-frame-dead'}${low ? ' group-frame-low' : ''}`}
       aria-pressed={selected}
       onClick={() => onSelect(unit.id)}
       onPointerEnter={() => onHover(unit.id)}
       onPointerLeave={() => onHover('')}
     >
       {/* First, so the frame's accessible name starts with it. */}
-      <span className="party-name">
+      <span className="group-name">
         {unit.name}
         {selected && ' (target)'}
-        {low && <strong className="party-low"> LOW</strong>}
+        {low && <strong className="group-low"> LOW</strong>}
       </span>
       <Bar
         label={`${unit.name} health`}
@@ -78,8 +78,8 @@ export function PartyFrame({
         kind="health"
       />
       {/* The middle is left clear, for the player's own buffs later. */}
-      {dispellable && <span className={`party-dispel effect-${dispellable.kind}`} />}
-      <span className="party-buffs">
+      {dispellable && <span className={`group-dispel effect-${dispellable.kind}`} />}
+      <span className="group-buffs">
         {placed.map((effect, place) =>
           effect ? (
             squareOf(effect)
@@ -92,7 +92,7 @@ export function PartyFrame({
         )}
         {others.map(squareOf)}
       </span>
-      <span className="party-debuffs">{harmful.map(squareOf)}</span>
+      <span className="group-debuffs">{harmful.map(squareOf)}</span>
     </button>
   );
 }

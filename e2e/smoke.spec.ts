@@ -16,7 +16,7 @@ test('the built app can be played', async ({ page }) => {
   const mana = page.getByRole('meter', { name: 'Mana' });
   await page.getByRole('button', { name: 'Start' }).click();
 
-  const tank = page.locator('.party-frame', { hasText: 'Tank' });
+  const tank = page.locator('.group-frame', { hasText: 'Tank' });
   await tank.click();
   await expect(tank).toHaveAttribute('aria-pressed', 'true');
 
@@ -52,7 +52,7 @@ test('keys can be rebound with modifiers, and are remembered', async ({ page }) 
   await expect(page.getByRole('button', { name: /^Instant Heal, key Alt\+1,/ })).toBeVisible();
   await page.getByRole('button', { name: 'Start' }).click();
   await page.keyboard.press('F1');
-  await expect(page.locator('.party-frame', { hasText: 'You' })).toHaveAttribute(
+  await expect(page.locator('.group-frame', { hasText: 'You' })).toHaveAttribute(
     'aria-pressed',
     'true',
   );

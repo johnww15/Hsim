@@ -2,8 +2,8 @@ import type { CombatState } from '../combat';
 import { isAlive, type Unit } from '../units';
 import type { Ability } from './schema';
 
-/** For a party ability the caster stands for the whole team. */
-const aimsAtCaster = (ability: Ability) => ability.target === 'self' || ability.target === 'party';
+/** For a group ability the caster stands for the whole team. */
+const aimsAtCaster = (ability: Ability) => ability.target === 'self' || ability.target === 'group';
 
 export const teamOf = (units: CombatState['units'], sourceId: string) =>
   Object.values(units).filter((unit) => unit.team === units[sourceId]!.team && isAlive(unit));
@@ -14,7 +14,7 @@ export const aimedBy = (
   ability: Ability,
   source: Unit,
   target: Unit,
-) => (ability.target === 'party' ? teamOf(units, source.id) : [target]);
+) => (ability.target === 'group' ? teamOf(units, source.id) : [target]);
 
 export function isValidTarget(
   source: Unit,

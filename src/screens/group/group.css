@@ -1,26 +1,26 @@
 /* The whole frame is the health bar, with everything else laid over it. */
-.party-frame {
+.group-frame {
   position: relative;
   height: 52px;
   padding: 0;
   overflow: hidden;
 }
 
-.party-frame .bar {
+.group-frame .bar {
   position: absolute;
   inset: 0;
   height: auto;
   border-radius: 0;
 }
 
-.party-frame .bar-text {
+.group-frame .bar-text {
   place-items: end;
   padding: 4px 6px;
 }
 
-.party-name,
-.party-buffs,
-.party-debuffs {
+.group-name,
+.group-buffs,
+.group-debuffs {
   position: absolute;
   display: flex;
   /* Above the health bar, which comes after the name. */
@@ -28,7 +28,7 @@
   gap: 3px;
 }
 
-.party-name {
+.group-name {
   top: 4px;
   left: 6px;
   white-space: pre;
@@ -40,7 +40,7 @@
  * Four across, filled from the left, so a class's effects keep their places. Any
  * more go on a row below.
  */
-.party-buffs {
+.group-buffs {
   display: grid;
   grid-template-columns: repeat(4, 18px);
   top: 5px;
@@ -53,7 +53,7 @@
   height: 18px;
 }
 
-.party-debuffs {
+.group-debuffs {
   left: 5px;
   bottom: 5px;
 }
@@ -86,7 +86,7 @@
   mask-image: conic-gradient(#000 var(--elapsed), transparent 0);
 }
 
-.party-dispel {
+.group-dispel {
   position: absolute;
   inset: 50% 0 0;
   background: linear-gradient(transparent, var(--effect-colour));
@@ -94,16 +94,16 @@
   pointer-events: none;
 }
 
-.party-frame:hover {
+.group-frame:hover {
   box-shadow: 0 0 0 2px var(--colorNeutralStrokeAccessible);
 }
 
-.party-frame[aria-pressed='true'] {
+.group-frame[aria-pressed='true'] {
   border-color: var(--colorBrandStroke1);
 }
 
 /* Down in fives, so a larger group would add columns beside the first. */
-.party {
+.group {
   display: grid;
   grid-auto-flow: column;
   grid-template-rows: repeat(5, auto);
@@ -111,12 +111,12 @@
   gap: var(--spacingVerticalXS);
 }
 
-.party-frame-dead {
+.group-frame-dead {
   border-style: dashed;
 }
 
-.party-frame-low,
-.party-frame-low[aria-pressed='true'] {
+.group-frame-low,
+.group-frame-low[aria-pressed='true'] {
   border-width: 4px;
   border-color: var(--colorPaletteRedForeground1);
 }

@@ -23,11 +23,11 @@ export const testEncounter: Encounter = {
   healerId: 'healer',
   mustSurvive: ['tank', 'healer'],
   units: [
-    { id: 'tank', name: 'Tank', team: 'party', maxHealth: 1000 },
+    { id: 'tank', name: 'Tank', team: 'group', maxHealth: 1000 },
     {
       id: 'healer',
       name: 'Healer',
-      team: 'party',
+      team: 'group',
       maxHealth: 500,
       resources: { mana: { max: 300, perSecond: 0 } },
     },
