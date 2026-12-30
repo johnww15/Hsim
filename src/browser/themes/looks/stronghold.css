@@ -15,11 +15,15 @@
 }
 
 :root[data-theme='stronghold'] .fui-Button {
-  border: 2px outset #a98240;
+  /* A bevel two pixels deep. The outline takes no room, so buttons stay the same size as in the
+     other themes and nothing moves when the theme changes. */
+  border: 1px outset #a98240;
+  outline: 1px outset #a98240;
 }
 
 :root[data-theme='stronghold'] .fui-Button:active {
   border-style: inset;
+  outline-style: inset;
 }
 
 /* Forge fire. */
