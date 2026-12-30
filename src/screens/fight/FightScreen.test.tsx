@@ -94,7 +94,7 @@ describe('FightScreen', () => {
     expect(screen.queryByRole('meter', { name: 'Mana' })).not.toBeInTheDocument();
     expect(screen.queryByRole('heading', { name: /^\d+s$/ })).not.toBeInTheDocument();
 
-    fireEvent.click(screen.getByRole('button', { name: 'Play again' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Try again' }));
     expect(screen.getByText('Enrage in 75s')).toBeInTheDocument();
 
     expect(meter('Tank health')).toBe(1000);

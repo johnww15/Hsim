@@ -1,4 +1,5 @@
-import { Button, Title3 } from '@fluentui/react-components';
+import { Button } from '@fluentui/react-components';
+import { OutcomeBanner } from './OutcomeBanner';
 
 interface OutcomePanelProps {
   won: boolean;
@@ -19,14 +20,14 @@ export function OutcomePanel(props: OutcomePanelProps) {
       className="intermission outcome"
       aria-label="Result"
     >
-      <Title3 as="h2">{won ? 'Victory' : 'Defeat'}</Title3>
+      <OutcomeBanner won={won} />
       <p className="end-reason">{reason}</p>
       <div className="outcome-actions">
         <Button
           appearance="primary"
           onClick={props.onPlayAgain}
         >
-          Play again
+          Try again
         </Button>
         {canReplay && <Button onClick={props.onWatchReplay}>Watch replay</Button>}
         <Button onClick={props.onResults}>Results</Button>

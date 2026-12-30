@@ -6,9 +6,7 @@ export function endReason({ status, encounter, units, enraged }: FightSnapshot):
   const enemies = Object.values(units).filter((unit) => unit.team === 'enemy');
   const enemy = enemies.length === 1 ? `the ${enemies[0]!.name.toLowerCase()}` : 'the enemies';
   if (status === 'completed') {
-    return enemies.length === 1
-      ? `The ${enemies[0]!.name.toLowerCase()} is dead`
-      : 'Every enemy is dead';
+    return `You successfully killed ${enemies.length === 1 ? enemy : 'every enemy'}!`;
   }
   if (status !== 'failed') {
     return '';
