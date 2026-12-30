@@ -12,6 +12,8 @@ export { firstFight } from './definitions/firstFight';
 export type { Encounter } from './definitions/schema';
 export {
   attemptSchema,
+  pressesIn,
+  type Press,
   refusalsIn,
   skippedCasts,
   type Attempt,

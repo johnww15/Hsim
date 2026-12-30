@@ -1,0 +1,71 @@
+/* In the action bar's place while a replay is watched, and no taller. */
+.replay {
+  display: flex;
+  gap: var(--spacingHorizontalM);
+  height: 132px;
+}
+
+.replay > .fui-Field {
+  align-content: center;
+  width: 90px;
+}
+
+.replay > .fui-Field .fui-Select {
+  min-width: 0;
+}
+
+.replay-track {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid var(--colorNeutralStroke2);
+  border-radius: var(--borderRadiusMedium);
+  background: var(--colorNeutralBackground2);
+}
+
+.replay-track ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Centred on how far it has travelled, and eased when another pushes it. */
+.replay-press {
+  position: absolute;
+  top: 50%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 48px;
+  translate: 50% -50%;
+  transition: right 120ms linear;
+  font-size: var(--fontSizeBase200);
+  white-space: nowrap;
+}
+
+.replay-tile {
+  box-sizing: border-box;
+  width: 40px;
+  height: 40px;
+  padding: 4px;
+  border: 2px solid transparent;
+  border-radius: var(--borderRadiusMedium);
+  background: var(--effect-colour);
+}
+
+/* Pressed, but nothing came of it. */
+.replay-press-refused .replay-tile {
+  border: 2px dashed var(--colorPaletteRedForeground1);
+  /* Greys the tile without a filter, which would grey the red edge too. */
+  background: var(--colorNeutralStroke1);
+}
+
+.replay-now {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: var(--colorNeutralForeground1);
+  opacity: 0.4;
+}

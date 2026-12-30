@@ -3,7 +3,7 @@ import { Simulation } from '../../simulation';
 import { createEncounterRules } from '../behaviours/encounterRules';
 import { testEncounter } from '../behaviours/testEncounter';
 import type { Encounter } from '../definitions/schema';
-import { attemptSchema, refusalsIn, skippedCasts, type Attempt } from './attempt';
+import { attemptSchema, pressesIn, refusalsIn, skippedCasts, type Attempt } from './attempt';
 
 /** Plays two heals and one press that is too early, then lets the fight end. */
 function playAttempt(): Attempt {
@@ -45,6 +45,16 @@ describe('attempts', () => {
 
     expect(attempt.refused).toHaveLength(1);
     expect(replay(attempt, attempt.encounter)).toEqual([]);
+  });
+
+  it('give every press, marking the ones that did nothing', () => {
+    const presses = pressesIn(playAttempt());
+
+    expect(presses.map((press) => [press.time, press.refused !== undefined])).toEqual([
+      [0, false],
+      [100, true],
+      [2500, false],
+    ]);
   });
 
   it('list casts that are no longer possible', () => {

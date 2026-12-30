@@ -44,12 +44,14 @@ describe('healer classes', () => {
   it('keeps the class a fight was played with for its replay', () => {
     const { controller, runFor } = chooseChronomender();
     click('Start');
+    fireEvent.click(tankFrame());
+    fireEvent.keyDown(window, { code: 'Digit1' });
     runFor(60_000);
     act(() => controller.toSetup());
     act(() => controller.setClass('baseHealer'));
 
     act(() => controller.watchReplay());
-    expect(slot(/^Quicken, key 1,/)).toBeInTheDocument();
+    expect(screen.getByRole('listitem', { name: '0.0s Quicken on Tank' })).toBeInTheDocument();
   });
 
   it('keeps each heal in its own place on a frame', () => {

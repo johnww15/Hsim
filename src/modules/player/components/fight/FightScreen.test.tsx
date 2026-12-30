@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 import { fireEvent, screen } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
-import { setup, tankFrame } from '../testScreen';
+import { click, setup, tankFrame } from '../testScreen';
 
 describe('FightScreen', () => {
   it('heals the clicked tank with the key', () => {
@@ -64,6 +64,25 @@ describe('FightScreen', () => {
     runFor(15_000);
 
     expect(screen.getByRole('heading', { name: 'Defeat' })).toBeInTheDocument();
+  });
+
+  it('shows the casts of a replay, and can leave it for the result it came from', () => {
+    const { runFor } = setup();
+    fireEvent.click(tankFrame());
+    fireEvent.keyDown(window, { code: 'Digit1' });
+    runFor(30_000);
+    click('Watch replay');
+
+    expect(screen.getByRole('listitem', { name: '0.0s Heal on Tank' })).toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: /key 1,/ })).not.toBeInTheDocument();
+
+    // Pausing puts no menu over the timeline.
+    click('Pause (Space)');
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+    click('End replay');
+
+    expect(screen.getByRole('heading', { name: 'Defeat' })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Watch replay' })).toBeInTheDocument();
   });
 
   it('shows defeat when the tank dies and can restart', () => {

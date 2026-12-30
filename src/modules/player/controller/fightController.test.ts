@@ -87,14 +87,37 @@ describe('replay', () => {
     expect(original).toMatchObject({ status: 'failed', canReplay: true, replaying: false });
 
     controller.watchReplay();
-    while (controller.getSnapshot().status === 'running') {
+    // The last thing shown of the replay itself, before the screen goes back.
+    let replay = controller.getSnapshot();
+    const stop = controller.subscribe(() => {
+      const next = controller.getSnapshot();
+      replay = next.replaying ? next : replay;
+    });
+    while (controller.getSnapshot().replaying) {
       controller.frame(33.3);
     }
-    const replay = controller.getSnapshot();
+    stop();
 
     expect(replay).toMatchObject({ status: 'failed', replaying: true, skipped: [] });
     expect(replay.now).toBe(original.now);
     expect(replay.units).toEqual(original.units);
+  });
+
+  it('goes back to the fight it was watched from, however it ends', () => {
+    const controller = createFightController(firstFight);
+    const original = playToTheEnd(controller);
+
+    controller.watchReplay();
+    controller.frame(100);
+    controller.togglePause();
+    controller.endReplay();
+    expect(controller.getSnapshot()).toEqual(original);
+
+    controller.watchReplay();
+    while (controller.getSnapshot().status === 'running') {
+      controller.frame(100);
+    }
+    expect(controller.getSnapshot()).toEqual(original);
   });
 
   it('ignores casts made while watching', () => {
