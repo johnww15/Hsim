@@ -47,6 +47,7 @@ export function AbilityBar(props: AbilityBarProps) {
         const picker = (button: React.ReactElement) => (
           <SlotPicker
             abilities={abilities}
+            looks={looks}
             canEmpty={!ability || filled > 1}
             onPick={(picked) => onAssign(slot, picked)}
           >

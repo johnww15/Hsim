@@ -5,6 +5,27 @@
   padding: var(--spacingVerticalS) var(--spacingHorizontalM);
 }
 
+.ability-hint {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacingVerticalXXS);
+  max-width: 220px;
+}
+
+.hint-takes {
+  color: var(--colorNeutralForeground3);
+}
+
+/* The icon beside a name in the list of abilities for a slot. */
+.picker-icon {
+  box-sizing: border-box;
+  width: 20px;
+  height: 20px;
+  padding: 2px;
+  border-radius: var(--borderRadiusSmall);
+  background: var(--effect-colour);
+}
+
 .ability-tooltip {
   display: flex;
   flex-direction: column;

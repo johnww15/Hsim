@@ -76,3 +76,18 @@ export function AbilityTooltip({ ability, look }: { ability: Ability; look: Look
     </div>
   );
 }
+
+/** Just enough to choose by: what it does, and what it takes. */
+export function AbilityHint({ ability }: { ability: Ability }) {
+  const { cooldownMs } = ability;
+  const takes = [costText(ability.cost), castText(ability)];
+  if (cooldownMs > 0) {
+    takes.push(`${seconds(cooldownMs)} cooldown`);
+  }
+  return (
+    <div className="ability-hint">
+      {ability.description && <span>{ability.description}</span>}
+      <span className="hint-takes">{takes.join(' · ')}</span>
+    </div>
+  );
+}
