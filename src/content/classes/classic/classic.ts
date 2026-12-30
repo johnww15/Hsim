@@ -5,7 +5,7 @@ export const classic = defineClass({
   id: 'classic',
   name: 'The Classic',
   description:
-    'Heals directly from a pool of mana, with a shield and a big cooldown for bursts. The place to start.',
+    'Heals directly from a pool of mana, with a shield and a big cooldown for bursts. Perfect for learning the ropes.',
   traits: ['Direct heals', 'Shields', 'Mana budget', 'Burst cooldown'],
   advanced: {
     difficulty: 1,
