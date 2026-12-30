@@ -1,4 +1,3 @@
-import type { ClassProfile } from '../../../encounters';
 import type { FightController, FightSnapshot } from '../../controller/fightController';
 import type { useFightKeys } from '../../hooks/useFightKeys';
 import { Results } from '../results/Results';
@@ -7,10 +6,8 @@ import { KeyBindings } from './KeyBindings';
 import { MechanicSwitches } from './MechanicSwitches';
 import { PauseMenu } from './PauseMenu';
 import { SettingsMenu } from './SettingsMenu';
-import { Tutorial } from './Tutorial';
 
 interface FightMenusProps {
-  looks: ClassProfile['looks'];
   controller: FightController;
   snapshot: FightSnapshot;
   keys: ReturnType<typeof useFightKeys>;
@@ -20,7 +17,7 @@ interface FightMenusProps {
 
 /** Every dialog over the fight screen. Only one shows at a time. */
 export function FightMenus(props: FightMenusProps) {
-  const { looks, controller, snapshot, keys, dialog, onDialog } = props;
+  const { controller, snapshot, keys, dialog, onDialog } = props;
   const { status, encounter, replaying } = snapshot;
   const toggle = (name: DialogName) => (open: boolean) => onDialog(open ? name : null);
 
@@ -48,15 +45,6 @@ export function FightMenus(props: FightMenusProps) {
         report={controller.report}
         open={dialog === 'results'}
         onOpenChange={toggle('results')}
-      />
-      <Tutorial
-        looks={looks}
-        encounter={{ ...encounter, abilities: snapshot.abilities }}
-        pauseKey={keys.pauseKey}
-        selfKey={keys.selfKey}
-        moveKeys={keys.moveKeys}
-        open={dialog === 'tutorial'}
-        onOpenChange={toggle('tutorial')}
       />
       <MechanicSwitches
         mechanics={controller.switchable}

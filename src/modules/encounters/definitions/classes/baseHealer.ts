@@ -121,9 +121,4 @@ export const baseHealer = defineClass({
     cleanse: { tone: 'violet', icon: 'drop' },
     radiance: { tone: 'amber', icon: 'sun' },
   },
-  tips: [
-    'The timeline shows the big attacks before they land, so shield the tank before a heavy blow.',
-    'A tint along the bottom of a frame means Cleanse can remove the harmful effect. Choose whether to cleanse it or heal through it.',
-    'Mana is limited. Healing someone at nearly full health wastes it, so use the cheaper heal when there is time.',
-  ],
 });

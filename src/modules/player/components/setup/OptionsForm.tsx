@@ -13,15 +13,20 @@ interface OptionsFormProps {
 }
 
 interface ChoiceProps {
+  /** For the tutorial to point at. */
+  tour?: string;
   label: string;
   value: string;
   options: { value: string; name: string }[];
   onChoose: (value: string) => void;
 }
 
-function Choice({ label, value, options, onChoose }: ChoiceProps) {
+function Choice({ tour, label, value, options, onChoose }: ChoiceProps) {
   return (
-    <Field label={label}>
+    <Field
+      label={label}
+      data-tour={tour}
+    >
       <Select
         value={value}
         onChange={(_, data) => onChoose(data.value)}
@@ -47,12 +52,14 @@ export function OptionsForm({ grid, onGrid, speed, onSpeed, preview }: OptionsFo
     <div className="options">
       <div className="option-fields">
         <Choice
+          tour="grid-size"
           label="Grid size"
           value={String(grid)}
           options={GRIDS}
           onChoose={(value) => onGrid(gridChoiceOf(value))}
         />
         <Choice
+          tour="game-speed"
           label="Game speed"
           value={String(speed)}
           options={SPEEDS}

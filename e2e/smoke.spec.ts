@@ -98,6 +98,28 @@ test('a long ability name stays inside its square', async ({ page }) => {
   expect(words.x + words.width).toBeLessThanOrEqual(after.x + after.width);
 });
 
+test('the tutorial keeps its keys and its aim after a stray click or a scroll', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1280, height: 620 });
+  await page.goto('/');
+  await page.getByRole('button', { name: 'Tutorial' }).click();
+  await page.mouse.click(5, 300);
+  await page.keyboard.press('ArrowRight');
+  await expect(page.getByRole('dialog', { name: 'Choose your healer' })).toBeVisible();
+
+  await page.mouse.wheel(0, 200);
+  // How far the lit area's top is from the edge of what it points at.
+  const drift = () =>
+    page.evaluate(() => {
+      const lit = document.querySelector('.tour-light')!.getBoundingClientRect();
+      const target = document.querySelector('[data-tour="class-dots"]')!.getBoundingClientRect();
+      return Math.round(lit.top - target.top);
+    });
+  await expect.poll(() => page.evaluate(() => window.scrollY)).toBeGreaterThan(0);
+  await expect.poll(drift).toBe(-4);
+});
+
 test('the fight fits a 1280 by 720 window without scrolling', async ({ page }) => {
   await page.goto('/');
   const overflow = () =>

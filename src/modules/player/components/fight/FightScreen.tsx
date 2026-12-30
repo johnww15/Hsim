@@ -13,6 +13,9 @@ import type { DialogName } from '../dialogs/dialogName';
 import { FightMenus } from '../dialogs/FightMenus';
 import { OutcomePanel } from '../setup/OutcomePanel';
 import { SetupPanel } from '../setup/SetupPanel';
+import type { TabName } from '../setup/tabs';
+import { tourSteps } from '../tour/steps';
+import { Tour } from '../tour/Tour';
 import { endReason } from './endReason';
 import { FightControls } from './FightControls';
 import { FightStatus } from './FightStatus';
@@ -31,6 +34,8 @@ export function FightScreen(props: FightScreenProps) {
   const [targetId, setTargetId] = useState('');
   const [hoveredId, setHoveredId] = useState('');
   const [dialog, setDialog] = useState<DialogName | null>(null);
+  const [tourAt, setTourAt] = useState(0);
+  const [tab, setTab] = useState<TabName>('class');
   /** How often each slot has been used, so its button can flash each time. */
   const [presses, setPresses] = useState<Record<number, number>>({});
   const { encounter, status, units, now } = snapshot;
@@ -69,6 +74,7 @@ export function FightScreen(props: FightScreenProps) {
     if (name && status === 'running') {
       controller.togglePause();
     }
+    setTourAt(0);
     setDialog(name);
   }
   const abilityName = (id: string) =>
@@ -77,8 +83,21 @@ export function FightScreen(props: FightScreenProps) {
   /** What the live battlefield and the preview in the setup have in common. */
   const battlefield = { snapshot, profile, abilityName };
   const ignore = () => {};
+  const touring = dialog === 'tutorial';
+  // During a fight there is no setup panel to go back to.
+  const steps = touring
+    ? tourSteps({
+        moveKeys: keys.moveKeys,
+        hasGrid: !encounter.noGrid,
+        enrageMs: encounter.enrage?.afterMs,
+      }).filter((step) => status === 'ready' || step.screen === 'fight')
+    : [];
+  const step = steps[tourAt];
+  /** The tutorial lays out a fight to point at, without starting one. */
+  const showFight = inProgress || step?.screen === 'fight';
   const controls = (
     <FightControls
+      asInFight={showFight}
       controller={controller}
       snapshot={snapshot}
       pauseKey={keys.pauseKey}
@@ -89,11 +108,19 @@ export function FightScreen(props: FightScreenProps) {
     <div className="arena">
       {/* Before and after a fight, one panel takes the height of all three slots,
           so the action bar never moves. */}
-      {inProgress ? (
+      {showFight ? (
         <>
           <div className="stage-top">
-            <div className="toolbar">{controls}</div>
-            <div className="fight">
+            <div
+              className="toolbar"
+              data-tour="controls"
+            >
+              {controls}
+            </div>
+            <div
+              className="fight"
+              data-tour="boss"
+            >
               {enemies.map((enemy) => (
                 <div key={enemy.id}>
                   <span>{enemy.name}</span>
@@ -121,7 +148,10 @@ export function FightScreen(props: FightScreenProps) {
             />
           </div>
           <div className="stage-bottom">
-            <div className="fight">
+            <div
+              className="fight"
+              data-tour="resources"
+            >
               <CastBar
                 snapshot={snapshot}
                 healer={healer}
@@ -148,8 +178,16 @@ export function FightScreen(props: FightScreenProps) {
                   />
                 }
                 onTutorial={() => openDialog('tutorial')}
+                // The tutorial opens the tab it is talking about.
+                tab={step?.tab ?? tab}
+                onTab={setTab}
               />
-              <div className="toolbar">{controls}</div>
+              <div
+                className="toolbar"
+                data-tour="controls"
+              >
+                {controls}
+              </div>
             </>
           ) : (
             <OutcomePanel
@@ -171,7 +209,10 @@ export function FightScreen(props: FightScreenProps) {
         </div>
       )}
 
-      <div className="action-bar">
+      <div
+        className="action-bar"
+        data-tour="action-bar"
+      >
         <AbilityBar
           bar={snapshot.bar}
           abilities={snapshot.abilities}
@@ -192,8 +233,16 @@ export function FightScreen(props: FightScreenProps) {
         />
       </div>
 
+      {step && (
+        <Tour
+          steps={steps}
+          index={tourAt}
+          onIndex={setTourAt}
+          onClose={() => openDialog(null)}
+        />
+      )}
+
       <FightMenus
-        looks={profile.looks}
         controller={controller}
         snapshot={snapshot}
         keys={keys}

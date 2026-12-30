@@ -24,6 +24,7 @@ export function DodgeGrid({ size, position, pools, now }: DodgeGridProps) {
   return (
     <div
       className="dodge-grid"
+      data-tour="grid"
       style={{ '--grid-size': size } as CSSProperties}
       role="img"
       aria-label={[

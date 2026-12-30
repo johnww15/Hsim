@@ -134,7 +134,10 @@ export function ClassCarousel({ classId, onClass }: ClassCarouselProps) {
           ›
         </Button>
       </div>
-      <div className="class-dots">
+      <div
+        className="class-dots"
+        data-tour="class-dots"
+      >
         {HEALER_CLASSES.map((profile, i) => (
           <button
             key={profile.id}

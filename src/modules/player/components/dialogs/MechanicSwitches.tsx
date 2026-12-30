@@ -39,7 +39,10 @@ export function MechanicList({
           ? 'To change these, quit to setup.'
           : 'Untick an attack to leave it out of the next round.'}
       </p>
-      <ul className="switches">
+      <ul
+        className="switches"
+        data-tour="attacks"
+      >
         {mechanics.map((entry) => {
           const { id, name, description, pool } = entry;
           return (

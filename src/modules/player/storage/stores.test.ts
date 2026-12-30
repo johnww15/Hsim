@@ -33,7 +33,7 @@ describe('action bar', () => {
 });
 
 const attempt: Attempt = {
-  version: 10,
+  version: 11,
   seed: 1,
   encounter: firstFight,
   actions: [{ time: 100, action: { type: 'cast', abilityId: 'heal', targetId: 'tank' } }],

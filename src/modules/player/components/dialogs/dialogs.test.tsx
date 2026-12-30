@@ -7,20 +7,19 @@ import { FightScreen } from '../fight/FightScreen';
 import { click, openSetting, openTab, setup, tankFrame } from '../testScreen';
 
 describe('dialogs', () => {
-  it('pauses and explains the abilities in the tutorial', () => {
+  it('pauses for the tutorial, which holds the keys and goes back to the menu', () => {
     const { runFor } = setup();
     fireEvent.click(tankFrame());
 
     click('Pause (Space)');
     openSetting('Tutorial');
-    const dialog = screen.getByRole('dialog', { name: 'How to play' });
-    for (const ability of firstFight.abilities) {
-      expect(dialog).toHaveTextContent(ability.description!);
-    }
+    const tour = screen.getByRole('dialog', { name: 'The boss' });
+    // In a fight there is no setup panel to show.
+    expect(tour).toHaveTextContent('1 of 7');
     fireEvent.keyDown(window, { code: 'Space' });
     fireEvent.keyDown(window, { code: 'Digit3' });
     runFor(100);
-    fireEvent.click(screen.getByRole('button', { name: 'Got it' }));
+    click('Skip');
 
     expect(screen.getByRole('dialog', { name: 'Paused' })).toBeInTheDocument();
     click('Resume');

@@ -21,7 +21,10 @@ export function Battlefield(props: BattlefieldProps) {
 
   return (
     <div className="battlefield">
-      <div className="party">
+      <div
+        className="party"
+        data-tour="party"
+      >
         {party.map((unit) => (
           <PartyFrame
             key={unit.id}

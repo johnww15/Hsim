@@ -1,18 +1,12 @@
 import { Button, Tab, TabList } from '@fluentui/react-components';
-import { useState, type ReactNode } from 'react';
+import type { ReactNode } from 'react';
 import type { FightController, FightSnapshot } from '../../controller/fightController';
 import type { useFightKeys } from '../../hooks/useFightKeys';
 import { KeyList } from '../dialogs/KeyBindings';
 import { MechanicList } from '../dialogs/MechanicSwitches';
 import { ClassCarousel } from './ClassCarousel';
 import { OptionsForm } from './OptionsForm';
-
-const TABS = [
-  { value: 'class', name: 'Class' },
-  { value: 'mechanics', name: 'Mechanics' },
-  { value: 'keys', name: 'Key bindings' },
-  { value: 'options', name: 'Options' },
-] as const;
+import { TABS, type TabName } from './tabs';
 
 interface SetupPanelProps {
   controller: FightController;
@@ -21,12 +15,21 @@ interface SetupPanelProps {
   /** The battlefield as the choices leave it. */
   preview: ReactNode;
   onTutorial: () => void;
+  /** Held above, so it survives the panel being swapped out. */
+  tab: TabName;
+  onTab: (tab: TabName) => void;
 }
 
 /** Everything that sets up a fight, where the battlefield will be. */
-export function SetupPanel({ controller, snapshot, keys, preview, onTutorial }: SetupPanelProps) {
-  const [tab, setTab] = useState<(typeof TABS)[number]['value']>('class');
-
+export function SetupPanel({
+  controller,
+  snapshot,
+  keys,
+  preview,
+  onTutorial,
+  tab,
+  onTab,
+}: SetupPanelProps) {
   return (
     <section
       className="intermission"
@@ -35,12 +38,13 @@ export function SetupPanel({ controller, snapshot, keys, preview, onTutorial }: 
       <div className="setup-tabs">
         <TabList
           selectedValue={tab}
-          onTabSelect={(_, data) => setTab(data.value as typeof tab)}
+          onTabSelect={(_, data) => onTab(data.value as TabName)}
         >
           {TABS.map(({ value, name }) => (
             <Tab
               key={value}
               value={value}
+              data-tour={`tab-${value}`}
             >
               {name}
             </Tab>
