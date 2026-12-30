@@ -7,9 +7,18 @@ import { createEncounterRules, type FightAction } from '../encounterRules';
 /** The first fight's party, for tests of what an ability does to them. */
 export const PARTY = ['tank', 'archer', 'mage', 'rogue', 'healer'];
 
-/** A made-up instant ability, free unless a test gives it a cost. */
-export const spell = (id: string, target: string, effects: object[], extra: object = {}) =>
-  abilitySchema.parse({ id, name: id, target, castMs: 0, cooldownMs: 0, effects, ...extra });
+/**
+ * A made-up instant ability, free unless a test gives it a cost. No player can
+ * get one. They show what the engine does whichever abilities the classes have,
+ * so their names say what they do and begin with "test". Where a real ability
+ * comes to do the same, a test may use that instead.
+ */
+export const testSpell = (
+  id: `test${string}`,
+  target: string,
+  effects: object[],
+  extra: object = {},
+) => abilitySchema.parse({ id, name: id, target, castMs: 0, cooldownMs: 0, effects, ...extra });
 
 /** The first fight with these abilities and, unless a test adds some, no attacks. */
 export function spellFight(abilities: Ability[], changes: Partial<Encounter> = {}) {
