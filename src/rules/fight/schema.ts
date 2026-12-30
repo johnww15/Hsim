@@ -1,7 +1,7 @@
 import { z } from 'zod';
 import { abilitySchema, effectListSchema } from '../casting';
 import { costsOf, needsSettings, POOL_KINDS, resourceSettingsSchema } from '../combat';
-import { DEFAULT_GRID_SIZE, GRID_SIZES } from '../units';
+import { DEFAULT_GRID_SIZE, GRID_SIZES, ROLES } from '../units';
 
 const id = z.string().min(1);
 
@@ -9,8 +9,8 @@ const unitSchema = z.strictObject({
   id,
   name: z.string().min(1),
   team: z.enum(['group', 'enemy']),
-  /** Attacks aimed at the tank are warned about differently. */
-  role: z.literal('tank').optional(),
+  /** Shown on the unit's frame. Attacks aimed at the tank are also warned about differently. */
+  role: z.enum(ROLES).optional(),
   maxHealth: z.int().positive(),
   /** What the unit casts from. */
   resources: resourceSettingsSchema.optional(),

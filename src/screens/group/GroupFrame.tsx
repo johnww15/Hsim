@@ -3,6 +3,7 @@ import type { ClassProfile } from '../../content';
 import { isAlive, type StatusEffect, type Unit } from '../../rules/units';
 import { Bar } from '../shared/Bar';
 import { EffectSquare } from './EffectSquare';
+import { RoleIcon } from './RoleIcon';
 
 interface GroupFrameProps {
   unit: Unit;
@@ -65,6 +66,7 @@ export function GroupFrame({
         {unit.name}
         {selected && ' (target)'}
         {low && <strong className="group-low"> LOW</strong>}
+        {unit.role && <RoleIcon role={unit.role} />}
       </span>
       <Bar
         label={`${unit.name} health`}

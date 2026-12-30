@@ -37,6 +37,19 @@
 }
 
 /*
+ * White with a dark edge, like the name beside it. Drawn before the name, but written after it so
+ * that the frame is still called by its name.
+ */
+.role-icon {
+  order: -1;
+  align-self: center;
+  width: 13px;
+  height: 13px;
+  fill: #fff;
+  filter: drop-shadow(0 1px 1px #000);
+}
+
+/*
  * Four across, filled from the left, so a class's effects keep their places. Any
  * more go on a row below.
  */
