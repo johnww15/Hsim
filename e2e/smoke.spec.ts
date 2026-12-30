@@ -60,6 +60,28 @@ test('keys can be rebound with modifiers, and are remembered', async ({ page }) 
   await expect(page.getByRole('button', { name: /^Instant Heal, key Alt\+1, \d+s/ })).toBeVisible();
 });
 
+test('nothing moves as a fight starts and pauses, centred in a tall window', async ({ page }) => {
+  await page.setViewportSize({ width: 1920, height: 1200 });
+  await page.goto('/');
+  const title = (await page.locator('.title').boundingBox())!;
+  const end = (await page.locator('.action-bar').boundingBox())!;
+  const below = 1200 - (end.y + end.height);
+  expect(Math.abs(title.y - below)).toBeLessThanOrEqual(2);
+  const bar = page.locator('.action-bar');
+  const before = (await bar.boundingBox())!.y;
+
+  await page.getByRole('button', { name: 'Start' }).click();
+  await expect(page.getByRole('complementary', { name: 'Timeline' })).toBeVisible();
+
+  expect((await bar.boundingBox())!.y).toBe(before);
+
+  const clock = page.locator('.fight-status');
+  const clockAt = (await clock.boundingBox())!.y;
+  await page.getByRole('button', { name: 'Pause (Space)' }).click();
+  await expect(page.getByRole('dialog', { name: 'Paused' })).toBeVisible();
+  expect((await clock.boundingBox())!.y).toBe(clockAt);
+});
+
 test('the fight fits a 1280 by 720 window without scrolling', async ({ page }) => {
   await page.goto('/');
   const overflow = () =>

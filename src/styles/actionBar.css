@@ -100,8 +100,10 @@
   position: relative;
 }
 
+/* Room for the hint under it, or a centred page would shift when it goes. */
 .action-bar {
   width: min(920px, 100%);
+  min-height: 124px;
 }
 
 .abilities > div {

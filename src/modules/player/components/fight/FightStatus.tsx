@@ -8,9 +8,7 @@ export function FightStatus({ snapshot }: { snapshot: FightSnapshot }) {
 
   return (
     <div className="fight-status">
-      <Subtitle1 as="h2">
-        {status === 'ready' ? 'Keep your party alive' : `${(now / 1000).toFixed(0)}s`}
-      </Subtitle1>
+      <Subtitle1 as="h2">{(now / 1000).toFixed(0)}s</Subtitle1>
       {inProgress && enraged && (
         <p className="enrage-active">
           {Object.values(units)

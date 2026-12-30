@@ -1,4 +1,4 @@
-import { Title3 } from '@fluentui/react-components';
+import { Body1, Title3 } from '@fluentui/react-components';
 import { useState } from 'react';
 import { firstFight } from '../modules/encounters';
 import { createBrowserBindingStore } from '../modules/input';
@@ -29,7 +29,10 @@ export function App() {
 
   return (
     <main className="app">
-      <Title3 as="h1">Healing Simulator</Title3>
+      <header className="title">
+        <Title3 as="h1">Healing Simulator</Title3>
+        <Body1 as="p">Keep your group alive!</Body1>
+      </header>
       <FightScreen
         controller={controller}
         bindingStore={bindingStore}

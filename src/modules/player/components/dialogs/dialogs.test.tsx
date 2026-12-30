@@ -54,6 +54,10 @@ describe('menus', () => {
     const { runFor } = setup();
     fireEvent.keyDown(window, { code: 'Space' });
     expect(screen.getByRole('dialog', { name: 'Paused' })).toBeInTheDocument();
+    // Behind the dialog the button stays in its place, under its new name.
+    expect(
+      screen.getByRole('button', { name: 'Resume (Space)', hidden: true }),
+    ).toBeInTheDocument();
 
     fireEvent.keyDown(window, { code: 'Space' });
     expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
@@ -63,7 +67,7 @@ describe('menus', () => {
     click('Quit to setup');
 
     expect(screen.getByRole('button', { name: 'Start' })).toBeInTheDocument();
-    expect(screen.getByRole('heading', { name: 'Keep your party alive' })).toBeInTheDocument();
+    expect(screen.getByRole('region', { name: 'Setup' })).toBeInTheDocument();
   });
 
   it('leaves Space to the menu or dialog that has the focus', () => {
