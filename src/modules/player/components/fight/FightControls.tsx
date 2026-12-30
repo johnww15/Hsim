@@ -29,9 +29,9 @@ export function FightControls({ controller, snapshot, pauseKey, onOpen }: FightC
           onClass={(id) => controller.setClass(id)}
           speed={speed}
           onSpeed={(next) => controller.setSpeed(next)}
-          gridSize={snapshot.gridSize}
+          grid={snapshot.grid}
           locked={false}
-          onGridSize={(size) => controller.setGridSize(size)}
+          onGrid={(choice) => controller.setGrid(choice)}
           onOpen={onOpen}
         />
       </>

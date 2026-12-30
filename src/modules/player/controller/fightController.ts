@@ -7,12 +7,11 @@ import {
   type Encounter,
   type FightAction,
 } from '../../encounters';
-import type { GridSize } from '../../entities';
 import { isFinished, Simulation } from '../../simulation';
 import { createMemoryAttemptStore, type AttemptStore } from '../storage/attemptStore';
 import { createMemoryBarStore, type BarStores } from '../storage/barStore';
 import { createMemoryClassStore, type ClassStore } from '../storage/classStore';
-import { createMemoryGridStore, type GridStore } from '../storage/gridStore';
+import { createMemoryGridStore, type GridChoice, type GridStore } from '../storage/gridStore';
 import { createMemorySwitchStore, type SwitchStore } from '../storage/switchStore';
 import { createRoundSetup } from './roundSetup';
 import { takeSnapshot, type FightReport } from './snapshot';
@@ -70,7 +69,7 @@ export function createFightController(
       abilities: round.abilitiesOf(classId),
       bar: round.bar(classId),
       off: round.off(),
-      gridSize: round.gridSize(),
+      grid: round.grid(),
     });
   };
   let snapshot = snap();
@@ -88,7 +87,7 @@ export function createFightController(
       return;
     }
     lastAttempt = {
-      version: 8,
+      version: 9,
       seed,
       encounter: shown,
       actions: [...simulation.recording],
@@ -145,10 +144,10 @@ export function createFightController(
       }
     },
     switchable: round.switchable,
-    /** Changes the size of the grid between rounds. */
-    setGridSize(size: GridSize) {
+    /** Changes the grid between rounds. */
+    setGrid(choice: GridChoice) {
       if (betweenRounds()) {
-        round.setGridSize(size);
+        round.setGrid(choice);
         applySetup();
       }
     },
@@ -177,6 +176,10 @@ export function createFightController(
       publish();
     },
     move(direction: Direction) {
+      // With no grid, a movement key must not stop a cast.
+      if (shown.noGrid) {
+        return;
+      }
       const action: FightAction = { type: 'move', direction };
       update(() => simulation.dispatch(action));
     },

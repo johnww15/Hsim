@@ -110,12 +110,14 @@ export function FightScreen(props: FightScreenProps) {
             />
           ))}
         </div>
-        <DodgeGrid
-          size={encounter.gridSize}
-          position={healer.position}
-          pools={snapshot.pools}
-          now={now}
-        />
+        {!encounter.noGrid && (
+          <DodgeGrid
+            size={encounter.gridSize}
+            position={healer.position}
+            pools={snapshot.pools}
+            now={now}
+          />
+        )}
         <Timeline
           encounter={encounter}
           now={now}

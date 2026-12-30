@@ -33,6 +33,18 @@ describe('grid and timeline', () => {
     expect(screen.getByRole('img', { name: 'Your position: row 4, column 4' })).toBeInTheDocument();
   });
 
+  it('can be turned off, taking the pools with it', () => {
+    const controller = createFightController(firstFight);
+    render(<FightScreen controller={controller} />);
+    openSetting(/Grid size/);
+    fireEvent.click(screen.getByRole('menuitemradio', { name: 'Off' }));
+
+    expect(screen.queryByRole('img', { name: /^Your position/ })).not.toBeInTheDocument();
+    const { encounter } = controller.getSnapshot();
+    expect(encounter.mechanics.filter((entry) => entry.pool)).toEqual([]);
+    expect(encounter.mechanics.length).toBeGreaterThan(0);
+  });
+
   it('marks a pool on the grid until it lands', () => {
     const { runFor } = setup(firstFight);
     const grid = () => screen.getByRole('img', { name: /^Your position/ });

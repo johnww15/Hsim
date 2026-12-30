@@ -28,7 +28,8 @@ export function Tutorial({
   open,
   onOpenChange,
 }: TutorialProps) {
-  const { abilities, gcdMs, queueWindowMs, enrage, guide } = encounter;
+  const { abilities, gcdMs, queueWindowMs, enrage, guide, noGrid } = encounter;
+  const tips = [...(guide?.tips ?? []), ...((!noGrid && guide?.gridTips) || [])];
 
   return (
     <Dialog
@@ -45,10 +46,12 @@ export function Tutorial({
             <ul>
               <li>Click a party frame to target it, then press the key of an action bar slot.</li>
               <li>Before a fight, click a slot to choose the ability in it.</li>
-              <li>
-                {moveKeys} move you up, left, down and right on the grid. Moving stops a spell you
-                are still casting.
-              </li>
+              {!noGrid && (
+                <li>
+                  {moveKeys} move you up, left, down and right on the grid. Moving stops a spell you
+                  are still casting.
+                </li>
+              )}
               <li>A key pressed while pointing at a frame heals that one instead.</li>
               <li>The striped part of a health bar is a shield.</li>
               <li>{selfKey} targets yourself.</li>
@@ -66,7 +69,7 @@ export function Tutorial({
 
             <h3>Ideas to play by</h3>
             <ul>
-              {guide?.tips.map((tip) => (
+              {tips.map((tip) => (
                 <li key={tip}>{tip}</li>
               ))}
               <li>

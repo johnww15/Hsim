@@ -41,9 +41,9 @@ export function FightMenus(props: FightMenusProps) {
           onClass={(id) => controller.setClass(id)}
           speed={snapshot.speed}
           onSpeed={(speed) => controller.setSpeed(speed)}
-          gridSize={snapshot.gridSize}
+          grid={snapshot.grid}
           locked={status === 'paused'}
-          onGridSize={(size) => controller.setGridSize(size)}
+          onGrid={(choice) => controller.setGrid(choice)}
           onOpen={onDialog}
         />
       </PauseMenu>
@@ -79,6 +79,7 @@ export function FightMenus(props: FightMenusProps) {
       <MechanicSwitches
         mechanics={controller.switchable}
         off={snapshot.off}
+        noGrid={snapshot.grid === 'off'}
         locked={status === 'running' || status === 'paused'}
         onSwitch={(id, on) => controller.setMechanic(id, on)}
         open={dialog === 'mechanics'}

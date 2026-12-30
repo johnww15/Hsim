@@ -8,12 +8,16 @@ import {
 } from '@fluentui/react-components';
 import { HEALER_CLASSES } from '../../../encounters';
 import { GRID_SIZES, type GridSize } from '../../../entities';
+import type { GridChoice } from '../../storage/gridStore';
 import { THEME_IDS, THEMES, useThemeChoice, type ThemeId } from '../../../themes';
 import { ChoiceSubmenu } from './ChoiceSubmenu';
 import type { DialogName } from './dialogName';
 
 const SPEEDS = [0.5, 1, 1.5].map((speed) => ({ value: String(speed), name: `${speed}×` }));
-const GRIDS = GRID_SIZES.map((size) => ({ value: String(size), name: `${size}×${size}` }));
+const GRIDS = [
+  ...GRID_SIZES.map((size) => ({ value: String(size), name: `${size}×${size}` })),
+  { value: 'off', name: 'Off' },
+];
 const THEME_CHOICES = THEME_IDS.map((id) => ({ value: id, name: THEMES[id].name }));
 const CLASSES = HEALER_CLASSES.map(({ id, name }) => ({ value: id, name }));
 
@@ -22,16 +26,16 @@ interface SettingsMenuProps {
   onClass: (id: string) => void;
   speed: number;
   onSpeed: (speed: number) => void;
-  gridSize: GridSize;
+  grid: GridChoice;
   /** A fight under way keeps the class and grid it started with. */
   locked: boolean;
-  onGridSize: (size: GridSize) => void;
+  onGrid: (choice: GridChoice) => void;
   onOpen: (dialog: DialogName) => void;
 }
 
 /** Everything that sets up a fight, behind one button. */
 export function SettingsMenu(props: SettingsMenuProps) {
-  const { classId, onClass, speed, onSpeed, gridSize, locked, onGridSize, onOpen } = props;
+  const { classId, onClass, speed, onSpeed, grid, locked, onGrid, onOpen } = props;
   const { themeId, choose } = useThemeChoice();
 
   return (
@@ -52,10 +56,10 @@ export function SettingsMenu(props: SettingsMenuProps) {
           <MenuItem onClick={() => onOpen('keys')}>Key bindings</MenuItem>
           <ChoiceSubmenu
             label="Grid size"
-            value={String(gridSize)}
+            value={String(grid)}
             options={GRIDS}
             disabled={locked}
-            onChoose={(value) => onGridSize(Number(value) as GridSize)}
+            onChoose={(value) => onGrid(value === 'off' ? value : (Number(value) as GridSize))}
           />
           <ChoiceSubmenu
             label="Game speed"
