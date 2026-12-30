@@ -25,6 +25,8 @@ interface FightKeys {
   store: BindingStore;
   /** Off while a dialog is open, so keys do not act behind it. */
   enabled: boolean;
+  /** A fight is under way. Otherwise the pause key is left to the screen's controls. */
+  pausable: boolean;
   onSlot: (slot: number) => void;
   onMove: (direction: Direction) => void;
   onTargetSelf: () => void;
@@ -33,7 +35,7 @@ interface FightKeys {
 
 /** Everything the keyboard can do in a fight, and the keys that do it. */
 export function useFightKeys(keys: FightKeys) {
-  const { store, enabled, onSlot, onMove, onTargetSelf, onPause } = keys;
+  const { store, enabled, pausable, onSlot, onMove, onTargetSelf, onPause } = keys;
   const slots = Array.from({ length: SLOT_COUNT }, (_, slot) => slot);
   const list = [
     ...slots.map((slot) => ({
@@ -48,13 +50,14 @@ export function useFightKeys(keys: FightKeys) {
       run: () => onMove(direction),
     })),
     { id: 'targetSelf', name: 'Target yourself', chord: 'F1', run: onTargetSelf },
-    { id: 'pause', name: 'Pause or resume', chord: 'KeyP', run: onPause },
+    { id: 'pause', name: 'Pause or resume', chord: 'Space', run: onPause },
   ];
   const defaults: Bindings = Object.fromEntries(list.map(({ id, chord }) => [id, chord]));
   const { bindings, rebind, reset } = useBindings(defaults, store);
 
   // Reversed, so the first action listed wins a shared key.
-  const handlers = new Map(list.toReversed().map(({ id, run }) => [bindings[id]!, run] as const));
+  const active = list.filter(({ id }) => pausable || id !== 'pause');
+  const handlers = new Map(active.toReversed().map(({ id, run }) => [bindings[id]!, run] as const));
   useKeybinds(enabled ? handlers : NOTHING);
 
   const labelOf = (action: string) => chordLabel(bindings[action]!);

@@ -1,0 +1,147 @@
+/* Takes the battlefield's place, at a steady height so nothing below jumps. */
+.intermission {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacingVerticalS);
+  width: min(920px, 100%);
+  height: 288px;
+}
+
+.setup-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--spacingHorizontalM);
+}
+
+.setup-body {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+}
+
+.setup-body p {
+  margin: 0 0 var(--spacingVerticalXS);
+}
+
+/* Several columns, so every key is in view at once. */
+.setup-body .bindings {
+  grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+  column-gap: var(--spacingHorizontalXL);
+  row-gap: 2px;
+  margin: 0 0 var(--spacingVerticalXS);
+}
+
+.setup-body .bindings li {
+  grid-template-columns: 1fr auto 5rem;
+}
+
+/* Last column, whether or not a conflict is named beside it. */
+.setup-body .bindings button {
+  grid-column: 3;
+  min-width: 0;
+}
+
+/* The last column of the last row, beside the keys. */
+.setup-body .bindings li.bindings-end {
+  display: flex;
+  justify-content: flex-end;
+  grid-column: -2 / -1;
+}
+
+.class-cards {
+  display: flex;
+  gap: var(--spacingHorizontalM);
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  overflow-x: auto;
+  scroll-snap-type: x proximity;
+  list-style: none;
+}
+
+.class-cards li {
+  display: grid;
+  flex: 1 0 280px;
+  scroll-snap-align: start;
+}
+
+.class-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacingVerticalS);
+  padding: var(--spacingVerticalM) var(--spacingHorizontalM);
+  overflow-y: auto;
+  border: 2px solid var(--colorNeutralStroke1);
+  border-radius: var(--borderRadiusLarge);
+  background: var(--colorNeutralBackground1);
+  color: var(--colorNeutralForeground1);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.class-card:hover {
+  background: var(--colorNeutralBackground1Hover);
+}
+
+.class-card[aria-pressed='true'] {
+  border-color: var(--colorBrandStroke1);
+  background: var(--colorNeutralBackground1Selected);
+}
+
+.class-abilities {
+  color: var(--colorNeutralForeground3);
+  font-size: var(--fontSizeBase200);
+}
+
+.options {
+  display: grid;
+  grid-template-columns: 160px minmax(0, 1fr);
+  gap: var(--spacingHorizontalL);
+}
+
+.option-fields {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacingVerticalS);
+}
+
+.preview {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  margin: 0;
+  overflow: hidden;
+}
+
+/* The real battlefield, drawn smaller. */
+.preview .battlefield {
+  zoom: 0.7;
+}
+
+.outcome {
+  align-items: center;
+  justify-content: center;
+}
+
+.outcome h2 {
+  margin: 0;
+}
+
+.outcome-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--spacingHorizontalS);
+}
+
+/* Tighter rows, so every attack is in view at once. */
+.setup-body .switches .fui-Checkbox__indicator {
+  margin-block: var(--spacingVerticalXS);
+}
+
+.setup-body .switches .fui-Checkbox__label {
+  padding-block: var(--spacingVerticalXS);
+}

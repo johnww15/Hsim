@@ -7,6 +7,8 @@ import { defineClass } from './classProfile';
 export const chronomender = defineClass({
   id: 'chronomender',
   name: 'Chronomender',
+  description:
+    'Prepares ahead with heals that arrive on their own schedules, then squeezes or moves them when things go wrong.',
   abilities: [
     {
       id: 'quicken',

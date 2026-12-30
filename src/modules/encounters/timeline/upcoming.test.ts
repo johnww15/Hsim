@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { firstFight } from '../definitions/firstFight';
-import { upcomingEvents } from './upcoming';
+import { threatOf, upcomingEvents } from './upcoming';
 
 const at = (now: number) => upcomingEvents(firstFight, now, 20_000).map((e) => [e.name, e.at]);
 
@@ -34,7 +34,7 @@ describe('upcoming events', () => {
   it('leaves pools to the grid', () => {
     for (let now = 0; now < 75_000; now += 1000) {
       const names = at(now).map(([name]) => name);
-      expect(names).not.toContain('Meteor');
+      expect(names).not.toContain('Rift');
       expect(names).not.toContain('Eruption');
     }
   });
@@ -66,5 +66,24 @@ describe('upcoming events', () => {
 
     expect(threat({ ...attack, targetIds: ['mage', 'rogue'] })).toBe('several');
     expect(threat({ ...poison, hidden: false })).toBe('overTime');
+  });
+});
+
+describe('attack icons', () => {
+  it('marks pools by what to do about them', () => {
+    const threats = Object.fromEntries(
+      firstFight.mechanics
+        .filter((entry) => entry.switchable)
+        .map((entry) => [entry.id, threatOf(firstFight, entry)]),
+    );
+    expect(threats).toEqual({
+      crush: 'tank',
+      shockwave: 'raid',
+      ambush: 'single',
+      inferno: 'raid',
+      rift: 'soak',
+      eruption: 'avoid',
+      venom: 'overTime',
+    });
   });
 });

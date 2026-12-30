@@ -1,10 +1,7 @@
 import type { FightController, FightSnapshot } from '../../controller/fightController';
 import type { useFightKeys } from '../../hooks/useFightKeys';
-import { endReason } from '../fight/endReason';
-import { SkippedCasts } from '../fight/SkippedCasts';
 import { Results } from '../results/Results';
 import type { DialogName } from './dialogName';
-import { EndMenu } from './EndMenu';
 import { KeyBindings } from './KeyBindings';
 import { MechanicSwitches } from './MechanicSwitches';
 import { PauseMenu } from './PauseMenu';
@@ -17,14 +14,12 @@ interface FightMenusProps {
   keys: ReturnType<typeof useFightKeys>;
   dialog: DialogName | null;
   onDialog: (dialog: DialogName | null) => void;
-  abilityName: (id: string) => string;
 }
 
 /** Every dialog over the fight screen. Only one shows at a time. */
 export function FightMenus(props: FightMenusProps) {
-  const { controller, snapshot, keys, dialog, onDialog, abilityName } = props;
+  const { controller, snapshot, keys, dialog, onDialog } = props;
   const { status, encounter, replaying } = snapshot;
-  const finished = status === 'completed' || status === 'failed';
   const toggle = (name: DialogName) => (open: boolean) => onDialog(open ? name : null);
 
   return (
@@ -47,22 +42,6 @@ export function FightMenus(props: FightMenusProps) {
           onOpen={onDialog}
         />
       </PauseMenu>
-      <EndMenu
-        open={finished && dialog === null}
-        won={status === 'completed'}
-        reason={endReason(snapshot)}
-        replaying={replaying}
-        canReplay={snapshot.canReplay}
-        onPlayAgain={() => controller.restart()}
-        onWatchReplay={() => controller.watchReplay()}
-        onResults={() => onDialog('results')}
-        onChangeSetup={() => controller.toSetup()}
-      >
-        <SkippedCasts
-          skipped={snapshot.skipped}
-          abilityName={abilityName}
-        />
-      </EndMenu>
       <Results
         report={controller.report}
         open={dialog === 'results'}
@@ -78,6 +57,7 @@ export function FightMenus(props: FightMenusProps) {
       />
       <MechanicSwitches
         mechanics={controller.switchable}
+        encounter={encounter}
         off={snapshot.off}
         noGrid={snapshot.grid === 'off'}
         locked={status === 'running' || status === 'paused'}

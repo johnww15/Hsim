@@ -24,6 +24,8 @@ const mechanicSchema = z
   .strictObject({
     id,
     name: z.string().min(1),
+    /** What it does, for a player deciding whether to leave it in. */
+    description: z.string().optional(),
     sourceId: id,
     firstMs: z.int().positive(),
     everyMs: z.int().positive(),

@@ -3,13 +3,12 @@ import { act, fireEvent, render, screen } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
 import { createFightController } from '../../controller/fightController';
 import { FightScreen } from '../fight/FightScreen';
-import { click, noPools, openSetting, tankFrame } from '../testScreen';
+import { click, noPools, tankFrame } from '../testScreen';
 
 function chooseChronomender() {
   const controller = createFightController(noPools, undefined, () => 1);
   render(<FightScreen controller={controller} />);
-  openSetting(/^Class/);
-  fireEvent.click(screen.getByRole('menuitemradio', { name: 'Chronomender' }));
+  click('Chronomender');
   const runFor = (ms: number) =>
     act(() => {
       for (let passed = 0; passed < ms; passed += 100) {
@@ -27,8 +26,7 @@ describe('healer classes', () => {
     expect(slot(/^Quicken, key 1,/)).toBeInTheDocument();
     expect(slot(/^Heal, key 1,/)).not.toBeInTheDocument();
 
-    openSetting(/^Class/);
-    fireEvent.click(screen.getByRole('menuitemradio', { name: 'Base Healer' }));
+    click('Base Healer');
     expect(slot(/^Heal, key 1,/)).toBeInTheDocument();
   });
 

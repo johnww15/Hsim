@@ -8,6 +8,8 @@ import { defineClass } from './classProfile';
 export const vitalist = defineClass({
   id: 'vitalist',
   name: 'Vitalist',
+  description:
+    'Has no mana. Builds up strain that drains into their own health, and strikes the boss to ease it.',
   resources: { strain: { drain: 0.05 } },
   abilities: [
     {

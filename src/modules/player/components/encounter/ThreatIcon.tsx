@@ -6,6 +6,8 @@ const LABELS: Record<Threat, string> = {
   several: 'Hits several players',
   raid: 'Hits everyone',
   overTime: 'Damage over time',
+  soak: 'A pool to stand in',
+  avoid: 'A pool to stay out of',
 };
 
 /** A downward arrow with its top centred on the point. `scale` sets its thickness. */
@@ -24,6 +26,9 @@ const SHAPES: Record<Threat, string> = {
   raid: 'M12 0.5L13.6 8.1L20.1 3.9L15.9 10.4L23.5 12L15.9 13.6L20.1 20.1L13.6 15.9L12 23.5L10.4 15.9L3.9 20.1L8.1 13.6L0.5 12L8.1 10.4L3.9 3.9L10.4 8.1z',
   // A drop.
   overTime: 'M12 4c3 4.5 6 7.5 6 10.5a6 6 0 0 1-12 0C6 11.5 9 8.5 12 4z',
+  // Shaped as on the grid: a ring to stand in, and a solid circle to leave.
+  soak: 'M12 4a8 8 0 1 0 0 16a8 8 0 1 0 0-16zM12 9a3 3 0 1 1 0 6a3 3 0 1 1 0-6z',
+  avoid: 'M12 4a8 8 0 1 0 0 16a8 8 0 1 0 0-16z',
 };
 
 export function ThreatIcon({ threat }: { threat: Threat }) {
