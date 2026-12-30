@@ -64,7 +64,7 @@
 }
 
 .tooltip-free {
-  color: #ffd23f;
+  color: var(--free-glow);
   font-weight: var(--fontWeightSemibold);
 }
 

@@ -141,8 +141,8 @@ test('a switched-off attack stays off after a reload', async ({ page }) => {
 test('a chosen theme is kept after a reload', async ({ page }) => {
   await page.goto('/');
   await page.getByRole('tab', { name: 'Options' }).click();
-  await page.getByRole('combobox', { name: 'Theme' }).selectOption('meadow');
+  await page.getByRole('combobox', { name: 'Theme' }).selectOption('minimal');
   await page.reload();
 
-  await expect(page.locator('html')).toHaveAttribute('data-theme', 'meadow');
+  await expect(page.locator('html')).toHaveAttribute('data-theme', 'minimal');
 });

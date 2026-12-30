@@ -22,3 +22,8 @@
   text-transform: uppercase;
   clip-path: polygon(8px 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%, 0 8px);
 }
+
+/* The cyan of a lit console. */
+:root[data-theme='starship'] {
+  --free-glow: #2fd8ff;
+}

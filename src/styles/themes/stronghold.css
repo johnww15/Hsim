@@ -21,3 +21,8 @@
 :root[data-theme='stronghold'] .fui-Button:active {
   border-style: inset;
 }
+
+/* Forge fire. */
+:root[data-theme='stronghold'] {
+  --free-glow: #f0962e;
+}

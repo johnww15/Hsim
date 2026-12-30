@@ -1,11 +1,11 @@
 import { FluentProvider } from '@fluentui/react-components';
 import { useEffect, useState, type ReactNode } from 'react';
 import { ThemeContext } from './themeChoice';
-import { THEMES, type ThemeId } from './themes';
+import { DEFAULT_THEME, type ThemeId, THEMES } from './themes';
 import type { ThemeStore } from './themeStore';
 
 export function ThemeProvider({ store, children }: { store: ThemeStore; children: ReactNode }) {
-  const [themeId, setThemeId] = useState<ThemeId>(() => store.load() ?? 'classic');
+  const [themeId, setThemeId] = useState<ThemeId>(() => store.load() ?? DEFAULT_THEME);
   const choose = (next: ThemeId) => {
     setThemeId(next);
     store.save(next);
