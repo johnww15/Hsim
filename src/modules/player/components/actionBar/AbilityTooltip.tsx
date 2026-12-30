@@ -32,7 +32,7 @@ function rowsOf(ability: Ability) {
     .flatMap((effect) => statsOf(effect, toParty))
     .map(([label, value]): Stat => [label, `${value}${often}`]);
   if (ability.extraTargets) {
-    rows.push(['Allies healed', `${ability.extraTargets + 1}`]);
+    rows.push(['Additional targets', `+${ability.extraTargets}`]);
   }
   return rows;
 }

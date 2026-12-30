@@ -48,6 +48,11 @@ export interface ClassProfile {
   name: string;
   /** How it plays, for choosing between classes. */
   description: string;
+  /*
+   * The text on a class page is about ideas and how the class feels to play. It
+   * names no abilities, as they may be added or redone. Each advanced point fits
+   * on one line, without colons, dashes or other punctuation it can do without.
+   */
   /** Its mechanics and style of play, a few words each. */
   traits: string[];
   /** For a player who wants to know what they are taking on. */

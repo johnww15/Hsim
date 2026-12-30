@@ -100,4 +100,10 @@ describe('vitalist', () => {
     );
     expect(bonded()).toEqual(before);
   });
+
+  it('says Bloodrush reaches as many as the party holds', () => {
+    const party = firstFight.units.filter((unit) => unit.team === 'party');
+    const bloodrush = vitalist.abilities.find((ability) => ability.id === 'bloodrush')!;
+    expect(bloodrush.description).toContain(`up to ${party.length} allies`);
+  });
 });

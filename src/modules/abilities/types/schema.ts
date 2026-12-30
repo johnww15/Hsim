@@ -27,9 +27,21 @@ export const abilitySchema = z
   .strictObject({
     id: z.string().min(1),
     name: z.string().min(1),
-    /** What it does. Numbers are added by the screen, so they stay correct. */
+    /**
+     * What it does. Numbers are added by the screen, so they stay correct.
+     *
+     * Use these words, so every tooltip reads alike:
+     * - "reduce" strain, not "ease" or "remove"
+     * - "consume" heals over time when the ability takes them away
+     * - "heal over time", written in full
+     * - "instantly", not "immediately"
+     * - "additional targets" for those reached beyond the first
+     * - "allies who are hurt" when full health allies are left out
+     * - "redistributed equally" for health shared out, which "adds no healing"
+     * - "channelling" for a cast that lands as it goes
+     */
     description: z.string().optional(),
-    /** When to use it. */
+    /** When to use it, in one sentence about its purpose. */
     tip: z.string().optional(),
     /**
      * 'self' is the caster, and 'party' every living member of their team.

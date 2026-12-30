@@ -20,7 +20,11 @@ export interface CastCheck {
   team: Unit[];
 }
 
-/** One labelled number in a tooltip. */
+/**
+ * One labelled number in a tooltip. The same thing always has the same label:
+ * "Heal", "Self heal", "Duration", "Total", "Additional targets" (as "+1") and
+ * "Min reduction".
+ */
 export type Stat = [label: string, value: string];
 
 /** Everything one kind of ability effect needs to say about itself. */

@@ -44,7 +44,7 @@ export const restoreResourceEffect = defineEffect({
     const howMuch = effect.amount === undefined ? `${effect.share! * 100}%` : `${effect.amount}`;
     const rows: Stat[] = [[resourceOf(effect.resource).restoreLabel!, howMuch]];
     if (effect.atLeast !== undefined) {
-      rows.push(['At least', `${effect.atLeast}`]);
+      rows.push(['Min reduction', `${effect.atLeast}`]);
     }
     return rows;
   },
