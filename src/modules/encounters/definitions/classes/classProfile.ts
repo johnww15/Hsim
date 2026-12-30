@@ -2,17 +2,38 @@ import { z } from 'zod';
 import { abilitySchema, type Ability } from '../../../abilities';
 import type { resourceSettingsSchema } from '../../../combat';
 
-/** A picture of how a heal over time arrives. */
-export type HealShape = 'falling' | 'rising' | 'level' | 'long';
+/** A picture that tells one ability from another, drawn by the interface. */
+export type IconName =
+  | 'falling'
+  | 'rising'
+  | 'level'
+  | 'long'
+  | 'cross'
+  | 'bolt'
+  | 'spark'
+  | 'group'
+  | 'shield'
+  | 'leaf'
+  | 'drop'
+  | 'sun'
+  | 'hourglass'
+  | 'ripple'
+  | 'chevrons'
+  | 'sword'
+  | 'link'
+  | 'heart'
+  | 'surge'
+  | 'equals'
+  | 'renew';
 
 /** A colour from the set the styles provide. */
-export type Tone = 'amber' | 'rose' | 'cyan' | 'white' | 'violet';
+export type Tone =
+  'amber' | 'rose' | 'cyan' | 'white' | 'violet' | 'green' | 'blue' | 'red' | 'gold';
 
-/** How one ability's effect is told apart, wherever it is shown. */
+/** How one ability is told apart, on its button and as an effect on a frame. */
 export interface Look {
   tone: Tone;
-  /** Left out for one that colour alone tells apart. */
-  shape?: HealShape;
+  icon: IconName;
 }
 
 /** A frame has room for this many places beside a name. */
@@ -35,7 +56,7 @@ export interface ClassProfile {
    * left. Other effects fill in after them.
    */
   places: string[];
-  /** By ability id. Abilities left out are coloured by the kind of effect. */
+  /** By ability id, one for each ability. */
   looks: Record<string, Look>;
 }
 
@@ -50,6 +71,10 @@ export function defineClass(
     if (!abilities.some((ability) => ability.id === id)) {
       throw new Error(`${profile.name} has no ability "${id}"`);
     }
+  }
+  const plain = abilities.find((ability) => !profile.looks[ability.id]);
+  if (plain) {
+    throw new Error(`${profile.name} has no look for "${plain.id}"`);
   }
   return { ...profile, abilities };
 }

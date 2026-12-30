@@ -107,6 +107,22 @@
 }
 
 /* Colours a class can give an ability, over the colour of its kind of effect. */
+.tone-green {
+  --effect-colour: #c6ff4d;
+}
+
+.tone-blue {
+  --effect-colour: #4fc3f7;
+}
+
+.tone-red {
+  --effect-colour: #ff6b5e;
+}
+
+.tone-gold {
+  --effect-colour: #ffd23f;
+}
+
 .tone-amber {
   --effect-colour: #ffb000;
 }
@@ -128,7 +144,7 @@
 }
 
 /* Above the grey that shows time passing. */
-.heal-icon {
+.ability-icon {
   position: relative;
   z-index: 1;
   display: block;

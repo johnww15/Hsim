@@ -22,6 +22,19 @@ describe('action bar', () => {
     expect(mend).toHaveTextContent('40 mana');
   });
 
+  it('greys out what the shared cooldown holds back', () => {
+    const { runFor } = setup();
+    fireEvent.click(tankFrame());
+    fireEvent.keyDown(window, { code: 'Digit3' });
+    runFor(100);
+
+    const button = (name: RegExp) => screen.getByRole('button', { name });
+    expect(button(/^Group Heal, key 4,/)).toHaveClass('ability-waiting');
+    expect(button(/^Group Heal, key 4,/)).not.toHaveClass('ability-cooling');
+    runFor(2000);
+    expect(button(/^Group Heal, key 4,/)).not.toHaveClass('ability-waiting');
+  });
+
   it('explains an ability on hover', async () => {
     setup();
     fireEvent.pointerEnter(screen.getByRole('button', { name: /^Instant Heal, key 3/ }));

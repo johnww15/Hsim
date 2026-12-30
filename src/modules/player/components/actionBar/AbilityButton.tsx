@@ -2,7 +2,7 @@ import { Tooltip } from '@fluentui/react-components';
 import type { ReactElement } from 'react';
 import type { Ability } from '../../../abilities';
 import type { Look } from '../../../encounters';
-import { HealIcon } from '../party/HealIcon';
+import { AbilityIcon } from '../icons/AbilityIcon';
 import { AbilityTooltip } from './AbilityTooltip';
 import { costText } from './costText';
 
@@ -44,7 +44,14 @@ export function AbilityButton(props: AbilityButtonProps) {
     >
       <button
         type="button"
-        className={`ability${coolingDown ? ' ability-cooling' : ''}`}
+        className={[
+          'ability',
+          ability.offGcd && 'ability-free',
+          waiting > 0 && 'ability-waiting',
+          coolingDown && 'ability-cooling',
+        ]
+          .filter(Boolean)
+          .join(' ')}
         aria-label={`${ability.name}, key ${hotkey}, ${state}`}
         onClick={onUse}
       >
@@ -52,12 +59,12 @@ export function AbilityButton(props: AbilityButtonProps) {
           className="ability-cooldown"
           style={{ height: `${waiting * 100}%` }}
         />
-        {look?.shape && (
-          <span className={`ability-shape tone-${look.tone}`}>
-            <HealIcon shape={look.shape} />
+        <span className="ability-key">{hotkey}</span>
+        {look && (
+          <span className={`ability-tile tone-${look.tone}`}>
+            <AbilityIcon icon={look.icon} />
           </span>
         )}
-        <span className="ability-key">{hotkey}</span>
         <span className="ability-name">{ability.name}</span>
         <span className={short ? 'ability-cost ability-cost-short' : 'ability-cost'}>{cost}</span>
         {coolingDown && <span className="ability-countdown">{secondsLeft}</span>}
