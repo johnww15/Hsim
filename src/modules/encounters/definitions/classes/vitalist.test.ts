@@ -15,20 +15,20 @@ function fight() {
   const hurt = (id: string, health: number) => {
     made.unit(id).health = health;
   };
-  const owed = () => made.unit('healer').resources.debt!.amount;
-  return { ...made, hurt, owed };
+  const strain = () => made.unit('healer').resources.strain!.amount;
+  return { ...made, hurt, strain };
 }
 
 describe('vitalist', () => {
-  it('strikes the boss without choosing it, paying off debt', () => {
-    const { run, cast, unit, owed } = fight();
+  it('strikes the boss without choosing it, easing strain', () => {
+    const { run, cast, unit, strain } = fight();
     cast('bloodbond');
     run(1500);
-    const before = owed();
+    const before = strain();
     const boss = unit('boss').health;
     cast('strike', 'tank');
     expect(unit('boss').health).toBeLessThan(boss);
-    expect(owed()).toBe(before - 60);
+    expect(strain()).toBe(before - 60);
   });
 
   it('heals the healer with each strike', () => {
@@ -38,20 +38,20 @@ describe('vitalist', () => {
     expect(unit('healer').health).toBe(360);
   });
 
-  it('bonds the target and one other for a debt', () => {
-    const { cast, unit, owed } = fight();
+  it('bonds the target and one other for strain', () => {
+    const { cast, unit, strain } = fight();
     cast('bloodbond');
     const bonded = PARTY.filter((id) => unit(id).effects.some(({ id }) => id === 'bloodbond'));
     expect(bonded).toHaveLength(2);
     expect(bonded).toContain('tank');
-    expect(owed()).toBe(225);
+    expect(strain()).toBe(225);
   });
 
-  it('sacrifices for a debt, on themselves too', () => {
-    const { run, cast, unit, hurt, owed } = fight();
+  it('sacrifices for strain, on themselves too', () => {
+    const { run, cast, unit, hurt, strain } = fight();
     hurt('healer', 500);
     cast('sacrifice', 'healer');
-    expect([unit('healer').health, owed()]).toEqual([600, 120]);
+    expect([unit('healer').health, strain()]).toEqual([600, 120]);
     run(1500);
 
     hurt('tank', 400);
@@ -63,15 +63,15 @@ describe('vitalist', () => {
     [500, 250],
     [150, 50],
     [60, 0],
-  ])('cuts a debt of %i to %i: half, but at least 100', (before, after) => {
-    const { unit, cast, owed } = fight();
-    unit('healer').resources.debt!.amount = before;
+  ])('cuts %i strain to %i: half, but at least 100', (before, after) => {
+    const { unit, cast, strain } = fight();
+    unit('healer').resources.strain!.amount = before;
     cast('revitalise');
-    expect(owed()).toBe(after);
+    expect(strain()).toBe(after);
   });
 
-  it('equalises the whole party for a debt, and no more', () => {
-    const { cast, unit, hurt, owed } = fight();
+  it('equalises the whole party for strain, and no more', () => {
+    const { cast, unit, hurt, strain } = fight();
     PARTY.forEach((id) => hurt(id, unit(id).maxHealth / 2));
     hurt('tank', 100);
     cast('equalise');
@@ -79,7 +79,7 @@ describe('vitalist', () => {
     const shares = PARTY.map((id) => Math.round((unit(id).health / unit(id).maxHealth) * 100));
     expect(new Set(shares).size).toBe(1);
     expect(PARTY.flatMap((id) => unit(id).effects)).toEqual([]);
-    expect(owed()).toBe(225);
+    expect(strain()).toBe(225);
   });
 
   it('surges each heal over time once, leaving it running', () => {

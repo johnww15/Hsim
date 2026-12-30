@@ -3,7 +3,7 @@ import { needsSettings, resourceOf, restorableIds } from '../../../combat';
 import { amount, defineEffect } from '../effect';
 
 /**
- * Gives the caster some of a resource back, or pays some of it off: a set
+ * Gives the caster some of a resource back, or eases some of it: a set
  * amount, or a share of what they hold now.
  */
 export const restoreResourceEffect = defineEffect({
@@ -34,7 +34,7 @@ export const restoreResourceEffect = defineEffect({
     const source = context.state.units[sourceId]!;
     let given = effect.amount;
     if (given === undefined) {
-      // Rounded up, so a share of a small debt still pays something.
+      // Rounded up, so a share of a little strain still comes to something.
       const share = Math.ceil(source.resources[effect.resource]!.amount * effect.share!);
       given = Math.max(share, effect.atLeast ?? 0);
     }

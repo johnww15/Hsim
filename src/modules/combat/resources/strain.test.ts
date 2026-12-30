@@ -9,16 +9,16 @@ import type { Unit } from '../../entities';
 const abilities = [
   spell('strike', 'enemy', [
     { type: 'damage', amount: 50 },
-    { type: 'restoreResource', resource: 'debt', amount: 40 },
+    { type: 'restoreResource', resource: 'strain', amount: 40 },
   ]),
-  spell('borrow', 'ally', [{ type: 'heal', amount: 100 }], { cost: { debt: 100 } }),
+  spell('borrow', 'ally', [{ type: 'heal', amount: 100 }], { cost: { strain: 100 } }),
   spell('give', 'ally', [{ type: 'heal', amount: 200 }], { cost: { health: 150 } }),
 ];
 
 const encounter = {
   ...firstFight,
   units: firstFight.units.map((unit) =>
-    unit.id === firstFight.healerId ? { ...unit, resources: { debt: { drain: 0.1 } } } : unit,
+    unit.id === firstFight.healerId ? { ...unit, resources: { strain: { drain: 0.1 } } } : unit,
   ),
   abilities,
 };
@@ -29,28 +29,28 @@ function fight() {
   return { ...made, status: () => made.simulation.status };
 }
 
-/** A unit's debt and health. */
-const owed = (unit: Unit) => [unit.resources.debt!.amount, unit.health];
+/** A unit's strain and health. */
+const strainAndHealth = (unit: Unit) => [unit.resources.strain!.amount, unit.health];
 
-describe('debt', () => {
-  it('is taken from health a share at a time, until paid off', () => {
+describe('strain', () => {
+  it('is taken from health a share at a time, until it is gone', () => {
     const { run, cast, unit } = fight();
     cast('borrow');
-    expect(owed(unit('healer'))).toEqual([100, 600]);
+    expect(strainAndHealth(unit('healer'))).toEqual([100, 600]);
 
     run(1000);
-    expect(owed(unit('healer'))).toEqual([90, 590]);
+    expect(strainAndHealth(unit('healer'))).toEqual([90, 590]);
     run(60_000);
-    expect(owed(unit('healer'))).toEqual([0, 500]);
+    expect(strainAndHealth(unit('healer'))).toEqual([0, 500]);
   });
 
-  it('is paid off by an ability that restores it', () => {
+  it('is eased by an ability that restores it', () => {
     const { run, cast, unit } = fight();
     cast('borrow');
     run(1500);
-    const before = unit('healer').resources.debt!.amount;
+    const before = unit('healer').resources.strain!.amount;
     cast('strike', 'boss');
-    expect(unit('healer').resources.debt!.amount).toBe(before - 40);
+    expect(unit('healer').resources.strain!.amount).toBe(before - 40);
   });
 
   it('loses the fight if it takes the last of the healer', () => {
@@ -66,7 +66,7 @@ describe('debt', () => {
 
   it('cannot be asked of a healer who has none', () => {
     const without = { ...encounter, units: firstFight.units };
-    expect(encounterSchema.safeParse(without).error?.message).toContain('has no debt');
+    expect(encounterSchema.safeParse(without).error?.message).toContain('has no strain');
   });
 });
 
@@ -109,7 +109,7 @@ describe('restoring mana', () => {
 });
 
 describe('the combat log', () => {
-  it('lists a health cost, but not each share a debt takes', () => {
+  it('lists a health cost, but not each share strain takes', () => {
     const { run, cast, events } = fight();
     cast('give');
     run(1500);

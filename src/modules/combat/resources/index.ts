@@ -2,14 +2,14 @@ import { z } from 'zod';
 import type { ResourceState, Unit } from '../../entities';
 import type { Context } from '../../simulation';
 import type { CombatState, RejectionReason } from '../types/state';
-import { debt } from './debt';
+import { strain } from './strain';
 import { health } from './health';
 import { RESOURCE_IDS, type ResourceId } from './ids';
 import { mana } from './mana';
 import type { ResourceDefinition } from './resource';
 
 /** A new resource is a new file, a line here and its id in the list. */
-const RESOURCES: Record<ResourceId, ResourceDefinition> = { mana, debt, health };
+const RESOURCES: Record<ResourceId, ResourceDefinition> = { mana, strain, health };
 
 export type { ResourceId };
 
