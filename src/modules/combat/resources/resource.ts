@@ -24,7 +24,7 @@ export interface ResourceDefinition {
   /** Gives some back, in the holder's favour. */
   restore?(context: Context<CombatState>, unit: Unit, amount: number, effectId: string): void;
   /** For the tooltip of an ability that restores it. */
-  describeRestore?(amount: number): string;
+  describeRestore?(howMuch: string): string;
   /** Run once a second on a living holder. */
   everySecond?(context: Context<CombatState>, unit: Unit): void;
   meter?(unit: Unit): Meter;

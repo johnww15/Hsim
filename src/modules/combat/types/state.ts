@@ -77,7 +77,7 @@ type CombatEventData =
       attackId: string;
       amount: number;
     }
-  /** Health given up, to pay a cost or a debt. Shields do not stop it. */
+  /** Health given up, to a cost or to strain. Shields do not stop it. */
   | { type: 'healthLost'; targetId: string; effectId: string; amount: number }
   /** Health passed from one unit to another, so none is created. */
   | {

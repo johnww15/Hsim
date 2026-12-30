@@ -1,4 +1,4 @@
-import { DEBT_ID, type CombatEvent } from '../../combat';
+import { STRAIN_ID, type CombatEvent } from '../../combat';
 
 export interface LogContext {
   unitName: (id: string) => string;
@@ -55,8 +55,8 @@ function describe(event: CombatEvent, context: LogContext): string | null {
       }
       return `${action(event.effectId)} on ${unit(event.targetId)} ${REMOVED[event.reason]}`;
     case 'healthLost':
-      // A debt takes its share every second, too often to list.
-      return event.effectId === DEBT_ID
+      // Strain takes its share every second, too often to list.
+      return event.effectId === STRAIN_ID
         ? null
         : `${action(event.effectId)} costs ${unit(event.targetId)} ${whole(event.amount)} health`;
     case 'healthMoved':

@@ -84,7 +84,7 @@ export function fightSeries(
       }
       attacked(event.attackId, event.time);
     } else if (event.type === 'healthLost' && partyIds.includes(event.targetId)) {
-      // A cost or a debt: harm to make up, though no attack.
+      // A cost or strain: harm to make up, though no attack.
       if (bin) {
         bin.damage += event.amount;
       }
