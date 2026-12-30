@@ -1,9 +1,13 @@
-.tutorial-abilities li {
-  margin-bottom: var(--spacingVerticalS);
+.tutorial-abilities {
+  padding: 0;
+  list-style: none;
 }
 
-.tutorial-abilities .ability-tooltip {
-  max-width: none;
+.tutorial-abilities li {
+  margin-bottom: var(--spacingVerticalS);
+  padding: var(--spacingVerticalS) var(--spacingHorizontalM);
+  border: 1px solid var(--colorNeutralStroke2);
+  border-radius: var(--borderRadiusMedium);
 }
 
 .bindings {

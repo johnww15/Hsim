@@ -1,6 +1,6 @@
 import { z } from 'zod';
 import { heal } from '../../../combat';
-import { amount, defineEffect, eachMember } from '../effect';
+import { amount, defineEffect } from '../effect';
 import { isHealingFrom } from './overTime';
 
 /**
@@ -17,6 +17,5 @@ export const pulseEffect = defineEffect({
       heal(context, sourceId, targetId, effect.amount, effectId);
     }
   },
-  describe: (effect, toParty) =>
-    `Heals ${effect.amount}${eachMember(toParty)} for each of your heals over time on them`,
+  stats: (effect) => [['Heal per heal over time', `${effect.amount}`]],
 });

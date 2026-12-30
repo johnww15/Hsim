@@ -40,7 +40,20 @@ describe('action bar', () => {
     fireEvent.pointerEnter(screen.getByRole('button', { name: /^Instant Heal, key 3/ }));
 
     const tooltip = await screen.findByRole('tooltip');
-    expect(tooltip).toHaveTextContent('Heals 200 · 40 mana · Instant · 8 s cooldown');
+    expect(tooltip).toHaveTextContent('Target: One ally');
+    expect(tooltip).toHaveTextContent('Heals one ally immediately.');
+    expect(tooltip).toHaveTextContent('Heal: 200');
+    expect(tooltip).toHaveTextContent('Cooldown: 8 s');
+    expect(tooltip).toHaveTextContent('Cost: 40 mana');
+  });
+
+  it('says how often a channel lands its healing', async () => {
+    setup();
+    fireEvent.pointerEnter(screen.getByRole('button', { name: /^Big Heal, key 8/ }));
+
+    const tooltip = await screen.findByRole('tooltip');
+    expect(tooltip).toHaveTextContent('6 s channel');
+    expect(tooltip).toHaveTextContent('Heal per ally: 60 every 1 s');
   });
 
   it('casts whatever was put on a slot, on the slot key', () => {

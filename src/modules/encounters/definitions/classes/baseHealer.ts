@@ -10,7 +10,8 @@ export const baseHealer = defineClass({
     {
       id: 'heal',
       name: 'Heal',
-      description: 'A slow, efficient heal. Your mainstay for steady damage.',
+      description: 'Heals one ally for a large amount after a long cast.',
+      tip: 'Your mainstay for steady damage.',
       target: 'ally',
       cost: { mana: 60 },
       castMs: 2500,
@@ -20,7 +21,8 @@ export const baseHealer = defineClass({
     {
       id: 'quickHeal',
       name: 'Fast Heal',
-      description: 'A faster heal that costs more. Use it when someone is in danger.',
+      description: 'Heals one ally sooner than Heal, for more mana and less healing.',
+      tip: 'For someone in danger.',
       target: 'ally',
       cost: { mana: 80 },
       castMs: 1500,
@@ -30,7 +32,8 @@ export const baseHealer = defineClass({
     {
       id: 'mend',
       name: 'Instant Heal',
-      description: 'An instant heal. Save it for moments when you cannot wait.',
+      description: 'Heals one ally immediately.',
+      tip: 'Save it for when you cannot wait.',
       target: 'ally',
       cost: { mana: 40 },
       castMs: 0,
@@ -40,7 +43,8 @@ export const baseHealer = defineClass({
     {
       id: 'groupHeal',
       name: 'Group Heal',
-      description: 'Heals the whole party, with no target needed. Worth it when several are hurt.',
+      description: 'Heals everyone in your party at the end of the cast.',
+      tip: 'Worth it when several are hurt.',
       target: 'party',
       cost: { mana: 120 },
       castMs: 3000,
@@ -50,7 +54,8 @@ export const baseHealer = defineClass({
     {
       id: 'shield',
       name: 'Shield',
-      description: 'Takes damage in place of health. Cast it before a hit lands.',
+      description: 'Shields one ally. The shield takes damage before their health does.',
+      tip: 'Cast it before a hit lands.',
       target: 'ally',
       cost: { mana: 60 },
       castMs: 0,
@@ -60,7 +65,8 @@ export const baseHealer = defineClass({
     {
       id: 'soothe',
       name: 'Regen',
-      description: 'Heals a little at a time. Place it early and cast other things while it works.',
+      description: 'Heals one ally a little at a time.',
+      tip: 'Place it early and cast other things while it works.',
       target: 'ally',
       cost: { mana: 50 },
       castMs: 0,
@@ -70,7 +76,8 @@ export const baseHealer = defineClass({
     {
       id: 'cleanse',
       name: 'Cleanse',
-      description: 'Takes a harmful effect off an ally. It cannot be used again for a while.',
+      description: 'Removes a harmful effect from one ally.',
+      tip: 'Look for the tint along the bottom of a frame.',
       target: 'ally',
       cost: { mana: 30 },
       castMs: 0,
@@ -80,8 +87,8 @@ export const baseHealer = defineClass({
     {
       id: 'radiance',
       name: 'Big Heal',
-      description:
-        'Your big cooldown: heals the whole party while you hold still. Save it for a burst.',
+      description: 'Heals everyone in your party again and again while you keep casting.',
+      tip: 'Save it for a burst of damage.',
       target: 'party',
       cost: { mana: 150 },
       castMs: 6000,

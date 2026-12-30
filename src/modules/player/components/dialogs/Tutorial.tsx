@@ -8,11 +8,12 @@ import {
   DialogTitle,
   DialogTrigger,
 } from '@fluentui/react-components';
-import type { Encounter } from '../../../encounters';
+import type { ClassProfile, Encounter } from '../../../encounters';
 import { AbilityTooltip } from '../actionBar/AbilityTooltip';
 
 interface TutorialProps {
   encounter: Encounter;
+  looks: ClassProfile['looks'];
   pauseKey: string;
   selfKey: string;
   moveKeys: string;
@@ -22,6 +23,7 @@ interface TutorialProps {
 
 export function Tutorial({
   encounter,
+  looks,
   pauseKey,
   selfKey,
   moveKeys,
@@ -62,7 +64,10 @@ export function Tutorial({
             <ol className="tutorial-abilities">
               {abilities.map((ability) => (
                 <li key={ability.id}>
-                  <AbilityTooltip ability={ability} />
+                  <AbilityTooltip
+                    ability={ability}
+                    look={looks[ability.id]}
+                  />
                 </li>
               ))}
             </ol>

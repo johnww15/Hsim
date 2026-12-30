@@ -13,7 +13,8 @@ export const chronomender = defineClass({
     {
       id: 'quicken',
       name: 'Quicken',
-      description: 'Most of its healing comes at once. For a hit about to land.',
+      description: 'Heals one ally over time, mostly at the start.',
+      tip: 'For a hit about to land.',
       target: 'ally',
       cost: { mana: 50 },
       castMs: 0,
@@ -29,7 +30,8 @@ export const chronomender = defineClass({
     {
       id: 'foresight',
       name: 'Foresight',
-      description: 'Starts small and grows. Place it well before the harm you expect.',
+      description: 'Heals one ally over time, weak at first and strongest at the end.',
+      tip: 'Place it well before the harm you expect.',
       target: 'ally',
       cost: { mana: 50 },
       castMs: 0,
@@ -45,7 +47,8 @@ export const chronomender = defineClass({
     {
       id: 'tempo',
       name: 'Tempo',
-      description: 'Heals at an even pace. For steady damage.',
+      description: 'Heals one ally steadily over time.',
+      tip: 'For steady damage.',
       target: 'ally',
       cost: { mana: 50 },
       castMs: 0,
@@ -55,7 +58,8 @@ export const chronomender = defineClass({
     {
       id: 'aeon',
       name: 'Aeon',
-      description: 'Slow and long. Lay it early and forget it for a while.',
+      description: 'Heals one ally slowly for a long time.',
+      tip: 'Lay it early and forget it for a while.',
       target: 'ally',
       cost: { mana: 50 },
       castMs: 0,
@@ -65,8 +69,8 @@ export const chronomender = defineClass({
     {
       id: 'collapse',
       name: 'Collapse',
-      description:
-        'Brings an ally your healing still to come, all within moments. For emergencies.',
+      description: 'Takes the healing your heals still owe one ally and gives it within moments.',
+      tip: 'For emergencies. They need one of your heals on them.',
       target: 'ally',
       cost: { mana: 30 },
       castMs: 0,
@@ -76,7 +80,8 @@ export const chronomender = defineClass({
     {
       id: 'rewind',
       name: 'Cleanse',
-      description: 'Takes a harmful effect off an ally. It cannot be used again for a while.',
+      description: 'Removes a harmful effect from one ally.',
+      tip: 'Look for the tint along the bottom of a frame.',
       target: 'ally',
       cost: { mana: 30 },
       castMs: 0,
@@ -86,7 +91,9 @@ export const chronomender = defineClass({
     {
       id: 'ripple',
       name: 'Ripple',
-      description: 'Moves your healing to where it is needed, sharing it between everyone hurt.',
+      description:
+        'Gathers the healing your heals still owe and shares it between allies who are hurt.',
+      tip: 'Use it when your heals are on the wrong people.',
       target: 'party',
       cost: { mana: 40 },
       castMs: 0,
@@ -96,7 +103,8 @@ export const chronomender = defineClass({
     {
       id: 'echo',
       name: 'Echo',
-      description: 'Cast before a heal over time to spread it across the party.',
+      description: 'Your next heal over time also lands on other allies who do not have it.',
+      tip: 'Cast it just before a heal.',
       target: 'self',
       cost: { mana: 0 },
       castMs: 0,

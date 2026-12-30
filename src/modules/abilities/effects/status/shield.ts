@@ -9,6 +9,8 @@ export const shieldEffect = defineEffect({
     const setup = { id: effectId, kind: 'shield' as const, sourceId, durationMs };
     applyEffect(context, targetId, { ...setup, amount: effect.amount });
   },
-  describe: (effect, toParty) =>
-    `Absorbs ${effect.amount}${toParty ? ' to each party member' : ''} for ${seconds(effect.durationMs)}`,
+  stats: (effect, toParty) => [
+    [toParty ? 'Absorbs per ally' : 'Absorbs', `${effect.amount}`],
+    ['Duration', seconds(effect.durationMs)],
+  ],
 });

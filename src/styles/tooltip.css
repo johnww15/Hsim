@@ -1,0 +1,71 @@
+/* Doubled, to win over the narrower width the tooltip comes with. */
+.ability-tooltip-box.ability-tooltip-box {
+  max-width: 300px;
+  border: 1px solid var(--colorNeutralStroke1);
+  padding: var(--spacingVerticalS) var(--spacingHorizontalM);
+}
+
+.ability-tooltip {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacingVerticalS);
+  min-width: 240px;
+}
+
+.ability-tooltip p,
+.ability-tooltip dl,
+.ability-tooltip dd {
+  margin: 0;
+}
+
+.tooltip-head {
+  display: flex;
+  align-items: center;
+  gap: var(--spacingHorizontalS);
+  font-size: var(--fontSizeBase400);
+}
+
+.tooltip-icon {
+  flex: none;
+  box-sizing: border-box;
+  width: 28px;
+  height: 28px;
+  padding: 2px;
+  border-radius: var(--borderRadiusMedium);
+  background: var(--effect-colour);
+}
+
+.tooltip-traits {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--spacingHorizontalM);
+  color: var(--colorNeutralForeground3);
+}
+
+.tooltip-free {
+  color: #ffd23f;
+  font-weight: var(--fontWeightSemibold);
+}
+
+.ability-tooltip dt {
+  display: inline;
+  color: var(--colorNeutralForeground3);
+}
+
+.ability-tooltip dd {
+  display: inline;
+  font-weight: var(--fontWeightSemibold);
+}
+
+.tooltip-tip {
+  color: var(--colorNeutralForeground3);
+  font-style: italic;
+}
+
+.tooltip-foot {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--spacingHorizontalM);
+  padding-top: var(--spacingVerticalXS);
+  border-top: 1px solid var(--colorNeutralStroke2);
+}

@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { amount, defineEffect, eachMember, seconds } from '../effect';
+import { amount, defineEffect, seconds } from '../effect';
 import { applyHealing, WHOLE_TICKS, wholeTicks } from './overTime';
 
 const tickCount = (effect: { durationMs: number; everyMs: number; onCast: boolean }) =>
@@ -31,15 +31,16 @@ export const healOverTimeEffect = defineEffect({
       : Array<number>(tickCount(effect)).fill(effect.amount);
     applyHealing(context, target, { ...effect, amounts });
   },
-  describe: (effect, toParty) => {
-    const { amount: each, onCast } = effect;
-    const every = `every ${seconds(effect.everyMs)} for ${seconds(effect.durationMs)}`;
-    if (!Array.isArray(each)) {
-      const first = onCast ? 'at once and ' : '';
-      return `Heals ${each}${eachMember(toParty)} ${first}${every}`;
-    }
+  stats: (effect, toParty) => {
+    const { amount: each } = effect;
+    const amounts = Array.isArray(each) ? each : Array<number>(tickCount(effect)).fill(each);
     // Too many numbers to list, so where they start and end.
-    const way = each.at(-1)! > each[0]! ? 'rising' : 'falling';
-    return `Heals ${each[0]}${eachMember(toParty)} at once, then ${every}, ${way} to ${each.at(-1)}`;
+    const tick = Array.isArray(each) ? `${each[0]} → ${each.at(-1)}` : `${each}`;
+    const total = amounts.reduce((sum, part) => sum + part, 0);
+    return [
+      [toParty ? 'Heal per ally' : 'Heal', `${tick} every ${seconds(effect.everyMs)}`],
+      ['Duration', seconds(effect.durationMs)],
+      ['Total', `${total}`],
+    ];
   },
 });

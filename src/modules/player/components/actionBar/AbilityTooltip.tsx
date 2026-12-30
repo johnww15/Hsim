@@ -1,31 +1,78 @@
-import { describeEffect, seconds, type Ability } from '../../../abilities';
-
-/** The numbers come from the definition, so edited settings show correctly. */
+import { seconds, statsOf, type Ability, type Stat } from '../../../abilities';
+import type { Look } from '../../../encounters';
+import { AbilityIcon } from '../icons/AbilityIcon';
 import { costText } from './costText';
 
-function statsOf(ability: Ability): string {
-  const toParty = ability.target === 'party';
-  const effects = ability.effects.map((effect) => describeEffect(effect, toParty));
-  const { castMs, channel, stopsOnMove, offGcd } = ability;
-  const cast =
-    castMs === 0
-      ? 'Instant'
-      : channel
-        ? `${seconds(castMs)} channel, every ${seconds(channel.tickMs)}`
-        : `${seconds(castMs)} cast`;
-  const moving = castMs > 0 && stopsOnMove !== false ? ['stops if you move'] : [];
-  const shared = offGcd ? ['no shared wait'] : [];
-  const cooldown = ability.cooldownMs === 0 ? [] : [`${seconds(ability.cooldownMs)} cooldown`];
+const TARGETS: Record<Ability['target'], string> = {
+  ally: 'One ally',
+  party: 'Whole party',
+  self: 'Yourself',
+  enemy: 'Enemy',
+};
 
-  return [...effects, costText(ability.cost), cast, ...cooldown, ...shared, ...moving].join(' · ');
+function castText({ castMs, channel }: Ability): string {
+  if (castMs === 0) {
+    return 'Instant';
+  }
+  return `${seconds(castMs)} ${channel ? 'channel' : 'cast'}`;
 }
 
-export function AbilityTooltip({ ability }: { ability: Ability }) {
+function costLine(cost: Ability['cost']): string {
+  const text = costText(cost);
+  return text === 'No cost' ? text : `Cost: ${text}`;
+}
+
+/** The numbers come from the definition, so edited settings show correctly. */
+function rowsOf(ability: Ability) {
+  const toParty = ability.target === 'party';
+  const { channel } = ability;
+  // A channel lands its numbers again and again, so each says how often.
+  const often = channel ? ` every ${seconds(channel.tickMs)}` : '';
+  const rows = ability.effects
+    .flatMap((effect) => statsOf(effect, toParty))
+    .map(([label, value]): Stat => [label, `${value}${often}`]);
+  if (ability.extraTargets) {
+    rows.push(['Allies healed', `${ability.extraTargets + 1}`]);
+  }
+  return rows;
+}
+
+/** Laid out in the same order for every ability, so the eye knows where to look. */
+export function AbilityTooltip({ ability, look }: { ability: Ability; look: Look | undefined }) {
+  const rows = rowsOf(ability);
+  const { castMs, stopsOnMove, offGcd, cooldownMs } = ability;
+
   return (
     <div className="ability-tooltip">
-      <strong>{ability.name}</strong>
-      <span>{statsOf(ability)}</span>
-      {ability.description && <span>{ability.description}</span>}
+      <div className="tooltip-head">
+        {look && (
+          <span className={`tooltip-icon tone-${look.tone}`}>
+            <AbilityIcon icon={look.icon} />
+          </span>
+        )}
+        <strong>{ability.name}</strong>
+      </div>
+      <div className="tooltip-traits">
+        <span>Target: {TARGETS[ability.target]}</span>
+        <span>{castText(ability)}</span>
+        {castMs > 0 && stopsOnMove !== false && <span>Moving stops it</span>}
+        {offGcd && <span className="tooltip-free">Off the GCD</span>}
+      </div>
+      {ability.description && <p>{ability.description}</p>}
+      {rows.length > 0 && (
+        <dl>
+          {rows.map(([label, value]) => (
+            <div key={label}>
+              <dt>{label}:</dt> <dd>{value}</dd>
+            </div>
+          ))}
+        </dl>
+      )}
+      {ability.tip && <p className="tooltip-tip">{ability.tip}</p>}
+      <div className="tooltip-foot">
+        <span>{cooldownMs === 0 ? 'No cooldown' : `Cooldown: ${seconds(cooldownMs)}`}</span>
+        <span>{costLine(ability.cost)}</span>
+      </div>
     </div>
   );
 }

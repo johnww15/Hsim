@@ -26,5 +26,5 @@ export const transferHealthEffect = defineEffect({
       moveHealth(context, { sourceId, fromId: from.id, targetId, effectId }, effect.amount);
     }
   },
-  describe: (effect) => `Moves ${effect.amount} health to the target from your healthiest ally`,
+  stats: (effect) => [['Health moved', `${effect.amount}`]],
 });

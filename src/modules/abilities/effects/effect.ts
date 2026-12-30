@@ -20,6 +20,9 @@ export interface CastCheck {
   team: Unit[];
 }
 
+/** One labelled number in a tooltip. */
+export type Stat = [label: string, value: string];
+
 /** Everything one kind of ability effect needs to say about itself. */
 export interface EffectDefinition<Schema extends z.ZodType> {
   schema: Schema;
@@ -33,8 +36,8 @@ export interface EffectDefinition<Schema extends z.ZodType> {
   /** Why casting it now would do nothing, so the cast is refused and costs nothing. */
   refusal?(cast: CastCheck): RejectionReason | null;
   apply(context: Context<CombatState>, effect: z.infer<Schema>, target: EffectTarget): void;
-  /** For the tooltip. `toParty` is true when every party member gets it. */
-  describe(effect: z.infer<Schema>, toParty: boolean): string;
+  /** Its numbers, for the tooltip. `toParty` is true when every party member gets it. */
+  stats(effect: z.infer<Schema>, toParty: boolean): Stat[];
 }
 
 export function defineEffect<Schema extends z.ZodType>(
@@ -51,4 +54,3 @@ export function inParts(total: number, parts: number): number[] {
 
 export const amount = z.int().positive();
 export const seconds = (ms: number) => `${ms / 1000} s`;
-export const eachMember = (toParty: boolean) => (toParty ? ' each party member' : '');

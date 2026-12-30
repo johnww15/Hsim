@@ -24,7 +24,7 @@ export const strain: ResourceDefinition = {
       recordChange(context, unit, 'strain', effectId, -eased);
     }
   },
-  describeRestore: (howMuch) => `Eases ${howMuch} of your strain`,
+  restoreLabel: 'Strain eased',
   everySecond: (context, unit) => {
     const held = unit.resources.strain!;
     if (held.amount === 0) {

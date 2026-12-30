@@ -27,8 +27,10 @@ export const abilitySchema = z
   .strictObject({
     id: z.string().min(1),
     name: z.string().min(1),
-    /** When to use it. Numbers are added by the screen, so they stay correct. */
+    /** What it does. Numbers are added by the screen, so they stay correct. */
     description: z.string().optional(),
+    /** When to use it. */
+    tip: z.string().optional(),
     /**
      * 'self' is the caster, and 'party' every living member of their team.
      * Neither needs a target.
