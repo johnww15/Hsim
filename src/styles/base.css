@@ -19,6 +19,12 @@ body {
   justify-content: safe center;
   box-sizing: border-box;
   min-height: 100vh;
+  /*
+   * The smallest window the game fits in is 1088 by 720: the action bar and the
+   * page's padding across, and the tallest screen down. In a smaller one the
+   * page scrolls, and nothing shrinks or moves to another line.
+   */
+  min-width: 1088px;
   gap: var(--spacingVerticalXS);
   padding: var(--spacingVerticalXS);
 }
