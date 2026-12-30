@@ -99,22 +99,6 @@
   zoom: 0.85;
 }
 
-.outcome {
-  align-items: center;
-  justify-content: center;
-}
-
-.outcome h2 {
-  margin: 0;
-}
-
-.outcome-actions {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: var(--spacingHorizontalS);
-}
-
 /* Tighter rows, so every attack is in view at once. */
 .setup-body .switches .fui-Checkbox__indicator {
   margin-block: var(--spacingVerticalXS);

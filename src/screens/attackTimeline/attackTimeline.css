@@ -1,0 +1,90 @@
+/* A light disc with a dark mark, the same size for every kind of attack. */
+.threat-icon {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+  margin-inline-end: var(--spacingHorizontalXS);
+  vertical-align: -5px;
+}
+
+/* Ringed, so the disc also stands out from a light background. */
+.threat-icon circle {
+  fill: #f5f5f5;
+  stroke: #1f1f1f;
+  stroke-width: 1px;
+}
+
+.threat-icon path {
+  fill: #1f1f1f;
+}
+
+.threat-tank path {
+  fill: #1f5fbf;
+}
+
+.threat-soak path {
+  fill: #338ced;
+}
+
+.threat-avoid path {
+  fill: #d63b3c;
+}
+
+.threat-raid path {
+  fill: #c62828;
+}
+
+.threat-overTime path {
+  fill: #7b2fbf;
+}
+
+.timeline {
+  width: 260px;
+}
+
+.timeline p {
+  height: 24px;
+  margin: 0;
+  text-align: center;
+  color: var(--colorNeutralForeground3);
+}
+
+.timeline-track {
+  position: relative;
+  height: 240px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-bottom: 3px solid var(--colorNeutralForeground1);
+}
+
+/*
+ * --away runs from 1, at the top of the track, down to 0 at the "now" line. The
+ * bottom edge is the line that marks the time; the label sits on top of it.
+ */
+.timeline-event {
+  position: absolute;
+  bottom: calc((100% - 22px) * var(--away));
+  display: flex;
+  align-items: center;
+  gap: var(--spacingHorizontalXS);
+  width: 50%;
+  height: 22px;
+  border-bottom: 1px solid var(--colorNeutralForeground3);
+  font-size: var(--fontSizeBase200);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.timeline-left {
+  left: 0;
+}
+
+.timeline-right {
+  right: 0;
+  justify-content: flex-end;
+}
+
+.timeline-enrage {
+  border-bottom-color: var(--colorPaletteRedForeground1);
+}

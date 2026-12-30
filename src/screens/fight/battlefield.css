@@ -1,0 +1,26 @@
+/* Health and the floor side by side, so both are in view at once. */
+.battlefield {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: var(--spacingHorizontalXL);
+}
+
+/*
+ * With a grid, it takes the middle of the screen, and the party and timeline sit
+ * against it from either side. The equal outer columns hold it there.
+ */
+.battlefield:has(.dodge-grid) {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  width: 100%;
+}
+
+.battlefield:has(.dodge-grid) > .party {
+  justify-self: end;
+}
+
+.battlefield:has(.dodge-grid) > :last-child {
+  justify-self: start;
+}

@@ -1,20 +1,26 @@
-/* One file for each area of the screen, matching the component folders. Order matters:
-   base comes first, so the others can override it. */
+/*
+ * Every stylesheet, each kept beside the code it styles. Order matters: base comes
+ * first so the others can override it, and the themes come last.
+ */
 @import './base.css';
-@import './fight.css';
-@import './party.css';
-@import './encounter.css';
-@import './actionBar.css';
-@import './tooltip.css';
-@import './dialogs.css';
-@import './setup.css';
-@import './setupTabs.css';
-@import './classes.css';
-@import './results.css';
-@import './tour.css';
-@import './replay.css';
-@import './themes/stronghold.css';
-@import './themes/starship.css';
-@import './themes/crystal.css';
-@import './themes/catacomb.css';
-@import './themes/minimal.css';
+@import '../screens/fight/fight.css';
+@import '../screens/party/party.css';
+@import '../screens/shared/colours.css';
+@import '../screens/fight/battlefield.css';
+@import '../screens/grid/grid.css';
+@import '../screens/attackTimeline/attackTimeline.css';
+@import '../screens/actionBar/actionBar.css';
+@import '../screens/actionBar/tooltip.css';
+@import '../screens/menus/menus.css';
+@import '../screens/setup/setup.css';
+@import '../screens/results/outcome.css';
+@import '../screens/setup/setupTabs.css';
+@import '../screens/setup/classes.css';
+@import '../screens/results/results.css';
+@import '../screens/tutorial/tutorial.css';
+@import '../screens/replay/replay.css';
+@import '../browser/themes/looks/stronghold.css';
+@import '../browser/themes/looks/starship.css';
+@import '../browser/themes/looks/crystal.css';
+@import '../browser/themes/looks/catacomb.css';
+@import '../browser/themes/looks/minimal.css';

@@ -1,0 +1,15 @@
+.outcome {
+  align-items: center;
+  justify-content: center;
+}
+
+.outcome h2 {
+  margin: 0;
+}
+
+.outcome-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--spacingHorizontalS);
+}
