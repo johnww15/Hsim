@@ -7,5 +7,5 @@ export const health: ResourceDefinition = {
   isShort: (unit, cost) => unit.health <= cost,
   pay: (context, unit, cost, abilityId) => loseHealth(context, unit.id, cost, abilityId),
   restore: (context, unit, amount, effectId) => heal(context, unit.id, unit.id, amount, effectId),
-  describeRestore: (howMuch) => `Heals you for ${howMuch}`,
+  restoreLabel: 'Heals you',
 };

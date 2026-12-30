@@ -1,6 +1,6 @@
 import { z } from 'zod';
 import { needsSettings, resourceOf, restorableIds } from '../../../combat';
-import { amount, defineEffect } from '../effect';
+import { amount, defineEffect, type Stat } from '../effect';
 
 /**
  * Gives the caster some of a resource back, or eases some of it: a set
@@ -40,9 +40,12 @@ export const restoreResourceEffect = defineEffect({
     }
     resourceOf(effect.resource).restore!(context, source, given, effectId);
   },
-  describe: (effect) => {
+  stats: (effect) => {
     const howMuch = effect.amount === undefined ? `${effect.share! * 100}%` : `${effect.amount}`;
-    const least = effect.atLeast === undefined ? '' : `, and at least ${effect.atLeast}`;
-    return `${resourceOf(effect.resource).describeRestore!(howMuch)}${least}`;
+    const rows: Stat[] = [[resourceOf(effect.resource).restoreLabel!, howMuch]];
+    if (effect.atLeast !== undefined) {
+      rows.push(['At least', `${effect.atLeast}`]);
+    }
+    return rows;
   },
 });

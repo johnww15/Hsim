@@ -18,7 +18,7 @@ export const mana: ResourceDefinition = {
       recordChange(context, unit, 'mana', effectId, restored);
     }
   },
-  describeRestore: (howMuch) => `Restores ${howMuch} mana`,
+  restoreLabel: 'Mana restored',
   everySecond: (_context, unit) => {
     const held = unit.resources.mana!;
     held.amount = Math.min(held.settings.max!, held.amount + held.settings.perSecond!);

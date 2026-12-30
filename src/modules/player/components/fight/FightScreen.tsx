@@ -193,6 +193,7 @@ export function FightScreen(props: FightScreenProps) {
       </div>
 
       <FightMenus
+        looks={profile.looks}
         controller={controller}
         snapshot={snapshot}
         keys={keys}

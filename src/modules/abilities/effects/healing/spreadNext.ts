@@ -18,6 +18,5 @@ export const spreadNextEffect = defineEffect({
       amount: effect.extraTargets,
     });
   },
-  describe: (effect) =>
-    `Your next heal over time on an ally also reaches ${effect.extraTargets} more who do not have it`,
+  stats: (effect) => [['Extra allies', `+${effect.extraTargets}`]],
 });

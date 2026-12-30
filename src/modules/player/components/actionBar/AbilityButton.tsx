@@ -39,7 +39,15 @@ export function AbilityButton(props: AbilityButtonProps) {
 
   const button = (
     <Tooltip
-      content={<AbilityTooltip ability={ability} />}
+      content={{
+        className: 'ability-tooltip-box',
+        children: (
+          <AbilityTooltip
+            ability={ability}
+            look={look}
+          />
+        ),
+      }}
       relationship="description"
     >
       <button

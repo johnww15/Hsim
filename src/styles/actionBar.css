@@ -123,13 +123,6 @@
   filter: grayscale(1) brightness(0.6);
 }
 
-.ability-tooltip {
-  display: flex;
-  flex-direction: column;
-  gap: var(--spacingVerticalXXS);
-  max-width: 240px;
-}
-
 /* Positioned, so the cooldown shade passes behind the words. */
 .ability-key,
 .ability-name,

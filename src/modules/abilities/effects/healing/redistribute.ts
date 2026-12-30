@@ -45,6 +45,5 @@ export const redistributeEffect = defineEffect({
       applyHealing(context, target, { ...effect, amounts, onCast: true });
     });
   },
-  describe: (effect) =>
-    `Shares all your healing over time still to come between those hurt, at once and over ${seconds(effect.durationMs)}`,
+  stats: (effect) => [['Delivered over', seconds(effect.durationMs)]],
 });

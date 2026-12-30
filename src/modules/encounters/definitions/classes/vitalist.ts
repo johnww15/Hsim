@@ -15,7 +15,8 @@ export const vitalist = defineClass({
     {
       id: 'strike',
       name: 'Strike',
-      description: 'Hits the boss, eases strain and heals you. Weave it in between your heals.',
+      description: 'Hits the boss, which eases your strain and heals you.',
+      tip: 'Use it whenever nobody needs you.',
       target: 'enemy',
       castMs: 0,
       cooldownMs: 0,
@@ -28,7 +29,8 @@ export const vitalist = defineClass({
     {
       id: 'bloodbond',
       name: 'Bloodbond',
-      description: 'Heals over time on the target and one other ally. Your mainstay.',
+      description: 'Heals your target over time, and one other ally with them.',
+      tip: 'Your mainstay.',
       target: 'ally',
       cost: { strain: 225 },
       extraTargets: 1,
@@ -39,7 +41,8 @@ export const vitalist = defineClass({
     {
       id: 'sacrifice',
       name: 'Sacrifice',
-      description: 'A large heal at once, for more strain.',
+      description: 'Heals one ally for a large amount immediately.',
+      tip: 'For someone who cannot wait.',
       target: 'ally',
       cost: { strain: 120 },
       castMs: 0,
@@ -49,7 +52,9 @@ export const vitalist = defineClass({
     {
       id: 'bloodrush',
       name: 'Bloodrush',
-      description: 'Makes your heals over time surge at once. Spread them before you use it.',
+      description:
+        'Every heal over time you have out heals its ally again, at once. The heals carry on.',
+      tip: 'Spread your heals before you use it.',
       target: 'party',
       cost: { strain: 60 },
       castMs: 0,
@@ -59,7 +64,9 @@ export const vitalist = defineClass({
     {
       id: 'equalise',
       name: 'Equalise',
-      description: 'Levels the party out. For when one is near death and others are well.',
+      description:
+        'Moves health between party members until all have the same share of their own. Adds no healing.',
+      tip: 'For when one is near death and others are well.',
       target: 'party',
       cost: { strain: 225 },
       castMs: 0,
@@ -69,7 +76,8 @@ export const vitalist = defineClass({
     {
       id: 'cleanse',
       name: 'Cleanse',
-      description: 'Takes a harmful effect off an ally. It cannot be used again for a while.',
+      description: 'Removes a harmful effect from one ally.',
+      tip: 'Look for the tint along the bottom of a frame.',
       target: 'ally',
       cost: { strain: 50 },
       castMs: 0,
@@ -79,7 +87,8 @@ export const vitalist = defineClass({
     {
       id: 'revitalise',
       name: 'Revitalise',
-      description: 'Cuts your strain in half, or by more when you have little.',
+      description: 'Removes a large share of your strain.',
+      tip: 'Use it when strain is high.',
       target: 'self',
       castMs: 0,
       cooldownMs: 10_000,

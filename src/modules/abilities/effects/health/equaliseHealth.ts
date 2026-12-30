@@ -39,5 +39,5 @@ export const equaliseHealthEffect = defineEffect({
       }
     }
   },
-  describe: () => 'Shares health out so everyone has the same share of their own',
+  stats: () => [],
 });

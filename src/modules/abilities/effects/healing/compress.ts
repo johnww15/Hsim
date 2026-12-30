@@ -23,6 +23,5 @@ export const compressEffect = defineEffect({
     const amounts = inParts(total, effect.durationMs / effect.everyMs + 1);
     applyHealing(context, target, { ...effect, amounts, onCast: true });
   },
-  describe: (effect) =>
-    `Turns your healing over time still to come into healing at once and over ${seconds(effect.durationMs)}`,
+  stats: (effect) => [['Delivered over', seconds(effect.durationMs)]],
 });
