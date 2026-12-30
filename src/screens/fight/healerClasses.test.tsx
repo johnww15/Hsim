@@ -26,7 +26,7 @@ describe('healer classes', () => {
     expect(slot(/^Quicken, key 1,/)).toBeInTheDocument();
     expect(slot(/^Heal, key 1,/)).not.toBeInTheDocument();
 
-    click('Base Healer');
+    click('The Classic');
     expect(slot(/^Heal, key 1,/)).toBeInTheDocument();
   });
 
@@ -48,7 +48,7 @@ describe('healer classes', () => {
     fireEvent.keyDown(window, { code: 'Digit1' });
     runFor(60_000);
     act(() => controller.toSetup());
-    act(() => controller.setClass('baseHealer'));
+    act(() => controller.setClass('classic'));
 
     act(() => controller.watchReplay());
     expect(screen.getByRole('listitem', { name: '0.0s Quicken on Tank' })).toBeInTheDocument();

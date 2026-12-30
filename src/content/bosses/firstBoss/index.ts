@@ -1,5 +1,5 @@
 import { parseEncounter } from '../../../rules/fight/schema';
-import { baseHealer } from '../../classes/baseHealer/baseHealer';
+import { classic } from '../../classes/classic/classic';
 import { mechanics } from './mechanics';
 
 /** Placeholder numbers, to be tuned by playing. */
@@ -30,6 +30,6 @@ export const firstFight = parseEncounter({
     },
     { id: 'boss', name: 'Boss', team: 'enemy', maxHealth: 7200 },
   ],
-  abilities: baseHealer.abilities,
+  abilities: classic.abilities,
   mechanics,
 });

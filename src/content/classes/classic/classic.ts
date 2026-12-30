@@ -1,9 +1,9 @@
 import { defineClass } from '../classProfile';
 
 /** The first healer. Placeholder numbers, to be tuned by playing. */
-export const baseHealer = defineClass({
-  id: 'baseHealer',
-  name: 'Base Healer',
+export const classic = defineClass({
+  id: 'classic',
+  name: 'The Classic',
   description:
     'Heals directly from a pool of mana, with a shield and a big cooldown for bursts. The place to start.',
   traits: ['Direct heals', 'Shields', 'Mana budget', 'Burst cooldown'],

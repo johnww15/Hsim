@@ -114,7 +114,7 @@ describe('menus', () => {
     // The class on show is the one the action bar is for.
     expect(screen.getByRole('button', { name: /^Strike, key 1,/ })).toBeInTheDocument();
     click('Next class');
-    expect(shown()).toHaveTextContent('Base Healer');
+    expect(shown()).toHaveTextContent('The Classic');
   });
 
   it('swaps the abilities for how hard the class is, when asked', () => {
@@ -137,8 +137,8 @@ describe('menus', () => {
   it('offers the classes before a fight, and the battlefield once it starts', () => {
     render(<FightScreen controller={createFightController(firstFight)} />);
     const dot = (name: string) => screen.getByRole('button', { name });
-    expect(dot('Base Healer')).toHaveAttribute('aria-pressed', 'true');
-    expect(screen.getByRole('article', { name: 'Base Healer' })).toBeInTheDocument();
+    expect(dot('The Classic')).toHaveAttribute('aria-pressed', 'true');
+    expect(screen.getByRole('article', { name: 'The Classic' })).toBeInTheDocument();
     expect(screen.queryByRole('complementary', { name: 'Timeline' })).not.toBeInTheDocument();
 
     expect(screen.queryByRole('meter', { name: 'Boss health' })).not.toBeInTheDocument();

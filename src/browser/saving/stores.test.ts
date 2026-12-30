@@ -24,17 +24,17 @@ describe('action bar', () => {
   it('falls back when storage is blocked or holds nonsense', () => {
     const blocked = createBrowserBarStore(() => {
       throw new Error('blocked');
-    })('baseHealer');
+    })('classic');
     expect(blocked.load()).toBeNull();
     const garbled = createBrowserBarStore(() => ({ getItem: () => '{' }) as unknown as Storage)(
-      'baseHealer',
+      'classic',
     );
     expect(garbled.load()).toBeNull();
   });
 });
 
 const attempt: Attempt = {
-  version: 12,
+  version: 13,
   seed: 1,
   encounter: firstFight,
   actions: [{ time: 100, action: { type: 'cast', abilityId: 'heal', targetId: 'tank' } }],
