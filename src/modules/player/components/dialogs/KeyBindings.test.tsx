@@ -5,7 +5,7 @@ import { firstFight } from '../../../encounters';
 import { createMemoryBindingStore } from '../../../input';
 import { createFightController } from '../../controller/fightController';
 import { FightScreen } from '../fight/FightScreen';
-import { click, openSetting } from '../testScreen';
+import { click, openTab } from '../testScreen';
 
 function setup(store = createMemoryBindingStore()) {
   const controller = createFightController(firstFight, undefined, () => 1);
@@ -23,10 +23,9 @@ const press = (code: string, modifiers: KeyboardEventInit = {}) =>
 const casting = () => screen.queryByRole('meter', { name: 'Cast' });
 
 function rebind(action: string, code: string, modifiers: KeyboardEventInit = {}) {
-  openSetting('Key bindings');
+  openTab('Key bindings');
   click(new RegExp(`^${action}:`));
   press(code, modifiers);
-  click('Done');
 }
 
 describe('key bindings', () => {
@@ -49,7 +48,7 @@ describe('key bindings', () => {
 
   it('flags a shared key, which the first action in the list takes', () => {
     setup();
-    openSetting('Key bindings');
+    openTab('Key bindings');
     click(/^Pause or resume:/);
     press('Digit1');
 
@@ -62,7 +61,7 @@ describe('key bindings', () => {
 
   it('keeps the old key when the change is cancelled with Escape', () => {
     setup();
-    openSetting('Key bindings');
+    openTab('Key bindings');
     click('Slot 1: 1');
     press('Escape');
 
@@ -72,6 +71,7 @@ describe('key bindings', () => {
   it('targets yourself with F1', () => {
     setup();
     press('F1');
+    click('Start');
 
     expect(screen.getByRole('button', { name: /^You/ })).toHaveAttribute('aria-pressed', 'true');
   });

@@ -33,7 +33,13 @@ export const tankFrame = () => screen.getByRole('button', { name: /Tank/ });
 export const click = (name: string | RegExp) =>
   fireEvent.click(screen.getByRole('button', { name }));
 
-/** Opens a dialog through the settings button, which a paused fight also has. */
+/** Shows one part of the setup panel, which is there before a fight. */
+export const openTab = (name: string) => fireEvent.click(screen.getByRole('tab', { name }));
+
+export const choose = (label: string, value: string) =>
+  fireEvent.change(screen.getByRole('combobox', { name: label }), { target: { value } });
+
+/** Opens a dialog through the settings button of a paused fight. */
 export function openSetting(name: string | RegExp) {
   click('Settings');
   fireEvent.click(screen.getByRole('menuitem', { name }));

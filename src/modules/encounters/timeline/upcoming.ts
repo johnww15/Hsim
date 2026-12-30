@@ -1,7 +1,7 @@
 import type { Encounter } from '../definitions/schema';
 
 /** Who an attack is going to hurt, and how. */
-export type Threat = 'tank' | 'single' | 'several' | 'raid' | 'overTime';
+export type Threat = 'tank' | 'single' | 'several' | 'raid' | 'overTime' | 'soak' | 'avoid';
 
 export interface UpcomingEvent {
   key: string;
@@ -15,7 +15,12 @@ export interface UpcomingEvent {
   threat?: Threat;
 }
 
-function threatOf(encounter: Encounter, entry: Encounter['mechanics'][number]): Threat {
+/** The kind of harm an attack does, which picks its icon. */
+export function threatOf(encounter: Encounter, entry: Encounter['mechanics'][number]): Threat {
+  // A pool is answered by where the healer stands, whoever it hurts.
+  if (entry.pool) {
+    return entry.pool.kind;
+  }
   if (entry.effects.some((effect) => effect.type === 'damageOverTime')) {
     return 'overTime';
   }

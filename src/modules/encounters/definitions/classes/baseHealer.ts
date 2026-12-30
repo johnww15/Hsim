@@ -4,6 +4,8 @@ import { defineClass } from './classProfile';
 export const baseHealer = defineClass({
   id: 'baseHealer',
   name: 'Base Healer',
+  description:
+    'Heals directly from a pool of mana, with a shield and a big cooldown for bursts. The place to start.',
   abilities: [
     {
       id: 'heal',

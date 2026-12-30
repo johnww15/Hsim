@@ -95,6 +95,14 @@
   fill: #1f5fbf;
 }
 
+.threat-soak path {
+  fill: #338ced;
+}
+
+.threat-avoid path {
+  fill: #d63b3c;
+}
+
 .threat-raid path {
   fill: #c62828;
 }

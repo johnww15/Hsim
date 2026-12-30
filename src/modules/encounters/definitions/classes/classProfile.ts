@@ -22,6 +22,8 @@ export const MAX_PLACES = 4;
 export interface ClassProfile {
   id: string;
   name: string;
+  /** How it plays, for choosing between classes. */
+  description: string;
   /** What the healer casts from, in place of the encounter's. */
   resources?: z.infer<typeof resourceSettingsSchema>;
   /** In the order they first take their places on the action bar. */

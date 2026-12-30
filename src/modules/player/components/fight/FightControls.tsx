@@ -1,40 +1,25 @@
 import { Button } from '@fluentui/react-components';
 import type { FightController, FightSnapshot } from '../../controller/fightController';
-import type { DialogName } from '../dialogs/dialogName';
-import { SettingsMenu } from '../dialogs/SettingsMenu';
 
 interface FightControlsProps {
   controller: FightController;
   snapshot: FightSnapshot;
   pauseKey: string;
-  onOpen: (dialog: DialogName) => void;
 }
 
-/** Start and settings before a fight; only pause during one. */
-export function FightControls({ controller, snapshot, pauseKey, onOpen }: FightControlsProps) {
-  const { status, speed } = snapshot;
+/** Start before a fight, and pause during one. */
+export function FightControls({ controller, snapshot, pauseKey }: FightControlsProps) {
+  const { status } = snapshot;
 
   if (status === 'ready') {
     return (
-      <>
-        <Button
-          appearance="primary"
-          size="large"
-          onClick={() => controller.start()}
-        >
-          Start
-        </Button>
-        <SettingsMenu
-          classId={snapshot.classId}
-          onClass={(id) => controller.setClass(id)}
-          speed={speed}
-          onSpeed={(next) => controller.setSpeed(next)}
-          grid={snapshot.grid}
-          locked={false}
-          onGrid={(choice) => controller.setGrid(choice)}
-          onOpen={onOpen}
-        />
-      </>
+      <Button
+        appearance="primary"
+        size="large"
+        onClick={() => controller.start()}
+      >
+        Start
+      </Button>
     );
   }
   if (status !== 'running') {

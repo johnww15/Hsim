@@ -4,7 +4,7 @@ import { describe, expect, it } from 'vitest';
 import { firstFight } from '../../../encounters';
 import { createFightController } from '../../controller/fightController';
 import { FightScreen } from '../fight/FightScreen';
-import { noPools, openSetting, setup } from '../testScreen';
+import { choose, click, noPools, openTab, setup } from '../testScreen';
 
 describe('grid and timeline', () => {
   it('moves on the grid with W, A, S and D and stops at the edge', () => {
@@ -25,10 +25,14 @@ describe('grid and timeline', () => {
     render(<FightScreen controller={createFightController(noPools)} />);
     const squares = () =>
       screen.getByRole('img', { name: /^Your position/ }).querySelectorAll('.dodge-square');
+    click('Start');
     expect(squares()).toHaveLength(25);
+    click('Pause (Space)');
+    click('Quit to setup');
 
-    openSetting(/Grid size/);
-    fireEvent.click(screen.getByRole('menuitemradio', { name: '7×7' }));
+    openTab('Options');
+    choose('Grid size', '7');
+    click('Start');
     expect(squares()).toHaveLength(49);
     expect(screen.getByRole('img', { name: 'Your position: row 4, column 4' })).toBeInTheDocument();
   });
@@ -36,13 +40,26 @@ describe('grid and timeline', () => {
   it('can be turned off, taking the pools with it', () => {
     const controller = createFightController(firstFight);
     render(<FightScreen controller={controller} />);
-    openSetting(/Grid size/);
-    fireEvent.click(screen.getByRole('menuitemradio', { name: 'Off' }));
+    openTab('Options');
+    choose('Grid size', 'off');
+    click('Start');
 
     expect(screen.queryByRole('img', { name: /^Your position/ })).not.toBeInTheDocument();
     const { encounter } = controller.getSnapshot();
     expect(encounter.mechanics.filter((entry) => entry.pool)).toEqual([]);
     expect(encounter.mechanics.length).toBeGreaterThan(0);
+  });
+
+  it('previews the grid chosen beside the options', () => {
+    render(<FightScreen controller={createFightController(noPools)} />);
+    openTab('Options');
+    const preview = () => screen.getByRole('figure', { name: 'Preview of the fight' });
+
+    choose('Grid size', '3');
+    expect(preview().querySelectorAll('.dodge-square')).toHaveLength(9);
+    choose('Grid size', 'off');
+    expect(preview().querySelector('.dodge-square')).toBeNull();
+    expect(preview()).toHaveTextContent('Tank');
   });
 
   it('marks a pool on the grid until it lands', () => {
@@ -76,7 +93,7 @@ describe('grid and timeline', () => {
     runFor(3000);
     expect(timeline).toHaveTextContent('Crush5s');
 
-    fireEvent.keyDown(window, { code: 'KeyP' });
+    fireEvent.keyDown(window, { code: 'Space' });
     runFor(3000);
     expect(timeline).toHaveTextContent('Crush5s');
     expect(timeline).not.toHaveTextContent('Venom');

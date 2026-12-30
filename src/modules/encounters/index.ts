@@ -16,4 +16,4 @@ export {
   type Attempt,
   type Refusal,
 } from './replay/attempt';
-export { upcomingEvents, type Threat, type UpcomingEvent } from './timeline/upcoming';
+export { threatOf, upcomingEvents, type Threat, type UpcomingEvent } from './timeline/upcoming';

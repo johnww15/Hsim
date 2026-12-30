@@ -51,11 +51,8 @@ describe('FightScreen', () => {
     fireEvent.click(tankFrame());
     fireEvent.keyDown(window, { code: 'Digit1' });
     runFor(30_000);
-    // The end menu is over the screen, so its meters are found as hidden.
     const bossHealth = () =>
-      screen
-        .getByRole('meter', { name: 'Boss health', hidden: true })
-        .getAttribute('aria-valuenow');
+      screen.getByRole('meter', { name: 'Boss health' }).getAttribute('aria-valuenow');
     const before = bossHealth();
 
     fireEvent.click(screen.getByRole('button', { name: 'Watch replay' }));

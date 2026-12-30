@@ -39,8 +39,7 @@ test('the built app can be played', async ({ page }) => {
 
 test('keys can be rebound with modifiers, and are remembered', async ({ page }) => {
   await page.goto('/');
-  await page.getByRole('button', { name: 'Settings' }).click();
-  await page.getByRole('menuitem', { name: 'Key bindings' }).click();
+  await page.getByRole('tab', { name: 'Key bindings' }).click();
 
   for (const modifier of ['Shift', 'Control', 'Alt']) {
     await page.getByRole('button', { name: /^Slot 3:/ }).click();
@@ -92,22 +91,19 @@ test('the action bar is remembered, and W moves on the grid', async ({ page }) =
 
 test('a switched-off attack stays off after a reload', async ({ page }) => {
   await page.goto('/');
-  await page.getByRole('button', { name: 'Settings' }).click();
-  await page.getByRole('menuitem', { name: 'Mechanics' }).click();
+  await page.getByRole('tab', { name: 'Mechanics' }).click();
   await page.getByRole('checkbox', { name: 'Inferno' }).click();
   await page.reload();
 
-  await page.getByRole('button', { name: 'Settings' }).click();
-  await page.getByRole('menuitem', { name: 'Mechanics' }).click();
+  await page.getByRole('tab', { name: 'Mechanics' }).click();
   await expect(page.getByRole('checkbox', { name: 'Inferno' })).not.toBeChecked();
   await expect(page.getByRole('checkbox', { name: 'Crush' })).toBeChecked();
 });
 
 test('a chosen theme is kept after a reload', async ({ page }) => {
   await page.goto('/');
-  await page.getByRole('button', { name: 'Settings' }).click();
-  await page.getByRole('menuitem', { name: /^Theme/ }).click();
-  await page.getByRole('menuitemradio', { name: 'Meadow' }).click();
+  await page.getByRole('tab', { name: 'Options' }).click();
+  await page.getByRole('combobox', { name: 'Theme' }).selectOption('meadow');
   await page.reload();
 
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'meadow');
