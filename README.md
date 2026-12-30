@@ -34,14 +34,16 @@ The browser test needs Chromium once: `pnpm exec playwright install chromium`.
 
 | Folder | What is in it |
 |---|---|
-| `src/modules/simulation` | The clock, scheduler and seeded randomness |
-| `src/modules/combat`, `entities`, `abilities` | Units, damage, healing, effects and casting |
-| `src/modules/encounters` | Fight definitions and the rules that run them. Under `definitions`, each boss has its own folder, and healer classes are in `classes` |
-| `src/modules/analytics` | Statistics, the combat log and the graph data, worked out from events |
-| `src/modules/player` | The screen: components by screen area, the controller and what is saved |
-| `src/modules/input`, `persistence` | Key bindings, and saving to the browser |
-| `src/modules/themes` | The looks a player can choose |
-| `src/styles` | One stylesheet for each screen area, and one for each theme |
+| `src/rules` | How combat works, with no screen. `clock`, `units`, `combat`, `casting`, `fight` and `reports` |
+| `src/content` | What is tuned and added to: healer classes in `classes`, bosses in `bosses` |
+| `src/screens` | What the player sees, one folder for each area, such as `setup`, `fight`, `replay` and `tutorial` |
+| `src/screens/controller` | Runs a fight and hands the screen a copy of it to draw |
+| `src/browser` | What needs the browser: key `controls`, `saving` and `themes` |
+| `src/app` | Puts it all together |
+
+Each folder under `rules` and `browser` is entered through its `index.ts`. Tests sit beside the
+code they test, and browser tests are in `e2e`. `rules` and `content` use no React or browser
+features, which the lint and type check enforce.
 
 ## Rules the tooling enforces
 

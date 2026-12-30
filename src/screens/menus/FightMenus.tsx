@@ -1,0 +1,69 @@
+import type { FightController, FightSnapshot } from '../controller/fightController';
+import type { useFightKeys } from '../controller/useFightKeys';
+import { Results } from '../results/Results';
+import type { DialogName } from './dialogName';
+import { KeyBindings } from './KeyBindings';
+import { MechanicSwitches } from './MechanicSwitches';
+import { PauseMenu } from './PauseMenu';
+import { SettingsMenu } from './SettingsMenu';
+
+interface FightMenusProps {
+  controller: FightController;
+  snapshot: FightSnapshot;
+  keys: ReturnType<typeof useFightKeys>;
+  dialog: DialogName | null;
+  onDialog: (dialog: DialogName | null) => void;
+}
+
+/** Every dialog over the fight screen. Only one shows at a time. */
+export function FightMenus(props: FightMenusProps) {
+  const { controller, snapshot, keys, dialog, onDialog } = props;
+  const { status, encounter, replaying } = snapshot;
+  const toggle = (name: DialogName) => (open: boolean) => onDialog(open ? name : null);
+
+  return (
+    <>
+      <PauseMenu
+        // A replay is paused without it, so its timeline can still be pointed at.
+        open={status === 'paused' && dialog === null && !replaying}
+        onResume={() => controller.togglePause()}
+        onRestart={() => controller.restart()}
+        onQuit={() => controller.toSetup()}
+      >
+        <SettingsMenu
+          classId={snapshot.classId}
+          onClass={(id) => controller.setClass(id)}
+          speed={snapshot.speed}
+          onSpeed={(speed) => controller.setSpeed(speed)}
+          grid={snapshot.grid}
+          locked={status === 'paused'}
+          onGrid={(choice) => controller.setGrid(choice)}
+          onOpen={onDialog}
+        />
+      </PauseMenu>
+      <Results
+        report={controller.report}
+        open={dialog === 'results'}
+        onOpenChange={toggle('results')}
+      />
+      <MechanicSwitches
+        mechanics={controller.switchable}
+        encounter={encounter}
+        off={snapshot.off}
+        noGrid={snapshot.grid === 'off'}
+        locked={status === 'running' || status === 'paused'}
+        onSwitch={(id, on) => controller.setMechanic(id, on)}
+        open={dialog === 'mechanics'}
+        onOpenChange={toggle('mechanics')}
+      />
+      <KeyBindings
+        actions={keys.actions}
+        bindings={keys.bindings}
+        onRebind={keys.rebind}
+        onReset={keys.reset}
+        open={dialog === 'keys'}
+        onOpenChange={toggle('keys')}
+      />
+    </>
+  );
+}

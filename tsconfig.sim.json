@@ -2,13 +2,6 @@
   // Compiles the simulation without browser types, so using a browser API fails here.
   "extends": "./tsconfig.json",
   "compilerOptions": { "lib": ["ES2023"], "types": [], "jsx": "preserve" },
-  "include": [
-    "src/modules/simulation",
-    "src/modules/combat",
-    "src/modules/entities",
-    "src/modules/abilities",
-    "src/modules/encounters",
-    "src/modules/analytics"
-  ],
+  "include": ["src/rules", "src/content"],
   "exclude": ["**/*.test.ts"]
 }
