@@ -1,0 +1,46 @@
+/* Folder tabs over the panel they open, in the colours of the theme. */
+.setup-tabs {
+  position: relative;
+  /* Down over the panel's top edge, so the chosen tab runs into it. */
+  margin-bottom: calc(-1 * var(--spacingVerticalS) - 1px);
+}
+
+.setup-tabs .fui-TabList {
+  gap: var(--spacingHorizontalXXS);
+}
+
+.setup-tabs .fui-Tab {
+  min-width: 120px;
+  justify-content: center;
+  border: 1px solid var(--colorNeutralStroke1);
+  border-radius: var(--borderRadiusLarge) var(--borderRadiusLarge) 0 0;
+  background: var(--colorNeutralBackground5);
+}
+
+.setup-tabs .fui-Tab:hover {
+  background: var(--colorNeutralBackground1Hover);
+}
+
+.setup-tabs .fui-Tab[aria-selected='true'] {
+  border-bottom-color: var(--colorNeutralBackground2);
+  background: var(--colorNeutralBackground2);
+  box-shadow: inset 0 3px 0 var(--colorBrandStroke1);
+}
+
+/* The underline a tab comes with, which the shape replaces. */
+.setup-tabs .fui-Tab.fui-Tab::before,
+.setup-tabs .fui-Tab.fui-Tab::after {
+  display: none;
+}
+
+/* The tutorial is not a tab, so it stays clear of the panel. */
+.setup-tabs > button {
+  margin-bottom: var(--spacingVerticalXS);
+}
+
+.intermission .setup-body {
+  padding: var(--spacingVerticalS) var(--spacingHorizontalM);
+  border: 1px solid var(--colorNeutralStroke1);
+  border-radius: 0 var(--borderRadiusLarge) var(--borderRadiusLarge);
+  background: var(--colorNeutralBackground2);
+}

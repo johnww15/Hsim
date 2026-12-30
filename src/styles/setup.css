@@ -12,11 +12,12 @@
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
-  align-items: center;
+  align-items: flex-end;
   gap: var(--spacingHorizontalM);
 }
 
 .setup-body {
+  box-sizing: border-box;
   flex: 1;
   min-height: 0;
   overflow-y: auto;
@@ -26,54 +27,76 @@
   margin: 0 0 var(--spacingVerticalXS);
 }
 
-/* Several columns, so every key is in view at once. */
+.setup-body:has(> .bindings) {
+  display: flex;
+  flex-direction: column;
+}
+
+/* Several columns, so every key is in view at once, sharing out the height. */
 .setup-body .bindings {
+  flex: 1;
   grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
-  column-gap: var(--spacingHorizontalXL);
-  row-gap: 2px;
-  margin: 0 0 var(--spacingVerticalXS);
+  grid-auto-rows: minmax(64px, 1fr);
+  gap: var(--spacingVerticalS) var(--spacingHorizontalS);
+  margin: 0;
 }
 
+/* The name over its key. */
 .setup-body .bindings li {
-  grid-template-columns: 1fr auto 5rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: var(--spacingVerticalXXS);
+  border: 1px solid var(--colorNeutralStroke2);
+  border-radius: var(--borderRadiusMedium);
 }
 
-/* Last column, whether or not a conflict is named beside it. */
 .setup-body .bindings button {
-  grid-column: 3;
-  min-width: 0;
+  order: 1;
+  width: 70%;
 }
 
 /* The last column of the last row, beside the keys. */
 .setup-body .bindings li.bindings-end {
-  display: flex;
   justify-content: flex-end;
+  align-items: flex-end;
   grid-column: -2 / -1;
+  border: none;
+}
+
+.setup-body .bindings li.bindings-end button {
+  width: auto;
 }
 
 .options {
-  display: grid;
-  grid-template-columns: 160px minmax(0, 1fr);
-  gap: var(--spacingHorizontalL);
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacingVerticalM);
+  height: 100%;
 }
 
 .option-fields {
-  display: flex;
-  flex-direction: column;
-  gap: var(--spacingVerticalS);
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: var(--spacingHorizontalL);
 }
 
 .preview {
   display: flex;
+  flex: 1;
   justify-content: center;
-  align-items: flex-start;
+  align-items: center;
+  min-height: 0;
   margin: 0;
   overflow: hidden;
+  border: 1px solid var(--colorNeutralStroke2);
+  border-radius: var(--borderRadiusLarge);
 }
 
-/* The real battlefield, drawn smaller. */
+/* The real battlefield, drawn a little smaller. */
 .preview .battlefield {
-  zoom: 0.7;
+  zoom: 0.85;
 }
 
 .outcome {
