@@ -10,6 +10,7 @@ import type { CastCheck, EffectDefinition, EffectTarget } from './effect';
 import { healEffect } from './healing/heal';
 import { healOverTimeEffect } from './healing/healOverTime';
 import { modifierEffect } from './status/modifier';
+import { pulseEffect } from './healing/pulse';
 import { redistributeEffect } from './healing/redistribute';
 import { restoreResourceEffect } from './resources/restoreResource';
 import { shieldEffect } from './status/shield';
@@ -31,6 +32,7 @@ export const effectSchema = z.discriminatedUnion('type', [
   restoreResourceEffect.schema,
   transferHealthEffect.schema,
   equaliseHealthEffect.schema,
+  pulseEffect.schema,
 ]);
 
 type AbilityEffect = z.infer<typeof effectSchema>;
@@ -54,6 +56,7 @@ const definitions: {
   restoreResource: restoreResourceEffect,
   transferHealth: transferHealthEffect,
   equaliseHealth: equaliseHealthEffect,
+  pulse: pulseEffect,
 };
 
 const definitionOf = (effect: AbilityEffect) =>

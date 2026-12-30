@@ -24,7 +24,7 @@ export const debt: ResourceDefinition = {
       recordChange(context, unit, 'debt', effectId, -paid);
     }
   },
-  describeRestore: (amount) => `Pays off ${amount} of your debt`,
+  describeRestore: (howMuch) => `Pays off ${howMuch} of your debt`,
   everySecond: (context, unit) => {
     const held = unit.resources.debt!;
     if (held.amount === 0) {
