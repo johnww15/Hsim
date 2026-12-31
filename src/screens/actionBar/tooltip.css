@@ -16,6 +16,14 @@
   color: var(--colorNeutralForeground3);
 }
 
+/*
+ * A soft shade on an ability that has no slot yet, mixed from the text colour so it shows in every
+ * theme. It stays under the pointer's own highlight, which is the stronger of the two.
+ */
+.fui-MenuItem.picker-unplaced:not(:hover) {
+  background-color: color-mix(in srgb, var(--colorNeutralForeground1) 14%, transparent);
+}
+
 /* The icon beside a name in the list of abilities for a slot. */
 .picker-icon {
   box-sizing: border-box;

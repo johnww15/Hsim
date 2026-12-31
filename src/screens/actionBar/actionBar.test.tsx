@@ -9,7 +9,9 @@ import { setup, tankFrame } from '../testing/testScreen';
 describe('action bar', () => {
   const pick = (slot: RegExp, choice: string) => {
     fireEvent.click(screen.getByRole('button', { name: slot }));
-    fireEvent.click(screen.getByRole('menuitem', { name: choice }));
+    // A name is followed by a note when the ability has no slot.
+    const named = new RegExp(`^${choice}(, not on bar)?$`);
+    fireEvent.click(screen.getByRole('menuitem', { name: named }));
   };
   it('shows the cooldown after an instant heal', () => {
     const { runFor } = setup();
@@ -64,6 +66,17 @@ describe('action bar', () => {
     const hint = await screen.findByRole('tooltip');
     expect(hint).toHaveTextContent('Heals one ally instantly.');
     expect(hint).toHaveTextContent('40 mana · Instant · 8 s cooldown');
+  });
+
+  it('marks the abilities that have no slot, but not Empty', () => {
+    render(<FightScreen controller={createFightController(firstFight)} />);
+    pick(/^Heal, key 1,/, 'Empty');
+    fireEvent.click(screen.getByRole('button', { name: /^Empty slot, key 1/ }));
+
+    const shaded = screen
+      .getAllByRole('menuitem')
+      .filter((item) => item.classList.contains('picker-unplaced'));
+    expect(shaded.map((item) => item.getAttribute('aria-label'))).toEqual(['Heal, not on bar']);
   });
 
   it('casts whatever was put on a slot, on the slot key', () => {
