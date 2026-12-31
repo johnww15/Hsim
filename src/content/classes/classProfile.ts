@@ -58,8 +58,8 @@ export interface ClassProfile {
   traits: string[];
   /** For a player who wants to know what they are taking on. */
   advanced: {
-    /** Out of 3. */
-    difficulty: 1 | 2 | 3;
+    /** Out of 5. */
+    difficulty: 1 | 2 | 3 | 4 | 5;
     /** What makes it easy or hard to play. */
     points: string[];
   };

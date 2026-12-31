@@ -8,6 +8,7 @@ export type { ClassProfile, EmblemName, IconName, Look } from './classProfile';
 /** The class a fight is written for: it casts the encounter's own abilities. */
 export const DEFAULT_CLASS = classic;
 
-export const HEALER_CLASSES = [DEFAULT_CLASS, chronomender, vitalist, weaver];
+/** From the easiest to the hardest, the order they are offered in. */
+export const HEALER_CLASSES = [DEFAULT_CLASS, weaver, chronomender, vitalist];
 
 export const classById = (id: string) => HEALER_CLASSES.find((profile) => profile.id === id);

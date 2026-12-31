@@ -11,7 +11,7 @@ export const weaver = defineClass({
     'Each heal leaves a buff for the next spell. Plan the sequence to get the most out of them.',
   traits: ['Sequencing', 'Mana budget'],
   advanced: {
-    difficulty: 1,
+    difficulty: 2,
     points: [
       'Every healing spell readies a Weave buff',
       'The order you cast matters as much as the spell',

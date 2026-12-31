@@ -30,34 +30,40 @@ function ClassKit({ profile }: { profile: ClassProfile }) {
   );
 }
 
-const DIFFICULTY = { 1: 'Easy', 2: 'Moderate', 3: 'Hard' };
+const MAX_DIFFICULTY = 5;
+
+/** A star for each level, filled up to the class's own. */
+function ClassRating({ difficulty }: { difficulty: number }) {
+  return (
+    <p className="class-difficulty">
+      Difficulty
+      <span
+        className="class-rating"
+        role="img"
+        aria-label={`${difficulty} of ${MAX_DIFFICULTY}`}
+      >
+        {Array.from({ length: MAX_DIFFICULTY }, (_, level) => (
+          <svg
+            key={level}
+            className={level < difficulty ? 'rating-filled' : undefined}
+            viewBox="0 0 24 24"
+          >
+            <path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5-4.8-4.6 6.6-.9z" />
+          </svg>
+        ))}
+      </span>
+    </p>
+  );
+}
 
 /** What makes the class easy or hard, in place of its abilities. */
 function ClassDepth({ profile }: { profile: ClassProfile }) {
-  const { difficulty, points } = profile.advanced;
   return (
-    <div className="class-depth">
-      <p>
-        Difficulty{' '}
-        <span
-          className="class-rating"
-          aria-hidden="true"
-        >
-          {[1, 2, 3].map((level) => (
-            <span
-              key={level}
-              className={level <= difficulty ? 'rating-filled' : undefined}
-            />
-          ))}
-        </span>{' '}
-        <strong>{DIFFICULTY[difficulty]}</strong>
-      </p>
-      <ul>
-        {points.map((point) => (
-          <li key={point}>{point}</li>
-        ))}
-      </ul>
-    </div>
+    <ul className="class-depth">
+      {profile.advanced.points.map((point) => (
+        <li key={point}>{point}</li>
+      ))}
+    </ul>
   );
 }
 
@@ -88,6 +94,7 @@ function ClassSlide({ profile, advanced, onAdvanced }: ClassSlideProps) {
           ))}
         </ul>
         <p>{profile.description}</p>
+        <ClassRating difficulty={profile.advanced.difficulty} />
         <Switch
           label="Advanced description"
           checked={advanced}
