@@ -26,7 +26,18 @@
   outline-style: inset;
 }
 
+/* The carousel's arrows are as tall as the card, where the bevel is a bright frame. */
+:root[data-theme='stronghold'] .class-stage > .fui-Button {
+  border-color: transparent;
+  outline: none;
+}
+
 /* Forge fire. */
 :root[data-theme='stronghold'] {
   --free-glow: #f0962e;
+}
+
+/* A faint wash under the pointer, as the usual highlight is a tall bright block. */
+:root[data-theme='stronghold'] .class-stage > .fui-Button:is(:hover, :hover:active) {
+  background: color-mix(in srgb, currentcolor 6%, transparent);
 }

@@ -23,3 +23,14 @@
 :root[data-theme='crystal'] {
   --free-glow: #5ffbe0;
 }
+
+/* The carousel's arrows are as tall as the card, where the frame is too heavy. */
+:root[data-theme='crystal'] .class-stage > .fui-Button {
+  border-color: transparent;
+  box-shadow: none;
+}
+
+/* A faint wash under the pointer, as the usual highlight is a tall bright block. */
+:root[data-theme='crystal'] .class-stage > .fui-Button:is(:hover, :hover:active) {
+  background: color-mix(in srgb, currentcolor 6%, transparent);
+}

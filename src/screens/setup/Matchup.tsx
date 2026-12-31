@@ -24,8 +24,8 @@ function Side({ kind, name, tone, onOpen, children }: SideProps) {
       onClick={onOpen}
     >
       {children}
-      <span className="matchup-kind">{kind}</span>
-      <span>{name}</span>
+      {/* Without "The", which they all share. The spoken name keeps it. */}
+      <span className="matchup-name">{name.replace(/^The /, '')}</span>
     </button>
   );
 }
