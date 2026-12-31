@@ -21,7 +21,7 @@ test('the built app can be played', async ({ page }) => {
   await expect(tank).toHaveAttribute('aria-pressed', 'true');
 
   // Wait for enough damage that the whole of an instant heal can be seen.
-  await expect.poll(() => valueOf(tankHealth), { timeout: 15_000 }).toBeLessThanOrEqual(850);
+  await expect.poll(() => valueOf(tankHealth), { timeout: 15_000 }).toBeLessThanOrEqual(8500);
   const healthBefore = await valueOf(tankHealth);
   const manaBefore = await valueOf(mana);
   await page.keyboard.press('3'); // Instant Heal, the instant heal
@@ -31,7 +31,7 @@ test('the built app can be played', async ({ page }) => {
 
   await page.getByRole('button', { name: /^Pause/ }).click();
   await page.getByRole('button', { name: 'Restart' }).click();
-  await expect(tankHealth).toHaveAttribute('aria-valuenow', '1000');
+  await expect(tankHealth).toHaveAttribute('aria-valuenow', '10000');
   await expect(mana).toHaveAttribute('aria-valuenow', '800');
 
   expect(errors).toEqual([]);

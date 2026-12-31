@@ -80,7 +80,7 @@ describe('group frames', () => {
     runFor(100);
 
     expect(screen.getByRole('img', { name: 'Shield 8s' })).toBeInTheDocument();
-    // 250 of 600 health, pushed against the right edge because the Mage is full.
+    // 2500 of 6000 health, pushed against the right edge because the Mage is full.
     expect(parseFloat(shieldBar()!.style.width)).toBeCloseTo(41.67, 1);
     expect(parseFloat(shieldBar()!.style.left)).toBeCloseTo(58.33, 1);
 
@@ -136,7 +136,7 @@ describe('group frames', () => {
     const { runFor, meter } = setup();
     expect(screen.queryByText('LOW')).not.toBeInTheDocument();
 
-    for (let second = 0; second < 40 && meter('Tank health') >= 350; second++) {
+    for (let second = 0; second < 40 && meter('Tank health') >= 3500; second++) {
       runFor(1000);
     }
 

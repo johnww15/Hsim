@@ -33,7 +33,7 @@ export const weaver = defineClass({
       cooldownMs: 0,
       // A heal over time already, so Threaded has nothing to convert.
       weave: { leaves: 'threaded', ignores: ['threaded'] },
-      effects: [{ type: 'healOverTime', amount: 23, durationMs: 9000 }],
+      effects: [{ type: 'healOverTime', amount: 230, durationMs: 9000 }],
     },
     {
       id: 'quickstitch',
@@ -45,7 +45,7 @@ export const weaver = defineClass({
       castMs: 1500,
       cooldownMs: 0,
       weave: { leaves: 'swift', ignores: ['swift'] },
-      effects: [{ type: 'heal', amount: 200 }],
+      effects: [{ type: 'heal', amount: 2000 }],
     },
     {
       id: 'reinforce',
@@ -57,7 +57,7 @@ export const weaver = defineClass({
       castMs: 2500,
       cooldownMs: 0,
       weave: { leaves: 'strong', ignores: ['strong'] },
-      effects: [{ type: 'heal', amount: 270 }],
+      effects: [{ type: 'heal', amount: 2700 }],
     },
     {
       id: 'mendwoven',
@@ -71,7 +71,7 @@ export const weaver = defineClass({
       cooldownMs: 0,
       // Threaded and guarded would leave something behind on everyone it visits.
       weave: { leaves: 'guarded', ignores: ['threaded', 'guarded'] },
-      effects: [{ type: 'charge', amount: 36, jumps: 5 }],
+      effects: [{ type: 'charge', amount: 360, jumps: 5 }],
     },
     {
       id: 'threadburst',
@@ -83,7 +83,7 @@ export const weaver = defineClass({
       castMs: 3000,
       cooldownMs: 5000,
       weave: { leaves: 'branching' },
-      effects: [{ type: 'heal', amount: 135 }],
+      effects: [{ type: 'heal', amount: 1350 }],
     },
     {
       id: 'grandTapestry',
@@ -96,7 +96,7 @@ export const weaver = defineClass({
       cooldownMs: 40_000,
       channel: { tickMs: 1000 },
       weave: {},
-      effects: [{ type: 'heal', amount: 54 }],
+      effects: [{ type: 'heal', amount: 540 }],
     },
     {
       id: 'cleanse',

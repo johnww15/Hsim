@@ -10,7 +10,7 @@ const smite = abilitySchema.parse({
   target: 'enemy',
   castMs: 0,
   cooldownMs: 0,
-  effects: [{ type: 'damage', amount: 50 }],
+  effects: [{ type: 'damage', amount: 500 }],
 });
 
 const transfer = abilitySchema.parse({
@@ -19,7 +19,7 @@ const transfer = abilitySchema.parse({
   target: 'ally',
   castMs: 0,
   cooldownMs: 0,
-  effects: [{ type: 'transferHealth', amount: 100 }],
+  effects: [{ type: 'transferHealth', amount: 1000 }],
 });
 
 /** One hit on the tank, so there is something to make up. */
@@ -31,7 +31,7 @@ const blow = {
   everyMs: 600_000,
   targetIds: ['tank'],
   pick: 'all' as const,
-  effects: [{ type: 'damage' as const, amount: 500 }],
+  effects: [{ type: 'damage' as const, amount: 5000 }],
 };
 
 describe('results', () => {
@@ -43,7 +43,7 @@ describe('results', () => {
     runFor(60_000);
 
     fireEvent.click(screen.getByRole('button', { name: 'Results' }));
-    expect(screen.getByRole('table', { name: 'Abilities' })).toHaveTextContent('Instant Heal140');
+    expect(screen.getByRole('table', { name: 'Abilities' })).toHaveTextContent('Instant Heal1400');
     expect(screen.getByRole('table', { name: 'Group' })).toHaveTextContent('Tank');
     const graph = screen.getByRole('img', { name: 'Damage and healing over time' });
     expect(graph).toHaveTextContent('Crush');
@@ -80,12 +80,12 @@ describe('results', () => {
   it('hits with nothing selected, and gets a damage column in the results', () => {
     const { runFor, meter } = setup({ ...noPools, abilities: [smite] });
     fireEvent.keyDown(window, { code: 'Digit1' });
-    expect(meter('Boss health')).toBe(7150);
+    expect(meter('Boss health')).toBe(71_500);
 
     runFor(60_000);
     click('Results');
     expect(screen.getByRole('table', { name: 'Abilities' })).toHaveTextContent('Damage');
-    expect(screen.getByRole('table', { name: 'Abilities' })).toHaveTextContent('Smite100050');
+    expect(screen.getByRole('table', { name: 'Abilities' })).toHaveTextContent('Smite1000500');
   });
 
   it('gets a moved column in the results, and no damage column', () => {
@@ -93,7 +93,7 @@ describe('results', () => {
     fireEvent.click(tankFrame());
     runFor(200);
     fireEvent.keyDown(window, { code: 'Digit1' });
-    expect(meter('Tank health')).toBe(600);
+    expect(meter('Tank health')).toBe(6000);
 
     // The second blow, after the enrage, kills the tank and ends the fight.
     runFor(600_000);
