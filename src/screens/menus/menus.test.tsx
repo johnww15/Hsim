@@ -110,9 +110,9 @@ describe('menus', () => {
     const shown = () => screen.getByRole('article');
 
     click('Previous class');
-    expect(shown()).toHaveTextContent('Staying alive is as much the job');
+    expect(shown()).toHaveTextContent('Each heal leaves a buff for the next spell');
     // The class on show is the one the action bar is for.
-    expect(screen.getByRole('button', { name: /^Strike, key 1,/ })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /^Lifethread, key 1,/ })).toBeInTheDocument();
     click('Next class');
     expect(shown()).toHaveTextContent('The Classic');
   });

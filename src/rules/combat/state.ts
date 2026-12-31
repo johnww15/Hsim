@@ -111,4 +111,6 @@ export interface CombatState {
   gridSize: GridSize;
   /** Everything that has happened, oldest first. */
   events: CombatEvent[];
+  /** How many of the events anything waiting on them has already seen. */
+  reacted: number;
 }

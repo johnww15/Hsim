@@ -17,6 +17,7 @@ function fight(start: (context: Context<CombatState>) => void) {
       },
       events: [],
       enraged: false,
+      reacted: 0,
       pools: [],
       gridSize: 3,
     }),

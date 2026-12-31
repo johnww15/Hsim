@@ -50,6 +50,19 @@ const ART: Record<EmblemName, { behind: React.ReactNode; front: React.ReactNode 
       </>
     ),
   },
+  loom: {
+    behind: rays(24, 80, 92),
+    front: (
+      <>
+        <path d="M54 34h92v12H54zM54 154h92v12H54z" />
+        <path d="M68 46h8v108h-8zM96 46h8v108h-8zM124 46h8v108h-8z" />
+        <path
+          className="emblem-cut"
+          d="M46 82c18-14 36-14 54 0s36 14 54 0v14c-18 14-36 14-54 0s-36-14-54 0zM46 112c18-14 36-14 54 0s36 14 54 0v14c-18 14-36 14-54 0s-36-14-54 0z"
+        />
+      </>
+    ),
+  },
   heart: {
     behind: (
       <>

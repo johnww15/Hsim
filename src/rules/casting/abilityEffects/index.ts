@@ -1,6 +1,7 @@
 import { z } from 'zod';
 import type { CombatState } from '../../combat';
 import type { Context } from '../../clock';
+import { chargeEffect } from './charge';
 import { compressEffect } from './compress';
 import { damageEffect } from './damage';
 import { damageOverTimeEffect } from './damageOverTime';
@@ -33,6 +34,7 @@ export const effectSchema = z.discriminatedUnion('type', [
   transferHealthEffect.schema,
   equaliseHealthEffect.schema,
   pulseEffect.schema,
+  chargeEffect.schema,
 ]);
 
 type AbilityEffect = z.infer<typeof effectSchema>;
@@ -57,6 +59,7 @@ const definitions: {
   transferHealth: transferHealthEffect,
   equaliseHealth: equaliseHealthEffect,
   pulse: pulseEffect,
+  charge: chargeEffect,
 };
 
 const definitionOf = (effect: AbilityEffect) =>

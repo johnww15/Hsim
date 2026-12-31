@@ -10,7 +10,7 @@ const STRAIN_DRAIN = 0.05;
  */
 export const vitalist = defineClass({
   id: 'vitalist',
-  name: 'Vitalist',
+  name: 'The Vitalist',
   description:
     'Pays for heals with their own health. Staying alive is as much the job as keeping the group alive.',
   resources: { strain: { drain: STRAIN_DRAIN } },

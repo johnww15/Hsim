@@ -1,0 +1,123 @@
+import { defineClass } from '../classProfile';
+
+/**
+ * A healer who sequences: each healing spell readies something for the next.
+ * A prototype with placeholder numbers, to be tuned by playing.
+ */
+export const weaver = defineClass({
+  id: 'weaver',
+  name: 'The Weaver',
+  description:
+    'Each heal leaves a buff for the next spell. Plan the sequence to get the most out of them.',
+  traits: ['Sequencing', 'Mana budget'],
+  advanced: {
+    difficulty: 1,
+    points: [
+      'Every healing spell readies a Weave buff',
+      'The order you cast matters as much as the spell',
+      'A readied buff is lost on a spell that cannot use it',
+      'Decide how you wish to sequence your heals',
+    ],
+  },
+  emblem: 'loom',
+  tone: 'violet',
+  abilities: [
+    {
+      id: 'lifethread',
+      name: 'Lifethread',
+      description: 'Heals one ally over time.',
+      tip: 'Lay it early, then follow with something stronger.',
+      target: 'ally',
+      cost: { mana: 50 },
+      castMs: 0,
+      cooldownMs: 0,
+      // A heal over time already, so Threaded has nothing to convert.
+      weave: { leaves: 'threaded', ignores: ['threaded'] },
+      effects: [{ type: 'healOverTime', amount: 23, durationMs: 9000 }],
+    },
+    {
+      id: 'quickstitch',
+      name: 'Quickstitch',
+      description: 'Heals one ally quickly for a high cost.',
+      tip: 'For someone in danger.',
+      target: 'ally',
+      cost: { mana: 80 },
+      castMs: 1500,
+      cooldownMs: 0,
+      weave: { leaves: 'swift', ignores: ['swift'] },
+      effects: [{ type: 'heal', amount: 200 }],
+    },
+    {
+      id: 'reinforce',
+      name: 'Reinforce',
+      description: 'Heals one ally for a large amount after a long cast.',
+      tip: 'Your mainstay for steady damage.',
+      target: 'ally',
+      cost: { mana: 60 },
+      castMs: 2500,
+      cooldownMs: 0,
+      weave: { leaves: 'strong', ignores: ['strong'] },
+      effects: [{ type: 'heal', amount: 270 }],
+    },
+    {
+      id: 'mendwoven',
+      name: 'Mendwoven',
+      description:
+        'Waits on one ally and heals them when they take damage, then jumps to another ally.',
+      tip: 'Place it on whoever is about to be hit.',
+      target: 'ally',
+      cost: { mana: 50 },
+      castMs: 0,
+      cooldownMs: 0,
+      // Threaded and guarded would leave something behind on everyone it visits.
+      weave: { leaves: 'guarded', ignores: ['threaded', 'guarded'] },
+      effects: [{ type: 'charge', amount: 36, jumps: 5 }],
+    },
+    {
+      id: 'threadburst',
+      name: 'Threadburst',
+      description: 'Heals everyone in your group at the end of the cast.',
+      tip: 'Worth it when several are hurt.',
+      target: 'group',
+      cost: { mana: 120 },
+      castMs: 3000,
+      cooldownMs: 5000,
+      weave: { leaves: 'branching' },
+      effects: [{ type: 'heal', amount: 135 }],
+    },
+    {
+      id: 'grandTapestry',
+      name: 'Grand Tapestry',
+      description: 'Heals everyone in your group again and again while you keep channelling.',
+      tip: 'Set it up first, then let it run.',
+      target: 'group',
+      cost: { mana: 150 },
+      castMs: 6000,
+      cooldownMs: 40_000,
+      channel: { tickMs: 1000 },
+      weave: {},
+      effects: [{ type: 'heal', amount: 54 }],
+    },
+    {
+      id: 'cleanse',
+      name: 'Cleanse',
+      description: 'Removes a harmful effect from one ally.',
+      tip: 'Look for the tint along the bottom of a frame.',
+      target: 'ally',
+      cost: { mana: 30 },
+      castMs: 0,
+      cooldownMs: 8000,
+      effects: [{ type: 'dispel' }],
+    },
+  ],
+  places: ['lifethread', 'mendwoven'],
+  looks: {
+    lifethread: { tone: 'green', icon: 'leaf' },
+    quickstitch: { tone: 'gold', icon: 'bolt' },
+    reinforce: { tone: 'cyan', icon: 'cross' },
+    mendwoven: { tone: 'rose', icon: 'bounce' },
+    threadburst: { tone: 'white', icon: 'group' },
+    grandTapestry: { tone: 'amber', icon: 'sun' },
+    cleanse: { tone: 'violet', icon: 'drop' },
+  },
+});

@@ -1,4 +1,4 @@
-import { seconds, statsOf, type Ability, type Stat } from '../../rules/casting';
+import { seconds, statsOf, WEAVE_TEXT, type Ability, type Stat } from '../../rules/casting';
 import type { Look } from '../../content';
 import { AbilityIcon } from '../shared/AbilityIcon';
 import { costText } from './costText';
@@ -33,6 +33,9 @@ function rowsOf(ability: Ability) {
     .map(([label, value]): Stat => [label, `${value}${often}`]);
   if (ability.extraTargets) {
     rows.push(['Additional targets', `+${ability.extraTargets}`]);
+  }
+  if (ability.weave?.leaves) {
+    rows.push(['Weaves', WEAVE_TEXT[ability.weave.leaves]]);
   }
   return rows;
 }

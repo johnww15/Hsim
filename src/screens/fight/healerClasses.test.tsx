@@ -8,7 +8,7 @@ import { click, noPools, tankFrame } from '../testing/testScreen';
 function chooseChronomender() {
   const controller = createFightController(noPools, undefined, () => 1);
   render(<FightScreen controller={controller} />);
-  click('Chronomender');
+  click('The Chronomender');
   const runFor = (ms: number) =>
     act(() => {
       for (let passed = 0; passed < ms; passed += 100) {

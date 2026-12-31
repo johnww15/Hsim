@@ -1,4 +1,4 @@
-import type { Modifier, StatusEffect, Unit } from '../units';
+import type { Charge, Modifier, StatusEffect, Unit, Weave } from '../units';
 import type { Context } from '../clock';
 import type { CombatState } from './state';
 import { STATUS_KINDS } from './statusKinds';
@@ -11,6 +11,8 @@ interface EffectSetup {
   /** Left out for an effect that lasts until something removes it. */
   durationMs?: number;
   modifier?: Modifier;
+  weave?: Weave;
+  charge?: Charge;
   dispellable?: boolean;
   /** For an effect that acts at intervals. The amount is shared between the ticks. */
   ticks?: {
@@ -59,7 +61,7 @@ export function applyEffect(
     return;
   }
   const { id, kind, sourceId, amount, durationMs = Infinity, modifier, ticks } = setup;
-  const { dispellable = false } = setup;
+  const { dispellable = false, weave, charge } = setup;
   // Modifiers of different stats are different effects, even from one source.
   const old = unit.effects.find(
     (effect) =>
@@ -78,6 +80,8 @@ export function applyEffect(
     durationMs,
     dispellable,
     modifier,
+    weave,
+    charge,
     eventId: 0,
   };
   const expire = () => removeEffect(context, unit, effect, 'expired');
@@ -196,4 +200,9 @@ export function takeSpread(context: Context<CombatState>, unitId: string): numbe
   }
   removeEffect(context, unit!, spread, 'consumed');
   return spread.remaining;
+}
+
+/** Uses up one effect a unit holds. */
+export function consume(context: Context<CombatState>, unit: Unit, effect: StatusEffect): void {
+  removeEffect(context, unit, effect, 'consumed');
 }
