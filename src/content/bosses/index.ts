@@ -1,0 +1,19 @@
+import type { BossProfile } from './bossProfile';
+import { firstFight } from './firstBoss';
+
+export { BOSS_METERS, METER_MAX } from './bossMeters';
+export type { BossEmblemName, BossProfile } from './bossProfile';
+
+export const firstBoss: BossProfile = {
+  id: 'firstBoss',
+  name: 'The Warden',
+  description:
+    'A straightforward fight to learn the ropes. Keep the tank standing, patch up the group and watch where you stand.',
+  meters: { tank: 6, steady: 2, burst: 4, dispelling: 2, movement: 2, randomness: 3 },
+  emblem: 'horns',
+  tone: 'red',
+  encounter: firstFight,
+};
+
+/** In the order they are offered, the gentlest first. */
+export const BOSSES: readonly BossProfile[] = [firstBoss];

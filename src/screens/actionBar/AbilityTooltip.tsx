@@ -8,7 +8,7 @@ import {
   type Ability,
   type Stat,
 } from '../../rules/casting';
-import { firstFight, HEALER_CLASSES, type Look } from '../../content';
+import { HEALER_CLASSES, type Look } from '../../content';
 import { AbilityIcon } from '../shared/AbilityIcon';
 import { costText } from './costText';
 
@@ -49,7 +49,6 @@ function rowsOf(ability: Ability) {
   return rows;
 }
 
-const GROUP_SIZE = firstFight.units.filter((unit) => unit.team === 'group').length;
 /** Only one class has strain, so its rate is the one any strain spell is paid at. */
 const STRAIN_DRAIN = HEALER_CLASSES.find((each) => each.resources?.strain)?.resources?.strain
   ?.drain;
@@ -59,16 +58,18 @@ interface AbilityTooltipProps {
   look: Look | undefined;
   /** The class's abilities, as what one does can depend on the one before. */
   abilities: Ability[];
+  /** How many the fight's spells on the whole group reach. */
+  groupSize: number;
 }
 
 /** Laid out in the same order for every ability, so the eye knows where to look. */
-export function AbilityTooltip({ ability, look, abilities }: AbilityTooltipProps) {
+export function AbilityTooltip({ ability, look, abilities, groupSize }: AbilityTooltipProps) {
   const shift = useShiftHeld();
   // A class that weaves says what its weaves do; the others answer a question of their own.
   const weaves = abilities.some((each) => each.weave?.leaves);
   const rows = rowsOf(ability);
   const guide = weaves && shift ? weaveGuide(ability, abilities) : [];
-  const setting = { groupSize: GROUP_SIZE, strainDrain: STRAIN_DRAIN };
+  const setting = { groupSize, strainDrain: STRAIN_DRAIN };
   const detail = !weaves && shift ? detailGuide(ability, abilities, setting) : null;
   const { castMs, stopsOnMove, offGcd, cooldownMs } = ability;
 

@@ -1,7 +1,7 @@
 /** The parts of the setup panel, in order. */
 export const TABS = [
   { value: 'class', name: 'Class' },
-  { value: 'mechanics', name: 'Mechanics' },
+  { value: 'boss', name: 'Boss' },
   { value: 'keys', name: 'Key bindings' },
   { value: 'options', name: 'Options' },
 ] as const;

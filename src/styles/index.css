@@ -12,6 +12,7 @@
 @import '../screens/actionBar/actionBar.css';
 @import '../screens/actionBar/tooltip.css';
 @import '../screens/menus/menus.css';
+@import '../screens/mechanics/mechanics.css';
 @import '../screens/setup/setup.css';
 @import '../screens/results/outcome.css';
 @import '../screens/setup/setupTabs.css';

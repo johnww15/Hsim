@@ -1,5 +1,5 @@
 import { classById, DEFAULT_CLASS } from '../../content';
-import { type Encounter } from '../../rules/fight';
+import { categoryOf, type Encounter } from '../../rules/fight';
 import {
   assignSlot,
   restoreBar,
@@ -79,7 +79,7 @@ export function createRoundSetup(
       classId,
       abilities: abilitiesOf(classId).filter((ability) => bar.includes(ability.id)),
       mechanics: encounter.mechanics.filter(
-        (entry) => !off.includes(entry.id) && !(grid === 'off' && entry.pool),
+        (entry) => !off.includes(entry.id) && !(grid === 'off' && categoryOf(entry).needsGrid),
       ),
     }),
     /** Returns whether anything changed. One ability always stays on the bar. */
@@ -103,7 +103,11 @@ export function createRoundSetup(
       }
       const others = off.filter((other) => other !== id);
       off = on ? others : [...others, id];
-      switchStore.save(off);
+      // What was switched off on other bosses stays saved.
+      const elsewhere = (switchStore.load() ?? []).filter(
+        (other) => !switchable.some((entry) => entry.id === other),
+      );
+      switchStore.save([...elsewhere, ...off]);
       return true;
     },
   };

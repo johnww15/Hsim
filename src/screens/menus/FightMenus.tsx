@@ -3,7 +3,7 @@ import type { useFightKeys } from '../controller/useFightKeys';
 import { Results } from '../results/Results';
 import type { DialogName } from './dialogName';
 import { KeyBindings } from './KeyBindings';
-import { MechanicSwitches } from './MechanicSwitches';
+import { MechanicSwitches } from '../mechanics/MechanicSwitches';
 import { PauseMenu } from './PauseMenu';
 import { SettingsMenu } from './SettingsMenu';
 
@@ -53,8 +53,8 @@ export function FightMenus(props: FightMenusProps) {
         noGrid={snapshot.grid === 'off'}
         locked={status === 'running' || status === 'paused'}
         onSwitch={(id, on) => controller.setMechanic(id, on)}
-        open={dialog === 'mechanics'}
-        onOpenChange={toggle('mechanics')}
+        open={dialog === 'boss'}
+        onOpenChange={toggle('boss')}
       />
       <KeyBindings
         actions={keys.actions}

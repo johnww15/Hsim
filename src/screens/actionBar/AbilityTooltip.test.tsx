@@ -14,6 +14,7 @@ function show(classId: string, abilityId: string) {
       ability={ability}
       look={looks[abilityId]}
       abilities={abilities}
+      groupSize={5}
     />,
   );
   return ability;

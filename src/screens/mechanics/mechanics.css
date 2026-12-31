@@ -1,0 +1,46 @@
+/* A heading for each category, over its switches. */
+.switch-groups .fui-AccordionHeader__button {
+  min-height: 26px;
+  padding: 0;
+  font-weight: var(--fontWeightSemibold);
+}
+
+.switch-groups .fui-AccordionPanel {
+  margin: 0;
+}
+
+.switches {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* A name stays on one line. */
+.switches label {
+  white-space: nowrap;
+}
+
+/* The icon and name, then what the mechanic does. */
+.switches li {
+  display: grid;
+  grid-template-columns: auto 16rem 1fr;
+  align-items: center;
+  gap: var(--spacingHorizontalM);
+  border-bottom: 1px solid var(--colorNeutralStroke3);
+}
+
+/* Tighter rows, so every mechanic is in view at once. */
+.setup-body .switches .fui-Checkbox__indicator {
+  margin-block: var(--spacingVerticalXS);
+}
+
+.setup-body .switches .fui-Checkbox__label {
+  padding-block: var(--spacingVerticalXS);
+}
+
+/* On a boss card the list is narrow, beside the emblem. */
+.boss-slide .switches li {
+  grid-template-columns: auto auto minmax(0, 1fr);
+  gap: var(--spacingHorizontalS);
+  font-size: var(--fontSizeBase200);
+}

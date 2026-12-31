@@ -13,6 +13,8 @@ interface AbilityBarProps {
   looks: ClassProfile['looks'];
   hotkey: (slot: number) => string;
   caster: Unit;
+  /** How many the fight's spells on the whole group reach. */
+  groupSize: number;
   now: number;
   gcdMs: number;
   /** Slots cast during a round, and can be changed between rounds. */
@@ -30,6 +32,7 @@ export function AbilityBar(props: AbilityBarProps) {
     looks,
     hotkey,
     caster,
+    groupSize,
     now,
     gcdMs,
     inProgress,
@@ -82,6 +85,7 @@ export function AbilityBar(props: AbilityBarProps) {
               ability={ability}
               look={looks[ability.id]}
               abilities={abilities}
+              groupSize={groupSize}
               hotkey={hotkey(slot)}
               waiting={inProgress ? waiting : 0}
               cooldownMs={cooldownMs}

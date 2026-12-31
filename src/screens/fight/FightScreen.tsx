@@ -228,6 +228,7 @@ export function FightScreen(props: FightScreenProps) {
             looks={profile.looks}
             hotkey={keys.hotkey}
             caster={healer}
+            groupSize={encounter.units.filter((unit) => unit.team === 'group').length}
             now={now}
             gcdMs={encounter.gcdMs}
             inProgress={inProgress}

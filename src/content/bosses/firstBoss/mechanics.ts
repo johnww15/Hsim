@@ -4,6 +4,7 @@ const hit = (amount: number) => [{ type: 'damage' as const, amount }];
 const steady = [
   {
     id: 'melee',
+    threats: ['tank' as const],
     name: 'Melee',
     steady: true,
     sourceId: 'boss',
@@ -15,6 +16,7 @@ const steady = [
   },
   {
     id: 'aura',
+    threats: ['steady' as const],
     name: 'Aura',
     steady: true,
     sourceId: 'boss',
@@ -74,6 +76,7 @@ const steady = [
 const attacks = [
   {
     id: 'crush',
+    threats: ['tank' as const],
     switchable: true,
     name: 'Crush',
     description: 'Big hit on the tank',
@@ -86,6 +89,7 @@ const attacks = [
   },
   {
     id: 'shockwave',
+    threats: ['burst' as const],
     switchable: true,
     name: 'Shockwave',
     description: 'Group-wide instant damage',
@@ -98,18 +102,20 @@ const attacks = [
   },
   {
     id: 'ambush',
+    threats: ['burst' as const, 'randomness' as const],
     switchable: true,
     name: 'Ambush',
-    description: 'Hit on a non-tank group member',
+    description: 'Hit on a random non-tank group member',
     sourceId: 'boss',
     firstMs: 11_000,
     everyMs: 14_000,
     targetIds: ['mage', 'archer', 'rogue', 'healer'],
-    pick: 'inTurn' as const,
+    pick: 'randomNoRepeat' as const,
     effects: hit(2100),
   },
   {
     id: 'inferno',
+    threats: ['burst' as const],
     switchable: true,
     name: 'Inferno',
     description: '8 s group-wide persistent damage over time',
@@ -123,6 +129,7 @@ const attacks = [
   },
   {
     id: 'rift',
+    threats: ['burst' as const, 'movement' as const, 'randomness' as const],
     switchable: true,
     name: 'Rift',
     description: 'Blue pool: stand in it or take group-wide instant damage',
@@ -136,6 +143,7 @@ const attacks = [
   },
   {
     id: 'eruption',
+    threats: ['movement' as const, 'randomness' as const],
     switchable: true,
     name: 'Eruption',
     description: 'Red pool: move out, or take a heavy hit',
@@ -149,6 +157,7 @@ const attacks = [
   },
   {
     id: 'venom',
+    threats: ['dispelling' as const, 'randomness' as const],
     switchable: true,
     name: 'Venom',
     description: 'A random group member receives a dispellable damage over time effect',

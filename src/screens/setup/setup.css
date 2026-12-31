@@ -98,12 +98,3 @@
 .preview .battlefield {
   zoom: 0.85;
 }
-
-/* Tighter rows, so every attack is in view at once. */
-.setup-body .switches .fui-Checkbox__indicator {
-  margin-block: var(--spacingVerticalXS);
-}
-
-.setup-body .switches .fui-Checkbox__label {
-  padding-block: var(--spacingVerticalXS);
-}

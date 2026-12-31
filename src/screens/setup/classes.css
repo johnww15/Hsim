@@ -1,21 +1,34 @@
+/* The card takes the whole panel: the arrows and dots are laid over and around it. */
 .class-carousel {
-  display: flex;
-  flex-direction: column;
-  gap: var(--spacingVerticalS);
+  position: relative;
   height: 100%;
 }
 
-/* An arrow each side of the slide. */
-.class-stage {
-  display: flex;
-  flex: 1;
-  min-height: 0;
-  gap: var(--spacingHorizontalS);
+/* Lets the arrows out past the edge of the panel. The card does its own scrolling. */
+.intermission .setup-body:has(> .class-carousel) {
+  overflow: visible;
 }
 
+.class-stage {
+  display: flex;
+  height: 100%;
+}
+
+/* One each side, outside the panel. The smallest window leaves room for them. */
 .class-stage > button {
+  position: absolute;
+  top: 0;
+  bottom: 0;
   min-width: 40px;
   font-size: var(--fontSizeHero800);
+}
+
+.class-stage > button:first-child {
+  right: calc(100% + var(--spacingHorizontalXL));
+}
+
+.class-stage > button:last-child {
+  left: calc(100% + var(--spacingHorizontalXL));
 }
 
 /* Lit from behind the emblem in the colour of the class. */
@@ -159,7 +172,89 @@
   fill: var(--effect-colour);
 }
 
+/* A line across the top, then the emblem and the fight side by side. */
+.boss-slide {
+  grid-template-rows: auto minmax(min-content, 1fr);
+  align-content: start;
+  row-gap: var(--spacingVerticalXS);
+  padding-top: 0;
+}
+
+.boss-slide .boss-note {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  grid-column: 1 / -1;
+  margin: 0;
+  padding: var(--spacingVerticalXS) 0;
+  border-bottom: 1px solid var(--effect-colour);
+  background: var(--colorNeutralBackground1);
+  text-align: center;
+}
+
+/* A small emblem at the top, with the meters under it. */
+.boss-side {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--spacingVerticalM);
+}
+
+.boss-side .class-emblem {
+  width: min(100%, 140px);
+}
+
+.boss-meters {
+  display: flex;
+  flex-direction: column;
+  align-self: stretch;
+  gap: var(--spacingVerticalS);
+  font-size: var(--fontSizeBase200);
+}
+
+/* The name beside its blocks. */
+.meter-row {
+  display: grid;
+  grid-template-columns: 7.5em minmax(0, 1fr);
+  align-items: center;
+  gap: var(--spacingHorizontalS);
+}
+
+.meter-blocks {
+  display: flex;
+  gap: 2px;
+}
+
+.meter-blocks span {
+  flex: 1;
+  height: 8px;
+  border: 1px solid var(--effect-colour);
+  border-radius: var(--borderRadiusSmall);
+}
+
+.meter-blocks .meter-filled {
+  background: var(--effect-colour);
+}
+
+.meter-unavailable {
+  opacity: 0.4;
+}
+
+.boss-slide .class-about {
+  padding-top: 0;
+  gap: var(--spacingVerticalXS);
+}
+
+/* Room at the foot of a card for the dots laid over it. */
+.class-carousel:has(.class-dots) .class-slide {
+  padding-bottom: var(--spacingVerticalXXL);
+}
+
 .class-dots {
+  position: absolute;
+  right: 0;
+  bottom: var(--spacingVerticalS);
+  left: 0;
   display: flex;
   justify-content: center;
   gap: var(--spacingHorizontalS);

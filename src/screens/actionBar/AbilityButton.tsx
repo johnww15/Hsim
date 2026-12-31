@@ -10,6 +10,7 @@ interface AbilityButtonProps {
   ability: Ability;
   look: Look | undefined;
   abilities: Ability[];
+  groupSize: number;
   hotkey: string;
   /** How much of the current wait is left, from 1 to 0. */
   waiting: number;
@@ -29,6 +30,7 @@ export function AbilityButton(props: AbilityButtonProps) {
     ability,
     look,
     abilities,
+    groupSize,
     hotkey,
     waiting,
     cooldownMs,
@@ -58,6 +60,7 @@ export function AbilityButton(props: AbilityButtonProps) {
             ability={ability}
             look={look}
             abilities={abilities}
+            groupSize={groupSize}
           />
         ),
       }}

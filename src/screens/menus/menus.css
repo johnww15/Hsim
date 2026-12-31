@@ -16,26 +16,6 @@
   color: var(--colorPaletteRedForeground1);
 }
 
-.switches {
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-/* A name stays on one line, with its note when the grid is off. */
-.switches label {
-  white-space: nowrap;
-}
-
-/* The icon and name, then what the attack does. */
-.switches li {
-  display: grid;
-  grid-template-columns: auto 16rem 1fr;
-  align-items: center;
-  gap: var(--spacingHorizontalM);
-  border-bottom: 1px solid var(--colorNeutralStroke3);
-}
-
 .menu {
   max-width: 320px;
 }

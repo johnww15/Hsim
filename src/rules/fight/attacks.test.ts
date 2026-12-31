@@ -92,6 +92,21 @@ describe('surprise attacks', () => {
     expect(hits(2)).not.toEqual(hits(1));
   });
 
+  it('never picks the same one twice in a row, when told not to', () => {
+    const mechanics = [{ ...surprise[0]!, pick: 'randomNoRepeat' as const }];
+    const encounter = { ...testEncounter, mechanics };
+    for (let seed = 1; seed <= 20; seed++) {
+      const simulation = new Simulation(createEncounterRules(encounter), seed);
+      simulation.start();
+      simulation.advance(100_000);
+      const targets = simulation.state.events.flatMap((e) =>
+        e.type === 'damage' ? [e.targetId] : [],
+      );
+      expect(targets.length).toBeGreaterThan(5);
+      expect(targets.filter((id, i) => id === targets[i - 1])).toEqual([]);
+    }
+  });
+
   it('stays close to its usual times without drifting', () => {
     hits(1).forEach(({ time }, turn) => {
       expect(Math.abs(time - (5000 + turn * 10_000))).toBeLessThanOrEqual(2000);

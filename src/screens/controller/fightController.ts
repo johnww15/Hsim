@@ -6,10 +6,11 @@ import {
   type Encounter,
   type FightAction,
 } from '../../rules/fight';
-import { DEFAULT_CLASS } from '../../content';
+import { DEFAULT_CLASS, firstBoss, type BossProfile } from '../../content';
 import { isFinished, Simulation } from '../../rules/clock';
 import { createMemoryAttemptStore, type AttemptStore } from '../../browser/saving/attemptStore';
 import { createMemoryBarStore, type BarStores } from '../../browser/saving/barStore';
+import { createMemoryBossStore, type BossStore } from '../../browser/saving/bossStore';
 import { createMemoryClassStore, type ClassStore } from '../../browser/saving/classStore';
 import {
   createMemoryGridStore,
@@ -35,14 +36,22 @@ const MAX_FRAME_MS = 100;
  * events in a frame; subscribers hear about them once.
  */
 export function createFightController(
-  encounter: Encounter,
+  /** The bosses on offer, or one fight to play as the first boss. */
+  fight: Encounter | readonly BossProfile[],
   store: AttemptStore = createMemoryAttemptStore(),
   nextSeed: () => number = randomSeed,
   barStores: BarStores = createMemoryBarStore(),
   switchStore: SwitchStore = createMemorySwitchStore(),
   gridStore: GridStore = createMemoryGridStore(),
   classStore: ClassStore = createMemoryClassStore(),
+  bossStore: BossStore = createMemoryBossStore(),
 ) {
+  const bosses: readonly BossProfile[] =
+    'units' in fight ? [{ ...firstBoss, encounter: fight }] : fight;
+  // A saved boss the game no longer has is ignored.
+  let boss = bosses.find((entry) => entry.id === bossStore.load()) ?? bosses[0]!;
+  const setUp = () =>
+    createRoundSetup(boss.encounter, barStores, switchStore, gridStore, classStore);
   /** Kept from one fight to the next. */
   let speed = 1;
   const createSimulation = (from: Encounter, withSeed: number) => {
@@ -51,7 +60,7 @@ export function createFightController(
     return created;
   };
 
-  const round = createRoundSetup(encounter, barStores, switchStore, gridStore, classStore);
+  let round = setUp();
   /** The class a fight was set up for. One as written is the default's. */
   const classOf = (from: Encounter) => from.classId ?? DEFAULT_CLASS.id;
 
@@ -72,6 +81,7 @@ export function createFightController(
       encounter: shown,
       canReplay: lastAttempt !== null,
       classId,
+      bossId: boss.id,
       abilities: round.abilitiesOf(classId),
       bar: round.bar(classId),
       off: round.off(),
@@ -160,7 +170,22 @@ export function createFightController(
         applySetup();
       }
     },
-    switchable: round.switchable,
+    bosses,
+    /** The chosen boss's mechanics that can be switched. */
+    get switchable() {
+      return round.switchable;
+    },
+    /** Changes boss between rounds. */
+    setBoss(id: string) {
+      const next = bosses.find((entry) => entry.id === id);
+      if (next && betweenRounds()) {
+        boss = next;
+        bossStore.save(id);
+        // Each fight has its own attacks, so the setup is read afresh.
+        round = setUp();
+        applySetup();
+      }
+    },
     /** Changes the grid between rounds. */
     setGrid(choice: GridChoice) {
       if (betweenRounds()) {

@@ -34,6 +34,8 @@ export interface FightSnapshot {
   abilities: Ability[];
   /** The player's action bar. Its abilities make up the next round. */
   bar: ActionBar;
+  /** The boss chosen for the next round. */
+  bossId: string;
   /** Mechanics the player has switched off for the next round. */
   off: readonly string[];
   /** The grid chosen for the next round. */
@@ -55,7 +57,7 @@ export interface FightReport {
 /** The parts of a snapshot the simulation does not hold. */
 type Around = Pick<
   FightSnapshot,
-  'speed' | 'encounter' | 'canReplay' | 'classId' | 'abilities' | 'bar' | 'off' | 'grid'
+  'speed' | 'encounter' | 'canReplay' | 'classId' | 'bossId' | 'abilities' | 'bar' | 'off' | 'grid'
 > & {
   replayed: Attempt | null;
 };

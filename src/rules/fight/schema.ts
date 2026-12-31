@@ -2,6 +2,8 @@ import { z } from 'zod';
 import { abilitySchema, effectListSchema } from '../casting';
 import { costsOf, needsSettings, POOL_KINDS, resourceSettingsSchema } from '../combat';
 import { DEFAULT_GRID_SIZE, GRID_SIZES, ROLES } from '../units';
+import { CATEGORY_IDS, categoryOf } from './mechanicCategories';
+import { MECHANIC_THREATS } from './mechanicThreats';
 
 const id = z.string().min(1);
 
@@ -30,9 +32,16 @@ const mechanicSchema = z
     firstMs: z.int().positive(),
     everyMs: z.int().positive(),
     targetIds: z.array(id).min(1),
-    /** Hit every target each time, or one of them: taking turns or at random. */
-    pick: z.enum(['all', 'inTurn', 'random']),
+    /**
+     * Hit every target each time, or one of them: taking turns, at random, or at random but never
+     * the one it picked last.
+     */
+    pick: z.enum(['all', 'inTurn', 'random', 'randomNoRepeat']),
+    /** Where it is listed, when a pool or the lack of one does not say. */
+    category: z.enum(CATEGORY_IDS).optional(),
     /** The player can turn it off before a round. */
+    /** What it puts the healer up against, for the boss's ratings. */
+    threats: z.array(z.enum(MECHANIC_THREATS)).optional(),
     switchable: z.boolean().optional(),
     /**
      * Damage that never stops. It is off the timeline, left out of the log and
@@ -68,6 +77,10 @@ const mechanicSchema = z
   .refine(({ pool, burst }) => !pool || !burst, {
     message: 'A pool cannot also be a burst',
     path: ['pool'],
+  })
+  .refine((entry) => !entry.pool || categoryOf(entry).needsGrid, {
+    message: 'A pool needs the grid',
+    path: ['category'],
   })
   // The warning has to fit before the first use and between uses.
   .refine(

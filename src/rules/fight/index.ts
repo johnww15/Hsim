@@ -1,6 +1,12 @@
 export { createEncounterRules, type FightAction } from './encounterRules';
 export type { Encounter } from './schema';
 export {
+  categoryOf,
+  MECHANIC_CATEGORIES,
+  type MechanicCategory,
+  type MechanicCategoryId,
+} from './mechanicCategories';
+export {
   attemptSchema,
   pressesIn,
   type Press,
@@ -10,3 +16,4 @@ export {
   type Refusal,
 } from './attempt';
 export { threatOf, upcomingEvents, type Threat, type UpcomingEvent } from './upcoming';
+export { MECHANIC_THREATS, silencedThreats, type MechanicThreat } from './mechanicThreats';

@@ -67,7 +67,7 @@ export function tourSteps({ moveKeys, hasGrid, enrageMs }: TourFacts): TourStep[
       'Each healer plays in a different way',
       'Pick one that suits your playstyle',
     ]),
-    setup('Know your enemy', 'mechanics', at('attacks'), [
+    setup('Know your enemy', 'boss', at('attacks'), [
       'Uncheck attacks to practise the others',
       'Learn the icons to read a fight timeline',
     ]),

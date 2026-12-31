@@ -1,4 +1,4 @@
-import type { EmblemName } from '../../content';
+import type { BossEmblemName, EmblemName } from '../../content';
 
 /** Points round the middle of the emblem, for rays and clock marks. */
 const around = (count: number) => Array.from({ length: count }, (_, i) => (360 / count) * i);
@@ -13,7 +13,23 @@ const rays = (count: number, from: number, to: number) =>
   ));
 
 /** Each drawn in a box 200 across: faint surrounds first, then the thing itself. */
-const ART: Record<EmblemName, { behind: React.ReactNode; front: React.ReactNode }> = {
+const ART: Record<
+  EmblemName | BossEmblemName,
+  { behind: React.ReactNode; front: React.ReactNode }
+> = {
+  horns: {
+    behind: rays(20, 78, 92),
+    front: (
+      <>
+        <path d="M70 74C42 72 30 52 34 26c10 20 24 28 46 30zM130 74c28-2 40-22 36-48-10 20-24 28-46 30z" />
+        <path d="M100 50c30 0 46 22 46 52 0 24-12 36-22 42v26H76v-26c-10-6-22-18-22-42 0-30 16-52 46-52z" />
+        <path
+          className="emblem-cut"
+          d="M68 98l26 10-6 14-20-6zM132 98l-26 10 6 14 20-6zM96 128h8l6 14H90zM86 154h6v16h-6zM108 154h6v16h-6z"
+        />
+      </>
+    ),
+  },
   chalice: {
     behind: rays(16, 70, 92),
     front: (
@@ -94,7 +110,7 @@ const ART: Record<EmblemName, { behind: React.ReactNode; front: React.ReactNode 
   },
 };
 
-export function ClassEmblem({ emblem }: { emblem: EmblemName }) {
+function Emblem({ emblem }: { emblem: EmblemName | BossEmblemName }) {
   const { behind, front } = ART[emblem];
   return (
     <svg
@@ -107,3 +123,6 @@ export function ClassEmblem({ emblem }: { emblem: EmblemName }) {
     </svg>
   );
 }
+
+export const ClassEmblem = ({ emblem }: { emblem: EmblemName }) => <Emblem emblem={emblem} />;
+export const BossEmblem = ({ emblem }: { emblem: BossEmblemName }) => <Emblem emblem={emblem} />;

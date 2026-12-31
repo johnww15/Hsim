@@ -32,13 +32,13 @@ describe('dialogs', () => {
     const { runFor } = setup();
     const timeline = () => screen.getByRole('complementary', { name: 'Timeline' });
     click('Pause (Space)');
-    openSetting('Mechanics');
+    openSetting('Boss');
     // Locked during a round.
     expect(screen.getByRole('checkbox', { name: 'Crush' })).toBeDisabled();
     click('Done');
 
     click('Quit to setup');
-    openTab('Mechanics');
+    openTab('Boss');
     fireEvent.click(screen.getByRole('checkbox', { name: 'Crush' }));
     click('Start');
     runFor(100);
@@ -84,7 +84,7 @@ describe('menus', () => {
 
   it('says what each attack does before it is chosen', () => {
     render(<FightScreen controller={createFightController(firstFight)} />);
-    openTab('Mechanics');
+    openTab('Boss');
 
     for (const attack of firstFight.mechanics.filter((entry) => entry.switchable)) {
       expect(screen.getByRole('checkbox', { name: attack.name })).toHaveAccessibleDescription(
