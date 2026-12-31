@@ -6,6 +6,7 @@ import { KeyList } from '../menus/KeyBindings';
 import { MechanicList } from '../mechanics/MechanicList';
 import { BossCarousel } from './BossCarousel';
 import { ClassCarousel } from './ClassCarousel';
+import { GridPicker } from './GridPicker';
 import { OptionsForm } from './OptionsForm';
 import { TABS, type TabName } from './tabs';
 
@@ -67,7 +68,6 @@ export function SetupPanel({
             onBoss={(id) => controller.setBoss(id)}
             off={snapshot.off}
             grid={snapshot.grid}
-            onGrid={(choice) => controller.setGrid(choice)}
           >
             <MechanicList
               mechanics={controller.switchable}
@@ -76,6 +76,12 @@ export function SetupPanel({
               noGrid={snapshot.grid === 'off'}
               locked={false}
               onSwitch={(id, on) => controller.setMechanic(id, on)}
+              gridPicker={
+                <GridPicker
+                  grid={snapshot.grid}
+                  onGrid={(choice) => controller.setGrid(choice)}
+                />
+              }
             />
           </BossCarousel>
         )}

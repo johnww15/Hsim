@@ -49,12 +49,12 @@ describe('the matchup beside Start', () => {
 
   it('says whether the fight has a grid, and goes to the setting', () => {
     show();
-    click('With grid');
+    click('Grid: 5×5');
     fireEvent.change(screen.getByRole('combobox', { name: 'Grid size' }), {
       target: { value: 'off' },
     });
 
-    expect(screen.getByRole('button', { name: 'No grid' })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Grid: Off' })).toBeInTheDocument();
   });
 
   it('shows the speed the fight will run at', () => {
@@ -73,9 +73,9 @@ describe('the matchup beside Start', () => {
     fireEvent.change(screen.getByRole('combobox', { name: 'Grid size' }), {
       target: { value: 'off' },
     });
-    expect(screen.getByRole('button', { name: 'No grid' })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Grid: Off' })).toBeInTheDocument();
 
-    click('No grid');
+    click('Grid: Off');
     expect(screen.getByRole('combobox', { name: 'Grid size' })).toHaveValue('off');
   });
 

@@ -4,18 +4,21 @@ import {
   AccordionItem,
   AccordionPanel,
 } from '@fluentui/react-components';
-import { useState } from 'react';
+import { useState, type ReactNode } from 'react';
 import { categoryOf, MECHANIC_CATEGORIES, type Encounter } from '../../rules/fight';
+import { CategorySwitch } from './CategorySwitch';
 import { MechanicRow, type MechanicRowProps } from './MechanicRow';
 
 export interface MechanicListProps extends Omit<MechanicRowProps, 'entry'> {
   mechanics: Encounter['mechanics'];
   /** What needs the grid cannot happen without it. */
   noGrid: boolean;
+  /** Shown beside the heading of the grid's own category. */
+  gridPicker?: ReactNode;
 }
 
 /** The switches, under a heading for each category that can be folded away. */
-export function MechanicList({ mechanics, noGrid, ...row }: MechanicListProps) {
+export function MechanicList({ mechanics, noGrid, gridPicker, ...row }: MechanicListProps) {
   // Those folded away by hand, so that a category not seen before starts open.
   const [folded, setFolded] = useState<readonly string[]>([]);
   const groups = MECHANIC_CATEGORIES.map((category) => ({
@@ -49,12 +52,24 @@ export function MechanicList({ mechanics, noGrid, ...row }: MechanicListProps) {
             value={id}
             disabled={unavailable}
           >
-            <AccordionHeader
-              as="h3"
-              size="small"
-            >
-              {unavailable ? `${title} (needs the grid)` : title}
-            </AccordionHeader>
+            <div className="switch-heading">
+              <CategorySwitch
+                title={title}
+                ids={entries.map((entry) => entry.id)}
+                off={row.off}
+                disabled={unavailable || row.locked}
+                onSwitch={row.onSwitch}
+              />
+              <AccordionHeader
+                as="h3"
+                size="small"
+              >
+                {title}
+              </AccordionHeader>
+              {id === 'grid' && gridPicker}
+              {/* After the picker, which is what would change it. */}
+              {unavailable && <span className="switch-note">(grid disabled)</span>}
+            </div>
             <AccordionPanel>
               <ul
                 className="switches"

@@ -1,4 +1,30 @@
-/* A heading for each category, over its switches. */
+/* A heading for each category, over its switches: its own switch, then its name. */
+.switch-heading {
+  display: flex;
+  align-items: center;
+  gap: var(--spacingHorizontalS);
+}
+
+.switch-note {
+  color: var(--colorNeutralForeground3);
+  font-size: var(--fontSizeBase200);
+}
+
+.switch-heading .grid-picker {
+  min-width: 0;
+  width: 6rem;
+}
+
+/* Short, to sit within the heading's line, and edged alike all round: the bright lower edge a
+   dropdown comes with draws the eye. */
+.switch-heading .grid-picker .fui-Select__select {
+  height: 20px;
+  min-height: 0;
+  padding-block: 0;
+  border-color: var(--colorNeutralStroke1);
+  font-size: var(--fontSizeBase200);
+}
+
 .switch-groups .fui-AccordionHeader__button {
   min-height: 26px;
   padding: 0;
@@ -30,7 +56,8 @@
 }
 
 /* Tighter rows, so every mechanic is in view at once. */
-.setup-body .switches .fui-Checkbox__indicator {
+.setup-body .switches .fui-Checkbox__indicator,
+.setup-body .switch-heading .fui-Checkbox__indicator {
   margin-block: var(--spacingVerticalXS);
 }
 
@@ -40,7 +67,8 @@
 
 /* On a boss card the list is narrow, beside the emblem. */
 .boss-slide .switches li {
-  grid-template-columns: auto auto minmax(0, 1fr);
+  /* One width for the names, so that the descriptions start level. Names are kept to fit it. */
+  grid-template-columns: auto 8.5rem minmax(0, 1fr);
   gap: var(--spacingHorizontalS);
   font-size: var(--fontSizeBase200);
 }

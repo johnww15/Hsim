@@ -40,7 +40,11 @@ interface MatchupProps {
 }
 
 interface SettingProps {
+  /** Which setting it is, as each has its own width. */
+  kind: 'grid' | 'speed';
   text: string;
+  /** Spoken in place of the text, where the icon carries part of the meaning. */
+  label?: string;
   /** Turned off, which dashes its outline. */
   off?: boolean;
   onOpen: () => void;
@@ -49,13 +53,14 @@ interface SettingProps {
 }
 
 /** How the fight is set to run. Pressing it goes to where that is changed. */
-function Setting({ text, off, onOpen, children }: SettingProps) {
+function Setting({ kind, text, label, off, onOpen, children }: SettingProps) {
   const changed = useChangeMark(text);
   return (
     <button
       type="button"
-      className={off ? 'matchup-setting matchup-setting-off' : 'matchup-setting'}
+      className={`matchup-setting matchup-setting-${kind}${off ? ' matchup-setting-off' : ''}`}
       data-changed={changed}
+      aria-label={label}
       onClick={onOpen}
     >
       <svg
@@ -75,12 +80,13 @@ export function Matchup({ snapshot, bosses, onTab, children }: MatchupProps) {
   const boss = bosses.find((entry) => entry.id === snapshot.bossId)!;
   const groupSize = snapshot.encounter.units.filter((unit) => unit.team === 'group').length;
   const grid = snapshot.grid !== 'off';
+  const gridSize = grid ? `${snapshot.grid}×${snapshot.grid}` : 'Off';
   const { speed } = snapshot;
   return (
     <div className="matchup">
       <div className="matchup-group">
         {/* Not a button: there is nowhere to change it. */}
-        <span className="matchup-setting matchup-fixed">
+        <span className="matchup-setting matchup-setting-group matchup-fixed">
           <svg
             viewBox="0 0 24 24"
             aria-hidden="true"
@@ -109,7 +115,9 @@ export function Matchup({ snapshot, bosses, onTab, children }: MatchupProps) {
           <BossEmblem emblem={boss.emblem} />
         </Side>
         <Setting
-          text={grid ? 'With grid' : 'No grid'}
+          kind="grid"
+          text={gridSize}
+          label={`Grid: ${gridSize}`}
           off={!grid}
           onOpen={() => onTab('options')}
         >
@@ -117,6 +125,7 @@ export function Matchup({ snapshot, bosses, onTab, children }: MatchupProps) {
           {!grid && <path d="M2 22L22 2" />}
         </Setting>
         <Setting
+          kind="speed"
           text={`${speed}× speed`}
           onOpen={() => onTab('options')}
         >
