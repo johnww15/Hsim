@@ -140,7 +140,7 @@ test('the action bar is remembered, and W moves on the grid', async ({ page }) =
   await page.getByRole('button', { name: /^Heal, key 1,/ }).click();
   await page.getByRole('menuitem', { name: 'Empty' }).click();
   await page.getByRole('button', { name: /^Empty slot, key =/ }).click();
-  await page.getByRole('menuitem', { name: 'Heal', exact: true }).click();
+  await page.getByRole('menuitem', { name: /^Heal(, not on bar)?$/ }).click();
   await page.reload();
   await expect(page.getByRole('button', { name: /^Heal, key =,/ })).toBeVisible();
 
