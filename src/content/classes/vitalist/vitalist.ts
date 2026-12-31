@@ -16,7 +16,7 @@ export const vitalist = defineClass({
   resources: { strain: { drain: STRAIN_DRAIN } },
   traits: ['Strain', 'Health as a price'],
   advanced: {
-    difficulty: 3,
+    difficulty: 4,
     points: [
       'Healing builds up strain that hurts you',
       `You lose ${Math.round(STRAIN_DRAIN * 100)}% of your strain as health every second`,

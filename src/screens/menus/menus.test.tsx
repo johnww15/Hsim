@@ -110,25 +110,34 @@ describe('menus', () => {
     const shown = () => screen.getByRole('article');
 
     click('Previous class');
-    expect(shown()).toHaveTextContent('Each heal leaves a buff for the next spell');
+    expect(shown()).toHaveTextContent('The Vitalist');
     // The class on show is the one the action bar is for.
-    expect(screen.getByRole('button', { name: /^Lifethread, key 1,/ })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /^Strike, key 1,/ })).toBeInTheDocument();
     click('Next class');
     expect(shown()).toHaveTextContent('The Classic');
   });
 
-  it('swaps the abilities for how hard the class is, when asked', () => {
+  it('always shows how hard the class is', () => {
     render(<FightScreen controller={createFightController(firstFight)} />);
-    const slide = () => screen.getByRole('article');
+    const rating = () => screen.getByRole('img', { name: / of 5$/ });
+
+    expect(rating()).toHaveAccessibleName('1 of 5');
+    expect(document.querySelectorAll('.rating-filled')).toHaveLength(1);
+    click('Next class');
+    expect(rating()).toHaveAccessibleName('2 of 5');
+    expect(document.querySelectorAll('.rating-filled')).toHaveLength(2);
+  });
+
+  it('swaps the abilities for the finer points, when asked', () => {
+    render(<FightScreen controller={createFightController(firstFight)} />);
     const toggle = () => screen.getByRole('switch', { name: 'Advanced description' });
 
     fireEvent.click(toggle());
-    expect(slide()).toHaveTextContent('Difficulty Easy');
-    expect(document.querySelectorAll('.rating-filled')).toHaveLength(1);
     expect(screen.queryByRole('list', { name: 'Abilities' })).not.toBeInTheDocument();
+    expect(screen.getByRole('img', { name: '1 of 5' })).toBeInTheDocument();
     // It stays on for the next class.
     click('Next class');
-    expect(slide()).toHaveTextContent('Moderate');
+    expect(screen.queryByRole('list', { name: 'Abilities' })).not.toBeInTheDocument();
 
     fireEvent.click(toggle());
     expect(screen.getByRole('list', { name: 'Abilities' })).toBeInTheDocument();
