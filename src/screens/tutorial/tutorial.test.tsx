@@ -16,7 +16,7 @@ const steps = tourSteps({
 function startTour() {
   const controller = createFightController(firstFight);
   render(<FightScreen controller={controller} />);
-  openTab('Mechanics');
+  openTab('Boss');
   click('Tutorial');
   return controller;
 }
@@ -37,12 +37,12 @@ describe('tutorial', () => {
     expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
     // Nothing was started, and the player is back on the tab they were on.
     expect(controller.getSnapshot().status).toBe('ready');
-    expect(screen.getByRole('tab', { name: 'Mechanics' })).toHaveAttribute('aria-selected', 'true');
+    expect(screen.getByRole('tab', { name: 'Boss' })).toHaveAttribute('aria-selected', 'true');
   });
 
   it('goes through the tabs in order and ends on starting the fight', () => {
     const tabs = steps.flatMap((step) => (step.screen === 'setup' ? [step.tab] : []));
-    expect([...new Set(tabs.slice(0, -3))]).toEqual(['class', 'mechanics', 'keys', 'options']);
+    expect([...new Set(tabs.slice(0, -3))]).toEqual(['class', 'boss', 'keys', 'options']);
     expect(steps.at(-1)!.title).toBe('Ready');
   });
 

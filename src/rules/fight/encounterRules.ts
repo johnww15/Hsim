@@ -29,14 +29,23 @@ function checkOutcome(context: Context<CombatState>, encounter: Encounter): void
 type Mechanic = Encounter['mechanics'][number];
 
 /** Who this use of a mechanic lands on. The dead lose their turn to the next. */
-function targetsOf(context: Context<CombatState>, entry: Mechanic, turn: number): string[] {
+function targetsOf(
+  context: Context<CombatState>,
+  entry: Mechanic,
+  turn: number,
+  lastIds: readonly string[],
+): string[] {
   const alive = (id: string) => isAlive(context.state.units[id]!);
   if (entry.pick === 'all') {
     return entry.targetIds.filter(alive);
   }
-  if (entry.pick === 'random') {
-    const living = entry.targetIds.filter(alive);
-    return living.length === 0 ? [] : [living[Math.floor(context.random() * living.length)]!];
+  if (entry.pick === 'random' || entry.pick === 'randomNoRepeat') {
+    let choices = entry.targetIds.filter(alive);
+    // The last one alive has nobody to share it with.
+    if (entry.pick === 'randomNoRepeat' && choices.length > 1) {
+      choices = choices.filter((id) => !lastIds.includes(id));
+    }
+    return choices.length === 0 ? [] : [choices[Math.floor(context.random() * choices.length)]!];
   }
   const start = turn % entry.targetIds.length;
   const order = [...entry.targetIds.slice(start), ...entry.targetIds.slice(0, start)];
@@ -69,6 +78,7 @@ function scheduleMechanic(
   entry: Mechanic,
   turn: number,
   healerId: string,
+  lastIds: readonly string[] = [],
 ): void {
   const { firstMs, everyMs, jitterMs = 0 } = entry;
   // Measured from the usual time, so early and late uses do not add up.
@@ -80,7 +90,7 @@ function scheduleMechanic(
     if (!source || !isAlive(source)) {
       return;
     }
-    const targetIds = targetsOf(context, entry, turn);
+    const targetIds = targetsOf(context, entry, turn, lastIds);
     if (entry.burst) {
       startBurst(context, entry, targetIds);
     } else if (entry.pool) {
@@ -88,7 +98,7 @@ function scheduleMechanic(
     } else {
       hit(context, entry, targetIds);
     }
-    scheduleMechanic(context, entry, turn + 1, healerId);
+    scheduleMechanic(context, entry, turn + 1, healerId, targetIds);
   });
 }
 

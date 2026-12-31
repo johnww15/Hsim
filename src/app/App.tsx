@@ -1,10 +1,11 @@
 import { Body1, Title3 } from '@fluentui/react-components';
 import { useState } from 'react';
-import { firstFight } from '../content';
+import { BOSSES } from '../content';
 import { createBrowserBindingStore } from '../browser/controls';
 import {
   createBrowserAttemptStore,
   createBrowserBarStore,
+  createBrowserBossStore,
   createBrowserClassStore,
   createBrowserGridStore,
   createBrowserSwitchStore,
@@ -14,13 +15,14 @@ import { createFightController, FightScreen } from '../screens';
 export function App() {
   const [controller] = useState(() =>
     createFightController(
-      firstFight,
+      BOSSES,
       createBrowserAttemptStore(() => window.localStorage),
       undefined,
       createBrowserBarStore(() => window.localStorage),
       createBrowserSwitchStore(() => window.localStorage),
       createBrowserGridStore(() => window.localStorage),
       createBrowserClassStore(() => window.localStorage),
+      createBrowserBossStore(() => window.localStorage),
     ),
   );
 

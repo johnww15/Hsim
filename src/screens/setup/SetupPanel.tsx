@@ -3,7 +3,8 @@ import type { ReactNode } from 'react';
 import type { FightController, FightSnapshot } from '../controller/fightController';
 import type { useFightKeys } from '../controller/useFightKeys';
 import { KeyList } from '../menus/KeyBindings';
-import { MechanicList } from '../menus/MechanicSwitches';
+import { MechanicList } from '../mechanics/MechanicList';
+import { BossCarousel } from './BossCarousel';
 import { ClassCarousel } from './ClassCarousel';
 import { OptionsForm } from './OptionsForm';
 import { TABS, type TabName } from './tabs';
@@ -59,15 +60,23 @@ export function SetupPanel({
             onClass={(id) => controller.setClass(id)}
           />
         )}
-        {tab === 'mechanics' && (
-          <MechanicList
-            mechanics={controller.switchable}
-            encounter={snapshot.encounter}
+        {tab === 'boss' && (
+          <BossCarousel
+            bosses={controller.bosses}
+            bossId={snapshot.bossId}
+            onBoss={(id) => controller.setBoss(id)}
             off={snapshot.off}
             noGrid={snapshot.grid === 'off'}
-            locked={false}
-            onSwitch={(id, on) => controller.setMechanic(id, on)}
-          />
+          >
+            <MechanicList
+              mechanics={controller.switchable}
+              encounter={snapshot.encounter}
+              off={snapshot.off}
+              noGrid={snapshot.grid === 'off'}
+              locked={false}
+              onSwitch={(id, on) => controller.setMechanic(id, on)}
+            />
+          </BossCarousel>
         )}
         {tab === 'keys' && (
           <KeyList

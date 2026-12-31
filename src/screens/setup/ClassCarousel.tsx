@@ -1,7 +1,8 @@
-import { Button, Switch } from '@fluentui/react-components';
+import { Switch } from '@fluentui/react-components';
 import { useState } from 'react';
 import { HEALER_CLASSES, type ClassProfile } from '../../content';
 import { AbilityIcon } from '../shared/AbilityIcon';
+import { Carousel } from './Carousel';
 import { ClassEmblem } from './ClassEmblem';
 
 interface ClassCarouselProps {
@@ -108,53 +109,23 @@ function ClassSlide({ profile, advanced, onAdvanced }: ClassSlideProps) {
 
 /** One class at a time. The one on show is the one that will be played. */
 export function ClassCarousel({ classId, onClass }: ClassCarouselProps) {
-  const at = Math.max(
-    0,
-    HEALER_CLASSES.findIndex((profile) => profile.id === classId),
-  );
-  const count = HEALER_CLASSES.length;
   // Stays as it is from one class to the next, to compare them.
   const [advanced, setAdvanced] = useState(false);
-  /** Round from either end to the other. */
-  const step = (by: number) => onClass(HEALER_CLASSES[(at + by + count) % count]!.id);
 
   return (
-    <div className="class-carousel">
-      <div className="class-stage">
-        <Button
-          appearance="subtle"
-          aria-label="Previous class"
-          onClick={() => step(-1)}
-        >
-          ‹
-        </Button>
+    <Carousel
+      noun="class"
+      items={HEALER_CLASSES}
+      chosenId={classId}
+      onChoose={onClass}
+    >
+      {(at) => (
         <ClassSlide
           profile={HEALER_CLASSES[at]!}
           advanced={advanced}
           onAdvanced={setAdvanced}
         />
-        <Button
-          appearance="subtle"
-          aria-label="Next class"
-          onClick={() => step(1)}
-        >
-          ›
-        </Button>
-      </div>
-      <div
-        className="class-dots"
-        data-tour="class-dots"
-      >
-        {HEALER_CLASSES.map((profile, i) => (
-          <button
-            key={profile.id}
-            type="button"
-            aria-label={profile.name}
-            aria-pressed={i === at}
-            onClick={() => onClass(profile.id)}
-          />
-        ))}
-      </div>
-    </div>
+      )}
+    </Carousel>
   );
 }

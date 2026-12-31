@@ -46,7 +46,7 @@ export function SettingsMenu(props: SettingsMenuProps) {
             disabled={locked}
             onChoose={onClass}
           />
-          <MenuItem onClick={() => onOpen('mechanics')}>Mechanics</MenuItem>
+          <MenuItem onClick={() => onOpen('boss')}>Boss</MenuItem>
           <MenuItem onClick={() => onOpen('keys')}>Key bindings</MenuItem>
           <ChoiceSubmenu
             label="Grid size"
