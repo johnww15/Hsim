@@ -13,11 +13,12 @@ interface FightMenusProps {
   keys: ReturnType<typeof useFightKeys>;
   dialog: DialogName | null;
   onDialog: (dialog: DialogName | null) => void;
+  onRestart: () => void;
 }
 
 /** Every dialog over the fight screen. Only one shows at a time. */
 export function FightMenus(props: FightMenusProps) {
-  const { controller, snapshot, keys, dialog, onDialog } = props;
+  const { controller, snapshot, keys, dialog, onDialog, onRestart } = props;
   const { status, encounter, replaying } = snapshot;
   const toggle = (name: DialogName) => (open: boolean) => onDialog(open ? name : null);
 
@@ -27,7 +28,7 @@ export function FightMenus(props: FightMenusProps) {
         // A replay is paused without it, so its timeline can still be pointed at.
         open={status === 'paused' && dialog === null && !replaying}
         onResume={() => controller.togglePause()}
-        onRestart={() => controller.restart()}
+        onRestart={onRestart}
         onQuit={() => controller.toSetup()}
       >
         <SettingsMenu

@@ -7,10 +7,14 @@ interface FightControlsProps {
   pauseKey: string;
   /** Show the buttons of a fight before there is one, for the tutorial. */
   asInFight?: boolean;
+  /** There is nothing to pause while the fight is being counted in. */
+  counting?: boolean;
+  onStart: () => void;
 }
 
 /** Start before a fight, and pause or resume during one. */
-export function FightControls({ controller, snapshot, pauseKey, asInFight }: FightControlsProps) {
+export function FightControls(props: FightControlsProps) {
+  const { controller, snapshot, pauseKey, asInFight, counting, onStart } = props;
   const { status } = snapshot;
 
   if (status === 'ready' && !asInFight) {
@@ -21,7 +25,7 @@ export function FightControls({ controller, snapshot, pauseKey, asInFight }: Fig
         className="start-button"
         // One name, whichever word is showing.
         aria-label="Start"
-        onClick={() => controller.start()}
+        onClick={onStart}
       >
         <span className="start-words">
           <span className="start-versus">VS</span>
@@ -33,7 +37,10 @@ export function FightControls({ controller, snapshot, pauseKey, asInFight }: Fig
   // It stays while paused, so nothing below it moves.
   return (
     <>
-      <Button onClick={() => controller.togglePause()}>
+      <Button
+        disabled={counting}
+        onClick={() => controller.togglePause()}
+      >
         {status === 'paused' ? 'Resume' : 'Pause'} ({pauseKey})
       </Button>
       {snapshot.replaying && <Button onClick={() => controller.endReplay()}>End replay</Button>}
