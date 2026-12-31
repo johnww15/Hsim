@@ -48,6 +48,7 @@ export function AbilityBar(props: AbilityBarProps) {
           <SlotPicker
             abilities={abilities}
             looks={looks}
+            bar={bar}
             canEmpty={!ability || filled > 1}
             onPick={(picked) => onAssign(slot, picked)}
           >
