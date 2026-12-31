@@ -7,15 +7,16 @@
   width: min(920px, 100%);
 }
 
-/* The emblem beside two lines, no taller than the button, so nothing above is squeezed. */
+/* The emblem beside the name, no taller than the button, so nothing above is squeezed. */
 .matchup-group {
   justify-self: end;
 }
 
 .matchup-side {
-  display: grid;
-  grid-template-columns: auto auto;
-  column-gap: var(--spacingHorizontalS);
+  display: flex;
+  /* One width for any name, so that nothing beside it moves. */
+  width: 11rem;
+  gap: var(--spacingHorizontalS);
   align-items: center;
   padding: 0 var(--spacingHorizontalS);
   border: 1px solid transparent;
@@ -36,19 +37,27 @@
   gap: var(--spacingHorizontalM);
 }
 
+/* The class mirrors the boss, so both emblems are next to the button. */
+.matchup-group .matchup-side {
+  flex-direction: row-reverse;
+}
+
 .matchup-side:hover {
   border-color: var(--effect-colour);
 }
 
 .matchup-side .class-emblem {
-  grid-row: span 2;
+  flex: none;
   width: 32px;
   height: 32px;
 }
 
-.matchup-kind {
-  color: var(--colorNeutralForeground3);
-  font-size: var(--fontSizeBase200);
+/* Names are kept short enough to fit. This is only in case one is not. */
+.matchup-name {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .matchup-setting {
