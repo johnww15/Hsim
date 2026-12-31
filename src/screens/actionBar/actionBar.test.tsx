@@ -42,7 +42,7 @@ describe('action bar', () => {
     const tooltip = await screen.findByRole('tooltip');
     expect(tooltip).toHaveTextContent('Target: One ally');
     expect(tooltip).toHaveTextContent('Heals one ally instantly.');
-    expect(tooltip).toHaveTextContent('Heal: 230');
+    expect(tooltip).toHaveTextContent('Heal: 2300');
     expect(tooltip).toHaveTextContent('Cooldown: 8 s');
     expect(tooltip).toHaveTextContent('Cost: 40 mana');
   });
@@ -53,7 +53,7 @@ describe('action bar', () => {
 
     const tooltip = await screen.findByRole('tooltip');
     expect(tooltip).toHaveTextContent('6 s channel');
-    expect(tooltip).toHaveTextContent('Heal per ally: 60 every 1 s');
+    expect(tooltip).toHaveTextContent('Heal per ally: 600 every 1 s');
   });
 
   it('hints at each ability in the list for a slot', async () => {

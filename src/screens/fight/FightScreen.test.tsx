@@ -14,7 +14,7 @@ describe('FightScreen', () => {
     runFor(2500);
 
     expect(meter('Mana')).toBeLessThan(800);
-    expect(meter('Tank health')).toBeGreaterThan(550);
+    expect(meter('Tank health')).toBeGreaterThan(5500);
   });
 
   it('casts from the button too', () => {
@@ -97,6 +97,6 @@ describe('FightScreen', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Try again' }));
     expect(screen.getByText('Enrage in 75s')).toBeInTheDocument();
 
-    expect(meter('Tank health')).toBe(1000);
+    expect(meter('Tank health')).toBe(10_000);
   });
 });

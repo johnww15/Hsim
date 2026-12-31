@@ -11,7 +11,7 @@ const steady = [
     pick: 'all' as const,
     firstMs: 1500,
     everyMs: 1500,
-    effects: hit(55),
+    effects: hit(550),
   },
   {
     id: 'aura',
@@ -22,7 +22,7 @@ const steady = [
     pick: 'all' as const,
     firstMs: 2000,
     everyMs: 2000,
-    effects: hit(6),
+    effects: hit(60),
   },
   {
     id: 'tankAttack',
@@ -33,7 +33,7 @@ const steady = [
     pick: 'all' as const,
     firstMs: 1000,
     everyMs: 1000,
-    effects: hit(30),
+    effects: hit(300),
   },
   {
     id: 'archerAttack',
@@ -44,7 +44,7 @@ const steady = [
     pick: 'all' as const,
     firstMs: 1000,
     everyMs: 1000,
-    effects: hit(30),
+    effects: hit(300),
   },
   {
     id: 'mageAttack',
@@ -55,7 +55,7 @@ const steady = [
     pick: 'all' as const,
     firstMs: 1000,
     everyMs: 1000,
-    effects: hit(30),
+    effects: hit(300),
   },
   {
     id: 'rogueAttack',
@@ -66,7 +66,7 @@ const steady = [
     pick: 'all' as const,
     firstMs: 1000,
     everyMs: 1000,
-    effects: hit(30),
+    effects: hit(300),
   },
 ];
 
@@ -82,7 +82,7 @@ const attacks = [
     everyMs: 12_000,
     targetIds: ['tank'],
     pick: 'all' as const,
-    effects: hit(175),
+    effects: hit(1750),
   },
   {
     id: 'shockwave',
@@ -94,7 +94,7 @@ const attacks = [
     everyMs: 20_000,
     targetIds: ['tank', 'archer', 'mage', 'rogue', 'healer'],
     pick: 'all' as const,
-    effects: hit(85),
+    effects: hit(850),
   },
   {
     id: 'ambush',
@@ -106,7 +106,7 @@ const attacks = [
     everyMs: 14_000,
     targetIds: ['mage', 'archer', 'rogue', 'healer'],
     pick: 'inTurn' as const,
-    effects: hit(210),
+    effects: hit(2100),
   },
   {
     id: 'inferno',
@@ -119,7 +119,7 @@ const attacks = [
     targetIds: ['tank', 'archer', 'mage', 'rogue', 'healer'],
     pick: 'all' as const,
     burst: { durationMs: 8000, hitEveryMs: 1000 },
-    effects: hit(35),
+    effects: hit(350),
   },
   {
     id: 'rift',
@@ -132,7 +132,7 @@ const attacks = [
     targetIds: ['tank', 'archer', 'mage', 'rogue', 'healer'],
     pick: 'all' as const,
     pool: { kind: 'soak' as const, warnMs: 5000, squares: 1 },
-    effects: hit(100),
+    effects: hit(1000),
   },
   {
     id: 'eruption',
@@ -145,7 +145,7 @@ const attacks = [
     targetIds: ['healer'],
     pick: 'all' as const,
     pool: { kind: 'avoid' as const, warnMs: 4000, squares: 3 },
-    effects: hit(200),
+    effects: hit(2000),
   },
   {
     id: 'venom',
@@ -162,7 +162,7 @@ const attacks = [
     effects: [
       {
         type: 'damageOverTime' as const,
-        amount: 20,
+        amount: 200,
         everyMs: 2000,
         durationMs: 12_000,
         dispellable: true,

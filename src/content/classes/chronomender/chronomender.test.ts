@@ -14,7 +14,7 @@ const opening = [
     everyMs: 600_000,
     targetIds: ['tank'],
     pick: 'all' as const,
-    effects: [{ type: 'damage' as const, amount: 900 }],
+    effects: [{ type: 'damage' as const, amount: 9000 }],
   },
 ];
 
@@ -27,19 +27,19 @@ function fight(mechanics = opening) {
 
 describe('chronomender', () => {
   it.each([
-    ['quicken', 40, 40 + 36 + 32 + 28 + 24, 11_000],
-    ['foresight', 4, 4 + 4 + 8 + 10 + 14, 11_000],
-    ['tempo', 20, 100, 11_000],
-    ['aeon', 10, 50, 23_000],
+    ['quicken', 400, 400 + 360 + 320 + 280 + 240, 11_000],
+    ['foresight', 40, 40 + 40 + 80 + 100 + 140, 11_000],
+    ['tempo', 200, 1000, 11_000],
+    ['aeon', 100, 500, 23_000],
   ])('%s heals at once, then on its own schedule', (abilityId, first, early, lasts) => {
     const { run, cast, health } = fight();
     cast(abilityId);
-    expect(health()).toBe(100 + first);
+    expect(health()).toBe(1000 + first);
 
     run(4000);
-    expect(health()).toBe(100 + early);
+    expect(health()).toBe(1000 + early);
     run(lasts);
-    expect(health()).toBe(100 + 240);
+    expect(health()).toBe(1000 + 2400);
   });
 
   it('collapses what is still to come into two seconds, gaining nothing', () => {
@@ -48,16 +48,16 @@ describe('chronomender', () => {
     run(2000);
     cast('aeon');
     run(2000);
-    expect(health()).toBe(290);
+    expect(health()).toBe(2900);
 
     cast('collapse');
-    // A third of the 290 still to come, at once.
-    expect(health()).toBe(290 + 97);
+    // A third of the 2900 still to come, at once.
+    expect(health()).toBe(2900 + 967);
     run(2000);
     // All of both heals, with nothing added and nothing lost.
-    expect(health()).toBe(100 + 240 + 240);
+    expect(health()).toBe(1000 + 2400 + 2400);
     run(30_000);
-    expect(health()).toBe(100 + 240 + 240);
+    expect(health()).toBe(1000 + 2400 + 2400);
   });
 
   it('ticks any heal over time on cast and every second, unless told otherwise', () => {
@@ -75,7 +75,7 @@ describe('chronomender', () => {
     cast('ripple');
     expect(unit('mage').effects).toEqual([]);
     run(4000);
-    expect(health()).toBe(100 + owed);
+    expect(health()).toBe(1000 + owed);
   });
 
   it('keeps the healing where it is when there is nowhere for it to go', () => {

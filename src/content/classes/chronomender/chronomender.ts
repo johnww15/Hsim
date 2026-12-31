@@ -35,7 +35,7 @@ export const chronomender = defineClass({
       effects: [
         {
           type: 'healOverTime',
-          amount: [40, 36, 32, 28, 24, 22, 18, 14, 10, 8, 4, 4],
+          amount: [400, 360, 320, 280, 240, 220, 180, 140, 100, 80, 40, 40],
           durationMs: 11_000,
         },
       ],
@@ -52,7 +52,7 @@ export const chronomender = defineClass({
       effects: [
         {
           type: 'healOverTime',
-          amount: [4, 4, 8, 10, 14, 18, 22, 24, 28, 32, 36, 40],
+          amount: [40, 40, 80, 100, 140, 180, 220, 240, 280, 320, 360, 400],
           durationMs: 11_000,
         },
       ],
@@ -66,7 +66,7 @@ export const chronomender = defineClass({
       cost: { mana: 50 },
       castMs: 0,
       cooldownMs: 0,
-      effects: [{ type: 'healOverTime', amount: 20, durationMs: 11_000 }],
+      effects: [{ type: 'healOverTime', amount: 200, durationMs: 11_000 }],
     },
     {
       id: 'aeon',
@@ -77,7 +77,7 @@ export const chronomender = defineClass({
       cost: { mana: 50 },
       castMs: 0,
       cooldownMs: 0,
-      effects: [{ type: 'healOverTime', amount: 10, durationMs: 23_000 }],
+      effects: [{ type: 'healOverTime', amount: 100, durationMs: 23_000 }],
     },
     {
       id: 'collapse',

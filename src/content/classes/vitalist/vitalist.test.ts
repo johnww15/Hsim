@@ -28,14 +28,14 @@ describe('vitalist', () => {
     const boss = unit('boss').health;
     cast('strike', 'tank');
     expect(unit('boss').health).toBeLessThan(boss);
-    expect(strain()).toBe(before - 60);
+    expect(strain()).toBe(before - 600);
   });
 
   it('heals the healer with each strike', () => {
     const { cast, unit, hurt } = fight();
-    hurt('healer', 300);
+    hurt('healer', 3000);
     cast('strike', 'boss');
-    expect(unit('healer').health).toBe(360);
+    expect(unit('healer').health).toBe(3600);
   });
 
   it('bonds the target and one other for strain', () => {
@@ -44,26 +44,26 @@ describe('vitalist', () => {
     const bonded = GROUP.filter((id) => unit(id).effects.some(({ id }) => id === 'bloodbond'));
     expect(bonded).toHaveLength(2);
     expect(bonded).toContain('tank');
-    expect(strain()).toBe(225);
+    expect(strain()).toBe(2250);
   });
 
   it('sacrifices for strain, on themselves too', () => {
     const { run, cast, unit, hurt, strain } = fight();
-    hurt('healer', 500);
+    hurt('healer', 5000);
     cast('sacrifice', 'healer');
-    expect([unit('healer').health, strain()]).toEqual([600, 120]);
+    expect([unit('healer').health, strain()]).toEqual([6000, 1200]);
     run(1500);
 
-    hurt('tank', 400);
+    hurt('tank', 4000);
     cast('sacrifice', 'tank');
-    expect(unit('tank').health).toBe(700);
+    expect(unit('tank').health).toBe(7000);
   });
 
   it.each([
-    [500, 250],
-    [150, 50],
-    [60, 0],
-  ])('cuts %i strain to %i: half, but at least 100', (before, after) => {
+    [5000, 2500],
+    [1500, 500],
+    [600, 0],
+  ])('cuts %i strain to %i: half, but at least 1000', (before, after) => {
     const { unit, cast, strain } = fight();
     unit('healer').resources.strain!.amount = before;
     cast('revitalise');
@@ -73,13 +73,13 @@ describe('vitalist', () => {
   it('equalises the whole group for strain, and no more', () => {
     const { cast, unit, hurt, strain } = fight();
     GROUP.forEach((id) => hurt(id, unit(id).maxHealth / 2));
-    hurt('tank', 100);
+    hurt('tank', 1000);
     cast('equalise');
 
     const shares = GROUP.map((id) => Math.round((unit(id).health / unit(id).maxHealth) * 100));
     expect(new Set(shares).size).toBe(1);
     expect(GROUP.flatMap((id) => unit(id).effects)).toEqual([]);
-    expect(strain()).toBe(225);
+    expect(strain()).toBe(2250);
   });
 
   it('surges each heal over time once, leaving it running', () => {
@@ -89,14 +89,14 @@ describe('vitalist', () => {
 
     cast('bloodbond');
     run(1500);
-    GROUP.forEach((id) => hurt(id, 100));
+    GROUP.forEach((id) => hurt(id, 1000));
     const bonded = () => GROUP.map((id) => unit(id).effects.map((effect) => effect.expiresAt));
     const before = bonded();
     cast('bloodrush');
 
-    expect(unit('tank').health).toBe(200);
+    expect(unit('tank').health).toBe(2000);
     expect(GROUP.map((id) => unit(id).health)).toEqual(
-      before.map((held) => 100 + held.length * 100),
+      before.map((held) => 1000 + held.length * 1000),
     );
     expect(bonded()).toEqual(before);
   });
