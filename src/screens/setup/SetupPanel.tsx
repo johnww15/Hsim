@@ -66,7 +66,8 @@ export function SetupPanel({
             bossId={snapshot.bossId}
             onBoss={(id) => controller.setBoss(id)}
             off={snapshot.off}
-            noGrid={snapshot.grid === 'off'}
+            grid={snapshot.grid}
+            onGrid={(choice) => controller.setGrid(choice)}
           >
             <MechanicList
               mechanics={controller.switchable}

@@ -1,6 +1,9 @@
+import { Field, Select } from '@fluentui/react-components';
 import type { ReactNode } from 'react';
+import type { GridChoice } from '../../browser/saving/gridStore';
 import type { BossProfile } from '../../content';
 import { silencedThreats } from '../../rules/fight';
+import { gridChoiceOf, GRIDS } from '../menus/choices';
 import { BossMeters } from './BossMeters';
 import { Carousel } from './Carousel';
 import { BossEmblem } from './ClassEmblem';
@@ -11,12 +14,21 @@ interface BossCarouselProps {
   onBoss: (id: string) => void;
   /** Mechanics switched off, by id. */
   off: readonly string[];
-  noGrid: boolean;
+  grid: GridChoice;
+  onGrid: (grid: GridChoice) => void;
   /** The chosen boss's attacks, each with its switch. */
   children: ReactNode;
 }
 
-export function BossCarousel({ bosses, bossId, onBoss, off, noGrid, children }: BossCarouselProps) {
+export function BossCarousel({
+  bosses,
+  bossId,
+  onBoss,
+  off,
+  grid,
+  onGrid,
+  children,
+}: BossCarouselProps) {
   return (
     <Carousel
       noun="boss"
@@ -40,8 +52,29 @@ export function BossCarousel({ bosses, bossId, onBoss, off, noGrid, children }: 
               <BossEmblem emblem={boss.emblem} />
               <BossMeters
                 meters={boss.meters}
-                silenced={silencedThreats(boss.encounter.mechanics, off, noGrid)}
+                silenced={silencedThreats(boss.encounter.mechanics, off, grid === 'off')}
               />
+              {/* The same setting as in the options, beside what it changes. */}
+              <Field
+                className="boss-grid"
+                label="Grid size"
+                orientation="horizontal"
+              >
+                <Select
+                  size="small"
+                  value={String(grid)}
+                  onChange={(_, data) => onGrid(gridChoiceOf(data.value))}
+                >
+                  {GRIDS.map((option) => (
+                    <option
+                      key={option.value}
+                      value={option.value}
+                    >
+                      {option.name}
+                    </option>
+                  ))}
+                </Select>
+              </Field>
             </div>
             <div className="class-about">
               <h2 id="boss-name">{boss.name}</h2>

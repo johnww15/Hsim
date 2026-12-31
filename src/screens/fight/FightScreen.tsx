@@ -12,6 +12,7 @@ import { CastBar } from './CastBar';
 import type { DialogName } from '../menus/dialogName';
 import { FightMenus } from '../menus/FightMenus';
 import { OutcomePanel } from '../results/OutcomePanel';
+import { Matchup } from '../setup/Matchup';
 import { SetupPanel } from '../setup/SetupPanel';
 import type { TabName } from '../setup/tabs';
 import { tourSteps } from '../tutorial/steps';
@@ -194,7 +195,18 @@ export function FightScreen(props: FightScreenProps) {
                 className="toolbar"
                 data-tour="controls"
               >
-                {controls}
+                <Matchup
+                  classId={snapshot.classId}
+                  boss={controller.bosses.find((boss) => boss.id === snapshot.bossId)!}
+                  grid={snapshot.grid !== 'off'}
+                  speed={snapshot.speed}
+                  groupSize={
+                    snapshot.encounter.units.filter((unit) => unit.team === 'group').length
+                  }
+                  onTab={setTab}
+                >
+                  {controls}
+                </Matchup>
               </div>
             </>
           ) : (
@@ -224,6 +236,7 @@ export function FightScreen(props: FightScreenProps) {
         ) : (
           <AbilityBar
             bar={snapshot.bar}
+            owner={profile}
             abilities={snapshot.abilities}
             looks={profile.looks}
             hotkey={keys.hotkey}

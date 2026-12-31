@@ -33,13 +33,15 @@
   --free-glow: #ffd23f;
 }
 
-/* Off the shared cooldown: ready to press at any moment. */
-.ability.ability-free {
-  border-color: var(--free-glow);
-  box-shadow: 0 0 8px 2px color-mix(in srgb, var(--free-glow) 65%, transparent);
+/* Off the shared cooldown: ready to press at any moment. Only the icon glows. */
+.ability-free .ability-tile {
+  /* A bright rim close to the icon, and a wider haze round it. */
+  box-shadow:
+    0 0 6px 3px var(--free-glow),
+    0 0 16px 6px color-mix(in srgb, var(--free-glow) 70%, transparent);
 }
 
-.ability.ability-free.ability-cooling {
+.ability-free.ability-cooling .ability-tile {
   box-shadow: none;
 }
 

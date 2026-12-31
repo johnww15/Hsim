@@ -1,0 +1,38 @@
+/* Says that something was swapped: it eases in, with a glow in its own colour that dies away. */
+[data-changed] {
+  border-radius: var(--borderRadiusMedium);
+}
+
+[data-changed='a'] {
+  animation: changed-a 900ms ease-out;
+}
+
+[data-changed='b'] {
+  animation: changed-b 900ms ease-out;
+}
+
+@keyframes changed-a {
+  from {
+    opacity: 0.3;
+  }
+
+  40% {
+    box-shadow: 0 0 12px 1px color-mix(in srgb, var(--effect-colour) 55%, transparent);
+  }
+}
+
+@keyframes changed-b {
+  from {
+    opacity: 0.3;
+  }
+
+  40% {
+    box-shadow: 0 0 12px 1px color-mix(in srgb, var(--effect-colour) 55%, transparent);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-changed] {
+    animation: none;
+  }
+}

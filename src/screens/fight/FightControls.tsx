@@ -18,9 +18,15 @@ export function FightControls({ controller, snapshot, pauseKey, asInFight }: Fig
       <Button
         appearance="primary"
         size="large"
+        className="start-button"
+        // One name, whichever word is showing.
+        aria-label="Start"
         onClick={() => controller.start()}
       >
-        Start
+        <span className="start-words">
+          <span className="start-versus">VS</span>
+          <span className="start-go">Start!</span>
+        </span>
       </Button>
     );
   }

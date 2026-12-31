@@ -44,3 +44,21 @@
   border-radius: 0 var(--borderRadiusLarge) var(--borderRadiusLarge);
   background: var(--colorNeutralBackground2);
 }
+
+/* What a tab opens eases in, while the panel around it stays put. Nothing moves, so the tutorial
+   can point at it from the start. */
+.intermission .setup-body > * {
+  animation: tab-in 300ms ease-out;
+}
+
+@keyframes tab-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .intermission .setup-body > * {
+    animation: none;
+  }
+}
