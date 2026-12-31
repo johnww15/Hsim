@@ -86,10 +86,48 @@ describe('ability tooltip', () => {
     expect(screen.getByRole('separator')).toBeInTheDocument();
   });
 
-  it('leaves the other classes as they were', () => {
-    const { abilities } = classOf('classic');
-    const { tip } = show('classic', abilities[0]!.id);
+  it('keeps the tip behind Shift for the other classes too', () => {
+    const { tip } = show('classic', 'heal');
+    expect(screen.queryByText(tip!)).not.toBeInTheDocument();
+    expect(screen.getByText('Hold Shift for details')).toBeInTheDocument();
+    shift(true);
     expect(screen.getByText(tip!)).toBeInTheDocument();
-    expect(screen.queryByText('Hold Shift for details')).not.toBeInTheDocument();
+  });
+
+  it.each([
+    ['classic', 'heal', 'Efficiency', ['5.5', '132']],
+    ['classic', 'groupHeal', 'Efficiency', ['7.1', '283.3']],
+    ['classic', 'shield', 'Efficiency', ['4.2']],
+    ['chronomender', 'quicken', 'Healing ticks', ['40, 36, 32, 28, 24, 22, 18, 14, 10, 8, 4, 4']],
+    ['chronomender', 'aeon', 'Healing ticks', ['10, 24 times']],
+  ])('answers the question of %s about %s', (classId, abilityId, title, values) => {
+    show(classId, abilityId);
+    shift(true);
+    const rows = screen.getByLabelText(title).querySelectorAll('dd');
+    expect(rows).toHaveLength(values.length);
+    rows.forEach((row, index) => {
+      expect(row).toHaveTextContent(values[index]!);
+    });
+  });
+
+  it.each([
+    ['collapse', 'arrives within 2 s instead'],
+    ['ripple', 'shared between allies who are hurt, over 4 s'],
+  ])('explains consuming on %s', (abilityId, given) => {
+    show('chronomender', abilityId);
+    expect(screen.queryByText(/Consuming a heal over time/)).not.toBeInTheDocument();
+    shift(true);
+    expect(screen.getByText(/Consuming a heal over time/)).toHaveTextContent(given);
+  });
+
+  it.each([
+    ['classic', 'cleanse', 'Efficiency'],
+    ['vitalist', 'revitalise', 'Strain damage'],
+    ['chronomender', 'echo', 'Healing ticks'],
+  ])('adds only the tip for %s on %s', (classId, abilityId, title) => {
+    const { tip } = show(classId, abilityId);
+    shift(true);
+    expect(screen.getByText(tip!)).toBeInTheDocument();
+    expect(screen.queryByLabelText(title)).not.toBeInTheDocument();
   });
 });

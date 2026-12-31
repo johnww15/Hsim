@@ -1,5 +1,6 @@
 import { useShiftHeld } from '../../browser/controls';
 import {
+  detailGuide,
   seconds,
   statsOf,
   WEAVE_SHORT,
@@ -7,7 +8,7 @@ import {
   type Ability,
   type Stat,
 } from '../../rules/casting';
-import type { Look } from '../../content';
+import { firstFight, HEALER_CLASSES, type Look } from '../../content';
 import { AbilityIcon } from '../shared/AbilityIcon';
 import { costText } from './costText';
 
@@ -48,6 +49,11 @@ function rowsOf(ability: Ability) {
   return rows;
 }
 
+const GROUP_SIZE = firstFight.units.filter((unit) => unit.team === 'group').length;
+/** Only one class has strain, so its rate is the one any strain spell is paid at. */
+const STRAIN_DRAIN = HEALER_CLASSES.find((each) => each.resources?.strain)?.resources?.strain
+  ?.drain;
+
 interface AbilityTooltipProps {
   ability: Ability;
   look: Look | undefined;
@@ -58,10 +64,12 @@ interface AbilityTooltipProps {
 /** Laid out in the same order for every ability, so the eye knows where to look. */
 export function AbilityTooltip({ ability, look, abilities }: AbilityTooltipProps) {
   const shift = useShiftHeld();
-  // Only a class that weaves has enough to say to need a fuller view, so far.
-  const layered = abilities.some((each) => each.weave?.leaves);
+  // A class that weaves says what its weaves do; the others answer a question of their own.
+  const weaves = abilities.some((each) => each.weave?.leaves);
   const rows = rowsOf(ability);
-  const guide = layered && shift ? weaveGuide(ability, abilities) : [];
+  const guide = weaves && shift ? weaveGuide(ability, abilities) : [];
+  const setting = { groupSize: GROUP_SIZE, strainDrain: STRAIN_DRAIN };
+  const detail = !weaves && shift ? detailGuide(ability, abilities, setting) : null;
   const { castMs, stopsOnMove, offGcd, cooldownMs } = ability;
 
   return (
@@ -73,7 +81,7 @@ export function AbilityTooltip({ ability, look, abilities }: AbilityTooltipProps
           </span>
         )}
         <strong>{ability.name}</strong>
-        {layered && !shift && <span className="tooltip-more">Hold Shift for details</span>}
+        {!shift && <span className="tooltip-more">Hold Shift for details</span>}
       </div>
       <div className="tooltip-traits">
         <span>Target: {TARGETS[ability.target]}</span>
@@ -91,7 +99,6 @@ export function AbilityTooltip({ ability, look, abilities }: AbilityTooltipProps
           ))}
         </dl>
       )}
-      {!layered && ability.tip && <p className="tooltip-tip">{ability.tip}</p>}
       {/* Shown even with nothing under it, so that Shift is seen to have worked. */}
       {shift && <hr className="tooltip-divider" />}
       {guide.length > 0 && (
@@ -106,7 +113,20 @@ export function AbilityTooltip({ ability, look, abilities }: AbilityTooltipProps
           </dl>
         </div>
       )}
-      {layered && shift && ability.tip && <p className="tooltip-tip">{ability.tip}</p>}
+      {detail && 'explanation' in detail && <p>{detail.explanation}</p>}
+      {detail && 'rows' in detail && (
+        <div>
+          <span className="tooltip-section">{detail.title}</span>
+          <dl aria-label={detail.title}>
+            {detail.rows.map(([label, value]) => (
+              <div key={label}>
+                <dt>{label}:</dt> <dd>{value}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+      )}
+      {shift && ability.tip && <p className="tooltip-tip">{ability.tip}</p>}
       <div className="tooltip-foot">
         <span>{cooldownMs === 0 ? 'No cooldown' : `Cooldown: ${seconds(cooldownMs)}`}</span>
         <span>{costLine(ability.cost)}</span>

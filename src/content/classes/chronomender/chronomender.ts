@@ -72,7 +72,7 @@ export const chronomender = defineClass({
       id: 'aeon',
       name: 'Aeon',
       description: 'Heals one ally slowly for a long time.',
-      tip: 'Lay it early as long term maintenance.',
+      tip: 'Lay it early as long-term maintenance.',
       target: 'ally',
       cost: { mana: 50 },
       castMs: 0,
@@ -84,7 +84,7 @@ export const chronomender = defineClass({
       name: 'Collapse',
       description:
         'Consumes all active heals over time on one ally and releases their remaining healing as a short burst.',
-      tip: 'For single target burst heals.',
+      tip: 'For single-target burst heals.',
       target: 'ally',
       cost: { mana: 30 },
       castMs: 0,
@@ -107,7 +107,7 @@ export const chronomender = defineClass({
       name: 'Ripple',
       description:
         'Consumes all active heals over time in the group and shares their remaining healing between allies who are hurt.',
-      tip: 'Turns your active heals into group wide coverage.',
+      tip: 'Turns your active heals into group-wide coverage.',
       target: 'group',
       cost: { mana: 40 },
       castMs: 0,
