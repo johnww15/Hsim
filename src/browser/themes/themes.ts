@@ -9,8 +9,8 @@ import {
  * The looks a player can choose. A theme colours the page, menus and buttons.
  * Colours that mean something in a fight stay the same in all of them.
  */
-/** In the order they are offered. */
-export const THEME_IDS = ['minimal', 'stronghold', 'starship', 'crystal', 'catacomb'] as const;
+/** In the order offered: the default, the plain one, then the fantasy looks from light to dark. */
+export const THEME_IDS = ['starship', 'minimal', 'crystal', 'stronghold', 'catacomb'] as const;
 
 export const DEFAULT_THEME: ThemeId = 'starship';
 
