@@ -4,7 +4,7 @@
  */
 export const MECHANIC_CATEGORIES = [
   { id: 'attacks', title: 'Boss attacks', needsGrid: false },
-  { id: 'grid', title: 'Grid mechanics', needsGrid: true },
+  { id: 'grid', title: 'Movement mechanics', needsGrid: true },
 ] as const;
 
 export type MechanicCategory = (typeof MECHANIC_CATEGORIES)[number];

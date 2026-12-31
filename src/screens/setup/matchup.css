@@ -76,6 +76,24 @@
   cursor: pointer;
 }
 
+/*
+ * A width each, just fitting its longest text, so that a change of setting moves nothing. The icon
+ * and words start at the left, or a shorter text would slide them both along.
+ */
+.matchup-setting {
+  box-sizing: border-box;
+  justify-content: flex-start;
+  font-variant-numeric: tabular-nums;
+}
+
+.matchup-setting-grid {
+  width: 3.75rem;
+}
+
+.matchup-setting-speed {
+  width: 6.125rem;
+}
+
 .matchup-setting:hover {
   border-color: var(--effect-colour);
 }

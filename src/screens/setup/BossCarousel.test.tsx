@@ -95,7 +95,7 @@ describe('choosing a boss', () => {
     );
   });
 
-  it('says the fight is meant to be played whole, and sorts the grid mechanics apart', () => {
+  it('says the fight is meant to be played whole, and sorts the movement mechanics apart', () => {
     render(<FightScreen controller={controllerWith([firstBoss])} />);
     openTab();
 
@@ -105,7 +105,25 @@ describe('choosing a boss', () => {
         .getAllByRole('checkbox')
         .map((box) => box.closest('li')!.querySelector('label')!.textContent);
     expect(namesIn('Boss attacks')).toEqual(['Crush', 'Shockwave', 'Ambush', 'Inferno', 'Venom']);
-    expect(namesIn('Grid mechanics')).toEqual(['Rift', 'Eruption']);
+    expect(namesIn('Movement mechanics')).toEqual(['Rift', 'Eruption']);
+  });
+
+  it('switches a whole category from its heading, and shows when only some is on', () => {
+    render(<FightScreen controller={controllerWith([firstBoss])} />);
+    openTab();
+    const all = screen.getByRole('checkbox', { name: 'All boss attacks' });
+    const crush = screen.getByRole('checkbox', { name: 'Crush' });
+
+    fireEvent.click(crush);
+    expect(all).toBePartiallyChecked();
+
+    fireEvent.click(all);
+    expect(crush).toBeChecked();
+
+    fireEvent.click(all);
+    expect(crush).not.toBeChecked();
+    expect(screen.getByRole('checkbox', { name: 'Venom' })).not.toBeChecked();
+    expect(screen.getByRole('checkbox', { name: 'Rift' })).toBeChecked();
   });
 
   it('folds a category away and brings it back', () => {
@@ -119,13 +137,14 @@ describe('choosing a boss', () => {
     expect(screen.getByRole('checkbox', { name: 'Crush' })).toBeInTheDocument();
   });
 
-  it('greys out and folds the grid mechanics with the grid off', () => {
+  it('greys out and folds the movement mechanics with the grid off', () => {
     const controller = controllerWith([firstBoss]);
     controller.setGrid('off');
     render(<FightScreen controller={controller} />);
     openTab();
 
-    expect(screen.getByRole('button', { name: 'Grid mechanics (needs the grid)' })).toBeDisabled();
+    expect(screen.getByRole('button', { name: 'Movement mechanics' })).toBeDisabled();
+    expect(screen.getByText('(grid disabled)')).toBeInTheDocument();
     expect(screen.queryByRole('checkbox', { name: /^Rift/ })).not.toBeInTheDocument();
     expect(screen.getByRole('checkbox', { name: 'Crush' })).toBeChecked();
   });

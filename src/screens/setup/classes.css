@@ -240,10 +240,6 @@
   opacity: 0.4;
 }
 
-.boss-grid {
-  align-self: stretch;
-}
-
 .boss-slide .class-about {
   padding-top: 0;
   gap: var(--spacingVerticalXS);

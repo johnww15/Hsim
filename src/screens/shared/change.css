@@ -1,5 +1,6 @@
 /* Says that something was swapped: it eases in, with a glow in its own colour that dies away. */
-[data-changed] {
+/* For the glow to follow. Given no weight, so that a shape the element has already is kept. */
+:where([data-changed]) {
   border-radius: var(--borderRadiusMedium);
 }
 
