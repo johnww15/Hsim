@@ -1,0 +1,146 @@
+/* The button stays in the middle, however long the names are. */
+.matchup {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  gap: var(--spacingHorizontalXL);
+  width: min(920px, 100%);
+}
+
+/* The emblem beside two lines, no taller than the button, so nothing above is squeezed. */
+.matchup-group {
+  justify-self: end;
+}
+
+.matchup-side {
+  display: grid;
+  grid-template-columns: auto auto;
+  column-gap: var(--spacingHorizontalS);
+  align-items: center;
+  padding: 0 var(--spacingHorizontalS);
+  border: 1px solid transparent;
+  border-radius: var(--borderRadiusMedium);
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  line-height: var(--lineHeightBase200);
+  text-align: left;
+  cursor: pointer;
+}
+
+/* The group and the class on one side, the boss and how it runs on the other. */
+.matchup-group,
+.matchup-fight {
+  display: flex;
+  align-items: center;
+  gap: var(--spacingHorizontalM);
+}
+
+.matchup-side:hover {
+  border-color: var(--effect-colour);
+}
+
+.matchup-side .class-emblem {
+  grid-row: span 2;
+  width: 32px;
+  height: 32px;
+}
+
+.matchup-kind {
+  color: var(--colorNeutralForeground3);
+  font-size: var(--fontSizeBase200);
+}
+
+.matchup-setting {
+  --effect-colour: var(--colorNeutralForeground2);
+  display: flex;
+  align-items: center;
+  gap: var(--spacingHorizontalXS);
+  padding: var(--spacingVerticalXXS) var(--spacingHorizontalS);
+  border: 1px solid var(--colorNeutralStroke2);
+  border-radius: var(--borderRadiusCircular);
+  background: transparent;
+  color: var(--effect-colour);
+  font: inherit;
+  font-size: var(--fontSizeBase200);
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.matchup-setting:hover {
+  border-color: var(--effect-colour);
+}
+
+/* Only for reading, so it does not answer the pointer. */
+.matchup-fixed,
+.matchup-fixed:hover {
+  border-color: var(--colorNeutralStroke2);
+  cursor: default;
+}
+
+.matchup-setting-off {
+  border-style: dashed;
+}
+
+.matchup-setting svg {
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+
+/* Both words share a place, so the button keeps its width as they swap. */
+.start-words {
+  display: grid;
+}
+
+.start-words span {
+  grid-area: 1 / 1;
+}
+
+.start-versus {
+  animation: versus 4.5s ease-in-out infinite;
+}
+
+.start-go {
+  animation: go 4.5s ease-in-out infinite;
+}
+
+/* Each word fades right out before the other fades in, and "Start!" stays about twice as long. */
+@keyframes versus {
+  0%,
+  35%,
+  100% {
+    opacity: 0;
+  }
+
+  10%,
+  25% {
+    opacity: 1;
+  }
+}
+
+@keyframes go {
+  0%,
+  35%,
+  100% {
+    opacity: 0;
+  }
+
+  47%,
+  88% {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .start-versus {
+    display: none;
+  }
+
+  .start-go {
+    animation: none;
+  }
+}

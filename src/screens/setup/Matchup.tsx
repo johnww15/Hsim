@@ -1,0 +1,126 @@
+import type { ReactNode } from 'react';
+import { classById, type BossProfile } from '../../content';
+import { BossEmblem, ClassEmblem } from './ClassEmblem';
+import type { TabName } from './tabs';
+import { useChangeMark } from '../shared/useChangeMark';
+
+interface SideProps {
+  kind: string;
+  name: string;
+  tone: string;
+  onOpen: () => void;
+  children: ReactNode;
+}
+
+/** One side of the fight to come. Pressing it goes to where it is chosen. */
+function Side({ kind, name, tone, onOpen, children }: SideProps) {
+  const changed = useChangeMark(name);
+  return (
+    <button
+      type="button"
+      className={`matchup-side tone-${tone}`}
+      aria-label={`${kind}: ${name}`}
+      data-changed={changed}
+      onClick={onOpen}
+    >
+      {children}
+      <span className="matchup-kind">{kind}</span>
+      <span>{name}</span>
+    </button>
+  );
+}
+
+interface MatchupProps {
+  classId: string;
+  boss: BossProfile;
+  grid: boolean;
+  speed: number;
+  groupSize: number;
+  onTab: (tab: TabName) => void;
+  /** The Start button, between the two. */
+  children: ReactNode;
+}
+
+interface SettingProps {
+  text: string;
+  /** Turned off, which dashes its outline. */
+  off?: boolean;
+  onOpen: () => void;
+  /** The lines of its icon. */
+  children: ReactNode;
+}
+
+/** How the fight is set to run. Pressing it goes to where that is changed. */
+function Setting({ text, off, onOpen, children }: SettingProps) {
+  const changed = useChangeMark(text);
+  return (
+    <button
+      type="button"
+      className={off ? 'matchup-setting matchup-setting-off' : 'matchup-setting'}
+      data-changed={changed}
+      onClick={onOpen}
+    >
+      <svg
+        viewBox="0 0 24 24"
+        aria-hidden="true"
+      >
+        {children}
+      </svg>
+      {text}
+    </button>
+  );
+}
+
+/** Who is about to fight whom, either side of the button that starts it. */
+export function Matchup({ classId, boss, grid, speed, groupSize, onTab, children }: MatchupProps) {
+  const profile = classById(classId)!;
+  return (
+    <div className="matchup">
+      <div className="matchup-group">
+        {/* Not a button: there is nowhere to change it. */}
+        <span className="matchup-setting matchup-fixed">
+          <svg
+            viewBox="0 0 24 24"
+            aria-hidden="true"
+          >
+            <path d="M12 4a3 3 0 1 0 0 6 3 3 0 0 0 0-6zM6 20a6 6 0 0 1 12 0M5 8a2 2 0 1 0 0 4M19 8a2 2 0 1 1 0 4M2 19a4 4 0 0 1 3-4M22 19a4 4 0 0 0-3-4" />
+          </svg>
+          Group of {groupSize}
+        </span>
+        <Side
+          kind="Class"
+          name={profile.name}
+          tone={profile.tone}
+          onOpen={() => onTab('class')}
+        >
+          <ClassEmblem emblem={profile.emblem} />
+        </Side>
+      </div>
+      {children}
+      <div className="matchup-fight">
+        <Side
+          kind="Boss"
+          name={boss.name}
+          tone={boss.tone}
+          onOpen={() => onTab('boss')}
+        >
+          <BossEmblem emblem={boss.emblem} />
+        </Side>
+        <Setting
+          text={grid ? 'With grid' : 'No grid'}
+          off={!grid}
+          onOpen={() => onTab('options')}
+        >
+          <path d="M3 3h18v18H3zM9 3v18M15 3v18M3 9h18M3 15h18" />
+          {!grid && <path d="M2 22L22 2" />}
+        </Setting>
+        <Setting
+          text={`${speed}× speed`}
+          onOpen={() => onTab('options')}
+        >
+          <path d="M3 5l9 7-9 7zM13 5l9 7-9 7z" />
+        </Setting>
+      </div>
+    </div>
+  );
+}

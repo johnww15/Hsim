@@ -17,6 +17,8 @@
 @import '../screens/results/outcome.css';
 @import '../screens/setup/setupTabs.css';
 @import '../screens/setup/classes.css';
+@import '../screens/setup/matchup.css';
+@import '../screens/shared/change.css';
 @import '../screens/results/results.css';
 @import '../screens/tutorial/tutorial.css';
 @import '../screens/replay/replay.css';

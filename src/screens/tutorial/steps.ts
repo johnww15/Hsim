@@ -116,7 +116,7 @@ export function tourSteps({ moveKeys, hasGrid, enrageMs }: TourFacts): TourStep[
     ]),
     fight('Timing your casts', at('action-bar'), [
       'Grey means the Global Cooldown is active',
-      'Glowing buttons are off the Global Cooldown',
+      'Glowing icons are off the Global Cooldown',
     ]),
     setup('Ready', 'class', at('controls'), [
       'Press Start when you are set',

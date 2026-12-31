@@ -3,6 +3,7 @@ import { shortOf } from '../../rules/combat';
 import type { ClassProfile } from '../../content';
 import type { Unit } from '../../rules/units';
 import type { ActionBar } from '../../browser/saving/barStore';
+import { useChangeMark } from '../shared/useChangeMark';
 import { AbilityButton } from './AbilityButton';
 import { SlotPicker } from './SlotPicker';
 
@@ -23,6 +24,13 @@ interface AbilityBarProps {
   presses: Record<number, number>;
   onUse: (slot: number) => void;
   onAssign: (slot: number, abilityId: string | null) => void;
+  /** Whose bar this is. A change of class is shown on every slot, the empty ones too. */
+  owner: { id: string; tone: string };
+}
+
+/** A place on the bar. It eases in when what is in it changes. */
+function Slot({ holds, children }: { holds: string; children: React.ReactNode }) {
+  return <div data-changed={useChangeMark(holds)}>{children}</div>;
 }
 
 export function AbilityBar(props: AbilityBarProps) {
@@ -39,12 +47,13 @@ export function AbilityBar(props: AbilityBarProps) {
     presses,
     onUse,
     onAssign,
+    owner,
   } = props;
   const gcdLeft = Math.max(0, caster.gcdEndsAt - now);
   const filled = bar.filter((id) => id !== null).length;
 
   return (
-    <div className="abilities">
+    <div className={`abilities tone-${owner.tone}`}>
       {bar.map((abilityId, slot) => {
         const ability = abilities.find((entry) => entry.id === abilityId);
         const picker = (button: React.ReactElement) => (
@@ -71,7 +80,14 @@ export function AbilityBar(props: AbilityBarProps) {
               <span className="ability-key">{hotkey(slot)}</span>
             </button>
           );
-          return <div key={slot}>{wrap ? wrap(empty) : empty}</div>;
+          return (
+            <Slot
+              key={slot}
+              holds={`${owner.id}:`}
+            >
+              {wrap ? wrap(empty) : empty}
+            </Slot>
+          );
         }
 
         const cooldownMs = inProgress ? Math.max(0, (caster.cooldowns[ability.id] ?? 0) - now) : 0;
@@ -80,7 +96,10 @@ export function AbilityBar(props: AbilityBarProps) {
         const waiting =
           cooldownMs > shared ? cooldownMs / ability.cooldownMs : shared / (gcdMs || 1);
         return (
-          <div key={slot}>
+          <Slot
+            key={slot}
+            holds={`${owner.id}:${ability.id}`}
+          >
             <AbilityButton
               ability={ability}
               look={looks[ability.id]}
@@ -95,7 +114,7 @@ export function AbilityBar(props: AbilityBarProps) {
               onUse={inProgress ? () => onUse(slot) : undefined}
               wrap={wrap}
             />
-          </div>
+          </Slot>
         );
       })}
     </div>
