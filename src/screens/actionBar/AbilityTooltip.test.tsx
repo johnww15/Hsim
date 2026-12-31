@@ -50,7 +50,7 @@ describe('ability tooltip', () => {
       ['Nothing', '120% over 5 s', '120% over 5 s', 'Nothing', '120% over 5 s', '+20%'],
     ],
     ['quickstitch', ['Nothing', 'Nothing', '1.25 s cast', 'Nothing', '1.5 s cast', '3 s channel']],
-    ['reinforce', ['+40%', 'Heals 280', 'Nothing', '+40% a jump', '189 each', '76 each tick']],
+    ['reinforce', ['+40%', 'Heals 2800', 'Nothing', '+40% a jump', '1890 each', '756 each tick']],
     ['mendwoven', ['shield', 'shield', 'shield', 'Nothing', 'shield', 'shield']],
     [
       'threadburst',
@@ -96,11 +96,16 @@ describe('ability tooltip', () => {
   });
 
   it.each([
-    ['classic', 'heal', 'Efficiency', ['5.5', '132']],
-    ['classic', 'groupHeal', 'Efficiency', ['7.1', '283.3']],
-    ['classic', 'shield', 'Efficiency', ['4.2']],
-    ['chronomender', 'quicken', 'Healing ticks', ['40, 36, 32, 28, 24, 22, 18, 14, 10, 8, 4, 4']],
-    ['chronomender', 'aeon', 'Healing ticks', ['10, 24 times']],
+    ['classic', 'heal', 'Efficiency', ['55', '1320']],
+    ['classic', 'groupHeal', 'Efficiency', ['70.8', '2833.3']],
+    ['classic', 'shield', 'Efficiency', ['41.7']],
+    [
+      'chronomender',
+      'quicken',
+      'Healing ticks',
+      ['400, 360, 320, 280, 240, 220, 180, 140, 100, 80, 40, 40'],
+    ],
+    ['chronomender', 'aeon', 'Healing ticks', ['100, 24 times']],
   ])('answers the question of %s about %s', (classId, abilityId, title, values) => {
     show(classId, abilityId);
     shift(true);

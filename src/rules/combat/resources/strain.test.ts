@@ -8,12 +8,12 @@ import type { Unit } from '../../units';
 // Made-up abilities, to show the mechanics belong to no class in particular.
 const abilities = [
   testSpell('testStrainStrike', 'enemy', [
-    { type: 'damage', amount: 50 },
-    { type: 'restoreResource', resource: 'strain', amount: 40 },
+    { type: 'damage', amount: 500 },
+    { type: 'restoreResource', resource: 'strain', amount: 400 },
   ]),
-  testSpell('testStrainHeal', 'ally', [{ type: 'heal', amount: 100 }], { cost: { strain: 100 } }),
-  testSpell('testHealthCostHeal', 'ally', [{ type: 'heal', amount: 200 }], {
-    cost: { health: 150 },
+  testSpell('testStrainHeal', 'ally', [{ type: 'heal', amount: 1000 }], { cost: { strain: 1000 } }),
+  testSpell('testHealthCostHeal', 'ally', [{ type: 'heal', amount: 2000 }], {
+    cost: { health: 1500 },
   }),
 ];
 
@@ -38,12 +38,12 @@ describe('strain', () => {
   it('is taken from health a share at a time, until it is gone', () => {
     const { run, cast, unit } = fight();
     cast('testStrainHeal');
-    expect(strainAndHealth(unit('healer'))).toEqual([100, 600]);
+    expect(strainAndHealth(unit('healer'))).toEqual([1000, 6000]);
 
     run(1000);
-    expect(strainAndHealth(unit('healer'))).toEqual([90, 590]);
+    expect(strainAndHealth(unit('healer'))).toEqual([900, 5900]);
     run(60_000);
-    expect(strainAndHealth(unit('healer'))).toEqual([0, 500]);
+    expect(strainAndHealth(unit('healer'))).toEqual([0, 5000]);
   });
 
   it('is eased by an ability that restores it', () => {
@@ -52,7 +52,7 @@ describe('strain', () => {
     run(1500);
     const before = unit('healer').resources.strain!.amount;
     cast('testStrainStrike', 'boss');
-    expect(unit('healer').resources.strain!.amount).toBe(before - 40);
+    expect(unit('healer').resources.strain!.amount).toBe(before - 400);
   });
 
   it('loses the fight if it takes the last of the healer', () => {
@@ -79,7 +79,7 @@ describe('a health cost', () => {
       cast('testHealthCostHeal');
       run(1500);
     }
-    expect(unit('healer').health).toBe(150);
+    expect(unit('healer').health).toBe(1500);
     expect(refusals()).toEqual(['notEnough:health']);
   });
 
@@ -88,7 +88,7 @@ describe('a health cost', () => {
     cast('testHealthCostHeal');
     const group = ['tank', 'healer'];
     const { units } = summarise(events(), 'healer', group);
-    expect(units.find((entry) => entry.id === 'healer')!.damageTaken).toBe(150);
+    expect(units.find((entry) => entry.id === 'healer')!.damageTaken).toBe(1500);
     const { bins } = fightSeries(events(), 'healer', group, new Set());
     expect(bins.some((bin) => bin.damage > 0)).toBe(true);
   });
@@ -96,7 +96,7 @@ describe('a health cost', () => {
 
 describe('restoring mana', () => {
   it('gives back no more than was spent', () => {
-    const spend = testSpell('testManaHeal', 'ally', [{ type: 'heal', amount: 1 }], {
+    const spend = testSpell('testManaHeal', 'ally', [{ type: 'heal', amount: 10 }], {
       cost: { mana: 100 },
     });
     const recover = testSpell('testRestoreMana', 'self', [
@@ -126,7 +126,7 @@ describe('the combat log', () => {
       steadyIds: new Set(),
     }).map((entry) => entry.text);
     expect(lines.filter((line) => line.includes('health'))).toEqual([
-      'testHealthCostHeal costs healer 150 health',
+      'testHealthCostHeal costs healer 1500 health',
     ]);
   });
 });

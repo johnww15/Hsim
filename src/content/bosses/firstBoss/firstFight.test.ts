@@ -108,7 +108,7 @@ const wholeKit: Player = (group, simulation) => {
   if (
     radianceReady &&
     !poolDue(simulation.now, 6000) &&
-    group.filter((unit) => missing(unit) >= 150).length >= 4
+    group.filter((unit) => missing(unit) >= 1500).length >= 4
   ) {
     return ['radiance', healer.id];
   }
@@ -120,16 +120,16 @@ const wholeKit: Player = (group, simulation) => {
   if (crushIn <= 2000 && !has(tank, 'shield')) {
     return ['shield', tank.id];
   }
-  if (group.filter((unit) => missing(unit) >= 120).length >= 4) {
+  if (group.filter((unit) => missing(unit) >= 1200).length >= 4) {
     return ['groupHeal', healer.id];
   }
   const soothe = group.find(
-    (unit) => (unit === tank || has(unit, 'venom')) && !has(unit, 'soothe') && missing(unit) > 100,
+    (unit) => (unit === tank || has(unit, 'venom')) && !has(unit, 'soothe') && missing(unit) > 1000,
   );
   if (soothe) {
     return ['soothe', soothe.id];
   }
-  return missing(worst) >= 260 ? ['heal', worst.id] : null;
+  return missing(worst) >= 2600 ? ['heal', worst.id] : null;
 };
 
 describe('first fight', () => {
