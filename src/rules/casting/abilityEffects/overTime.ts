@@ -1,7 +1,8 @@
-import { applyEffect, heal, type CombatState } from '../../combat';
+import { applyEffect, type CombatState } from '../../combat';
 import type { StatusEffect } from '../../units';
 import type { Context } from '../../clock';
 import type { EffectTarget } from './effect';
+import { healSparing } from './sparing';
 
 /** Healing over time to put on one unit: one amount for each tick, in turn. */
 interface HealingOverTime {
@@ -10,12 +11,14 @@ interface HealingOverTime {
   durationMs: number;
   /** Whether the first tick lands as the effect does. */
   onCast: boolean;
+  /** The share of anything spare that becomes a shield. */
+  spareShare?: number;
 }
 
 export function applyHealing(
   context: Context<CombatState>,
   { effectId, sourceId, targetId }: EffectTarget,
-  { amounts, everyMs, durationMs, onCast }: HealingOverTime,
+  { amounts, everyMs, durationMs, onCast, spareShare }: HealingOverTime,
 ): void {
   applyEffect(context, targetId, {
     id: effectId,
@@ -27,7 +30,7 @@ export function applyHealing(
       everyMs,
       amounts,
       onApply: onCast,
-      run: (tick) => heal(context, sourceId, targetId, tick, effectId),
+      run: (tick) => healSparing(context, { effectId, sourceId, targetId }, tick, spareShare),
     },
   });
 }

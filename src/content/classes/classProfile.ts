@@ -24,14 +24,15 @@ export type IconName =
   | 'heart'
   | 'surge'
   | 'equals'
-  | 'renew';
+  | 'renew'
+  | 'bounce';
 
 /** A colour from the set the styles provide. */
 export type Tone =
   'amber' | 'rose' | 'cyan' | 'white' | 'violet' | 'green' | 'blue' | 'red' | 'gold';
 
 /** The large picture of a class, drawn by the interface. */
-export type EmblemName = 'chalice' | 'timeglass' | 'heart';
+export type EmblemName = 'chalice' | 'timeglass' | 'heart' | 'loom';
 
 /** How one ability is told apart, on its button and as an effect on a frame. */
 export interface Look {

@@ -37,17 +37,18 @@ export function heal(
   targetId: string,
   amount: number,
   effectId: string,
-): void {
+): { effective: number; overheal: number } | null {
   const { units, events } = context.state;
   const target = units[targetId];
   if (!target) {
-    return;
+    return null;
   }
   const result = applyHealing(target, modified(amount, target, 'healingReceived'));
   if (result.effective === 0 && result.overheal === 0) {
-    return;
+    return null;
   }
   events.push({ type: 'healing', time: context.now, sourceId, targetId, effectId, ...result });
+  return result;
 }
 
 /** Takes health directly: no shield or modifier touches it. It can kill. */

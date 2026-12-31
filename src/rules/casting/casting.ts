@@ -1,11 +1,12 @@
 import { shortOf, type CombatState, type RejectionReason } from '../combat';
-import { isAlive, type Unit } from '../units';
+import { isAlive, type Unit, type Weave } from '../units';
 import type { Context } from '../clock';
 import { actsOnce, performEffect, refusalOf } from './abilityEffects';
 import { pay } from './costs';
 import { spreadTo } from './spread';
 import { aimedBy, isValidTarget, targetOf, teamOf } from './targeting';
 import type { Ability } from './schema';
+import { boostOf, branchesOf, leaveWeave, takeWeave, threadChannel, weaveFor } from './weave';
 
 /** What an encounter decides about casting. */
 interface CastingRules {
@@ -62,14 +63,28 @@ function rejectionFor(
 }
 
 /** Who is hit is decided as the effects land, not when the cast starts. */
-function applyEffects(context: Context<CombatState>, request: CastRequest, ability: Ability): void {
+function applyEffects(
+  context: Context<CombatState>,
+  request: CastRequest,
+  ability: Ability,
+  weave: Weave | undefined,
+): void {
   const { units } = context.state;
   const { sourceId, targetId, abilityId } = request;
   const aimed = aimedBy(units, ability, units[sourceId]!, units[targetId]!);
   const hit = [...aimed, ...spreadTo(context, request, ability)];
+  const branches = branchesOf(context, weave, ability, request);
+  // A channel's ticks would replace one another if each arrived over time.
+  const boost = ability.channel ? { ...boostOf(weave), overTime: undefined } : boostOf(weave);
+  const reached = [
+    ...hit.map((unit) => ({ unit, boost })),
+    ...branches.units.map((unit) => ({ unit, boost: branches.boost })),
+  ];
   for (const effect of ability.effects) {
-    for (const unit of actsOnce(effect) ? [units[sourceId]!] : hit) {
-      performEffect(context, effect, { effectId: abilityId, sourceId, targetId: unit.id });
+    const targets = actsOnce(effect) ? [{ unit: units[sourceId]!, boost }] : reached;
+    for (const target of targets) {
+      const ids = { effectId: abilityId, sourceId, targetId: target.unit.id };
+      performEffect(context, effect, { ...ids, boost: target.boost });
     }
   }
 }
@@ -82,17 +97,18 @@ function scheduleTick(
   context: Context<CombatState>,
   request: CastRequest,
   ability: Ability,
-  endsAt: number,
+  timing: { tickMs: number; endsAt: number },
+  weave: Weave | undefined,
 ): number {
-  return context.schedule(ability.channel!.tickMs, () => {
+  return context.schedule(timing.tickMs, () => {
     const source = context.state.units[request.sourceId]!;
-    applyEffects(context, request, ability);
+    applyEffects(context, request, ability, weave);
     // The effects may have ended the channel, by killing someone.
     if (!source.casting) {
       return;
     }
-    if (context.now < endsAt) {
-      source.casting.eventId = scheduleTick(context, request, ability, endsAt);
+    if (context.now < timing.endsAt) {
+      source.casting.eventId = scheduleTick(context, request, ability, timing, weave);
       return;
     }
     source.casting = null;
@@ -116,7 +132,9 @@ function land(context: Context<CombatState>, request: CastRequest, ability: Abil
   }
   pay(context, source, ability);
   events.push({ type: 'castFinished', time: context.now, sourceId, targetId, abilityId });
-  applyEffects(context, request, ability);
+  const weave = takeWeave(context, source, ability);
+  applyEffects(context, request, ability, weave);
+  leaveWeave(context, source, ability);
 }
 
 /**
@@ -197,15 +215,23 @@ export function startCast(
     land(context, request, ability);
     return;
   }
-  const endsAt = time + ability.castMs;
+  // A swift weave halves the time, and a channel's ticks come closer together.
+  const pace = weaveFor(source, ability) === 'swift' ? 0.5 : 1;
+  const castMs = ability.castMs * pace;
+  const endsAt = time + castMs;
   const channelled = ability.channel !== undefined;
-  // A channel is paid for up front, since stopping it early keeps what it did.
+  let eventId: number;
   if (channelled) {
+    // A channel is paid for up front, since stopping it early keeps what it did.
     pay(context, source, ability);
+    const weave = takeWeave(context, source, ability);
+    threadChannel(context, weave, ability, source.id);
+    const timing = { tickMs: ability.channel!.tickMs * pace, endsAt };
+    eventId = scheduleTick(context, request, ability, timing, weave);
+    leaveWeave(context, source, ability);
+  } else {
+    eventId = context.schedule(castMs, () => land(context, request, ability));
   }
-  const eventId = channelled
-    ? scheduleTick(context, request, ability, endsAt)
-    : context.schedule(ability.castMs, () => land(context, request, ability));
   const stopsOnMove = ability.stopsOnMove ?? true;
   source.casting = {
     abilityId,

@@ -47,10 +47,14 @@ function describe(event: CombatEvent, context: LogContext): string | null {
     case 'castRejected':
       return `${action(event.abilityId)} is refused`;
     case 'effectApplied':
+      // A weave comes and goes with almost every spell.
+      if (event.kind === 'weave') {
+        return null;
+      }
       return `${unit(event.targetId)} gains ${action(event.effectId)}`;
     case 'effectRemoved':
       // A death says enough, and a refresh is followed by the new effect.
-      if (event.reason === 'death' || event.reason === 'refreshed') {
+      if (event.reason === 'death' || event.reason === 'refreshed' || event.kind === 'weave') {
         return null;
       }
       return `${action(event.effectId)} on ${unit(event.targetId)} ${REMOVED[event.reason]}`;

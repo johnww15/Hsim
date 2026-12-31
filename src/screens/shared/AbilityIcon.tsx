@@ -27,6 +27,9 @@ const PATHS: Record<IconName, string> = {
   surge: 'M7 1l5 5v2.500l-5-5-5 5V6zM7 6l5 5v2.500l-5-5-5 5V11z',
   equals: 'M2 3.500h10V6H2zM2 8h10v2.500H2z',
   renew: 'M7 2a5 5 0 1 0 5 5H9.800A2.800 2.800 0 1 1 7 4.200V6l4-3-4-3z',
+  // A dot, and an arc leaping from it to where it lands next.
+  bounce:
+    'M2.500 9.200a1.900 1.900 0 1 1 0 3.800a1.900 1.900 0 1 1 0-3.800zM1.500 8C2 3.500 4.500 1 7.500 1c2.500 0 4.200 1.800 4.800 4.500l1.500-.3-2.100 4.300-3.100-3.300 1.600-.3C9.700 4.100 8.800 3.200 7.500 3.200 5.600 3.200 4 5 3.700 8z',
 };
 
 export function AbilityIcon({ icon }: { icon: IconName }) {

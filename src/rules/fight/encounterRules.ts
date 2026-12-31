@@ -1,4 +1,4 @@
-import { performEffect, startCast } from '../casting';
+import { performEffect, springCharges, startCast } from '../casting';
 import {
   applyEffect,
   move,
@@ -141,6 +141,7 @@ export function createEncounterRules(encounter: Encounter): Rules<CombatState, F
         }),
       ),
       events: [],
+      reacted: 0,
       enraged: false,
       pools: [],
       gridSize: encounter.gridSize,
@@ -162,6 +163,7 @@ export function createEncounterRules(encounter: Encounter): Rules<CombatState, F
       startCast(context, { sourceId, abilityId, targetId }, casting);
     },
     afterEvent(context) {
+      springCharges(context);
       checkOutcome(context, encounter);
     },
   };

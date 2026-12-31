@@ -44,7 +44,21 @@ interface QueuedCast {
 }
 
 export type StatusKind =
-  'shield' | 'healOverTime' | 'damageOverTime' | 'buff' | 'debuff' | 'spread';
+  'shield' | 'healOverTime' | 'damageOverTime' | 'buff' | 'debuff' | 'spread' | 'weave' | 'charge';
+
+/** What one spell readies for the next. */
+export const WEAVES = ['threaded', 'swift', 'strong', 'guarded', 'branching'] as const;
+
+export type Weave = (typeof WEAVES)[number];
+
+/** A heal waiting on a unit for it to take damage, which then moves on to another. */
+export interface Charge {
+  heal: number;
+  /** How many more times it heals, counting the one it is waiting to give. */
+  jumps: number;
+  /** The share of anything spare that becomes a shield. */
+  spareShare?: number;
+}
 
 export type ModifiableStat = 'damageDealt' | 'damageTaken' | 'healingReceived';
 
@@ -69,6 +83,10 @@ export interface StatusEffect {
   /** Can be taken off by a dispel. */
   dispellable: boolean;
   modifier?: Modifier;
+  /** For a held weave, what it does to the next spell. */
+  weave?: Weave;
+  /** For a heal waiting for damage. */
+  charge?: Charge;
   /** The scheduled tick or expiry. */
   eventId: number;
 }

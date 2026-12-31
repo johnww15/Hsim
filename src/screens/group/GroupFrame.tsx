@@ -46,7 +46,10 @@ export function GroupFrame({
     />
   );
   const harmful = unit.effects.filter((effect) => STATUS_KINDS[effect.kind].harmful);
-  const helpful = unit.effects.filter((effect) => !STATUS_KINDS[effect.kind].harmful);
+  // Buffs for casting are shown by the resource bar, so they are not taken for healing.
+  const helpful = unit.effects.filter(
+    (effect) => !STATUS_KINDS[effect.kind].harmful && !STATUS_KINDS[effect.kind].casting,
+  );
   const placed = profile.places.map((abilityId) =>
     helpful.find((effect) => effect.id === abilityId),
   );

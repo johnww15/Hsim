@@ -1,5 +1,6 @@
 import { z } from 'zod';
 import { costSchema } from '../combat';
+import { WEAVES } from '../units';
 import { effectSchema, leftBy } from './abilityEffects';
 
 /** What an ability or an attack does. */
@@ -52,6 +53,17 @@ export const abilitySchema = z
     target: z.enum(['ally', 'enemy', 'self', 'group']),
     /** By resource. It is paid as the cast lands. */
     cost: costSchema.default({}),
+    /**
+     * For a spell that weaves. It uses up the held weave as it lands, or as its
+     * channel starts, and leaves its own. Left out, it does neither.
+     */
+    weave: z
+      .strictObject({
+        leaves: z.enum(WEAVES).optional(),
+        /** Held weaves it uses up without gaining from. */
+        ignores: z.array(z.enum(WEAVES)).default([]),
+      })
+      .optional(),
     /** A heal over time on one ally also reaches this many who do not have it. */
     extraTargets: z.int().positive().optional(),
     /** Zero means instant. */

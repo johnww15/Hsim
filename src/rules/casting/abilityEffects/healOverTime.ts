@@ -26,10 +26,15 @@ export const healOverTimeEffect = defineEffect({
       { message: 'There must be one amount for each tick', path: ['amount'] },
     ),
   apply(context, effect, target) {
-    const amounts = Array.isArray(effect.amount)
+    const { scale = 1, spareShare } = target.boost ?? {};
+    const base = Array.isArray(effect.amount)
       ? effect.amount
       : Array<number>(tickCount(effect)).fill(effect.amount);
-    applyHealing(context, target, { ...effect, amounts });
+    applyHealing(context, target, {
+      ...effect,
+      amounts: base.map((part) => Math.round(part * scale)),
+      spareShare,
+    });
   },
   stats: (effect, toGroup) => {
     const { amount: each } = effect;

@@ -9,6 +9,18 @@ export interface EffectTarget {
   effectId: string;
   sourceId: string;
   targetId: string;
+  /** How a held weave changes this cast. */
+  boost?: Boost;
+}
+
+/** What a weave does to the healing of the spell after it. */
+export interface Boost {
+  /** Multiplies what is healed. */
+  scale?: number;
+  /** A direct heal arrives over time instead, worth this share of itself. */
+  overTime?: { durationMs: number; share: number };
+  /** The share of anything spare that becomes a shield. */
+  spareShare?: number;
 }
 
 /** Who a cast is about to reach, for an effect to say whether it would do anything. */

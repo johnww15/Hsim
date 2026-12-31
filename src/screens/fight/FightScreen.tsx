@@ -21,6 +21,7 @@ import { FightControls } from './FightControls';
 import { FightStatus } from './FightStatus';
 import { ReplayTimeline } from '../replay/ReplayTimeline';
 import { ResourceBars } from './ResourceBars';
+import { SelfBuffs } from './SelfBuffs';
 import { SkippedCasts } from './SkippedCasts';
 
 interface FightScreenProps {
@@ -157,7 +158,13 @@ export function FightScreen(props: FightScreenProps) {
                 snapshot={snapshot}
                 healer={healer}
                 abilityName={abilityName}
-              />
+              >
+                <SelfBuffs
+                  healer={healer}
+                  looks={profile.looks}
+                  abilityName={abilityName}
+                />
+              </CastBar>
               <ResourceBars healer={healer} />
             </div>
           </div>

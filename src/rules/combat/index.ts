@@ -1,5 +1,5 @@
 export { isHarmful, MODIFIABLE_STATS } from './modifiers';
-export { applyEffect, consumeHealing, dispel, takeSpread } from './statusEffects';
+export { applyEffect, consume, consumeHealing, dispel, takeSpread } from './statusEffects';
 export { RESOURCE_IDS } from './resources/ids';
 export {
   costSchema,
