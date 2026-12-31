@@ -7,15 +7,16 @@ import { applyHealing } from './abilityEffects/overTime';
 import type { Ability } from './schema';
 
 /* Placeholder numbers, to be tuned by playing. The words below are made from them. */
-const STRONG_SCALE = 1.4;
-const THREADED = { durationMs: 5000, share: 1.2 };
+export const STRONG_SCALE = 1.4;
+export const THREADED = { durationMs: 5000, share: 1.2 };
 const GUARDED_SHARE = 1;
-const BRANCHES = 2;
+export const SWIFT_PACE = 0.5;
+export const BRANCHES = 2;
 const BRANCH_SCALE = 0.5;
 
-const percent = (share: number) => `${Math.round(share * 100)}%`;
+export const percent = (share: number) => `${Math.round(share * 100)}%`;
 
-/** What each weave does to the next spell, in full, for tooltips and the held one. */
+/** What each weave does to the next spell, in full, for whoever hovers the held one. */
 export const WEAVE_TEXT: Record<Weave, string> = {
   threaded: `Next non-heal over time spell is converted to a HoT for ${percent(THREADED.share)} over ${THREADED.durationMs / 1000} s`,
   swift: 'Next cast is twice as fast',
@@ -24,7 +25,7 @@ export const WEAVE_TEXT: Record<Weave, string> = {
   branching: `Next instant heal also reaches ${BRANCHES} hurt allies at ${percent(BRANCH_SCALE)}`,
 };
 
-/** The same in a few words, to read at a glance during a fight. */
+/** The same in a few words, for tooltips and to read at a glance during a fight. */
 export const WEAVE_SHORT: Record<Weave, string> = {
   threaded: 'Next non-instant heal becomes a heal over time',
   swift: 'Next heal casts faster',

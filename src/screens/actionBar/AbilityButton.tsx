@@ -9,6 +9,7 @@ import { costText } from './costText';
 interface AbilityButtonProps {
   ability: Ability;
   look: Look | undefined;
+  abilities: Ability[];
   hotkey: string;
   /** How much of the current wait is left, from 1 to 0. */
   waiting: number;
@@ -24,8 +25,19 @@ interface AbilityButtonProps {
 }
 
 export function AbilityButton(props: AbilityButtonProps) {
-  const { ability, look, hotkey, waiting, cooldownMs, affordable, queued, presses, onUse, wrap } =
-    props;
+  const {
+    ability,
+    look,
+    abilities,
+    hotkey,
+    waiting,
+    cooldownMs,
+    affordable,
+    queued,
+    presses,
+    onUse,
+    wrap,
+  } = props;
   const coolingDown = cooldownMs > 0;
   const secondsLeft = Math.ceil(cooldownMs / 1000);
   // The cost stays in view, so the player can see what to wait for.
@@ -45,6 +57,7 @@ export function AbilityButton(props: AbilityButtonProps) {
           <AbilityTooltip
             ability={ability}
             look={look}
+            abilities={abilities}
           />
         ),
       }}

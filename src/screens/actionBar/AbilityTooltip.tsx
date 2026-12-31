@@ -1,4 +1,12 @@
-import { seconds, statsOf, WEAVE_TEXT, type Ability, type Stat } from '../../rules/casting';
+import { useShiftHeld } from '../../browser/controls';
+import {
+  seconds,
+  statsOf,
+  WEAVE_SHORT,
+  weaveGuide,
+  type Ability,
+  type Stat,
+} from '../../rules/casting';
 import type { Look } from '../../content';
 import { AbilityIcon } from '../shared/AbilityIcon';
 import { costText } from './costText';
@@ -35,14 +43,25 @@ function rowsOf(ability: Ability) {
     rows.push(['Additional targets', `+${ability.extraTargets}`]);
   }
   if (ability.weave?.leaves) {
-    rows.push(['Weaves', WEAVE_TEXT[ability.weave.leaves]]);
+    rows.push(['Weaves', WEAVE_SHORT[ability.weave.leaves]]);
   }
   return rows;
 }
 
+interface AbilityTooltipProps {
+  ability: Ability;
+  look: Look | undefined;
+  /** The class's abilities, as what one does can depend on the one before. */
+  abilities: Ability[];
+}
+
 /** Laid out in the same order for every ability, so the eye knows where to look. */
-export function AbilityTooltip({ ability, look }: { ability: Ability; look: Look | undefined }) {
+export function AbilityTooltip({ ability, look, abilities }: AbilityTooltipProps) {
+  const shift = useShiftHeld();
+  // Only a class that weaves has enough to say to need a fuller view, so far.
+  const layered = abilities.some((each) => each.weave?.leaves);
   const rows = rowsOf(ability);
+  const guide = layered && shift ? weaveGuide(ability, abilities) : [];
   const { castMs, stopsOnMove, offGcd, cooldownMs } = ability;
 
   return (
@@ -54,6 +73,7 @@ export function AbilityTooltip({ ability, look }: { ability: Ability; look: Look
           </span>
         )}
         <strong>{ability.name}</strong>
+        {layered && !shift && <span className="tooltip-more">Hold Shift for details</span>}
       </div>
       <div className="tooltip-traits">
         <span>Target: {TARGETS[ability.target]}</span>
@@ -71,7 +91,22 @@ export function AbilityTooltip({ ability, look }: { ability: Ability; look: Look
           ))}
         </dl>
       )}
-      {ability.tip && <p className="tooltip-tip">{ability.tip}</p>}
+      {!layered && ability.tip && <p className="tooltip-tip">{ability.tip}</p>}
+      {/* Shown even with nothing under it, so that Shift is seen to have worked. */}
+      {shift && <hr className="tooltip-divider" />}
+      {guide.length > 0 && (
+        <div>
+          <span className="tooltip-section">Effect on next spell</span>
+          <dl aria-label="Effect on next spell">
+            {guide.map(({ next, gains }) => (
+              <div key={next}>
+                <dt>{next}:</dt> <dd>{gains}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+      )}
+      {layered && shift && ability.tip && <p className="tooltip-tip">{ability.tip}</p>}
       <div className="tooltip-foot">
         <span>{cooldownMs === 0 ? 'No cooldown' : `Cooldown: ${seconds(cooldownMs)}`}</span>
         <span>{costLine(ability.cost)}</span>

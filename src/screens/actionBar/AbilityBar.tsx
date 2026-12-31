@@ -80,6 +80,7 @@ export function AbilityBar(props: AbilityBarProps) {
             <AbilityButton
               ability={ability}
               look={looks[ability.id]}
+              abilities={abilities}
               hotkey={hotkey(slot)}
               waiting={inProgress ? waiting : 0}
               cooldownMs={cooldownMs}
