@@ -29,7 +29,7 @@ export const classic = defineClass({
       cost: { mana: 60 },
       castMs: 2500,
       cooldownMs: 0,
-      effects: [{ type: 'heal', amount: 300 }],
+      effects: [{ type: 'heal', amount: 330 }],
     },
     {
       id: 'quickHeal',
@@ -40,7 +40,7 @@ export const classic = defineClass({
       cost: { mana: 80 },
       castMs: 1500,
       cooldownMs: 0,
-      effects: [{ type: 'heal', amount: 220 }],
+      effects: [{ type: 'heal', amount: 250 }],
     },
     {
       id: 'mend',
@@ -51,7 +51,7 @@ export const classic = defineClass({
       cost: { mana: 40 },
       castMs: 0,
       cooldownMs: 8000,
-      effects: [{ type: 'heal', amount: 200 }],
+      effects: [{ type: 'heal', amount: 230 }],
     },
     {
       id: 'groupHeal',
@@ -62,7 +62,7 @@ export const classic = defineClass({
       cost: { mana: 120 },
       castMs: 3000,
       cooldownMs: 0,
-      effects: [{ type: 'heal', amount: 150 }],
+      effects: [{ type: 'heal', amount: 170 }],
     },
     {
       id: 'shield',
@@ -84,7 +84,7 @@ export const classic = defineClass({
       cost: { mana: 50 },
       castMs: 0,
       cooldownMs: 0,
-      effects: [{ type: 'healOverTime', amount: 25, durationMs: 9000 }],
+      effects: [{ type: 'healOverTime', amount: 20, durationMs: 9000 }],
     },
     {
       id: 'cleanse',

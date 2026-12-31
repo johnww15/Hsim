@@ -129,7 +129,7 @@ const wholeKit: Player = (group, simulation) => {
   if (soothe) {
     return ['soothe', soothe.id];
   }
-  return missing(worst) >= 240 ? ['heal', worst.id] : null;
+  return missing(worst) >= 260 ? ['heal', worst.id] : null;
 };
 
 describe('first fight', () => {

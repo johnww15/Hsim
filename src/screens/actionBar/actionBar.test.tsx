@@ -42,7 +42,7 @@ describe('action bar', () => {
     const tooltip = await screen.findByRole('tooltip');
     expect(tooltip).toHaveTextContent('Target: One ally');
     expect(tooltip).toHaveTextContent('Heals one ally instantly.');
-    expect(tooltip).toHaveTextContent('Heal: 200');
+    expect(tooltip).toHaveTextContent('Heal: 230');
     expect(tooltip).toHaveTextContent('Cooldown: 8 s');
     expect(tooltip).toHaveTextContent('Cost: 40 mana');
   });
