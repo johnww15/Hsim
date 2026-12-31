@@ -6,7 +6,15 @@ import { pay } from './costs';
 import { spreadTo } from './spread';
 import { aimedBy, isValidTarget, targetOf, teamOf } from './targeting';
 import type { Ability } from './schema';
-import { boostOf, branchesOf, leaveWeave, takeWeave, threadChannel, weaveFor } from './weave';
+import {
+  boostOf,
+  branchesOf,
+  leaveWeave,
+  SWIFT_PACE,
+  takeWeave,
+  threadChannel,
+  weaveFor,
+} from './weave';
 
 /** What an encounter decides about casting. */
 interface CastingRules {
@@ -216,7 +224,7 @@ export function startCast(
     return;
   }
   // A swift weave halves the time, and a channel's ticks come closer together.
-  const pace = weaveFor(source, ability) === 'swift' ? 0.5 : 1;
+  const pace = weaveFor(source, ability) === 'swift' ? SWIFT_PACE : 1;
   const castMs = ability.castMs * pace;
   const endsAt = time + castMs;
   const channelled = ability.channel !== undefined;

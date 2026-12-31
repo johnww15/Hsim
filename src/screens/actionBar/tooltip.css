@@ -78,6 +78,25 @@
   font-weight: var(--fontWeightSemibold);
 }
 
+.tooltip-divider {
+  width: 100%;
+  margin: 0;
+  border: 0;
+  border-top: 1px solid var(--colorNeutralForeground1);
+}
+
+.tooltip-section {
+  color: var(--colorNeutralForeground3);
+  text-decoration: underline;
+}
+
+.tooltip-more {
+  margin-left: auto;
+  align-self: flex-start;
+  color: var(--colorNeutralForeground4);
+  font-size: var(--fontSizeBase100);
+}
+
 .tooltip-tip {
   color: var(--colorNeutralForeground3);
   font-style: italic;
