@@ -2,6 +2,7 @@ import type { ReactNode } from 'react';
 import { classById, type BossProfile } from '../../content';
 import { BossEmblem, ClassEmblem } from './ClassEmblem';
 import type { TabName } from './tabs';
+import type { FightSnapshot } from '../controller/fightController';
 import { useChangeMark } from '../shared/useChangeMark';
 
 interface SideProps {
@@ -31,11 +32,8 @@ function Side({ kind, name, tone, onOpen, children }: SideProps) {
 }
 
 interface MatchupProps {
-  classId: string;
-  boss: BossProfile;
-  grid: boolean;
-  speed: number;
-  groupSize: number;
+  snapshot: FightSnapshot;
+  bosses: readonly BossProfile[];
   onTab: (tab: TabName) => void;
   /** The Start button, between the two. */
   children: ReactNode;
@@ -72,8 +70,12 @@ function Setting({ text, off, onOpen, children }: SettingProps) {
 }
 
 /** Who is about to fight whom, either side of the button that starts it. */
-export function Matchup({ classId, boss, grid, speed, groupSize, onTab, children }: MatchupProps) {
-  const profile = classById(classId)!;
+export function Matchup({ snapshot, bosses, onTab, children }: MatchupProps) {
+  const profile = classById(snapshot.classId)!;
+  const boss = bosses.find((entry) => entry.id === snapshot.bossId)!;
+  const groupSize = snapshot.encounter.units.filter((unit) => unit.team === 'group').length;
+  const grid = snapshot.grid !== 'off';
+  const { speed } = snapshot;
   return (
     <div className="matchup">
       <div className="matchup-group">

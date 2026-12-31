@@ -37,6 +37,7 @@ export function App() {
       <FightScreen
         controller={controller}
         bindingStore={bindingStore}
+        countMs={1000}
       />
     </main>
   );

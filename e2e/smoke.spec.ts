@@ -1,6 +1,12 @@
-import { expect, test, type Locator } from '@playwright/test';
+import { expect, test, type Locator, type Page } from '@playwright/test';
 
 const valueOf = async (meter: Locator) => Number(await meter.getAttribute('aria-valuenow'));
+
+/** Presses Start and waits out the count, as nothing can be done until it ends. */
+async function startFight(page: Page) {
+  await page.getByRole('button', { name: 'Start' }).click();
+  await expect(page.getByRole('button', { name: /^Pause/ })).toBeEnabled();
+}
 
 test('the built app can be played', async ({ page }) => {
   const errors: string[] = [];
@@ -14,7 +20,7 @@ test('the built app can be played', async ({ page }) => {
   await page.goto('/');
   const tankHealth = page.getByRole('meter', { name: 'Tank health' });
   const mana = page.getByRole('meter', { name: 'Mana' });
-  await page.getByRole('button', { name: 'Start' }).click();
+  await startFight(page);
 
   const tank = page.locator('.group-frame', { hasText: 'Tank' });
   await tank.click();
@@ -50,7 +56,7 @@ test('keys can be rebound with modifiers, and are remembered', async ({ page }) 
 
   await page.reload();
   await expect(page.getByRole('button', { name: /^Instant Heal, key Alt\+1,/ })).toBeVisible();
-  await page.getByRole('button', { name: 'Start' }).click();
+  await startFight(page);
   await page.keyboard.press('F1');
   await expect(page.locator('.group-frame', { hasText: 'You' })).toHaveAttribute(
     'aria-pressed',
@@ -70,7 +76,7 @@ test('nothing moves as a fight starts and pauses, centred in a tall window', asy
   const bar = page.locator('.action-bar');
   const before = (await bar.boundingBox())!.y;
 
-  await page.getByRole('button', { name: 'Start' }).click();
+  await startFight(page);
   await expect(page.getByRole('complementary', { name: 'Timeline' })).toBeVisible();
 
   expect((await bar.boundingBox())!.y).toBe(before);
@@ -130,7 +136,7 @@ test('the fight fits a 1280 by 720 window without scrolling', async ({ page }) =
   const fits = { down: 0, across: 0 };
 
   expect(await overflow()).toEqual(fits);
-  await page.getByRole('button', { name: 'Start' }).click();
+  await startFight(page);
   await expect(page.getByRole('button', { name: /^Pause/ })).toBeVisible();
   expect(await overflow()).toEqual(fits);
 });
@@ -144,7 +150,7 @@ test('the action bar is remembered, and W moves on the grid', async ({ page }) =
   await page.reload();
   await expect(page.getByRole('button', { name: /^Heal, key =,/ })).toBeVisible();
 
-  await page.getByRole('button', { name: 'Start' }).click();
+  await startFight(page);
   await page.keyboard.press('w');
   await expect(page.getByRole('img', { name: 'Your position: row 2, column 3' })).toBeVisible();
 });
@@ -193,7 +199,7 @@ test('a window below the smallest size scrolls, and nothing shrinks or wraps', a
 
 test('the grid sits in the middle of the screen', async ({ page }) => {
   await page.goto('/');
-  await page.getByRole('button', { name: 'Start' }).click();
+  await startFight(page);
   const offCentre = await page.locator('.dodge-grid').evaluate((grid) => {
     const { left, width } = grid.getBoundingClientRect();
     return left + width / 2 - document.documentElement.clientWidth / 2;

@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useCallback, useState } from 'react';
 import { classById } from '../../content';
 import { createMemoryBindingStore, type BindingStore } from '../../browser/controls';
 import type { FightController } from '../controller/fightController';
@@ -9,6 +9,8 @@ import { Bar } from '../shared/Bar';
 import { Battlefield } from './Battlefield';
 import { BossCastBar } from './BossCastBar';
 import { CastBar } from './CastBar';
+import { Countdown } from './Countdown';
+import { useCountdown } from './useCountdown';
 import type { DialogName } from '../menus/dialogName';
 import { FightMenus } from '../menus/FightMenus';
 import { OutcomePanel } from '../results/OutcomePanel';
@@ -28,10 +30,12 @@ import { SkippedCasts } from './SkippedCasts';
 interface FightScreenProps {
   controller: FightController;
   bindingStore?: BindingStore;
+  /** How long each count before a fight lasts. Left out, a fight starts at once. */
+  countMs?: number;
 }
 
 export function FightScreen(props: FightScreenProps) {
-  const { controller } = props;
+  const { controller, countMs = 0 } = props;
   const [bindingStore] = useState(() => props.bindingStore ?? createMemoryBindingStore());
   const snapshot = useFight(controller);
   const [targetId, setTargetId] = useState('');
@@ -47,10 +51,23 @@ export function FightScreen(props: FightScreenProps) {
   const enemies = Object.values(units).filter((unit) => unit.team === 'enemy');
   const inProgress = status === 'running' || status === 'paused';
   const profile = classById(snapshot.classId)!;
+  const countdown = useCountdown(
+    countMs,
+    useCallback(() => controller.start(), [controller]),
+  );
+  const { counting } = countdown;
+  /** A new attempt, from a result or the pause menu, with the same count before it. */
+  function playAgain() {
+    controller.toSetup();
+    countdown.begin();
+  }
 
   // Keys go to the frame under the pointer first, without changing the target.
   const keyTargetId = hoveredId || targetId;
   function castFrom(abilityId: string | null, onTarget: string) {
+    if (counting) {
+      return;
+    }
     // An empty slot, or an ability put there after this round began, does nothing.
     if (encounter.abilities.some((ability) => ability.id === abilityId)) {
       controller.cast(abilityId!, onTarget);
@@ -65,7 +82,8 @@ export function FightScreen(props: FightScreenProps) {
   }
   const keys = useFightKeys({
     store: bindingStore,
-    enabled: dialog === null,
+    // Nothing can be done until the count is over.
+    enabled: dialog === null && !counting,
     pausable: inProgress,
     onSlot: (slot) => pressSlot(slot, keyTargetId),
     onMove: (direction) => controller.move(direction),
@@ -97,13 +115,15 @@ export function FightScreen(props: FightScreenProps) {
     : [];
   const step = steps[tourAt];
   /** The tutorial lays out a fight to point at, without starting one. */
-  const showFight = inProgress || step?.screen === 'fight';
+  const showFight = inProgress || counting || step?.screen === 'fight';
   const controls = (
     <FightControls
       asInFight={showFight}
       controller={controller}
       snapshot={snapshot}
       pauseKey={keys.pauseKey}
+      counting={counting}
+      onStart={countdown.begin}
     />
   );
 
@@ -149,6 +169,7 @@ export function FightScreen(props: FightScreenProps) {
               onSelect={setTargetId}
               onHover={setHoveredId}
             />
+            {countdown.count !== null && <Countdown count={countdown.count} />}
           </div>
           <div className="stage-bottom">
             <div
@@ -196,13 +217,8 @@ export function FightScreen(props: FightScreenProps) {
                 data-tour="controls"
               >
                 <Matchup
-                  classId={snapshot.classId}
-                  boss={controller.bosses.find((boss) => boss.id === snapshot.bossId)!}
-                  grid={snapshot.grid !== 'off'}
-                  speed={snapshot.speed}
-                  groupSize={
-                    snapshot.encounter.units.filter((unit) => unit.team === 'group').length
-                  }
+                  snapshot={snapshot}
+                  bosses={controller.bosses}
                   onTab={setTab}
                 >
                   {controls}
@@ -214,7 +230,7 @@ export function FightScreen(props: FightScreenProps) {
               won={status === 'completed'}
               reason={endReason(snapshot)}
               canReplay={snapshot.canReplay}
-              onPlayAgain={() => controller.restart()}
+              onPlayAgain={playAgain}
               onWatchReplay={() => controller.watchReplay()}
               onResults={() => openDialog('results')}
               onChangeSetup={() => controller.toSetup()}
@@ -244,13 +260,15 @@ export function FightScreen(props: FightScreenProps) {
             groupSize={encounter.units.filter((unit) => unit.team === 'group').length}
             now={now}
             gcdMs={encounter.gcdMs}
-            inProgress={inProgress}
+            inProgress={inProgress || counting}
             presses={presses}
             onUse={(slot) => pressSlot(slot, targetId)}
             onAssign={(slot, abilityId) => controller.setSlot(slot, abilityId)}
           />
         )}
-        {status === 'ready' && <p className="bar-hint">Click a slot to change its ability.</p>}
+        {status === 'ready' && !counting && (
+          <p className="bar-hint">Click a slot to change its ability.</p>
+        )}
         <SkippedCasts
           skipped={snapshot.skipped}
           abilityName={abilityName}
@@ -272,6 +290,7 @@ export function FightScreen(props: FightScreenProps) {
         keys={keys}
         dialog={dialog}
         onDialog={openDialog}
+        onRestart={playAgain}
       />
     </div>
   );

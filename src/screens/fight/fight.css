@@ -150,3 +150,63 @@
   color: var(--colorPaletteRedForeground1);
   font-weight: var(--fontWeightSemibold);
 }
+
+/* The fight eases in, rather than replacing the setup all at once. */
+.arena > :is(.stage-top, .stage-centre, .stage-bottom) {
+  animation: fight-in 400ms ease-out;
+}
+
+@keyframes fight-in {
+  from {
+    opacity: 0;
+  }
+}
+
+.stage-centre {
+  position: relative;
+}
+
+.countdown {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  margin: 0;
+  font-size: 96px;
+  font-weight: var(--fontWeightBold);
+  font-variant-numeric: tabular-nums;
+  text-shadow:
+    0 0 12px #000,
+    0 2px 4px #000;
+  color: #fff;
+  pointer-events: none;
+}
+
+.countdown span {
+  animation: count-in 1s ease-out forwards;
+}
+
+@keyframes count-in {
+  from {
+    opacity: 0;
+    transform: scale(1.4);
+  }
+
+  25%,
+  70% {
+    opacity: 1;
+    transform: scale(1);
+  }
+
+  to {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .arena > :is(.stage-top, .stage-centre, .stage-bottom),
+  .countdown span {
+    animation: none;
+  }
+}
