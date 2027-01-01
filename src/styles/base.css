@@ -30,10 +30,6 @@ body {
   padding: var(--spacingVerticalXS);
 }
 
-.title {
-  height: var(--title-height);
-}
-
 .app {
   --title-height: 52px;
   --fight-extra: 44px;
@@ -55,17 +51,6 @@ body {
 
 .app:has(.stage-top) .stage-centre {
   min-height: calc(var(--stage-centre) + var(--fight-extra));
-}
-
-.title h1,
-.title p {
-  display: block;
-  margin: 0;
-  text-align: center;
-}
-
-.title p {
-  color: var(--colorNeutralForeground3);
 }
 
 .arena {
