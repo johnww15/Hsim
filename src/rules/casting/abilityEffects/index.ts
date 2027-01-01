@@ -6,6 +6,7 @@ import { compressEffect } from './healing/compress';
 import { damageEffect } from './damage/damage';
 import { damageOverTimeEffect } from './damage/damageOverTime';
 import { dispelEffect } from './support/dispel';
+import { healAbsorbEffect } from './damage/healAbsorb';
 import { equaliseHealthEffect } from './movingHealth/equaliseHealth';
 import type { CastCheck, EffectDefinition, EffectTarget } from './effect';
 import { healEffect } from './healing/heal';
@@ -35,6 +36,7 @@ export const effectSchema = z.discriminatedUnion('type', [
   equaliseHealthEffect.schema,
   pulseEffect.schema,
   chargeEffect.schema,
+  healAbsorbEffect.schema,
 ]);
 
 type AbilityEffect = z.infer<typeof effectSchema>;
@@ -60,6 +62,7 @@ const definitions: {
   equaliseHealth: equaliseHealthEffect,
   pulse: pulseEffect,
   charge: chargeEffect,
+  healAbsorb: healAbsorbEffect,
 };
 
 const definitionOf = (effect: AbilityEffect) =>

@@ -2,7 +2,7 @@ import { isAlive, type Unit } from '@/rules/units';
 import type { Context } from '@/rules/clock';
 import { applyDamage } from './applyDamage';
 import { modified } from '@/rules/combat/statuses/modifiers';
-import { absorb, removeAllEffects } from '@/rules/combat/statuses/statusEffects';
+import { absorb, removeAllEffects, swallowHealing } from '@/rules/combat/statuses/statusEffects';
 import { applyHealing } from './applyHealing';
 import type { CombatState } from '@/rules/combat/state';
 
@@ -43,7 +43,11 @@ export function heal(
   if (!target) {
     return null;
   }
-  const result = applyHealing(target, modified(amount, target, 'healingReceived'));
+  const received = modified(amount, target, 'healingReceived');
+  const through = isAlive(target)
+    ? swallowHealing(context, target, received, { sourceId, effectId })
+    : received;
+  const result = applyHealing(target, through);
   if (result.effective === 0 && result.overheal === 0) {
     return null;
   }

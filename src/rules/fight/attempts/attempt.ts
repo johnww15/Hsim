@@ -15,8 +15,8 @@ const refusalSchema = z.strictObject({
 
 /** A finished fight with everything needed to run it again. */
 export const attemptSchema = z.strictObject({
-  /** 16 since a shield can pay mana back; older saves are not loaded. */
-  version: z.literal(16),
+  /** 17 since a cleanse with nothing to take off is refused; older saves are not loaded. */
+  version: z.literal(17),
   seed: z.int(),
   encounter: encounterSchema,
   actions: z.array(z.strictObject({ time: z.int().nonnegative(), action: actionSchema })),

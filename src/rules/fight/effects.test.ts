@@ -181,4 +181,20 @@ describe('dispel', () => {
     const tank = simulation.state.units['tank']!;
     expect(tank.effects.map((effect) => effect.id)).toEqual(['curse']);
   });
+
+  it('is refused at no cost when there is nothing to remove', () => {
+    const { simulation, castAt, refused } = script({
+      abilities: [cleanse],
+      mechanics: [poison('curse', false)],
+    });
+    castAt(1000, { type: 'cast', abilityId: 'cleanse', targetId: 'tank' });
+
+    const healer = simulation.state.units['healer']!;
+    expect(refused()).toEqual([[1000, 'nothingToDispel']]);
+    expect([healer.resources.mana!.amount, healer.gcdEndsAt, healer.cooldowns]).toEqual([
+      300,
+      0,
+      {},
+    ]);
+  });
 });

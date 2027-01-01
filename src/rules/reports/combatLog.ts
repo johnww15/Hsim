@@ -31,6 +31,8 @@ function describe(event: CombatEvent, context: LogContext): string | null {
       const over = event.overheal > 0 ? ` (${whole(event.overheal)} over)` : '';
       return `${action(event.effectId)} heals ${unit(event.targetId)} for ${whole(event.effective)}${over}`;
     }
+    case 'healAbsorbed':
+      return `${action(event.effectId)} heals off ${whole(event.amount)} of ${action(event.absorbId)} on ${unit(event.targetId)}`;
     case 'absorbed':
       if (steadyIds.has(event.attackId)) {
         return null;

@@ -11,6 +11,7 @@ const MESSAGES: Record<Exclude<RejectionReason, `notEnough:${ResourceId}`>, stri
   nobodyHurt: 'Nobody is hurt',
   nobodyHealthier: 'Nobody is healthier than them',
   nothingToBalance: 'Everyone is already even',
+  nothingToDispel: 'Nothing to dispel',
 };
 
 export function rejectionText(reason: RejectionReason): string {

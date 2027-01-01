@@ -8,6 +8,7 @@ const TITLES: Record<MechanicThreat, string> = {
   tank: 'Tank damage',
   steady: 'Steady damage',
   burst: 'Burst damage',
+  absorb: 'Healing absorb',
   dispelling: 'Dispelling',
   movement: 'Movement',
   randomness: 'Randomness',

@@ -54,7 +54,7 @@ const prepare: Player = (group, simulation) => {
   if (toll < 7000) {
     const [worst] = worstFirst(group);
     if (!has(worst!, 'shield')) {
-      choices.push(['shield', 'mage']);
+      choices.push(['shield', worst!.id]);
     }
     const bare = worstFirst(group).find((unit) => !has(unit, 'soothe'));
     if (toll < 6000 && bare) {

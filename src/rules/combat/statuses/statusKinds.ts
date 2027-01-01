@@ -21,6 +21,8 @@ export const STATUS_KINDS: Record<
   /** Heals the holder when they take damage. */
   charge: { absorbs: false, harmful: false },
   damageOverTime: { absorbs: false, harmful: true },
+  /** Swallows healing until that much has been spent on it. A shield does nothing to it. */
+  healAbsorb: { absorbs: false, harmful: true },
   buff: { absorbs: false, harmful: false },
   debuff: { absorbs: false, harmful: true },
 };

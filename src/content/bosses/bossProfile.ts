@@ -1,7 +1,7 @@
 import type { Encounter, MechanicThreat } from '@/rules/fight';
 
 /** The large picture of a boss, drawn by the interface. */
-export type BossEmblemName = 'horns' | 'bell';
+export type BossEmblemName = 'horns' | 'bell' | 'maw';
 
 /** A fight the player can choose, and how it is shown before it. */
 export interface BossProfile {

@@ -1,4 +1,4 @@
-import { STATUS_KINDS } from '@/rules/combat';
+import { healingAbsorb, STATUS_KINDS } from '@/rules/combat';
 import type { ClassProfile } from '@/content';
 import { isAlive, type StatusEffect, type Unit } from '@/rules/units';
 import { Bar } from '@/screens/shared/bars/Bar';
@@ -36,6 +36,7 @@ export function GroupFrame({
   const alive = isAlive(unit);
   const low = alive && unit.health < unit.maxHealth * LOW_HEALTH;
   const dispellable = unit.effects.find((effect) => effect.dispellable);
+  const absorbed = healingAbsorb(unit);
   const squareOf = (effect: StatusEffect) => (
     <EffectSquare
       key={keyOf(effect)}
@@ -75,7 +76,14 @@ export function GroupFrame({
         label={`${unit.name} health`}
         value={unit.health}
         max={unit.maxHealth}
-        text={alive ? undefined : 'Dead'}
+        text={
+          !alive
+            ? 'Dead'
+            : absorbed > 0
+              ? `${Math.round(unit.health)} / ${unit.maxHealth} (-${Math.ceil(absorbed)})`
+              : undefined
+        }
+        healAbsorb={absorbed}
         shield={unit.effects.reduce(
           (total, effect) => total + (STATUS_KINDS[effect.kind].absorbs ? effect.remaining : 0),
           0,

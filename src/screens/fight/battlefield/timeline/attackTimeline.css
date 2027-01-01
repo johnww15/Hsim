@@ -138,3 +138,7 @@
 .timeline-event {
   z-index: 1;
 }
+
+.threat-absorb path {
+  fill: #6a2fb5;
+}
