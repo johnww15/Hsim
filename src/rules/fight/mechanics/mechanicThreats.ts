@@ -11,6 +11,8 @@ export const MECHANIC_THREATS = [
   'steady',
   // Sudden or short, heavy damage on anyone but the tank.
   'burst',
+  // Healing that has to be spent before health comes back.
+  'absorb',
   // Something to cleanse.
   'dispelling',
   // Somewhere the healer has to move to or from.

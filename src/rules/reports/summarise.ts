@@ -76,6 +76,13 @@ export function summarise(
         sum.effective += event.effective;
         sum.overheal += event.overheal;
       }
+    } else if (event.type === 'healAbsorbed' && event.sourceId === healerId) {
+      // Spent on an absorb, and so as much use as health restored.
+      for (const sum of [total, ability(event.effectId), units.get(event.targetId)]) {
+        if (sum) {
+          sum.effective += event.amount;
+        }
+      }
     } else if (event.type === 'absorbed' && event.sourceId === healerId) {
       for (const sum of [total, ability(event.effectId), units.get(event.targetId)]) {
         if (sum) {

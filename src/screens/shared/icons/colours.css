@@ -11,6 +11,10 @@
   --effect-colour: #ffd23f;
 }
 
+.effect-healAbsorb {
+  --effect-colour: #8b4fd6;
+}
+
 .effect-damageOverTime {
   --effect-colour: #d05ce3;
 }

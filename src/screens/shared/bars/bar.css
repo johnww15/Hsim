@@ -39,6 +39,21 @@
   background: repeating-linear-gradient(135deg, rgb(207 232 255 / 55%) 0 4px, transparent 4px 8px);
 }
 
+/* Dark and hatched the other way from a shield: health that cannot be won back yet. */
+.bar-heal-absorb {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  box-sizing: border-box;
+  border: 2px solid #b78cff;
+  border-radius: var(--borderRadiusSmall);
+  background: repeating-linear-gradient(
+    45deg,
+    rgb(40 8 70 / 90%) 0 4px,
+    rgb(120 60 190 / 75%) 4px 8px
+  );
+}
+
 .bar-text {
   position: absolute;
   inset: 0;

@@ -167,6 +167,46 @@ export function absorb(
   return left;
 }
 
+/**
+ * Spends healing on the unit's healing absorbs, oldest first, and returns the healing that gets
+ * through to its health.
+ */
+export function swallowHealing(
+  context: Context<CombatState>,
+  unit: Unit,
+  amount: number,
+  ids: { sourceId: string; effectId: string },
+): number {
+  let left = amount;
+  for (const held of unit.effects.filter((effect) => effect.kind === 'healAbsorb')) {
+    if (left === 0) {
+      break;
+    }
+    const used = Math.min(left, held.remaining);
+    held.remaining -= used;
+    left -= used;
+    context.state.events.push({
+      type: 'healAbsorbed',
+      time: context.now,
+      ...ids,
+      targetId: unit.id,
+      absorbId: held.id,
+      amount: used,
+    });
+    if (held.remaining === 0) {
+      removeEffect(context, unit, held, 'consumed');
+    }
+  }
+  return left;
+}
+
+/** Healing a unit has still to get through before any reaches its health. */
+export const healingAbsorb = (unit: Unit) =>
+  unit.effects.reduce(
+    (total, effect) => total + (effect.kind === 'healAbsorb' ? effect.remaining : 0),
+    0,
+  );
+
 const isDispellable = (effect: StatusEffect) =>
   effect.dispellable && STATUS_KINDS[effect.kind].harmful;
 

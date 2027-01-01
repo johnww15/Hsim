@@ -88,6 +88,10 @@ export function fightSeries(
       if (bin) {
         bin.damage += event.amount;
       }
+    } else if (event.type === 'healAbsorbed' && event.sourceId === healerId) {
+      if (bin) {
+        bin.healing += event.amount;
+      }
     } else if (event.type === 'healing' && event.sourceId === healerId) {
       if (bin) {
         bin.healing += event.effective;

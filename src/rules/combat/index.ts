@@ -5,6 +5,7 @@ export {
   consume,
   consumeHealing,
   dispel,
+  healingAbsorb,
   takeSpread,
 } from './statuses/statusEffects';
 export { RESOURCE_IDS } from './resources/ids';

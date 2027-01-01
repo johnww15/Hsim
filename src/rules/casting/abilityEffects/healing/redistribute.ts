@@ -1,8 +1,10 @@
 import { z } from 'zod';
-import { consumeHealing } from '@/rules/combat';
-import { isAlive } from '@/rules/units';
+import { consumeHealing, healingAbsorb } from '@/rules/combat';
+import { isAlive, type Unit } from '@/rules/units';
 import { defineEffect, inParts, seconds } from '@/rules/casting/abilityEffects/effect';
 import { applyHealing, isHealingFrom, WHOLE_TICKS, wholeTicks } from './overTime';
+
+const isHurt = (unit: Unit) => unit.health < unit.maxHealth || healingAbsorb(unit) > 0;
 
 /**
  * Gathers all the caster's healing over time still to come, from everyone, and
@@ -23,7 +25,7 @@ export const redistributeEffect = defineEffect({
       return 'noHealingOverTime';
     }
     // Without anyone to take it, the healing stays where it is.
-    return team.every((unit) => unit.health === unit.maxHealth) ? 'nobodyHurt' : null;
+    return team.some(isHurt) ? null : 'nobodyHurt';
   },
   apply(context, effect, { effectId, sourceId }) {
     const team = context.state.units[sourceId]!.team;
@@ -34,7 +36,7 @@ export const redistributeEffect = defineEffect({
       (sum, unit) => sum + consumeHealing(context, unit.id, sourceId),
       0,
     );
-    const hurt = members.filter((unit) => unit.health < unit.maxHealth);
+    const hurt = members.filter(isHurt);
     if (total === 0 || hurt.length === 0) {
       return;
     }

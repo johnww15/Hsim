@@ -48,6 +48,17 @@ type CombatEventData =
       effective: number;
       overheal: number;
     }
+  /** Healing spent on an absorb instead of health. */
+  | {
+      type: 'healAbsorbed';
+      sourceId: string;
+      targetId: string;
+      /** The healing. */
+      effectId: string;
+      /** The absorb it was spent on. */
+      absorbId: string;
+      amount: number;
+    }
   /** Every cast that was paid for, whatever it cost. */
   | { type: 'abilityPaid'; sourceId: string; abilityId: string; cost: Cost }
   | {

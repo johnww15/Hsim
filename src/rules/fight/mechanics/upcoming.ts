@@ -1,7 +1,8 @@
 import type { Encounter, Severity } from '@/rules/fight/schema';
 
 /** Who an attack is going to hurt, and how. */
-export type Threat = 'tank' | 'single' | 'several' | 'everyone' | 'overTime' | 'soak' | 'avoid';
+export type Threat =
+  'tank' | 'single' | 'several' | 'everyone' | 'overTime' | 'absorb' | 'soak' | 'avoid';
 
 export interface UpcomingEvent {
   key: string;
@@ -24,6 +25,10 @@ export function threatOf(encounter: Encounter, entry: Encounter['mechanics'][num
   }
   if (entry.effects.some((effect) => effect.type === 'damageOverTime')) {
     return 'overTime';
+  }
+  // One that also hits is shown by who it hits.
+  if (entry.effects.every((effect) => effect.type === 'healAbsorb')) {
+    return 'absorb';
   }
   const hits = entry.pick === 'all' ? entry.targetIds.length : 1;
   if (hits === 1) {

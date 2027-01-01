@@ -44,7 +44,15 @@ interface QueuedCast {
 }
 
 export type StatusKind =
-  'shield' | 'healOverTime' | 'damageOverTime' | 'buff' | 'debuff' | 'spread' | 'weave' | 'charge';
+  | 'shield'
+  | 'healOverTime'
+  | 'damageOverTime'
+  | 'buff'
+  | 'debuff'
+  | 'spread'
+  | 'weave'
+  | 'charge'
+  | 'healAbsorb';
 
 /** What one spell readies for the next. */
 export const WEAVES = ['threaded', 'swift', 'strong', 'guarded', 'branching'] as const;

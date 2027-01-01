@@ -30,6 +30,23 @@ const ART: Record<
       </>
     ),
   },
+  maw: {
+    behind: rays(16, 82, 94),
+    front: (
+      <>
+        <circle
+          cx="100"
+          cy="100"
+          r="66"
+        />
+        {/* The hollow, ringed with teeth. */}
+        <path
+          className="emblem-cut"
+          d="M100 52l10 20 22-12-6 24 24 6-20 14 16 18-25 1 3 25-18-17-14 21-6-24-22 11 9-23-24-7 21-13-16-19 25 1-2-25 18 16z"
+        />
+      </>
+    ),
+  },
   bell: {
     behind: (
       <>
