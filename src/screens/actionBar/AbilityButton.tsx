@@ -2,7 +2,7 @@ import { Tooltip } from '@fluentui/react-components';
 import type { CSSProperties, ReactElement } from 'react';
 import type { Ability } from '../../rules/casting';
 import type { Look } from '../../content';
-import { AbilityIcon } from '../shared/AbilityIcon';
+import { AbilityIcon } from '../shared/icons/AbilityIcon';
 import { AbilityTooltip } from './tooltip/AbilityTooltip';
 import { costText } from './tooltip/costText';
 

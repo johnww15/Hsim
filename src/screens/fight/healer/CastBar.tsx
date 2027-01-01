@@ -1,6 +1,6 @@
 import type { Unit } from '../../../rules/units';
 import type { FightSnapshot } from '../../controller/fightController';
-import { Bar } from '../../shared/Bar';
+import { Bar } from '../../shared/bars/Bar';
 import { rejectionText } from '../../shared/rejectionText';
 
 const MESSAGE_MS = 1500;

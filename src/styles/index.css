@@ -4,17 +4,18 @@
  */
 @import './base.css';
 @import '../screens/fight/fight.css';
-@import '../screens/shared/bar.css';
+@import '../screens/shared/bars/bar.css';
 @import '../screens/fight/boss/boss.css';
 @import '../screens/fight/healer/healer.css';
 @import '../screens/fight/battlefield/group/group.css';
-@import '../screens/shared/colours.css';
+@import '../screens/shared/icons/colours.css';
 @import '../screens/fight/battlefield/battlefield.css';
 @import '../screens/fight/battlefield/grid/grid.css';
 @import '../screens/fight/battlefield/grid/gridEffects.css';
 @import '../screens/fight/battlefield/timeline/attackTimeline.css';
 @import '../screens/actionBar/actionBar.css';
 @import '../screens/actionBar/tooltip/tooltip.css';
+@import '../screens/shared/keyBindings/keyBindings.css';
 @import '../screens/overlays/menus/menus.css';
 @import '../screens/shared/mechanics/mechanics.css';
 @import '../screens/pregame/setup/setup.css';
@@ -22,7 +23,7 @@
 @import '../screens/pregame/setup/setupTabs.css';
 @import '../screens/pregame/setup/classes.css';
 @import '../screens/pregame/setup/matchup/matchup.css';
-@import '../screens/shared/change.css';
+@import '../screens/shared/changeMark/change.css';
 @import '../screens/postgame/report/results.css';
 @import '../screens/overlays/tutorial/tutorial.css';
 @import '../screens/postgame/replay/replay.css';

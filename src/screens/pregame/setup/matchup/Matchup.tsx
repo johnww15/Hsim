@@ -3,7 +3,7 @@ import { classById, type BossProfile } from '../../../../content';
 import { BossEmblem, ClassEmblem } from '../classPicker/ClassEmblem';
 import type { TabName } from '../tabs';
 import type { FightSnapshot } from '../../../controller/fightController';
-import { useChangeMark } from '../../../shared/useChangeMark';
+import { useChangeMark } from '../../../shared/changeMark/useChangeMark';
 
 interface SideProps {
   kind: string;

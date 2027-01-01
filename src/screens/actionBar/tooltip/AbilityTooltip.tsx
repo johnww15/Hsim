@@ -9,7 +9,7 @@ import {
   type Stat,
 } from '../../../rules/casting';
 import { HEALER_CLASSES, type Look } from '../../../content';
-import { AbilityIcon } from '../../shared/AbilityIcon';
+import { AbilityIcon } from '../../shared/icons/AbilityIcon';
 import { costText } from './costText';
 
 const TARGETS: Record<Ability['target'], string> = {

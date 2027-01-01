@@ -2,7 +2,7 @@ import type { FightController, FightSnapshot } from '../../controller/fightContr
 import type { useFightKeys } from '../../controller/useFightKeys';
 import { Results } from '../../postgame/report/Results';
 import type { DialogName } from './dialogName';
-import { KeyBindings } from './keyBindings/KeyBindings';
+import { KeyBindings } from '../../shared/keyBindings/KeyBindings';
 import { MechanicSwitches } from '../../shared/mechanics/MechanicSwitches';
 import { PauseMenu } from './PauseMenu';
 import { SettingsMenu } from './settings/SettingsMenu';

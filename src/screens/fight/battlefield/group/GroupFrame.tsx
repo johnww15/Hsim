@@ -1,7 +1,7 @@
 import { STATUS_KINDS } from '../../../../rules/combat';
 import type { ClassProfile } from '../../../../content';
 import { isAlive, type StatusEffect, type Unit } from '../../../../rules/units';
-import { Bar } from '../../../shared/Bar';
+import { Bar } from '../../../shared/bars/Bar';
 import { EffectSquare } from './EffectSquare';
 import { RoleIcon } from './RoleIcon';
 

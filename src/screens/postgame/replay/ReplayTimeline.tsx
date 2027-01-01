@@ -4,7 +4,7 @@ import type { Look } from '../../../content';
 import type { Unit } from '../../../rules/units';
 import type { FightSnapshot } from '../../controller/fightController';
 import { SPEEDS } from '../../shared/choices';
-import { AbilityIcon } from '../../shared/AbilityIcon';
+import { AbilityIcon } from '../../shared/icons/AbilityIcon';
 import { feedDistances } from './feedDistances';
 import { rejectionText } from '../../shared/rejectionText';
 

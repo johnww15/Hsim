@@ -1,4 +1,4 @@
-import type { Severity, Threat } from '../../rules/fight';
+import type { Severity, Threat } from '../../../rules/fight';
 
 const LABELS: Record<Threat, string> = {
   tank: 'Hits the tank',

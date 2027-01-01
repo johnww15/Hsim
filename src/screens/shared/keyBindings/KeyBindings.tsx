@@ -16,7 +16,7 @@ import {
   conflictingActions,
   type Bindings,
   type Chord,
-} from '../../../../browser/controls';
+} from '../../../browser/controls';
 
 interface KeyListProps {
   actions: { id: string; name: string }[];
