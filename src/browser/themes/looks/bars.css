@@ -48,3 +48,24 @@
 [data-bars='steel'] .group-frame:not([aria-pressed='true'], .group-frame-low) {
   border-color: #6e7480;
 }
+
+/* The slots of the action bar follow the bars. Their size stays the same. */
+[data-bars='glass'] .ability:not(.ability-empty) {
+  background-image: linear-gradient(
+    rgb(255 255 255 / 12%),
+    rgb(255 255 255 / 3%) 45%,
+    transparent 55%,
+    rgb(0 0 0 / 30%)
+  );
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 30%),
+    inset 0 -2px 0 rgb(0 0 0 / 40%);
+}
+
+[data-bars='steel'] .ability:not(.ability-empty) {
+  border-color: #6e7480;
+  border-radius: 0;
+  box-shadow:
+    inset 0 0 0 1px #000,
+    inset 0 0 0 2px rgb(255 255 255 / 18%);
+}
