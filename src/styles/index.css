@@ -3,6 +3,7 @@
  * first so the others can override it, and the themes come last.
  */
 @import './base.css';
+@import '../app/title.css';
 @import '../screens/fight/fight.css';
 @import '../screens/shared/bars/bar.css';
 @import '../screens/fight/boss/boss.css';

@@ -1,4 +1,3 @@
-import { Body1, Title3 } from '@fluentui/react-components';
 import { useState } from 'react';
 import { BOSSES } from '@/content';
 import { createBrowserBindingStore } from '@/browser/controls';
@@ -11,6 +10,7 @@ import {
   createBrowserSwitchStore,
 } from '@/browser/saving';
 import { createFightController, GameScreen } from '@/screens';
+import { Title } from './Title';
 
 export function App() {
   const [controller] = useState(() =>
@@ -30,10 +30,7 @@ export function App() {
 
   return (
     <main className="app">
-      <header className="title">
-        <Title3 as="h1">Healing Simulator</Title3>
-        <Body1 as="p">Keep your group alive!</Body1>
-      </header>
+      <Title />
       <GameScreen
         controller={controller}
         bindingStore={bindingStore}
