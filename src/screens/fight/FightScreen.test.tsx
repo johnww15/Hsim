@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 import { fireEvent, screen } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
-import { click, setup, tankFrame } from '../testing/testScreen';
+import { click, noPools, setup, tankFrame } from '../testing/testScreen';
 
 describe('FightScreen', () => {
   it('heals the clicked tank with the key', () => {
@@ -83,6 +83,16 @@ describe('FightScreen', () => {
 
     expect(screen.getByRole('heading', { name: 'Defeat' })).toBeInTheDocument();
     expect(screen.getByRole('button', { name: 'Watch replay' })).toBeInTheDocument();
+  });
+
+  it('tints the boss bars once the boss enrages', () => {
+    const { runFor } = setup({ ...noPools, enrage: { afterMs: 2000, damageMultiplier: 3 } });
+    const tinted = () => document.querySelector('.boss-bars-enraged');
+    runFor(1000);
+    expect(tinted()).toBeNull();
+
+    runFor(1500);
+    expect(tinted()).toContainElement(screen.getByRole('meter', { name: 'The Warden health' }));
   });
 
   it('shows defeat when the tank dies and can restart', () => {

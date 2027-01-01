@@ -58,6 +58,21 @@
   font-size: var(--fontSizeBase400);
 }
 
+.boss-bars {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacingVerticalXS);
+  border-radius: var(--borderRadiusMedium);
+}
+
+/* A wash and a glow, drawn outside the layout so that nothing moves. */
+.boss-bars-enraged {
+  background: rgb(255 60 50 / 16%);
+  box-shadow:
+    0 0 0 5px rgb(255 60 50 / 16%),
+    0 0 22px 8px rgb(255 60 50 / 55%);
+}
+
 /* Kept while empty, so nothing below jumps as a cast starts. */
 .boss-cast,
 .boss-cast .bar {

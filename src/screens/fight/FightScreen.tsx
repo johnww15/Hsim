@@ -5,9 +5,8 @@ import type { FightController } from '../controller/fightController';
 import { useFight } from '../controller/useFight';
 import { useFightKeys } from '../controller/useFightKeys';
 import { AbilityBar } from '../actionBar/AbilityBar';
-import { Bar } from '../shared/Bar';
 import { Battlefield } from './Battlefield';
-import { BossCastBar } from './BossCastBar';
+import { BossBars } from './BossBars';
 import { CastBar } from './CastBar';
 import { Countdown } from './Countdown';
 import { useCountdown } from './useCountdown';
@@ -48,7 +47,6 @@ export function FightScreen(props: FightScreenProps) {
   const { encounter, status, units, now } = snapshot;
 
   const healer = units[encounter.healerId]!;
-  const enemies = Object.values(units).filter((unit) => unit.team === 'enemy');
   const inProgress = status === 'running' || status === 'paused';
   const profile = classById(snapshot.classId)!;
   const countdown = useCountdown(
@@ -144,21 +142,7 @@ export function FightScreen(props: FightScreenProps) {
               className="fight"
               data-tour="boss"
             >
-              {enemies.map((enemy) => (
-                <div key={enemy.id}>
-                  <span>{enemy.name}</span>
-                  <Bar
-                    label={`${enemy.name} health`}
-                    value={enemy.health}
-                    max={enemy.maxHealth}
-                    kind="enemy"
-                  />
-                </div>
-              ))}
-              <BossCastBar
-                encounter={encounter}
-                now={now}
-              />
+              <BossBars snapshot={snapshot} />
               <FightStatus snapshot={snapshot} />
             </div>
           </div>
