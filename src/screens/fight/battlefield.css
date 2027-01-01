@@ -24,3 +24,36 @@
 .battlefield:has(.dodge-grid) > :last-child {
   justify-self: start;
 }
+
+/* In a fight, and not in the setup's preview, the three are drawn larger to fill the window. */
+.stage-centre .dodge-grid {
+  --grid-width: 326px;
+}
+
+.stage-centre .group {
+  grid-auto-columns: 250px;
+}
+
+.stage-centre .group-frame {
+  height: 62px;
+}
+
+.stage-centre .group-name {
+  font-size: var(--fontSizeBase400);
+}
+
+.stage-centre .group-frame .bar-text {
+  font-size: var(--fontSizeBase300);
+}
+
+.stage-centre .timeline {
+  width: 300px;
+}
+
+.stage-centre .timeline-track {
+  height: 278px;
+}
+
+.stage-centre .timeline-event {
+  font-size: var(--fontSizeBase300);
+}

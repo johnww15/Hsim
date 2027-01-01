@@ -49,6 +49,15 @@
   background: #a4262c;
 }
 
+/* The largest bar on the screen, with the room the title leaves. */
+.stage-top .bar-enemy {
+  height: 36px;
+}
+
+.stage-top .bar-enemy .bar-text {
+  font-size: var(--fontSizeBase400);
+}
+
 /* Kept while empty, so nothing below jumps as a cast starts. */
 .boss-cast,
 .boss-cast .bar {

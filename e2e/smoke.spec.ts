@@ -80,6 +80,7 @@ test('nothing moves as a fight starts and pauses, centred in a tall window', asy
   await expect(page.getByRole('complementary', { name: 'Timeline' })).toBeVisible();
 
   expect((await bar.boundingBox())!.y).toBe(before);
+  await expect(page.locator('.title')).toBeHidden();
 
   const clock = page.locator('.fight-status');
   const clockAt = (await clock.boundingBox())!.y;
