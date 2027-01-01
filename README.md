@@ -36,12 +36,13 @@ The browser test needs Chromium once: `pnpm exec playwright install chromium`.
 |---|---|
 | `src/rules` | How combat works, with no screen. `clock`, `units`, `combat`, `casting`, `fight` and `reports` |
 | `src/content` | What is tuned and added to: healer classes in `classes`, bosses in `bosses` |
-| `src/screens` | What the player sees, one folder for each area, such as `setup`, `fight`, `replay` and `tutorial` |
+| `src/screens` | What the player sees, grouped by when it is on screen: `pregame`, `fight`, `postgame`, the `actionBar` that stays, and `overlays` that open on top |
 | `src/screens/controller` | Runs a fight and hands the screen a copy of it to draw |
 | `src/browser` | What needs the browser: key `controls`, `saving` and `themes` |
 | `src/app` | Puts it all together |
 
-Each folder under `rules` and `browser` is entered through its `index.ts`. Tests sit beside the
+Each folder under `rules` and `browser` is entered through its `index.ts`. Larger folders have
+sub-folders named for their subject, such as `screens/pregame/setup/bossPicker`. Tests sit beside the
 code they test, and browser tests are in `e2e`.
 
 ## Rules the tooling enforces

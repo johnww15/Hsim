@@ -3,7 +3,7 @@ import { fireEvent, render, screen } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
 import { firstFight } from '../../content';
 import { createFightController } from '../controller/fightController';
-import { FightScreen } from '../fight/FightScreen';
+import { GameScreen } from '../GameScreen';
 import { noPools, setup, tankFrame } from '../testing/testScreen';
 
 describe('action bar', () => {
@@ -59,7 +59,7 @@ describe('action bar', () => {
   });
 
   it('hints at each ability in the list for a slot', async () => {
-    render(<FightScreen controller={createFightController(firstFight)} />);
+    render(<GameScreen controller={createFightController(firstFight)} />);
     fireEvent.click(screen.getByRole('button', { name: /^Heal, key 1,/ }));
     fireEvent.pointerEnter(screen.getByRole('menuitem', { name: 'Instant Heal' }));
 
@@ -69,7 +69,7 @@ describe('action bar', () => {
   });
 
   it('marks the abilities that have no slot, but not Empty', () => {
-    render(<FightScreen controller={createFightController(firstFight)} />);
+    render(<GameScreen controller={createFightController(firstFight)} />);
     pick(/^Heal, key 1,/, 'Empty');
     fireEvent.click(screen.getByRole('button', { name: /^Empty slot, key 1/ }));
 
@@ -81,7 +81,7 @@ describe('action bar', () => {
 
   it('casts whatever was put on a slot, on the slot key', () => {
     const controller = createFightController(firstFight);
-    render(<FightScreen controller={controller} />);
+    render(<GameScreen controller={controller} />);
     pick(/^Heal, key 1,/, 'Empty');
     pick(/^Empty slot, key 9/, 'Heal');
 

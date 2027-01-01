@@ -10,7 +10,7 @@ import {
 import { createUnit, isAlive } from '../units';
 import type { Context, Rules } from '../clock';
 import type { Encounter } from './schema';
-import { startPool } from './pools';
+import { startPool } from './mechanics/pools';
 
 export type FightAction =
   { type: 'cast'; abilityId: string; targetId: string } | { type: 'move'; direction: Direction };

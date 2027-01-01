@@ -3,8 +3,8 @@ import type { CSSProperties, ReactElement } from 'react';
 import type { Ability } from '../../rules/casting';
 import type { Look } from '../../content';
 import { AbilityIcon } from '../shared/AbilityIcon';
-import { AbilityTooltip } from './AbilityTooltip';
-import { costText } from './costText';
+import { AbilityTooltip } from './tooltip/AbilityTooltip';
+import { costText } from './tooltip/costText';
 
 interface AbilityButtonProps {
   ability: Ability;

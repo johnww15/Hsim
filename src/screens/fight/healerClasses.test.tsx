@@ -2,12 +2,12 @@
 import { act, fireEvent, render, screen } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
 import { createFightController } from '../controller/fightController';
-import { FightScreen } from './FightScreen';
+import { GameScreen } from '../GameScreen';
 import { click, noPools, tankFrame } from '../testing/testScreen';
 
 function chooseChronomender() {
   const controller = createFightController(noPools, undefined, () => 1);
-  render(<FightScreen controller={controller} />);
+  render(<GameScreen controller={controller} />);
   click('The Chronomender');
   const runFor = (ms: number) =>
     act(() => {

@@ -10,7 +10,7 @@ import {
   createBrowserGridStore,
   createBrowserSwitchStore,
 } from '../browser/saving';
-import { createFightController, FightScreen } from '../screens';
+import { createFightController, GameScreen } from '../screens';
 
 export function App() {
   const [controller] = useState(() =>
@@ -34,7 +34,7 @@ export function App() {
         <Title3 as="h1">Healing Simulator</Title3>
         <Body1 as="p">Keep your group alive!</Body1>
       </header>
-      <FightScreen
+      <GameScreen
         controller={controller}
         bindingStore={bindingStore}
         countMs={1000}

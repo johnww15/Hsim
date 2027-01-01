@@ -1,0 +1,51 @@
+.bar {
+  position: relative;
+  height: 24px;
+  overflow: hidden;
+  border-radius: var(--borderRadiusMedium);
+  background: var(--colorNeutralBackground5);
+}
+
+.bar-fill {
+  height: 100%;
+}
+
+.bar-health .bar-fill {
+  background: #2e7d32;
+}
+
+.bar-strain .bar-fill {
+  background: #a3324a;
+}
+
+.bar-mana .bar-fill {
+  background: #1f5fbf;
+}
+
+.bar-cast .bar-fill {
+  background: #9a6a00;
+}
+
+.bar-enemy .bar-fill {
+  background: #a4262c;
+}
+
+.bar-shield {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  border: 2px solid #cfe8ff;
+  border-radius: var(--borderRadiusSmall);
+  background: repeating-linear-gradient(135deg, rgb(207 232 255 / 55%) 0 4px, transparent 4px 8px);
+}
+
+.bar-text {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: #fff;
+  text-shadow: 0 1px 2px #000;
+  font-size: var(--fontSizeBase200);
+  font-variant-numeric: tabular-nums;
+}
