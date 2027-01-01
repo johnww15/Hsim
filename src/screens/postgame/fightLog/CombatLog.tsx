@@ -5,7 +5,7 @@ import { clock, namesIn, steadyIds } from './reportNames';
 /** The most lines shown, keeping the latest, which is where a loss is decided. */
 const LIMIT = 500;
 
-export function FightLog({ report }: { report: FightReport }) {
+export function CombatLog({ report }: { report: FightReport }) {
   const { events, abilities } = report;
   const entries = combatLog(events, {
     ...namesIn(report),

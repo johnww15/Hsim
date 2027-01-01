@@ -25,7 +25,7 @@
 @import '../screens/pregame/setup/classes.css';
 @import '../screens/pregame/setup/matchup/matchup.css';
 @import '../screens/shared/changeMark/change.css';
-@import '../screens/postgame/report/results.css';
+@import '../screens/postgame/fightLog/fightLog.css';
 @import '../screens/overlays/tutorial/tutorial.css';
 @import '../screens/postgame/replay/replay.css';
 @import '../browser/themes/looks/stronghold.css';

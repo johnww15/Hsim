@@ -34,15 +34,15 @@ const blow = {
   effects: [{ type: 'damage' as const, amount: 5000 }],
 };
 
-describe('results', () => {
+describe('fight log', () => {
   it('shows statistics and the log once a fight is over', () => {
     const { runFor } = setup();
-    expect(screen.queryByRole('button', { name: 'Results' })).not.toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: 'Fight log' })).not.toBeInTheDocument();
     fireEvent.click(tankFrame());
     fireEvent.keyDown(window, { code: 'Digit3' });
     runFor(60_000);
 
-    fireEvent.click(screen.getByRole('button', { name: 'Results' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Fight log' }));
     expect(screen.getByRole('table', { name: 'Abilities' })).toHaveTextContent('Instant Heal1400');
     expect(screen.getByRole('table', { name: 'Group' })).toHaveTextContent('Tank');
     const graph = screen.getByRole('img', { name: 'Damage and healing over time' });
@@ -61,10 +61,10 @@ describe('results', () => {
   it('says there is more to scroll to until the end is reached', () => {
     const { runFor } = setup();
     runFor(60_000);
-    fireEvent.click(screen.getByRole('button', { name: 'Results' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Fight log' }));
     const table = screen.getByRole('table', { name: 'Abilities' });
     // Nothing is laid out here, so the sizes are given.
-    const content = table.closest<HTMLElement>('.results-content')!;
+    const content = table.closest<HTMLElement>('.fight-log-content')!;
     Object.defineProperties(content, {
       scrollHeight: { value: 600 },
       clientHeight: { value: 400 },
@@ -77,18 +77,18 @@ describe('results', () => {
     expect(screen.queryByText('More below ↓')).not.toBeInTheDocument();
   });
 
-  it('hits with nothing selected, and gets a damage column in the results', () => {
+  it('hits with nothing selected, and gets a damage column in the fight log', () => {
     const { runFor, meter } = setup({ ...noPools, abilities: [smite] });
     fireEvent.keyDown(window, { code: 'Digit1' });
     expect(meter('The Warden health')).toBe(71_500);
 
     runFor(60_000);
-    click('Results');
+    click('Fight log');
     expect(screen.getByRole('table', { name: 'Abilities' })).toHaveTextContent('Damage');
     expect(screen.getByRole('table', { name: 'Abilities' })).toHaveTextContent('Smite1000500');
   });
 
-  it('gets a moved column in the results, and no damage column', () => {
+  it('gets a moved column in the fight log, and no damage column', () => {
     const { runFor, meter } = setup({ ...noPools, abilities: [transfer], mechanics: [blow] });
     fireEvent.click(tankFrame());
     runFor(200);
@@ -97,7 +97,7 @@ describe('results', () => {
 
     // The second blow, after the enrage, kills the tank and ends the fight.
     runFor(600_000);
-    click('Results');
+    click('Fight log');
     const table = screen.getByRole('table', { name: 'Abilities' });
     expect(table).toHaveTextContent('Moved');
     expect(table).not.toHaveTextContent('Damage');

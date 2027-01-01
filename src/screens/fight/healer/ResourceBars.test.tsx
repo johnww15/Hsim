@@ -24,7 +24,7 @@ const owing = {
 };
 
 describe('a healer with strain instead of mana', () => {
-  it('shows its bar and cost, and counts it in the results', () => {
+  it('shows its bar and cost, and counts it in the fight log', () => {
     const { runFor, meter } = setup(owing);
     expect(screen.queryByRole('meter', { name: 'Mana' })).not.toBeInTheDocument();
     expect(meter('Strain')).toBe(0);

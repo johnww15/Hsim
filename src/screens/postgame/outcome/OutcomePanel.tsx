@@ -7,7 +7,7 @@ interface OutcomePanelProps {
   canReplay: boolean;
   onPlayAgain: () => void;
   onWatchReplay: () => void;
-  onResults: () => void;
+  onFightLog: () => void;
   onChangeSetup: () => void;
 }
 
@@ -30,7 +30,7 @@ export function OutcomePanel(props: OutcomePanelProps) {
           Try again
         </Button>
         {canReplay && <Button onClick={props.onWatchReplay}>Watch replay</Button>}
-        <Button onClick={props.onResults}>Results</Button>
+        <Button onClick={props.onFightLog}>Fight log</Button>
         <Button onClick={props.onChangeSetup}>Change setup</Button>
       </div>
     </section>
