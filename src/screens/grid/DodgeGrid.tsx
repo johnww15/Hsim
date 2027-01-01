@@ -48,14 +48,15 @@ export function DodgeGrid({ size, position, pools, now, landings, bump }: DodgeG
       {Array.from({ length: size * size }, (_, square) => {
         const here = { x: square % size, y: Math.floor(square / size) };
         const pool = pools.find((entry) => covers(entry.squares, here));
+        const occupied = here.x === position.x && here.y === position.y;
         return (
           <div
             key={square}
-            className="dodge-square"
+            className={occupied ? 'dodge-square dodge-here' : 'dodge-square'}
           >
             {pool && (
               <span
-                className={`pool pool-${pool.kind}${here.x === position.x && here.y === position.y ? ' pool-held' : ''}`}
+                className={`pool pool-${pool.kind}${occupied ? ' pool-held' : ''}`}
                 style={{ '--left': timeLeft(pool, now) } as CSSProperties}
               />
             )}

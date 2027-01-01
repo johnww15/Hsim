@@ -14,7 +14,18 @@
   place-items: center;
   border: 1px solid var(--colorNeutralStroke2);
   border-radius: var(--borderRadiusMedium);
-  background: var(--colorNeutralBackground3);
+  background-color: var(--colorNeutralBackground3);
+
+  /* Sunken a little: shaded along the top, lit along the bottom. Themes add their own floor. */
+  box-shadow:
+    inset 0 2px 5px #0007,
+    inset 0 -1px 0 #ffffff1c;
+}
+
+/* The square the player is on is lifted a little. */
+.dodge-square.dodge-here {
+  border-color: var(--colorNeutralForeground3);
+  filter: brightness(1.25);
 }
 
 /* Things laid over the grid, each the size of a square and placed by its column and row. */
