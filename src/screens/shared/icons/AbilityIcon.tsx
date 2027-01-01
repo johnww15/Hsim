@@ -1,4 +1,4 @@
-import type { IconName } from '../../content';
+import type { IconName } from '../../../content';
 
 /** Drawn in a box 14 across. A hole is drawn against the run of its outline. */
 const PATHS: Record<IconName, string> = {

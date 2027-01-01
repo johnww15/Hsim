@@ -1,5 +1,5 @@
 import type { FightSnapshot } from '../../controller/fightController';
-import { Bar } from '../../shared/Bar';
+import { Bar } from '../../shared/bars/Bar';
 import { BossCastBar } from './BossCastBar';
 
 /** The boss's health and cast bars, tinted red once it has enraged. */

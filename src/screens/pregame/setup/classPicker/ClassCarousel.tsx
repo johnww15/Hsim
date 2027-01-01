@@ -1,7 +1,7 @@
 import { Switch } from '@fluentui/react-components';
 import { useState } from 'react';
 import { HEALER_CLASSES, type ClassProfile } from '../../../../content';
-import { AbilityIcon } from '../../../shared/AbilityIcon';
+import { AbilityIcon } from '../../../shared/icons/AbilityIcon';
 import { Carousel } from '../Carousel';
 import { ClassEmblem } from './ClassEmblem';
 

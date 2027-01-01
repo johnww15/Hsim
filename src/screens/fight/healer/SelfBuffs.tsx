@@ -2,7 +2,7 @@ import { WEAVE_SHORT, WEAVE_TEXT } from '../../../rules/casting';
 import { STATUS_KINDS } from '../../../rules/combat';
 import type { ClassProfile } from '../../../content';
 import type { StatusEffect, Unit } from '../../../rules/units';
-import { AbilityIcon } from '../../shared/AbilityIcon';
+import { AbilityIcon } from '../../shared/icons/AbilityIcon';
 
 /** A few words for the screen, and the whole of it for whoever hovers. */
 function wordsFor({ weave, remaining }: StatusEffect) {

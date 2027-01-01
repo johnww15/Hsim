@@ -1,6 +1,6 @@
 import type { CSSProperties } from 'react';
 import { upcomingEvents, type Encounter, type UpcomingEvent } from '../../../../rules/fight';
-import { ThreatIcon } from '../../../shared/ThreatIcon';
+import { ThreatIcon } from '../../../shared/icons/ThreatIcon';
 
 /** How far ahead the track reaches. */
 const WINDOW_MS = 20_000;
