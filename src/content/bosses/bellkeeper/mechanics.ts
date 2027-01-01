@@ -66,7 +66,7 @@ const attacks = [
     ...toll,
     id: 'fallingBell',
     severity: 'medium' as const,
-    threats: ['movement' as const, 'randomness' as const],
+    threats: ['movement' as const],
     name: 'Falling Bell',
     description: 'Red pool: move out, or take a medium hit',
     firstMs: 40_000,

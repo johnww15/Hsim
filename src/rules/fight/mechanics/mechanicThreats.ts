@@ -17,8 +17,6 @@ export const MECHANIC_THREATS = [
   'dispelling',
   // Somewhere the healer has to move to or from.
   'movement',
-  // Targets, timing or places that change from one attempt to the next.
-  'randomness',
 ] as const;
 
 export type MechanicThreat = (typeof MECHANIC_THREATS)[number];

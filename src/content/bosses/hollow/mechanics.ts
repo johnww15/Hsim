@@ -68,7 +68,7 @@ const attacks = [
     ...attack,
     id: 'devour',
     severity: 'hard' as const,
-    threats: ['absorb' as const, 'randomness' as const],
+    threats: ['absorb' as const],
     name: 'Devour',
     description: 'Hard healing absorb on a random non-tank ally',
     firstMs: 24_000,

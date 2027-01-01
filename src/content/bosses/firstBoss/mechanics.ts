@@ -62,7 +62,7 @@ const attacks = [
   {
     id: 'ambush',
     severity: 'medium' as const,
-    threats: ['burst' as const, 'randomness' as const],
+    threats: ['burst' as const],
     switchable: true,
     name: 'Ambush',
     description: 'Medium hit on a random non-tank ally',
@@ -91,7 +91,7 @@ const attacks = [
   {
     id: 'rift',
     severity: 'light' as const,
-    threats: ['burst' as const, 'movement' as const, 'randomness' as const],
+    threats: ['burst' as const, 'movement' as const],
     switchable: true,
     name: 'Rift',
     description: 'Blue pool: stand in it or take light group-wide damage',
@@ -106,7 +106,7 @@ const attacks = [
   {
     id: 'eruption',
     severity: 'medium' as const,
-    threats: ['movement' as const, 'randomness' as const],
+    threats: ['movement' as const],
     switchable: true,
     name: 'Eruption',
     description: 'Red pool: move out, or take a medium hit',
@@ -121,7 +121,7 @@ const attacks = [
   {
     id: 'venom',
     severity: 'light' as const,
-    threats: ['dispelling' as const, 'randomness' as const],
+    threats: ['dispelling' as const],
     switchable: true,
     name: 'Venom',
     description: 'Random ally receives a light dispellable DoT',
