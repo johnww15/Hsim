@@ -1,0 +1,208 @@
+/* Movement: a stretch along the way travelled, a fading mark left behind, a knock at the edge. */
+.dodge-player.stretch-x {
+  animation: dodge-stretch-x 160ms ease-out;
+}
+
+.dodge-player.stretch-y {
+  animation: dodge-stretch-y 160ms ease-out;
+}
+
+.dodge-player.bump-up {
+  --knock: 0 -18%;
+
+  animation: dodge-bump 160ms ease-out;
+}
+
+.dodge-player.bump-down {
+  --knock: 0 18%;
+
+  animation: dodge-bump 160ms ease-out;
+}
+
+.dodge-player.bump-left {
+  --knock: -18% 0;
+
+  animation: dodge-bump 160ms ease-out;
+}
+
+.dodge-player.bump-right {
+  --knock: 18% 0;
+
+  animation: dodge-bump 160ms ease-out;
+}
+
+.dodge-trail::before {
+  content: '';
+  width: 30%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #ffffff;
+  opacity: 0;
+  animation: dodge-trail 260ms ease-out;
+}
+
+/* Standing in a pool that has yet to land. A steady blue glow means stay, a pulsing red one move. */
+.pool-held {
+  --edge-width: 5px;
+}
+
+.pool-soak.pool-held {
+  --pool-edge: #ffffff;
+
+  box-shadow: 0 0 12px 2px #338ced;
+}
+
+.pool-avoid.pool-held {
+  --pool-edge: #ffc2c2;
+
+  animation: dodge-pulse 500ms ease-in-out infinite alternate;
+}
+
+/* A landing. Handled ones are quiet; a mistake is the louder signal. */
+.landing::before {
+  content: '';
+  width: 84%;
+  aspect-ratio: 1;
+  box-sizing: border-box;
+  border-radius: 50%;
+  opacity: 0;
+}
+
+.landing-soak-handled::before {
+  border: 3px solid #8cc4ff;
+  animation: dodge-ripple 500ms linear;
+}
+
+.landing-avoid-handled::before {
+  background: #d63b3c;
+  animation: dodge-fade 350ms ease-out;
+}
+
+.landing-soak-missed::before,
+.landing-avoid-missed::before {
+  background: #ff3b3d;
+  box-shadow: 0 0 16px #ff3b3d;
+  animation: dodge-burst 500ms ease-out;
+}
+
+/* A soak nobody stood in shakes the grid; being caught in a pool shakes the player. */
+.dodge-shake {
+  animation: dodge-shake 300ms linear;
+}
+
+.dodge-marker > .dodge-hit {
+  animation: dodge-shake 300ms linear;
+}
+
+.dodge-hit .dodge-player {
+  background: #ff3b3d;
+  box-shadow: 0 0 12px #ff3b3d;
+}
+
+@keyframes dodge-stretch-x {
+  40% {
+    scale: 1.35 0.75;
+  }
+}
+
+@keyframes dodge-stretch-y {
+  40% {
+    scale: 0.75 1.35;
+  }
+}
+
+@keyframes dodge-bump {
+  40% {
+    translate: var(--knock);
+  }
+}
+
+@keyframes dodge-trail {
+  from {
+    opacity: 0.5;
+  }
+
+  to {
+    opacity: 0;
+    scale: 0.4;
+  }
+}
+
+@keyframes dodge-pulse {
+  from {
+    box-shadow: 0 0 4px 0 #ff3b3d;
+  }
+
+  to {
+    box-shadow: 0 0 14px 4px #ff3b3d;
+  }
+}
+
+@keyframes dodge-ripple {
+  from {
+    opacity: 1;
+    scale: 0.4;
+  }
+
+  to {
+    opacity: 0;
+    scale: 1.5;
+  }
+}
+
+@keyframes dodge-fade {
+  from {
+    opacity: 0.45;
+  }
+
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes dodge-burst {
+  from {
+    opacity: 0.95;
+    scale: 0.6;
+  }
+
+  to {
+    opacity: 0;
+    scale: 1.2;
+  }
+}
+
+@keyframes dodge-shake {
+  20%,
+  60% {
+    translate: -5px 0;
+  }
+
+  40%,
+  80% {
+    translate: 5px 0;
+  }
+}
+
+/* Colour still tells what happened; nothing slides, shakes or grows. */
+@media (prefers-reduced-motion: reduce) {
+  .dodge-marker {
+    transition: none;
+  }
+
+  .dodge-player,
+  .dodge-trail::before,
+  .pool-avoid.pool-held,
+  .dodge-shake,
+  .dodge-marker > .dodge-hit {
+    animation: none !important;
+  }
+
+  .pool-avoid.pool-held {
+    box-shadow: 0 0 10px 2px #ff3b3d;
+  }
+
+  .landing::before {
+    animation-name: dodge-fade !important;
+  }
+}

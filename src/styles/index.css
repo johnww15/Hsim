@@ -8,6 +8,7 @@
 @import '../screens/shared/colours.css';
 @import '../screens/fight/battlefield.css';
 @import '../screens/grid/grid.css';
+@import '../screens/grid/gridEffects.css';
 @import '../screens/attackTimeline/attackTimeline.css';
 @import '../screens/actionBar/actionBar.css';
 @import '../screens/actionBar/tooltip.css';

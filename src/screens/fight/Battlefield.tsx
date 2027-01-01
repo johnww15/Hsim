@@ -1,6 +1,7 @@
 import type { ClassProfile } from '../../content';
 import type { FightSnapshot } from '../controller/fightController';
 import { DodgeGrid } from '../grid/DodgeGrid';
+import type { Bump } from '../grid/useMarkerMotion';
 import { Timeline } from '../attackTimeline/Timeline';
 import { GroupFrame } from '../group/GroupFrame';
 
@@ -11,11 +12,13 @@ interface BattlefieldProps {
   targetId: string;
   onSelect: (unitId: string) => void;
   onHover: (unitId: string) => void;
+  /** The latest push against the edge of the grid. */
+  bump?: Bump | null;
 }
 
 /** The group, the grid unless it is off, and what is coming. */
 export function Battlefield(props: BattlefieldProps) {
-  const { snapshot, profile, abilityName, targetId, onSelect, onHover } = props;
+  const { snapshot, profile, abilityName, targetId, onSelect, onHover, bump } = props;
   const { encounter, units, now } = snapshot;
   const group = Object.values(units).filter((unit) => unit.team === 'group');
 
@@ -44,6 +47,8 @@ export function Battlefield(props: BattlefieldProps) {
           position={units[encounter.healerId]!.position}
           pools={snapshot.pools}
           now={now}
+          landings={snapshot.landings}
+          bump={bump}
         />
       )}
       <Timeline

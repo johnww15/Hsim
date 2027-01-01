@@ -2,6 +2,7 @@
 .dodge-grid {
   --square: calc((var(--grid-width, 264px) - (var(--grid-size) - 1) * 4px) / var(--grid-size));
 
+  position: relative;
   display: grid;
   grid-template-columns: repeat(var(--grid-size), var(--square));
   grid-auto-rows: var(--square);
@@ -16,14 +17,39 @@
   background: var(--colorNeutralBackground3);
 }
 
-/* The marker and a pool share a square, the marker on top. */
-.dodge-square > * {
+/* Things laid over the grid, each the size of a square and placed by its column and row. */
+.dodge-at {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: grid;
+  place-items: center;
+  width: var(--square);
+  height: var(--square);
+  translate: calc(var(--x) * (var(--square) + 4px)) calc(var(--y) * (var(--square) + 4px));
+  pointer-events: none;
+}
+
+.dodge-at *,
+.dodge-at::before {
   grid-area: 1 / 1;
 }
 
-/* White with a dark edge, so it shows on either pool. */
-.dodge-player {
+/* The slide is for show only: the fight has already moved the player. */
+.dodge-marker {
   z-index: 1;
+  transition: translate 100ms ease-out;
+}
+
+.dodge-marker > span {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+}
+
+/* White with a dark edge, so it shows on either pool. */
+.dodge-marker .dodge-player {
   width: 40%;
   aspect-ratio: 1;
   box-sizing: border-box;
@@ -33,22 +59,38 @@
 }
 
 .pool {
+  --edge-width: 4px;
+
   position: relative;
   width: 84%;
   aspect-ratio: 1;
-  box-sizing: border-box;
-  border: 2px solid var(--pool-edge);
   border-radius: 50%;
 }
 
-/* The outline marks the square until the pool lands; the fill shrinks as time runs out. */
+/* Sits inside the edge. It shows the kind of pool, and stays put. */
 .pool::before {
+  content: '';
+  position: absolute;
+  inset: 6px;
+  border-radius: 50%;
+  background: var(--pool-fill);
+}
+
+/* The edge is the timer: it empties clockwise, outside anything standing on the pool. */
+.pool::after {
   content: '';
   position: absolute;
   inset: 0;
   border-radius: 50%;
-  background: var(--pool-fill);
-  scale: var(--left);
+  background: conic-gradient(
+    color-mix(in srgb, var(--pool-edge) 22%, transparent) calc((1 - var(--left)) * 1turn),
+    var(--pool-edge) 0
+  );
+  mask: radial-gradient(
+    farthest-side,
+    transparent calc(100% - var(--edge-width)),
+    #000 calc(100% - var(--edge-width) + 0.5px)
+  );
 }
 
 /* The two differ in shading and edge as well as colour. */
@@ -58,6 +100,6 @@
 }
 
 .pool-avoid {
-  --pool-edge: #d63b3c;
-  --pool-fill: #d63b3c;
+  --pool-edge: #ff5a5b;
+  --pool-fill: rgb(214 59 60 / 65%);
 }
