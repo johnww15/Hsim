@@ -3,8 +3,8 @@ import { isAlive, type Unit, type Weave } from '../units';
 import type { Context } from '../clock';
 import { actsOnce, performEffect, refusalOf } from './abilityEffects';
 import { pay } from './costs';
-import { spreadTo } from './spread';
-import { aimedBy, isValidTarget, targetOf, teamOf } from './targeting';
+import { spreadTo } from './targets/spread';
+import { aimedBy, isValidTarget, targetOf, teamOf } from './targets/targeting';
 import type { Ability } from './schema';
 import {
   boostOf,

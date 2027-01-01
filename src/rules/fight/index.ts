@@ -5,7 +5,7 @@ export {
   MECHANIC_CATEGORIES,
   type MechanicCategory,
   type MechanicCategoryId,
-} from './mechanicCategories';
+} from './mechanics/mechanicCategories';
 export {
   attemptSchema,
   pressesIn,
@@ -14,6 +14,10 @@ export {
   skippedCasts,
   type Attempt,
   type Refusal,
-} from './attempt';
-export { threatOf, upcomingEvents, type Threat, type UpcomingEvent } from './upcoming';
-export { MECHANIC_THREATS, silencedThreats, type MechanicThreat } from './mechanicThreats';
+} from './attempts/attempt';
+export { threatOf, upcomingEvents, type Threat, type UpcomingEvent } from './mechanics/upcoming';
+export {
+  MECHANIC_THREATS,
+  silencedThreats,
+  type MechanicThreat,
+} from './mechanics/mechanicThreats';

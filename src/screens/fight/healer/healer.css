@@ -1,0 +1,98 @@
+.cast-area {
+  min-height: 56px;
+}
+
+.cast-slot {
+  position: relative;
+  height: 24px;
+  margin-bottom: var(--spacingVerticalXS);
+}
+
+/* Buffs from the left. */
+.cast-notes {
+  position: relative;
+  height: 24px;
+}
+
+/* In the middle of an empty slot, and at the end of a bar with a cast on it. */
+.cast-message {
+  position: absolute;
+  inset: 2px auto 2px 50%;
+  translate: -50%;
+  margin: 0;
+  white-space: nowrap;
+}
+
+.bar ~ .cast-message {
+  inset: 2px 2px 2px auto;
+  translate: none;
+}
+
+/* Pops in with the press, then fades while it is still there to be read. */
+.cast-message span {
+  display: block;
+  padding: 0 var(--spacingHorizontalS);
+  border-radius: var(--borderRadiusMedium);
+  background: rgb(0 0 0 / 80%);
+  color: #ff8a80;
+  font-size: var(--fontSizeBase200);
+  font-weight: var(--fontWeightSemibold);
+  line-height: 20px;
+  animation: refused 1500ms ease-out forwards;
+}
+
+@keyframes refused {
+  from {
+    opacity: 0;
+    scale: 1.25;
+  }
+
+  8%,
+  55% {
+    opacity: 1;
+    scale: 1;
+  }
+
+  to {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cast-message span {
+    animation: none;
+  }
+}
+
+.self-buffs {
+  position: absolute;
+  inset: 0 auto 0 0;
+  display: flex;
+  align-items: center;
+  gap: var(--spacingHorizontalM);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--fontSizeBase200);
+  font-weight: var(--fontWeightSemibold);
+}
+
+.self-buffs li {
+  display: flex;
+  align-items: center;
+  gap: var(--spacingHorizontalXS);
+}
+
+.self-buff-icon {
+  display: grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  border-radius: var(--borderRadiusSmall);
+  background: var(--effect-colour);
+}
+
+.self-buff-icon .ability-icon {
+  width: 14px;
+  height: 14px;
+}

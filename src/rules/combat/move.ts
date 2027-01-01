@@ -1,6 +1,6 @@
 import { isAlive } from '../units';
 import type { Context } from '../clock';
-import { cancelCast } from './resolve';
+import { cancelCast } from './health/resolve';
 import type { CombatState } from './state';
 
 const STEPS = {

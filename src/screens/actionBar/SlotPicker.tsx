@@ -11,7 +11,7 @@ import type { Ability } from '../../rules/casting';
 import type { ClassProfile } from '../../content';
 import type { ActionBar } from '../../browser/saving/barStore';
 import { AbilityIcon } from '../shared/AbilityIcon';
-import { AbilityHint } from './AbilityTooltip';
+import { AbilityHint } from './tooltip/AbilityTooltip';
 
 interface SlotPickerProps {
   abilities: Ability[];

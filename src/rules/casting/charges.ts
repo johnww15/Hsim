@@ -1,7 +1,7 @@
 import { applyEffect, consume, type CombatState } from '../combat';
 import { isAlive, type StatusEffect, type Unit } from '../units';
 import type { Context } from '../clock';
-import { healSparing } from './abilityEffects/sparing';
+import { healSparing } from './abilityEffects/healing/sparing';
 
 const share = (unit: Unit) => unit.health / unit.maxHealth;
 

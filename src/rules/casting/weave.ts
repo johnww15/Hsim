@@ -3,7 +3,7 @@ import { isAlive, type Unit, type Weave } from '../units';
 import type { Context } from '../clock';
 import type { Boost } from './abilityEffects/effect';
 import { inParts } from './abilityEffects/effect';
-import { applyHealing } from './abilityEffects/overTime';
+import { applyHealing } from './abilityEffects/healing/overTime';
 import type { Ability } from './schema';
 
 /* Placeholder numbers, to be tuned by playing. The words below are made from them. */

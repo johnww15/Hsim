@@ -1,7 +1,7 @@
 import { act, fireEvent, render, screen } from '@testing-library/react';
 import { firstFight } from '../../content';
 import { createFightController } from '../controller/fightController';
-import { FightScreen } from '../fight/FightScreen';
+import { GameScreen } from '../GameScreen';
 
 /** Pools need stepping out of the way, which most of these tests are not about. */
 export const noPools = {
@@ -15,7 +15,7 @@ export const noPools = {
 
 export function setup(encounter = noPools) {
   const controller = createFightController(encounter, undefined, () => 1);
-  render(<FightScreen controller={controller} />);
+  render(<GameScreen controller={controller} />);
   fireEvent.click(screen.getByRole('button', { name: 'Start' }));
   const runFor = (ms: number) =>
     act(() => {

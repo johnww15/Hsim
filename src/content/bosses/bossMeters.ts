@@ -2,7 +2,7 @@ import { MECHANIC_THREATS, type MechanicThreat } from '../../rules/fight';
 
 /**
  * Every boss is rated on each threat, from 0, none of it, to METER_MAX, where lower is easier. A
- * new meter is a threat in `rules/fight/mechanicThreats.ts` and its name here.
+ * new meter is a threat in `rules/fight/mechanics/mechanicThreats.ts` and its name here.
  */
 const TITLES: Record<MechanicThreat, string> = {
   tank: 'Tank damage',

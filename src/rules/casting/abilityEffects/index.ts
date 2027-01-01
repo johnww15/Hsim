@@ -1,22 +1,22 @@
 import { z } from 'zod';
 import type { CombatState } from '../../combat';
 import type { Context } from '../../clock';
-import { chargeEffect } from './charge';
-import { compressEffect } from './compress';
-import { damageEffect } from './damage';
-import { damageOverTimeEffect } from './damageOverTime';
-import { dispelEffect } from './dispel';
-import { equaliseHealthEffect } from './equaliseHealth';
+import { chargeEffect } from './healing/charge';
+import { compressEffect } from './healing/compress';
+import { damageEffect } from './damage/damage';
+import { damageOverTimeEffect } from './damage/damageOverTime';
+import { dispelEffect } from './support/dispel';
+import { equaliseHealthEffect } from './movingHealth/equaliseHealth';
 import type { CastCheck, EffectDefinition, EffectTarget } from './effect';
-import { healEffect } from './heal';
-import { healOverTimeEffect } from './healOverTime';
-import { modifierEffect } from './modifier';
-import { pulseEffect } from './pulse';
-import { redistributeEffect } from './redistribute';
-import { restoreResourceEffect } from './restoreResource';
-import { shieldEffect } from './shield';
-import { spreadNextEffect } from './spreadNext';
-import { transferHealthEffect } from './transferHealth';
+import { healEffect } from './healing/heal';
+import { healOverTimeEffect } from './healing/healOverTime';
+import { modifierEffect } from './support/modifier';
+import { pulseEffect } from './healing/pulse';
+import { redistributeEffect } from './healing/redistribute';
+import { restoreResourceEffect } from './support/restoreResource';
+import { shieldEffect } from './support/shield';
+import { spreadNextEffect } from './healing/spreadNext';
+import { transferHealthEffect } from './movingHealth/transferHealth';
 
 /** Every effect an ability or attack can have. A new one is a new file and a line in each list. */
 export const effectSchema = z.discriminatedUnion('type', [

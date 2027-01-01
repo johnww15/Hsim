@@ -1,5 +1,5 @@
-export { isHarmful, MODIFIABLE_STATS } from './modifiers';
-export { applyEffect, consume, consumeHealing, dispel, takeSpread } from './statusEffects';
+export { isHarmful, MODIFIABLE_STATS } from './statuses/modifiers';
+export { applyEffect, consume, consumeHealing, dispel, takeSpread } from './statuses/statusEffects';
 export { RESOURCE_IDS } from './resources/ids';
 export {
   costSchema,
@@ -15,10 +15,10 @@ export {
   type Cost,
   type ResourceId,
 } from './resources';
-export { STATUS_KINDS } from './statusKinds';
+export { STATUS_KINDS } from './statuses/statusKinds';
 export { DIRECTIONS, move, type Direction } from './move';
 export { STRAIN_ID } from './resources/strain';
-export { damage, heal, moveHealth } from './resolve';
+export { damage, heal, moveHealth } from './health/resolve';
 export { POOL_KINDS, REJECTION_REASONS } from './state';
 export type { ModifiableStat } from '../units';
 export type { CombatEvent, CombatState, Pool, RejectionReason } from './state';
