@@ -6,18 +6,18 @@ import {
   MenuPopover,
   MenuTrigger,
 } from '@fluentui/react-components';
-import { HEALER_CLASSES } from '../../../../content';
-import type { GridChoice } from '../../../../browser/saving/gridStore';
-import { useThemeChoice, type BarThemeId, type ThemeId } from '../../../../browser/themes';
+import { HEALER_CLASSES } from '@/content';
+import type { GridChoice } from '@/browser/saving/gridStore';
+import { useThemeChoice, type BarThemeId, type ThemeId } from '@/browser/themes';
 import {
   gridChoiceOf,
   GRIDS,
   SPEEDS,
   THEME_CHOICES,
   BAR_THEME_CHOICES,
-} from '../../../shared/choices';
+} from '@/screens/shared/choices';
 import { ChoiceSubmenu } from './ChoiceSubmenu';
-import type { DialogName } from '../dialogName';
+import type { DialogName } from '@/screens/overlays/menus/dialogName';
 
 const CLASSES = HEALER_CLASSES.map(({ id, name }) => ({ value: id, name }));
 

@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 import { describe, expect, it } from 'vitest';
-import { firstFight } from '../../content';
-import { type Attempt } from '../../rules/fight';
+import { firstFight } from '@/content';
+import { type Attempt } from '@/rules/fight';
 import { createBrowserAttemptStore } from './attemptStore';
 import { assignSlot, createBrowserBarStore, defaultBar, restoreBar } from './barStore';
 

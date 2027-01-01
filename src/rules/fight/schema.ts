@@ -1,7 +1,7 @@
 import { z } from 'zod';
-import { abilitySchema, effectListSchema } from '../casting';
-import { costsOf, needsSettings, POOL_KINDS, resourceSettingsSchema } from '../combat';
-import { DEFAULT_GRID_SIZE, GRID_SIZES, ROLES } from '../units';
+import { abilitySchema, effectListSchema } from '@/rules/casting';
+import { costsOf, needsSettings, POOL_KINDS, resourceSettingsSchema } from '@/rules/combat';
+import { DEFAULT_GRID_SIZE, GRID_SIZES, ROLES } from '@/rules/units';
 import { CATEGORY_IDS, categoryOf } from './mechanics/mechanicCategories';
 import { MECHANIC_THREATS } from './mechanics/mechanicThreats';
 

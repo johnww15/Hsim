@@ -7,7 +7,7 @@ import {
   worstFirst,
   type Choice,
   type Player,
-} from '../../../rules/fight/testing/scriptedPlayer';
+} from '@/rules/fight/testing/scriptedPlayer';
 import { bellkeeperFight } from '.';
 
 /** What anyone would do with the health in front of them. */

@@ -1,7 +1,7 @@
-import type { Charge, Modifier, Refund, StatusEffect, Unit, Weave } from '../../units';
-import type { Context } from '../../clock';
-import type { CombatState } from '../state';
-import { resourceOf, type ResourceId } from '../resources';
+import type { Charge, Modifier, Refund, StatusEffect, Unit, Weave } from '@/rules/units';
+import type { Context } from '@/rules/clock';
+import type { CombatState } from '@/rules/combat/state';
+import { resourceOf, type ResourceId } from '@/rules/combat/resources';
 import { STATUS_KINDS } from './statusKinds';
 
 interface EffectSetup {

@@ -1,5 +1,5 @@
-import { seconds } from '../abilityEffects';
-import type { Ability } from '../schema';
+import { seconds } from '@/rules/casting/abilityEffects';
+import type { Ability } from '@/rules/casting/schema';
 
 /**
  * The fuller tooltip of a class that does not weave. Each class answers one

@@ -1,9 +1,9 @@
 // @vitest-environment jsdom
 import { act, render, screen, within } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
-import { firstFight } from '../../../content';
-import { createFightController } from '../../controller/fightController';
-import { GameScreen } from '../../GameScreen';
+import { firstFight } from '@/content';
+import { createFightController } from '@/screens/controller/fightController';
+import { GameScreen } from '@/screens/GameScreen';
 
 describe('self buffs', () => {
   it('shows a held weave by the resource bar and not on the frame', () => {

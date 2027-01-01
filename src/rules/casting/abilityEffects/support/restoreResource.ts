@@ -1,6 +1,6 @@
 import { z } from 'zod';
-import { needsSettings, resourceOf, restorableIds } from '../../../combat';
-import { amount, defineEffect, type Stat } from '../effect';
+import { needsSettings, resourceOf, restorableIds } from '@/rules/combat';
+import { amount, defineEffect, type Stat } from '@/rules/casting/abilityEffects/effect';
 
 /**
  * Gives the caster some of a resource back, or eases some of it: a set

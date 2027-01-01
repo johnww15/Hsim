@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { createBrowserStore, type Store } from '../saving';
+import { createBrowserStore, type Store } from '@/browser/saving';
 
 /** How the bars of a fight are drawn, whatever the colour theme. The default is first. */
 export const BAR_THEME_IDS = ['glass', 'steel', 'flat'] as const;

@@ -1,7 +1,7 @@
-import type { Unit } from '../../../rules/units';
-import type { FightSnapshot } from '../../controller/fightController';
-import { Bar } from '../../shared/bars/Bar';
-import { rejectionText } from '../../shared/rejectionText';
+import type { Unit } from '@/rules/units';
+import type { FightSnapshot } from '@/screens/controller/fightController';
+import { Bar } from '@/screens/shared/bars/Bar';
+import { rejectionText } from '@/screens/shared/rejectionText';
 
 const MESSAGE_MS = 1500;
 

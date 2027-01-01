@@ -1,5 +1,5 @@
 import { Subtitle1 } from '@fluentui/react-components';
-import type { FightSnapshot } from '../controller/fightController';
+import type { FightSnapshot } from '@/screens/controller/fightController';
 
 /** The clock, and anything that changes how the fight is going. */
 export function FightStatus({ snapshot }: { snapshot: FightSnapshot }) {

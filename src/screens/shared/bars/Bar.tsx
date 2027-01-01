@@ -1,4 +1,4 @@
-import type { ResourceId } from '../../../rules/combat';
+import type { ResourceId } from '@/rules/combat';
 import type { ReactNode } from 'react';
 
 interface BarProps {

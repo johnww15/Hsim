@@ -1,6 +1,6 @@
 import { z } from 'zod';
-import { applyEffect, isHarmful, MODIFIABLE_STATS, type ModifiableStat } from '../../../combat';
-import { defineEffect, seconds } from '../effect';
+import { applyEffect, isHarmful, MODIFIABLE_STATS, type ModifiableStat } from '@/rules/combat';
+import { defineEffect, seconds } from '@/rules/casting/abilityEffects/effect';
 
 const WORDS: Record<ModifiableStat, string> = {
   damageDealt: 'damage dealt',

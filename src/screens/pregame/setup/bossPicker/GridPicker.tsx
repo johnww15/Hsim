@@ -1,6 +1,6 @@
 import { Select } from '@fluentui/react-components';
-import type { GridChoice } from '../../../../browser/saving/gridStore';
-import { gridChoiceOf, GRIDS } from '../../../shared/choices';
+import type { GridChoice } from '@/browser/saving/gridStore';
+import { gridChoiceOf, GRIDS } from '@/screens/shared/choices';
 
 interface GridPickerProps {
   grid: GridChoice;

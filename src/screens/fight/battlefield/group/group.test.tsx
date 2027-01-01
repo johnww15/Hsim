@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 import { fireEvent, screen } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
-import { setup, tankFrame } from '../../../testing/testScreen';
+import { setup, tankFrame } from '@/screens/testing/testScreen';
 
 describe('group frames', () => {
   it('shows what each member does beside their name', () => {

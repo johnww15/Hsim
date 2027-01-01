@@ -11,7 +11,7 @@ import {
   TabList,
 } from '@fluentui/react-components';
 import { useState } from 'react';
-import type { FightReport } from '../../controller/fightController';
+import type { FightReport } from '@/screens/controller/fightController';
 import { useMoreBelow } from './useMoreBelow';
 import { FightLog } from './FightLog';
 import { FightStatistics } from './FightStatistics';

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { HEALER_CLASSES } from '../..';
-import { spellFight } from '../../../rules/fight/testing/testSpellFight';
+import { HEALER_CLASSES } from '@/content';
+import { spellFight } from '@/rules/fight/testing/testSpellFight';
 
 const weaver = HEALER_CLASSES.find((profile) => profile.id === 'weaver')!;
 

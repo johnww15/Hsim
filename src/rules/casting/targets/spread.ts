@@ -1,7 +1,7 @@
-import { takeSpread, type CombatState } from '../../combat';
-import { isAlive, type Unit } from '../../units';
-import type { Context } from '../../clock';
-import type { Ability } from '../schema';
+import { takeSpread, type CombatState } from '@/rules/combat';
+import { isAlive, type Unit } from '@/rules/units';
+import type { Context } from '@/rules/clock';
+import type { Ability } from '@/rules/casting/schema';
 
 /**
  * The further allies a spread carries a heal over time on one ally to: picked at

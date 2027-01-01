@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { testSpell, spellFight } from '../../fight/testing/testSpellFight';
+import { testSpell, spellFight } from '@/rules/fight/testing/testSpellFight';
 
 const shield = testSpell(
   'testShield',

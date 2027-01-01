@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import type { FightSnapshot } from '../controller/fightController';
+import type { FightSnapshot } from '@/screens/controller/fightController';
 
 /**
  * Whether a fight that has just ended is still to be shown as it stood, before its result. With no

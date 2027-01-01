@@ -7,10 +7,10 @@ import {
   Tooltip,
 } from '@fluentui/react-components';
 import type { ReactElement } from 'react';
-import type { Ability } from '../../rules/casting';
-import type { ClassProfile } from '../../content';
-import type { ActionBar } from '../../browser/saving/barStore';
-import { AbilityIcon } from '../shared/icons/AbilityIcon';
+import type { Ability } from '@/rules/casting';
+import type { ClassProfile } from '@/content';
+import type { ActionBar } from '@/browser/saving/barStore';
+import { AbilityIcon } from '@/screens/shared/icons/AbilityIcon';
 import { AbilityHint } from './tooltip/AbilityTooltip';
 
 interface SlotPickerProps {

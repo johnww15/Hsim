@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
-import { HEALER_CLASSES } from '../..';
-import { GROUP, spellFight } from '../../../rules/fight/testing/testSpellFight';
-import { firstFight } from '../../bosses/firstBoss';
+import { HEALER_CLASSES } from '@/content';
+import { GROUP, spellFight } from '@/rules/fight/testing/testSpellFight';
+import { firstFight } from '@/content/bosses/firstBoss';
 
 const vitalist = HEALER_CLASSES.find((profile) => profile.id === 'vitalist')!;
 

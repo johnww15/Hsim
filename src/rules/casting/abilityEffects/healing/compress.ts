@@ -1,6 +1,6 @@
 import { z } from 'zod';
-import { consumeHealing } from '../../../combat';
-import { defineEffect, inParts, seconds } from '../effect';
+import { consumeHealing } from '@/rules/combat';
+import { defineEffect, inParts, seconds } from '@/rules/casting/abilityEffects/effect';
 import { applyHealing, isHealingFrom, WHOLE_TICKS, wholeTicks } from './overTime';
 
 /** Gathers the healing over time still to come on a target into a shorter spell of it. */

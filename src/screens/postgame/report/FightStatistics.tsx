@@ -1,6 +1,6 @@
-import { summarise } from '../../../rules/reports';
-import { costsOf, resourceOf } from '../../../rules/combat';
-import type { FightReport } from '../../controller/fightController';
+import { summarise } from '@/rules/reports';
+import { costsOf, resourceOf } from '@/rules/combat';
+import type { FightReport } from '@/screens/controller/fightController';
 import { FightGraph } from './FightGraph';
 import { clock, namesIn } from './reportNames';
 

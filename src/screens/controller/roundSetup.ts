@@ -1,14 +1,9 @@
-import { classById, DEFAULT_CLASS } from '../../content';
-import { categoryOf, type Encounter } from '../../rules/fight';
-import {
-  assignSlot,
-  restoreBar,
-  type ActionBar,
-  type BarStores,
-} from '../../browser/saving/barStore';
-import type { ClassStore } from '../../browser/saving/classStore';
-import type { GridChoice, GridStore } from '../../browser/saving/gridStore';
-import type { SwitchStore } from '../../browser/saving/switchStore';
+import { classById, DEFAULT_CLASS } from '@/content';
+import { categoryOf, type Encounter } from '@/rules/fight';
+import { assignSlot, restoreBar, type ActionBar, type BarStores } from '@/browser/saving/barStore';
+import type { ClassStore } from '@/browser/saving/classStore';
+import type { GridChoice, GridStore } from '@/browser/saving/gridStore';
+import type { SwitchStore } from '@/browser/saving/switchStore';
 
 /**
  * What the player chooses before a round: the abilities on the action bar, the

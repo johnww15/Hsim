@@ -1,4 +1,4 @@
-import type { BossEmblemName, EmblemName } from '../../../../content';
+import type { BossEmblemName, EmblemName } from '@/content';
 
 /** Points round the middle of the emblem, for rays and clock marks. */
 const around = (count: number) => Array.from({ length: count }, (_, i) => (360 / count) * i);

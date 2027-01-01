@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'vitest';
-import type { Direction } from '../../combat';
-import type { GridSize } from '../../units';
-import { Simulation } from '../../clock';
-import { createEncounterRules } from '../encounterRules';
-import { strike, testEncounter } from '../testing/testEncounter';
+import type { Direction } from '@/rules/combat';
+import type { GridSize } from '@/rules/units';
+import { Simulation } from '@/rules/clock';
+import { createEncounterRules } from '@/rules/fight/encounterRules';
+import { strike, testEncounter } from '@/rules/fight/testing/testEncounter';
 
 function fight(kind: 'soak' | 'avoid', seed = 1, gridSize: GridSize = 3) {
   const mechanic = {

@@ -1,4 +1,4 @@
-import type { Encounter, Severity } from '../schema';
+import type { Encounter, Severity } from '@/rules/fight/schema';
 
 /** Who an attack is going to hurt, and how. */
 export type Threat = 'tank' | 'single' | 'several' | 'everyone' | 'overTime' | 'soak' | 'avoid';

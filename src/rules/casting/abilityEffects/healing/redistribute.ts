@@ -1,7 +1,7 @@
 import { z } from 'zod';
-import { consumeHealing } from '../../../combat';
-import { isAlive } from '../../../units';
-import { defineEffect, inParts, seconds } from '../effect';
+import { consumeHealing } from '@/rules/combat';
+import { isAlive } from '@/rules/units';
+import { defineEffect, inParts, seconds } from '@/rules/casting/abilityEffects/effect';
 import { applyHealing, isHealingFrom, WHOLE_TICKS, wholeTicks } from './overTime';
 
 /**

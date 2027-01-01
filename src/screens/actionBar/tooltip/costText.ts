@@ -1,4 +1,4 @@
-import { costsOf, type Cost } from '../../../rules/combat';
+import { costsOf, type Cost } from '@/rules/combat';
 
 /** Such as "60 mana", with each resource paid from. */
 export const costText = (cost: Cost) =>

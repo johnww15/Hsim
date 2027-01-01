@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { DEFAULT_CLASS } from '../../content';
+import { DEFAULT_CLASS } from '@/content';
 import { createBrowserStore, createMemoryStore, type Store } from '.';
 
 export const SLOT_COUNT = 12;

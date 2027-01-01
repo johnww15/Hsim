@@ -42,7 +42,8 @@ The browser test needs Chromium once: `pnpm exec playwright install chromium`.
 | `src/app` | Puts it all together |
 
 Each folder under `rules` and `browser` is entered through its `index.ts`. Larger folders have
-sub-folders named for their subject, such as `screens/pregame/setup/bossPicker`. Tests sit beside the
+sub-folders named for their subject, such as `screens/pregame/setup/bossPicker`. Imports within a folder start
+with `./`; anything further away starts with `@/`, which stands for `src`. Tests sit beside the
 code they test, and browser tests are in `e2e`.
 
 ## Rules the tooling enforces

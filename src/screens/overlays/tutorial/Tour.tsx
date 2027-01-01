@@ -1,6 +1,6 @@
 import { Button, useModalAttributes } from '@fluentui/react-components';
 import { useEffect, useLayoutEffect, useRef, useState, type KeyboardEvent } from 'react';
-import { currentFit } from '../../../browser/fitWindow';
+import { currentFit } from '@/browser/fitWindow';
 import { litRound, placeCard, type Box, type Placement } from './placeCard';
 import type { TourStep } from './steps';
 

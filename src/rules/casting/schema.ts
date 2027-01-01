@@ -1,6 +1,6 @@
 import { z } from 'zod';
-import { costSchema } from '../combat';
-import { WEAVES } from '../units';
+import { costSchema } from '@/rules/combat';
+import { WEAVES } from '@/rules/units';
 import { effectSchema, leftBy } from './abilityEffects';
 
 /** What an ability or an attack does. */

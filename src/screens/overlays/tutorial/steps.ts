@@ -1,4 +1,4 @@
-import type { TabName } from '../../pregame/setup/tabs';
+import type { TabName } from '@/screens/pregame/setup/tabs';
 
 export interface TourStep {
   title: string;

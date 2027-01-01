@@ -1,6 +1,6 @@
 import { z } from 'zod';
-import { heal } from '../../../combat';
-import { amount, defineEffect } from '../effect';
+import { heal } from '@/rules/combat';
+import { amount, defineEffect } from '@/rules/casting/abilityEffects/effect';
 import { isHealingFrom } from './overTime';
 
 /**

@@ -1,9 +1,9 @@
 import { Button, Tab, TabList } from '@fluentui/react-components';
 import type { ReactNode } from 'react';
-import type { FightController, FightSnapshot } from '../../controller/fightController';
-import type { useFightKeys } from '../../controller/useFightKeys';
-import { KeyList } from '../../shared/keyBindings/KeyBindings';
-import { MechanicList } from '../../shared/mechanics/MechanicList';
+import type { FightController, FightSnapshot } from '@/screens/controller/fightController';
+import type { useFightKeys } from '@/screens/controller/useFightKeys';
+import { KeyList } from '@/screens/shared/keyBindings/KeyBindings';
+import { MechanicList } from '@/screens/shared/mechanics/MechanicList';
 import { BossCarousel } from './bossPicker/BossCarousel';
 import { ClassCarousel } from './classPicker/ClassCarousel';
 import { GridPicker } from './bossPicker/GridPicker';

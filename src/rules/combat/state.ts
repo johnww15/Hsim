@@ -1,6 +1,6 @@
 import { RESOURCE_IDS } from './resources/ids';
 import type { Cost } from './resources';
-import type { GridSize, Position, StatusKind, Unit } from '../units';
+import type { GridSize, Position, StatusKind, Unit } from '@/rules/units';
 
 /** Stand in a soak pool; keep out of one to avoid. */
 export const POOL_KINDS = ['soak', 'avoid'] as const;

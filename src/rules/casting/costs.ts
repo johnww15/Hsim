@@ -1,6 +1,6 @@
-import { payCost, type CombatState } from '../combat';
-import type { Unit } from '../units';
-import type { Context } from '../clock';
+import { payCost, type CombatState } from '@/rules/combat';
+import type { Unit } from '@/rules/units';
+import type { Context } from '@/rules/clock';
 import type { Ability } from './schema';
 
 /** Takes what an ability costs and starts its own cooldown. */

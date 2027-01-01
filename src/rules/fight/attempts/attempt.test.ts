@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest';
-import { Simulation } from '../../clock';
-import { createEncounterRules } from '../encounterRules';
-import { testEncounter } from '../testing/testEncounter';
-import type { Encounter } from '../schema';
+import { Simulation } from '@/rules/clock';
+import { createEncounterRules } from '@/rules/fight/encounterRules';
+import { testEncounter } from '@/rules/fight/testing/testEncounter';
+import type { Encounter } from '@/rules/fight/schema';
 import { attemptSchema, pressesIn, refusalsIn, skippedCasts, type Attempt } from './attempt';
 
 /** Plays two heals and one press that is too early, then lets the fight end. */

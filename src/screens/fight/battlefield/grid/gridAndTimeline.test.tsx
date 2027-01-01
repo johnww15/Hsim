@@ -1,10 +1,10 @@
 // @vitest-environment jsdom
 import { fireEvent, render, screen } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
-import { firstFight } from '../../../../content';
-import { createFightController } from '../../../controller/fightController';
-import { GameScreen } from '../../../GameScreen';
-import { choose, click, noPools, openTab, setup } from '../../../testing/testScreen';
+import { firstFight } from '@/content';
+import { createFightController } from '@/screens/controller/fightController';
+import { GameScreen } from '@/screens/GameScreen';
+import { choose, click, noPools, openTab, setup } from '@/screens/testing/testScreen';
 
 describe('grid and timeline', () => {
   it('moves on the grid with W, A, S and D and stops at the edge', () => {

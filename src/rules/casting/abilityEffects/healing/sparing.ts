@@ -1,6 +1,6 @@
-import { applyEffect, heal, type CombatState } from '../../../combat';
-import type { Context } from '../../../clock';
-import type { EffectTarget } from '../effect';
+import { applyEffect, heal, type CombatState } from '@/rules/combat';
+import type { Context } from '@/rules/clock';
+import type { EffectTarget } from '@/rules/casting/abilityEffects/effect';
 
 /** How long a shield made from spare healing lasts. */
 const SPARE_SHIELD_MS = 8000;

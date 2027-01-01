@@ -1,4 +1,4 @@
-import { MECHANIC_THREATS, type MechanicThreat } from '../../rules/fight';
+import { MECHANIC_THREATS, type MechanicThreat } from '@/rules/fight';
 
 /**
  * Every boss is rated on each threat, from 0, none of it, to METER_MAX, where lower is easier. A

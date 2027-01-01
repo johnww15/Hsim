@@ -1,4 +1,4 @@
-import { everyone, groupAttacks, hit } from '../group';
+import { everyone, groupAttacks, hit } from '@/content/bosses/group';
 
 /** The whole fight repeats this long after it starts, always in the same order. */
 const CYCLE_MS = 60_000;

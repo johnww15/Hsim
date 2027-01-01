@@ -1,5 +1,5 @@
-import { parseEncounter } from '../../../rules/fight/schema';
-import { groupFight, groupUnits } from '../group';
+import { parseEncounter } from '@/rules/fight/schema';
+import { groupFight, groupUnits } from '@/content/bosses/group';
 import { mechanics } from './mechanics';
 
 /** On its card and its health bar. */

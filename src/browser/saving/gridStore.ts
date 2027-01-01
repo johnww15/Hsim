@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { GRID_SIZES, type GridSize } from '../../rules/units';
+import { GRID_SIZES, type GridSize } from '@/rules/units';
 import { createBrowserStore, createMemoryStore, type Store } from '.';
 
 /** A size of grid, or none at all. */

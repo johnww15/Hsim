@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { createBrowserStore, createMemoryStore, type Store } from '../saving';
+import { createBrowserStore, createMemoryStore, type Store } from '@/browser/saving';
 import type { Chord } from './chord';
 
 /** Which chord performs each action. */

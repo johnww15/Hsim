@@ -1,4 +1,4 @@
-import { defineClass } from '../classProfile';
+import { defineClass } from '@/content/classes/classProfile';
 
 /** The share of strain taken from health each second. The class card quotes it too. */
 const STRAIN_DRAIN = 0.05;

@@ -1,6 +1,6 @@
 import { z } from 'zod';
-import { dispel } from '../../../combat';
-import { defineEffect } from '../effect';
+import { dispel } from '@/rules/combat';
+import { defineEffect } from '@/rules/casting/abilityEffects/effect';
 
 export const dispelEffect = defineEffect({
   schema: z.strictObject({ type: z.literal('dispel') }),

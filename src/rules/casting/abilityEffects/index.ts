@@ -1,6 +1,6 @@
 import { z } from 'zod';
-import type { CombatState } from '../../combat';
-import type { Context } from '../../clock';
+import type { CombatState } from '@/rules/combat';
+import type { Context } from '@/rules/clock';
 import { chargeEffect } from './healing/charge';
 import { compressEffect } from './healing/compress';
 import { damageEffect } from './damage/damage';

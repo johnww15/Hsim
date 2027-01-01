@@ -1,6 +1,6 @@
 import { useState } from 'react';
-import type { Direction } from '../../../../rules/combat';
-import type { FightController, FightSnapshot } from '../../../controller/fightController';
+import type { Direction } from '@/rules/combat';
+import type { FightController, FightSnapshot } from '@/screens/controller/fightController';
 import type { Bump } from './useMarkerMotion';
 
 /** Moves the player, and notes a push against the edge so the screen can show it was heard. */

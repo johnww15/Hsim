@@ -1,9 +1,4 @@
-import {
-  RESOURCE_IDS,
-  resourceOf,
-  type RejectionReason,
-  type ResourceId,
-} from '../../rules/combat';
+import { RESOURCE_IDS, resourceOf, type RejectionReason, type ResourceId } from '@/rules/combat';
 
 const MESSAGES: Record<Exclude<RejectionReason, `notEnough:${ResourceId}`>, string> = {
   unknownAbility: 'Unknown ability',

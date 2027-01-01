@@ -1,5 +1,5 @@
-import type { MechanicThreat } from '../../../../rules/fight';
-import { BOSS_METERS, METER_MAX, type BossProfile } from '../../../../content';
+import type { MechanicThreat } from '@/rules/fight';
+import { BOSS_METERS, METER_MAX, type BossProfile } from '@/content';
 
 interface BossMetersProps {
   meters: BossProfile['meters'];

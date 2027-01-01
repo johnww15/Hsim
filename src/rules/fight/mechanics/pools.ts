@@ -1,7 +1,7 @@
-import type { CombatState, Pool } from '../../combat';
-import type { Position } from '../../units';
-import type { Context } from '../../clock';
-import type { Encounter } from '../schema';
+import type { CombatState, Pool } from '@/rules/combat';
+import type { Position } from '@/rules/units';
+import type { Context } from '@/rules/clock';
+import type { Encounter } from '@/rules/fight/schema';
 
 type PoolSetup = NonNullable<Encounter['mechanics'][number]['pool']>;
 

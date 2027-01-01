@@ -1,6 +1,6 @@
-import { Simulation } from '../../clock';
-import type { Encounter } from '../schema';
-import { createEncounterRules, type FightAction } from '../encounterRules';
+import { Simulation } from '@/rules/clock';
+import type { Encounter } from '@/rules/fight/schema';
+import { createEncounterRules, type FightAction } from '@/rules/fight/encounterRules';
 import { testEncounter } from './testEncounter';
 
 export const heal = { type: 'cast', abilityId: 'heal', targetId: 'tank' } satisfies FightAction;

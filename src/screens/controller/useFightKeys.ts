@@ -1,4 +1,4 @@
-import { DIRECTIONS, type Direction } from '../../rules/combat';
+import { DIRECTIONS, type Direction } from '@/rules/combat';
 import {
   chordLabel,
   useBindings,
@@ -6,8 +6,8 @@ import {
   type Bindings,
   type BindingStore,
   type Chord,
-} from '../../browser/controls';
-import { SLOT_COUNT } from '../../browser/saving/barStore';
+} from '@/browser/controls';
+import { SLOT_COUNT } from '@/browser/saving/barStore';
 
 const NOTHING: ReadonlyMap<Chord, () => void> = new Map();
 const SLOT_CHORDS = [...'1234567890'].map((digit) => `Digit${digit}`).concat('Minus', 'Equal');

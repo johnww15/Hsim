@@ -1,8 +1,8 @@
-import type { CombatState } from '../../combat';
-import type { Unit } from '../../units';
-import { Simulation } from '../../clock';
-import { createEncounterRules, type FightAction } from '../encounterRules';
-import type { Encounter } from '../schema';
+import type { CombatState } from '@/rules/combat';
+import type { Unit } from '@/rules/units';
+import { Simulation } from '@/rules/clock';
+import { createEncounterRules, type FightAction } from '@/rules/fight/encounterRules';
+import type { Encounter } from '@/rules/fight/schema';
 
 export const missing = (unit: Unit) => unit.maxHealth - unit.health;
 export const fraction = (unit: Unit) => unit.health / unit.maxHealth;

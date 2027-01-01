@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { createUnit } from '../../units';
+import { createUnit } from '@/rules/units';
 import { applyDamage } from './applyDamage';
 import { applyHealing } from './applyHealing';
 

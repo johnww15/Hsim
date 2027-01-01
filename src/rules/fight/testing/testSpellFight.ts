@@ -1,8 +1,8 @@
-import { abilitySchema, type Ability } from '../../casting';
-import { Simulation } from '../../clock';
-import type { Encounter } from '../schema';
-import { firstFight } from '../../../content/bosses/firstBoss';
-import { createEncounterRules, type FightAction } from '../encounterRules';
+import { abilitySchema, type Ability } from '@/rules/casting';
+import { Simulation } from '@/rules/clock';
+import type { Encounter } from '@/rules/fight/schema';
+import { firstFight } from '@/content/bosses/firstBoss';
+import { createEncounterRules, type FightAction } from '@/rules/fight/encounterRules';
 
 /** The first fight's group, for tests of what an ability does to them. */
 export const GROUP = ['tank', 'archer', 'mage', 'rogue', 'healer'];

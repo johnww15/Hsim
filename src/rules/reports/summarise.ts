@@ -1,4 +1,4 @@
-import { costsOf, type CombatEvent, type Cost } from '../combat';
+import { costsOf, type CombatEvent, type Cost } from '@/rules/combat';
 
 interface Healed {
   effective: number;

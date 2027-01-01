@@ -1,14 +1,14 @@
 import { Field, Select } from '@fluentui/react-components';
 import type { ReactNode } from 'react';
-import { useThemeChoice, type BarThemeId, type ThemeId } from '../../../browser/themes';
-import type { GridChoice } from '../../../browser/saving/gridStore';
+import { useThemeChoice, type BarThemeId, type ThemeId } from '@/browser/themes';
+import type { GridChoice } from '@/browser/saving/gridStore';
 import {
   gridChoiceOf,
   GRIDS,
   SPEEDS,
   THEME_CHOICES,
   BAR_THEME_CHOICES,
-} from '../../shared/choices';
+} from '@/screens/shared/choices';
 
 interface OptionsFormProps {
   grid: GridChoice;

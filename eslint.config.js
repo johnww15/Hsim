@@ -10,7 +10,14 @@ const headless = '{rules,content}';
 
 const browserOnly = Object.keys(globals.browser).filter((name) => !(name in globals.builtin));
 
+// A path that climbs out of its folder names the file from src instead.
+const noClimbing = {
+  regex: '^\\.\\.(/|$)',
+  message: 'Import with @/ rather than climbing with ../',
+};
+
 const noScreen = [
+  noClimbing,
   {
     regex: '^(react|react-dom|@fluentui)($|/|-)',
     message: 'Simulation code must not depend on UI libraries.',
@@ -39,6 +46,10 @@ export default defineConfig(
   {
     files: ['**/*.{js,ts,tsx}'],
     rules: { 'max-lines': ['warn', 300] },
+  },
+  {
+    files: ['src/**/*.{ts,tsx}'],
+    rules: { 'no-restricted-imports': ['error', { patterns: [noClimbing] }] },
   },
   {
     files: ['**/*.test.{ts,tsx}'],

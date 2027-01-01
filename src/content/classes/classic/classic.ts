@@ -1,4 +1,4 @@
-import { defineClass } from '../classProfile';
+import { defineClass } from '@/content/classes/classProfile';
 
 /** The first healer. Placeholder numbers, to be tuned by playing. */
 export const classic = defineClass({

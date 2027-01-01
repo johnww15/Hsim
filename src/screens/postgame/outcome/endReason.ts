@@ -1,5 +1,5 @@
-import { isAlive } from '../../../rules/units';
-import type { FightSnapshot } from '../../controller/fightController';
+import { isAlive } from '@/rules/units';
+import type { FightSnapshot } from '@/screens/controller/fightController';
 
 /** One line saying what decided a finished fight. */
 export function endReason({ status, encounter, units, enraged }: FightSnapshot): string {

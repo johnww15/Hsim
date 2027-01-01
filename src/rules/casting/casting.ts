@@ -1,6 +1,6 @@
-import { shortOf, type CombatState, type RejectionReason } from '../combat';
-import { isAlive, type Unit, type Weave } from '../units';
-import type { Context } from '../clock';
+import { shortOf, type CombatState, type RejectionReason } from '@/rules/combat';
+import { isAlive, type Unit, type Weave } from '@/rules/units';
+import type { Context } from '@/rules/clock';
 import { actsOnce, performEffect, refusalOf } from './abilityEffects';
 import { pay } from './costs';
 import { spreadTo } from './targets/spread';

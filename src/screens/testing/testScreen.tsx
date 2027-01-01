@@ -1,7 +1,7 @@
 import { act, fireEvent, render, screen } from '@testing-library/react';
-import { firstFight } from '../../content';
-import { createFightController } from '../controller/fightController';
-import { GameScreen } from '../GameScreen';
+import { firstFight } from '@/content';
+import { createFightController } from '@/screens/controller/fightController';
+import { GameScreen } from '@/screens/GameScreen';
 
 /** Pools need stepping out of the way, which most of these tests are not about. */
 export const noPools = {
