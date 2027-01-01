@@ -80,7 +80,7 @@ describe('results', () => {
   it('hits with nothing selected, and gets a damage column in the results', () => {
     const { runFor, meter } = setup({ ...noPools, abilities: [smite] });
     fireEvent.keyDown(window, { code: 'Digit1' });
-    expect(meter('Boss health')).toBe(71_500);
+    expect(meter('The Warden health')).toBe(71_500);
 
     runFor(60_000);
     click('Results');
