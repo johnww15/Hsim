@@ -55,7 +55,12 @@
 }
 
 .timeline {
+  box-sizing: border-box;
   width: 260px;
+  padding: 0 var(--spacingHorizontalXS);
+  border: 1px solid var(--colorNeutralStroke2);
+  border-radius: var(--borderRadiusLarge);
+  background: var(--colorNeutralBackground2);
 }
 
 .timeline p {
@@ -101,6 +106,35 @@
   justify-content: flex-end;
 }
 
+/* Being cast: a faint glow rising from its line, which stays as sharp as before. */
+.timeline-soon {
+  background: linear-gradient(transparent, rgb(255 176 0 / 30%));
+}
+
+/* Words over a thin red line, as the note across the top of a boss card is. */
 .timeline-enrage {
-  border-bottom-color: var(--colorPaletteRedForeground1);
+  border-bottom: 1px solid #ff6b5e;
+  color: var(--colorNeutralForeground1);
+  font-variant-numeric: tabular-nums;
+}
+
+.timeline-waiting .timeline-enrage {
+  display: block;
+  line-height: 23px;
+}
+
+/* Across the whole track, its line marking the moment. Attacks sit beside the words. */
+.timeline-enrage-coming {
+  position: absolute;
+  bottom: calc((100% - 22px) * var(--away));
+  display: flex;
+  align-items: center;
+  box-sizing: border-box;
+  width: 100%;
+  height: 22px;
+  font-size: var(--fontSizeBase300);
+}
+
+.timeline-event {
+  z-index: 1;
 }
