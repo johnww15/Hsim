@@ -65,6 +65,37 @@
   padding-block: var(--spacingVerticalXS);
 }
 
+/* On a boss card the list is a panel of its own, with a box for each category. */
+.boss-slide .switch-groups {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacingVerticalXS);
+  padding: var(--spacingVerticalXS) var(--spacingHorizontalXS);
+  border: 1px solid color-mix(in srgb, var(--effect-colour) 60%, transparent);
+  border-radius: var(--borderRadiusLarge);
+  background: var(--colorNeutralBackground1);
+}
+
+.boss-slide .switch-group {
+  overflow: hidden;
+  border: 1px solid var(--colorNeutralStroke2);
+  border-radius: var(--borderRadiusMedium);
+}
+
+.boss-slide .switch-heading {
+  padding: 0 var(--spacingHorizontalS);
+  background: color-mix(in srgb, var(--effect-colour) 14%, var(--colorNeutralBackground1));
+}
+
+.boss-slide .switches {
+  padding: 0 var(--spacingHorizontalS);
+}
+
+/* The box closes the last row. */
+.boss-slide .switches li:last-child {
+  border-bottom: 0;
+}
+
 /* On a boss card the list is narrow, beside the emblem. */
 .boss-slide .switches li {
   /* One width for the names, so that the descriptions start level. Names are kept to fit it. */
