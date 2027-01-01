@@ -53,7 +53,7 @@ export interface FightSnapshot {
   presses: Press[];
 }
 
-/** What the results screen is worked out from. */
+/** What the fight log is worked out from. */
 export interface FightReport {
   events: readonly CombatEvent[];
   encounter: Encounter;

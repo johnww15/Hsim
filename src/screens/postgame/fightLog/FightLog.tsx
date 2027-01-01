@@ -13,17 +13,17 @@ import {
 import { useState } from 'react';
 import type { FightReport } from '@/screens/controller/fightController';
 import { useMoreBelow } from './useMoreBelow';
-import { FightLog } from './FightLog';
+import { CombatLog } from './CombatLog';
 import { FightStatistics } from './FightStatistics';
 
-interface ResultsProps {
+interface FightLogProps {
   report: () => FightReport;
   open: boolean;
   onOpenChange: (open: boolean) => void;
 }
 
 /** What happened in a finished fight. */
-export function Results({ report, open, onOpenChange }: ResultsProps) {
+export function FightLog({ report, open, onOpenChange }: FightLogProps) {
   const [tab, setTab] = useState<'statistics' | 'log'>('statistics');
   const { ref, moreBelow } = useMoreBelow();
 
@@ -32,12 +32,12 @@ export function Results({ report, open, onOpenChange }: ResultsProps) {
       open={open}
       onOpenChange={(_, data) => onOpenChange(data.open)}
     >
-      <DialogSurface className="results">
+      <DialogSurface className="fight-log">
         <DialogBody>
-          <DialogTitle>Results</DialogTitle>
+          <DialogTitle>Fight log</DialogTitle>
           <DialogContent
             ref={ref}
-            className="results-content"
+            className="fight-log-content"
           >
             <TabList
               selectedValue={tab}
@@ -49,7 +49,7 @@ export function Results({ report, open, onOpenChange }: ResultsProps) {
             {/* Only worked out while open. */}
             {open &&
               (tab === 'log' ? (
-                <FightLog report={report()} />
+                <CombatLog report={report()} />
               ) : (
                 <FightStatistics report={report()} />
               ))}

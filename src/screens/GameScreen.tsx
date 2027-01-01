@@ -225,7 +225,7 @@ export function GameScreen(props: GameScreenProps) {
               canReplay={snapshot.canReplay}
               onPlayAgain={playAgain}
               onWatchReplay={() => controller.watchReplay()}
-              onResults={() => openDialog('results')}
+              onFightLog={() => openDialog('fightLog')}
               onChangeSetup={() => controller.toSetup()}
             />
           )}

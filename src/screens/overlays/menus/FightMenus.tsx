@@ -1,6 +1,6 @@
 import type { FightController, FightSnapshot } from '@/screens/controller/fightController';
 import type { useFightKeys } from '@/screens/controller/useFightKeys';
-import { Results } from '@/screens/postgame/report/Results';
+import { FightLog } from '@/screens/postgame/fightLog/FightLog';
 import type { DialogName } from './dialogName';
 import { KeyBindings } from '@/screens/shared/keyBindings/KeyBindings';
 import { MechanicSwitches } from '@/screens/shared/mechanics/MechanicSwitches';
@@ -42,10 +42,10 @@ export function FightMenus(props: FightMenusProps) {
           onOpen={onDialog}
         />
       </PauseMenu>
-      <Results
+      <FightLog
         report={controller.report}
-        open={dialog === 'results'}
-        onOpenChange={toggle('results')}
+        open={dialog === 'fightLog'}
+        onOpenChange={toggle('fightLog')}
       />
       <MechanicSwitches
         mechanics={controller.switchable}
