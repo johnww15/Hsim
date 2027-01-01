@@ -11,7 +11,6 @@ const TITLES: Record<MechanicThreat, string> = {
   absorb: 'Healing absorb',
   dispelling: 'Dispelling',
   movement: 'Movement',
-  randomness: 'Randomness',
 };
 
 /** In the order shown. */
