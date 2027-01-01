@@ -28,6 +28,7 @@ export const REJECTION_REASONS = [
   'nobodyHurt',
   'nobodyHealthier',
   'nothingToBalance',
+  'nothingToDispel',
   ...RESOURCE_IDS.map((id) => `notEnough:${id}` as const),
 ] as const;
 

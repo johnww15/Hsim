@@ -167,11 +167,16 @@ export function absorb(
   return left;
 }
 
+const isDispellable = (effect: StatusEffect) =>
+  effect.dispellable && STATUS_KINDS[effect.kind].harmful;
+
+export const canDispel = (unit: Unit) => unit.effects.some(isDispellable);
+
 /** Takes off every harmful effect that can be dispelled. Helpful ones stay. */
 export function dispel(context: Context<CombatState>, targetId: string): void {
   const unit = context.state.units[targetId];
   for (const effect of [...(unit?.effects ?? [])]) {
-    if (effect.dispellable && STATUS_KINDS[effect.kind].harmful) {
+    if (isDispellable(effect)) {
       removeEffect(context, unit!, effect, 'dispelled');
     }
   }
