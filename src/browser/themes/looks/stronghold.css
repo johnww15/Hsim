@@ -41,3 +41,24 @@
 :root[data-theme='stronghold'] .class-stage > .fui-Button:is(:hover, :hover:active) {
   background: color-mix(in srgb, currentcolor 6%, transparent);
 }
+
+/* Flagstones: speckled, roughly cut and no two shades quite alike. */
+:root[data-theme='stronghold'] .dodge-square {
+  border-color: #17100a;
+  border-radius: 5px 3px 6px 4px;
+  background-color: #3d3125;
+  background-image:
+    radial-gradient(circle at 25% 30%, #0004 1px, transparent 2px),
+    radial-gradient(circle at 70% 65%, #ffffff14 1px, transparent 2px),
+    radial-gradient(circle at 60% 20%, #0003 2px, transparent 3px),
+    linear-gradient(145deg, #ffffff0f, transparent 50%, #0003);
+}
+
+:root[data-theme='stronghold'] .dodge-square:nth-child(3n) {
+  border-radius: 3px 6px 4px 5px;
+  background-color: #362b21;
+}
+
+:root[data-theme='stronghold'] .dodge-square:nth-child(7n + 2) {
+  background-color: #453829;
+}

@@ -100,7 +100,7 @@ type CombatEventData =
   | { type: 'moved'; sourceId: string; x: number; y: number }
   | { type: 'enraged' }
   /** `handled` means the player stood in a soak pool, or kept out of one to avoid. */
-  | { type: 'pool'; effectId: string; kind: PoolKind; handled: boolean };
+  | { type: 'pool'; effectId: string; kind: PoolKind; squares: Position[]; handled: boolean };
 
 export type CombatEvent = CombatEventData & { time: number };
 

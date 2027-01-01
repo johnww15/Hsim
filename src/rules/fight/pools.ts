@@ -65,7 +65,14 @@ export function startPool(
     context.state.pools = context.state.pools.filter((other) => other !== pool);
     const inside = pool.squares.some(same(context.state.units[healerId]!.position));
     const handled = kind === 'soak' ? inside : !inside;
-    context.state.events.push({ type: 'pool', time: context.now, effectId: id, kind, handled });
+    context.state.events.push({
+      type: 'pool',
+      time: context.now,
+      effectId: id,
+      kind,
+      squares: pool.squares,
+      handled,
+    });
     if (!handled) {
       punish();
     }

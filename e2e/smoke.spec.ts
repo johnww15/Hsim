@@ -108,7 +108,8 @@ test('a long ability name stays inside its square', async ({ page }) => {
 test('the tutorial keeps its keys and its aim after a stray click or a scroll', async ({
   page,
 }) => {
-  await page.setViewportSize({ width: 1280, height: 620 });
+  // Small enough to be drawn at three quarters and still scroll.
+  await page.setViewportSize({ width: 1280, height: 500 });
   await page.goto('/');
   await page.getByRole('button', { name: 'Tutorial' }).click();
   await page.mouse.click(5, 300);
@@ -124,7 +125,8 @@ test('the tutorial keeps its keys and its aim after a stray click or a scroll', 
       return Math.round(lit.top - target.top);
     });
   await expect.poll(() => page.evaluate(() => window.scrollY)).toBeGreaterThan(0);
-  await expect.poll(drift).toBe(-4);
+  // Four pixels of the game, at three quarters.
+  await expect.poll(drift).toBe(-3);
 });
 
 test('the fight fits a 1280 by 720 window without scrolling', async ({ page }) => {
@@ -178,7 +180,7 @@ test('a chosen theme is kept after a reload', async ({ page }) => {
   await expect(page.locator('html')).toHaveAttribute('data-bars', 'steel');
 });
 
-test('a window below the smallest size scrolls, and nothing shrinks or wraps', async ({ page }) => {
+test('a window too small for the game draws it smaller, down to a limit', async ({ page }) => {
   const layout = () =>
     page.evaluate(() => {
       const slots = [...document.querySelectorAll('.ability')].map((el) =>
@@ -186,18 +188,27 @@ test('a window below the smallest size scrolls, and nothing shrinks or wraps', a
       );
       return {
         rows: new Set(slots.map((slot) => slot.top)).size,
-        slot: slots[0]!.width,
-        leftmost: slots[0]!.left >= 0,
+        slot: Math.round(slots[0]!.width),
         across: document.documentElement.scrollWidth,
+        down: document.documentElement.scrollHeight,
       };
     });
   await page.setViewportSize({ width: 1088, height: 720 });
   await page.goto('/');
-  const smallest = await layout();
-  expect(smallest).toMatchObject({ rows: 1, across: 1088 });
+  const full = await layout();
+  expect(full).toMatchObject({ rows: 1, across: 1088, down: 720 });
 
+  // Too short for it, as a small laptop is: drawn at 5/6, with nothing to scroll.
+  await page.setViewportSize({ width: 1280, height: 600 });
+  await expect.poll(async () => (await layout()).down).toBe(600);
+  expect((await layout()).slot).toBeLessThan(full.slot);
+
+  // Far too small: no smaller than three quarters, and the page scrolls.
   await page.setViewportSize({ width: 500, height: 400 });
-  expect(await layout()).toEqual(smallest);
+  await expect.poll(async () => (await layout()).slot).toBe(Math.round(full.slot * 0.75));
+  const small = await layout();
+  expect(small.rows).toBe(1);
+  expect(small.across).toBeGreaterThan(500);
 });
 
 test('the grid sits in the middle of the screen', async ({ page }) => {

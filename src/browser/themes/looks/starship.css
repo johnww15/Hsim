@@ -27,3 +27,13 @@
 :root[data-theme='starship'] {
   --free-glow: #2fd8ff;
 }
+
+/* A deck of metal plates, each riveted at its corners. */
+:root[data-theme='starship'] .dodge-square {
+  background-image:
+    radial-gradient(circle at 5px 5px, #7c93b0 1px, transparent 2px),
+    radial-gradient(circle at calc(100% - 5px) 5px, #7c93b0 1px, transparent 2px),
+    radial-gradient(circle at 5px calc(100% - 5px), #7c93b0 1px, transparent 2px),
+    radial-gradient(circle at calc(100% - 5px) calc(100% - 5px), #7c93b0 1px, transparent 2px),
+    linear-gradient(160deg, #ffffff12, transparent 45%, #0003);
+}

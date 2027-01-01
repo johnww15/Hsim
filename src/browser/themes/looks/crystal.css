@@ -34,3 +34,9 @@
 :root[data-theme='crystal'] .class-stage > .fui-Button:is(:hover, :hover:active) {
   background: color-mix(in srgb, currentcolor 6%, transparent);
 }
+
+/* Panes of glass, each with one faint facet. */
+:root[data-theme='crystal'] .dodge-square {
+  background-color: #131c4e;
+  background-image: linear-gradient(225deg, #8fa6ff14 32%, transparent 32%);
+}

@@ -12,3 +12,8 @@
 :root[data-theme='minimal'] .ability.ability-free {
   box-shadow: none;
 }
+
+/* The plain floor, with no shading. */
+:root[data-theme='minimal'] .dodge-square {
+  box-shadow: none;
+}

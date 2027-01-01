@@ -6,7 +6,10 @@ import {
   createBrowserThemeStore,
   ThemeProvider,
 } from './browser/themes';
+import { fitWindow } from './browser/fitWindow';
 import './styles/index.css';
+
+fitWindow();
 
 const themeStore = createBrowserThemeStore(() => window.localStorage);
 const barThemeStore = createBrowserBarThemeStore(() => window.localStorage);

@@ -84,6 +84,45 @@ describe('grid and timeline', () => {
     expect(left()).toBeCloseTo(0.25);
   });
 
+  it('lights up a pool to avoid that the player is in, and shows whether it was caught', () => {
+    const { runFor } = setup(firstFight);
+    const find = (selector: string) => document.querySelector(selector);
+    // The first Eruption lands at 9 seconds, on the player's starting square.
+    runFor(7000);
+    expect(find('.pool-avoid.pool-held')).not.toBeNull();
+
+    runFor(2100);
+    expect(find('.pool-held')).toBeNull();
+    expect(find('.landing-avoid-missed')).not.toBeNull();
+    expect(find('.dodge-hit')).not.toBeNull();
+
+    runFor(1000);
+    expect(find('.landing')).toBeNull();
+    expect(find('.dodge-hit')).toBeNull();
+  });
+
+  it('keeps a dodged pool quiet', () => {
+    const { runFor } = setup(firstFight);
+    runFor(7000);
+    fireEvent.keyDown(window, { code: 'KeyA' });
+    expect(document.querySelector('.pool-held')).toBeNull();
+
+    runFor(2100);
+    expect(document.querySelector('.landing-avoid-handled')).not.toBeNull();
+    expect(document.querySelector('.dodge-hit')).toBeNull();
+  });
+
+  it('knocks the marker when it is pushed against the edge', () => {
+    setup();
+    const marker = () => document.querySelector('.dodge-player')!.className;
+    fireEvent.keyDown(window, { code: 'KeyW' });
+    fireEvent.keyDown(window, { code: 'KeyW' });
+    expect(marker()).toContain('stretch-y');
+
+    fireEvent.keyDown(window, { code: 'KeyW' });
+    expect(marker()).toContain('bump-up');
+  });
+
   it('moves attacks down the timeline and freezes on pause', () => {
     const { runFor } = setup();
     const timeline = screen.getByRole('complementary', { name: 'Timeline' });

@@ -14,6 +14,12 @@ import type { LifecycleState, Simulation } from '../../rules/clock';
 import type { ActionBar } from '../../browser/saving/barStore';
 import type { GridChoice } from '../../browser/saving/gridStore';
 
+/** A pool that has just landed, and whether the player dealt with it. */
+export type Landing = Extract<CombatEvent, { type: 'pool' }>;
+
+/** How long a landing stays in view, in real time, for the screen to show it. */
+const LANDING_SHOWN_MS = 600;
+
 /** A copy of the fight for the screen to draw. It never changes once made. */
 export interface FightSnapshot {
   status: LifecycleState;
@@ -22,6 +28,7 @@ export interface FightSnapshot {
   units: Record<string, Unit>;
   enraged: boolean;
   pools: Pool[];
+  landings: Landing[];
   /** The latest refused cast, so the screen can say why. */
   rejection: { time: number; reason: RejectionReason } | null;
   /** The encounter being shown, which during a replay is the saved one. */
@@ -74,6 +81,11 @@ export function takeSnapshot(
     now: simulation.now,
     enraged,
     pools: [...pools],
+    // A faster replay covers more fight time in the same real time.
+    landings: events.filter(
+      (event): event is Landing =>
+        event.type === 'pool' && simulation.now - event.time < LANDING_SHOWN_MS * around.speed,
+    ),
     units: Object.fromEntries(
       Object.entries(units).map(([id, unit]) => [
         id,

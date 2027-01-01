@@ -1,5 +1,6 @@
 import { Button, useModalAttributes } from '@fluentui/react-components';
 import { useEffect, useLayoutEffect, useRef, useState, type KeyboardEvent } from 'react';
+import { currentFit } from '../../browser/fitWindow';
 import { litRound, placeCard, type Box, type Placement } from './placeCard';
 import type { TourStep } from './steps';
 
@@ -29,8 +30,16 @@ export function Tour({ steps, index, onIndex, onClose }: TourProps) {
   useLayoutEffect(() => {
     function measure() {
       const target = step.target ? document.querySelector(step.target) : null;
-      const screen = { width: window.innerWidth, height: window.innerHeight };
-      const lit = target ? litRound(target.getBoundingClientRect(), screen) : null;
+      // The card and its light are drawn inside the game, so they work in its scaled units.
+      const fit = currentFit();
+      const screen = { width: window.innerWidth / fit, height: window.innerHeight / fit };
+      const rect = target?.getBoundingClientRect();
+      const lit = rect
+        ? litRound(
+            new DOMRect(rect.x / fit, rect.y / fit, rect.width / fit, rect.height / fit),
+            screen,
+          )
+        : null;
       const size = { width: card.current!.offsetWidth, height: card.current!.offsetHeight };
       setView({ lit, place: placeCard(lit, size, screen) });
     }

@@ -11,6 +11,7 @@ import { CastBar } from './CastBar';
 import { Countdown } from './Countdown';
 import { useCountdown } from './useCountdown';
 import { useEndHold } from './useEndHold';
+import { useMove } from './useMove';
 import type { DialogName } from '../menus/dialogName';
 import { FightMenus } from '../menus/FightMenus';
 import { OutcomePanel } from '../results/OutcomePanel';
@@ -65,6 +66,8 @@ export function FightScreen(props: FightScreenProps) {
     countdown.begin();
   }
 
+  const { move, bump } = useMove(controller, snapshot);
+
   // Keys go to the frame under the pointer first, without changing the target.
   const keyTargetId = hoveredId || targetId;
   function castFrom(abilityId: string | null, onTarget: string) {
@@ -89,7 +92,7 @@ export function FightScreen(props: FightScreenProps) {
     enabled: dialog === null && !counting && !holding,
     pausable: inProgress,
     onSlot: (slot) => pressSlot(slot, keyTargetId),
-    onMove: (direction) => controller.move(direction),
+    onMove: move,
     onTargetSelf: () => setTargetId(healer.id),
     onPause: () => controller.togglePause(),
   });
@@ -157,6 +160,7 @@ export function FightScreen(props: FightScreenProps) {
               targetId={targetId}
               onSelect={setTargetId}
               onHover={setHoveredId}
+              bump={bump}
             />
             {countdown.count !== null && <Countdown count={countdown.count} />}
           </div>
