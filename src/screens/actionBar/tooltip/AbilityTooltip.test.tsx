@@ -96,7 +96,7 @@ describe('ability tooltip', () => {
   });
 
   it.each([
-    ['classic', 'heal', 'Efficiency', ['55', '1320']],
+    ['classic', 'heal', 'Efficiency', ['58.3', '1400']],
     ['classic', 'groupHeal', 'Efficiency', ['70.8', '2833.3']],
     ['classic', 'shield', 'Efficiency', ['41.7']],
     [

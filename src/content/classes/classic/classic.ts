@@ -29,7 +29,7 @@ export const classic = defineClass({
       cost: { mana: 60 },
       castMs: 2500,
       cooldownMs: 0,
-      effects: [{ type: 'heal', amount: 3300 }],
+      effects: [{ type: 'heal', amount: 3500 }],
     },
     {
       id: 'quickHeal',
@@ -38,7 +38,7 @@ export const classic = defineClass({
       tip: 'For someone in danger.',
       target: 'ally',
       cost: { mana: 80 },
-      castMs: 1500,
+      castMs: 1000,
       cooldownMs: 0,
       effects: [{ type: 'heal', amount: 2500 }],
     },
