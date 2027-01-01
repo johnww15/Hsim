@@ -7,7 +7,7 @@ const MESSAGE_MS = 1500;
 
 interface CastBarProps {
   snapshot: FightSnapshot;
-  /** Shares the row under the bar with the messages. */
+  /** Shown in the row under the bar. */
   children: React.ReactNode;
   healer: Unit;
   abilityName: (abilityId: string) => string;
@@ -17,8 +17,7 @@ export function CastBar({ snapshot, healer, abilityName, children }: CastBarProp
   const { rejection, now, status } = snapshot;
   // A cast still in progress when the fight ends never lands, so it is not shown.
   const casting = status === 'running' || status === 'paused' ? healer.casting : null;
-  const message =
-    rejection && now - rejection.time < MESSAGE_MS ? rejectionText(rejection.reason) : '';
+  const refused = rejection && now - rejection.time < MESSAGE_MS ? rejection : null;
 
   return (
     <div className="cast-area">
@@ -34,16 +33,16 @@ export function CastBar({ snapshot, healer, abilityName, children }: CastBarProp
             text={`${abilityName(casting.abilityId)} ${((casting.endsAt - now) / 1000).toFixed(1)}s`}
           />
         )}
-      </div>
-      <div className="cast-notes">
-        {children}
+        {/* With the cast it refused, and apart from the buffs below. */}
         <p
           className="cast-message"
           role="status"
         >
-          {message}
+          {/* New for each press, so that the same words flash again. */}
+          {refused && <span key={refused.time}>{rejectionText(refused.reason)}</span>}
         </p>
       </div>
+      <div className="cast-notes">{children}</div>
     </div>
   );
 }
