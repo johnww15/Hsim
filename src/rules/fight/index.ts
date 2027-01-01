@@ -1,5 +1,5 @@
 export { createEncounterRules, type FightAction } from './encounterRules';
-export type { Encounter } from './schema';
+export type { Encounter, Severity } from './schema';
 export {
   categoryOf,
   MECHANIC_CATEGORIES,
