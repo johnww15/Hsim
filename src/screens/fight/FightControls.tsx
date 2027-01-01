@@ -7,7 +7,7 @@ interface FightControlsProps {
   pauseKey: string;
   /** Show the buttons of a fight before there is one, for the tutorial. */
   asInFight?: boolean;
-  /** There is nothing to pause while the fight is being counted in. */
+  /** There is nothing to pause while the fight is being counted in, or held at its end. */
   counting?: boolean;
   onStart: () => void;
 }

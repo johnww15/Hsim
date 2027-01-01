@@ -3,13 +3,12 @@ import type { FightSnapshot } from '../controller/fightController';
 
 /** The clock, and anything that changes how the fight is going. */
 export function FightStatus({ snapshot }: { snapshot: FightSnapshot }) {
-  const { status, now, enraged, replaying, units } = snapshot;
-  const inProgress = status === 'running' || status === 'paused';
+  const { now, enraged, replaying, units } = snapshot;
 
   return (
     <div className="fight-status">
       <Subtitle1 as="h2">{(now / 1000).toFixed(0)}s</Subtitle1>
-      {inProgress && enraged && (
+      {enraged && (
         <p className="enrage-active">
           {Object.values(units)
             .filter((unit) => unit.team === 'enemy')
