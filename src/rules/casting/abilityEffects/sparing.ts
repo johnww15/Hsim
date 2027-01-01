@@ -3,7 +3,7 @@ import type { Context } from '../../clock';
 import type { EffectTarget } from './effect';
 
 /** How long a shield made from spare healing lasts. */
-export const SPARE_SHIELD_MS = 8000;
+const SPARE_SHIELD_MS = 8000;
 
 /**
  * Heals, and turns a share of what was not needed into a shield, which adds to
