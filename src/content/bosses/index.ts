@@ -1,3 +1,4 @@
+import { bellkeeperFight } from './bellkeeper';
 import type { BossProfile } from './bossProfile';
 import { firstFight } from './firstBoss';
 
@@ -15,5 +16,15 @@ export const firstBoss: BossProfile = {
   encounter: firstFight,
 };
 
+const bellkeeper: BossProfile = {
+  id: 'bellkeeper',
+  name: 'The Bellkeeper',
+  description: 'Long periods between heavy blows. Focus on preparing your group for each toll.',
+  meters: { tank: 7, steady: 0, burst: 9, dispelling: 3, movement: 2, randomness: 1 },
+  emblem: 'bell',
+  tone: 'gold',
+  encounter: bellkeeperFight,
+};
+
 /** In the order they are offered, the gentlest first. */
-export const BOSSES: readonly BossProfile[] = [firstBoss];
+export const BOSSES: readonly BossProfile[] = [firstBoss, bellkeeper];

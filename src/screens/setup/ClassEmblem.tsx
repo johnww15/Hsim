@@ -30,6 +30,32 @@ const ART: Record<
       </>
     ),
   },
+  bell: {
+    behind: (
+      <>
+        <circle
+          cx="100"
+          cy="100"
+          r="90"
+        />
+        <circle
+          cx="100"
+          cy="100"
+          r="74"
+        />
+      </>
+    ),
+    front: (
+      <>
+        <path d="M92 28h16v18H92zM100 42c30 0 40 26 42 56 1 22 8 34 18 42v10H40v-10c10-8 17-20 18-42 2-30 12-56 42-56z" />
+        <path d="M84 156h32a16 16 0 0 1-32 0z" />
+        <path
+          className="emblem-cut"
+          d="M58 118h84v10H58zM80 64c-8 8-10 18-11 34h9c1-14 3-24 9-30z"
+        />
+      </>
+    ),
+  },
   chalice: {
     behind: rays(16, 70, 92),
     front: (
