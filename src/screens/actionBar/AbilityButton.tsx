@@ -79,10 +79,13 @@ export function AbilityButton(props: AbilityButtonProps) {
         aria-label={`${ability.name}, key ${hotkey}, ${state}`}
         onClick={onUse}
       >
-        <span
-          className="ability-cooldown"
-          style={{ '--elapsed': `${(1 - waiting) * 100}%` } as CSSProperties}
-        />
+        {/* Only while there is a wait, as the mask can leave a hairline when there is none. */}
+        {waiting > 0 && (
+          <span
+            className="ability-cooldown"
+            style={{ '--elapsed': `${(1 - waiting) * 100}%` } as CSSProperties}
+          />
+        )}
         <span className="ability-key">{hotkey}</span>
         {look && (
           <span className={`ability-tile tone-${look.tone}`}>
