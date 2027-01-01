@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 import { fireEvent, render, screen, within } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
-import { BOSS_METERS, firstBoss, firstFight, type BossProfile } from '../../content';
+import { BOSS_METERS, BOSSES, firstBoss, firstFight, type BossProfile } from '../../content';
 import { createMemoryBossStore } from '../../browser/saving/bossStore';
 import { createMemorySwitchStore } from '../../browser/saving/switchStore';
 import { createFightController } from '../controller/fightController';
@@ -77,9 +77,11 @@ describe('choosing a boss', () => {
   });
 
   it('has a mechanic behind every rating above nothing', () => {
-    for (const { id } of BOSS_METERS) {
-      const brought = firstBoss.encounter.mechanics.some((entry) => entry.threats?.includes(id));
-      expect(brought || firstBoss.meters[id] === 0, id).toBe(true);
+    for (const boss of BOSSES) {
+      for (const { id } of BOSS_METERS) {
+        const brought = boss.encounter.mechanics.some((entry) => entry.threats?.includes(id));
+        expect(brought || boss.meters[id] === 0, `${boss.name} ${id}`).toBe(true);
+      }
     }
   });
 
