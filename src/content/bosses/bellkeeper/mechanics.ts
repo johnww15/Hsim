@@ -32,6 +32,7 @@ const attacks = [
   {
     ...toll,
     id: 'greatToll',
+    severity: 'hard' as const,
     threats: ['burst' as const],
     name: 'Great Toll',
     description: 'Hard group-wide instant damage',
@@ -42,6 +43,7 @@ const attacks = [
   {
     ...toll,
     id: 'aftershock',
+    severity: 'medium' as const,
     threats: ['burst' as const],
     name: 'Aftershock',
     description: 'Medium group-wide hit just after Great Toll',
@@ -52,6 +54,7 @@ const attacks = [
   {
     ...toll,
     id: 'toll',
+    severity: 'medium' as const,
     threats: ['burst' as const],
     name: 'Toll',
     description: 'Medium group-wide instant damage',
@@ -62,6 +65,7 @@ const attacks = [
   {
     ...toll,
     id: 'fallingBell',
+    severity: 'medium' as const,
     threats: ['movement' as const, 'randomness' as const],
     name: 'Falling Bell',
     description: 'Red pool: move out, or take a medium hit',
@@ -73,6 +77,7 @@ const attacks = [
   {
     ...toll,
     id: 'hammerBlow',
+    severity: 'hard' as const,
     threats: ['tank' as const],
     name: 'Hammer Blow',
     description: 'Hard hit on the tank',
@@ -83,6 +88,7 @@ const attacks = [
   {
     ...toll,
     id: 'burningMark',
+    severity: 'light' as const,
     threats: ['dispelling' as const],
     name: 'Burning Mark',
     description: 'Two allies receive a light dispellable DoT',

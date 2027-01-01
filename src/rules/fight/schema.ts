@@ -7,6 +7,14 @@ import { MECHANIC_THREATS } from './mechanicThreats';
 
 const id = z.string().min(1);
 
+/**
+ * How hard one use of an attack is, for the ring round its icon. Judged by the health it takes
+ * from whoever it hits, in all: hard is half or more, medium a quarter to half, light less.
+ */
+const SEVERITIES = ['light', 'medium', 'hard'] as const;
+
+export type Severity = (typeof SEVERITIES)[number];
+
 const unitSchema = z.strictObject({
   id,
   name: z.string().min(1),
@@ -26,8 +34,13 @@ const mechanicSchema = z
   .strictObject({
     id,
     name: z.string().min(1),
-    /** What it does, for a player deciding whether to leave it in. */
+    /**
+     * What it does, for a player deciding whether to leave it in. It says how hard with the same
+     * word as `severity`: Light, Medium or Hard, not big, heavy or huge. To keep it short, write
+     * "DoT" and "ally", not "damage over time" and "member".
+     */
     description: z.string().optional(),
+    severity: z.enum(SEVERITIES).optional(),
     sourceId: id,
     firstMs: z.int().positive(),
     everyMs: z.int().positive(),

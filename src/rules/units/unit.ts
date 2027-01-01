@@ -51,6 +51,12 @@ export const WEAVES = ['threaded', 'swift', 'strong', 'guarded', 'branching'] as
 
 export type Weave = (typeof WEAVES)[number];
 
+/** A resource given to the caster, named by its id. */
+export interface Refund {
+  resource: string;
+  amount: number;
+}
+
 /** A heal waiting on a unit for it to take damage, which then moves on to another. */
 export interface Charge {
   heal: number;
@@ -87,6 +93,8 @@ export interface StatusEffect {
   weave?: Weave;
   /** For a heal waiting for damage. */
   charge?: Charge;
+  /** For a shield that pays its caster back once it is used up. */
+  refund?: Refund;
   /** The scheduled tick or expiry. */
   eventId: number;
 }

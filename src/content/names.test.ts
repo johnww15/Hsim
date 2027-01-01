@@ -20,3 +20,16 @@ describe('class and boss names', () => {
     expect(long).toEqual([]);
   });
 });
+
+describe('boss attack descriptions', () => {
+  it('say Light, Medium or Hard, the same as the ring on the icon', () => {
+    const attacks = BOSSES.flatMap((boss) => boss.encounter.mechanics).filter(
+      (entry) => entry.switchable,
+    );
+
+    for (const { name, severity, description } of attacks) {
+      expect(severity, name).toBeDefined();
+      expect(description?.toLowerCase().split(/\W+/), name).toContain(severity);
+    }
+  });
+});

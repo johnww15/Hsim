@@ -17,7 +17,10 @@ export function MechanicRow({ entry, encounter, off, locked, onSwitch }: Mechani
   const { id, name, description } = entry;
   return (
     <li>
-      <ThreatIcon threat={threatOf(encounter, entry)} />
+      <ThreatIcon
+        threat={threatOf(encounter, entry)}
+        severity={entry.severity}
+      />
       <Checkbox
         label={name}
         aria-describedby={`mechanic-${id}`}

@@ -1,6 +1,7 @@
-import type { Charge, Modifier, StatusEffect, Unit, Weave } from '../units';
+import type { Charge, Modifier, Refund, StatusEffect, Unit, Weave } from '../units';
 import type { Context } from '../clock';
 import type { CombatState } from './state';
+import { resourceOf, type ResourceId } from './resources';
 import { STATUS_KINDS } from './statusKinds';
 
 interface EffectSetup {
@@ -13,6 +14,7 @@ interface EffectSetup {
   modifier?: Modifier;
   weave?: Weave;
   charge?: Charge;
+  refund?: Refund;
   dispellable?: boolean;
   /** For an effect that acts at intervals. The amount is shared between the ticks. */
   ticks?: {
@@ -61,7 +63,7 @@ export function applyEffect(
     return;
   }
   const { id, kind, sourceId, amount, durationMs = Infinity, modifier, ticks } = setup;
-  const { dispellable = false, weave, charge } = setup;
+  const { dispellable = false, weave, charge, refund } = setup;
   // Modifiers of different stats are different effects, even from one source.
   const old = unit.effects.find(
     (effect) =>
@@ -82,6 +84,7 @@ export function applyEffect(
     modifier,
     weave,
     charge,
+    refund,
     eventId: 0,
   };
   const expire = () => removeEffect(context, unit, effect, 'expired');
@@ -124,6 +127,14 @@ export function applyEffect(
   firstTick?.();
 }
 
+function payRefund(context: Context<CombatState>, effect: StatusEffect): void {
+  const caster = context.state.units[effect.sourceId];
+  if (effect.refund && caster) {
+    const { resource, amount } = effect.refund;
+    resourceOf(resource as ResourceId).restore!(context, caster, amount, effect.id);
+  }
+}
+
 /** Uses up shields, oldest first, and returns the damage that gets through. */
 export function absorb(
   context: Context<CombatState>,
@@ -150,6 +161,7 @@ export function absorb(
     });
     if (shield.remaining === 0) {
       removeEffect(context, unit, shield, 'consumed');
+      payRefund(context, shield);
     }
   }
   return left;

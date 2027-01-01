@@ -1,4 +1,4 @@
-import type { Threat } from '../../rules/fight';
+import type { Severity, Threat } from '../../rules/fight';
 
 const LABELS: Record<Threat, string> = {
   tank: 'Hits the tank',
@@ -32,21 +32,29 @@ const SHAPES: Record<Threat, string> = {
   avoid: 'M12 4a8 8 0 1 0 0 16a8 8 0 1 0 0-16z',
 };
 
-export function ThreatIcon({ threat }: { threat: Threat }) {
+/** Shrinks a shape about the centre, to leave room for the ring. */
+const INSIDE_RING = 'translate(12 12) scale(0.7) translate(-12 -12)';
+
+/** The shape says what kind of harm it is, and the ring round it how hard. */
+export function ThreatIcon({ threat, severity }: { threat: Threat; severity?: Severity }) {
+  const label = severity ? `${LABELS[threat]}, ${severity}` : LABELS[threat];
   return (
     <svg
-      className={`threat-icon threat-${threat}`}
+      className={`threat-icon threat-${threat}${severity ? ` severity-${severity}` : ''}`}
       viewBox="0 0 24 24"
       role="img"
-      aria-label={LABELS[threat]}
+      aria-label={label}
     >
-      <title>{LABELS[threat]}</title>
+      <title>{label}</title>
       <circle
         cx="12"
         cy="12"
-        r="12"
+        r={severity ? 10.5 : 12}
       />
-      <path d={SHAPES[threat]} />
+      <path
+        d={SHAPES[threat]}
+        transform={severity ? INSIDE_RING : undefined}
+      />
     </svg>
   );
 }

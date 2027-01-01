@@ -63,7 +63,12 @@ function Cast({ events, value, max, now }: CastProps) {
         const next = events[index + 1];
         return (
           <span key={event.key}>
-            {event.threat && <ThreatIcon threat={event.threat} />}
+            {event.threat && (
+              <ThreatIcon
+                threat={event.threat}
+                severity={event.severity}
+              />
+            )}
             {event.name}
             {(!next || endOf(next) !== endOf(event)) &&
               ` ${((endOf(event) - now) / 1000).toFixed(1)}s`}

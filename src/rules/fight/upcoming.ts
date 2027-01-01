@@ -1,4 +1,4 @@
-import type { Encounter } from './schema';
+import type { Encounter, Severity } from './schema';
 
 /** Who an attack is going to hurt, and how. */
 export type Threat = 'tank' | 'single' | 'several' | 'everyone' | 'overTime' | 'soak' | 'avoid';
@@ -13,6 +13,7 @@ export interface UpcomingEvent {
   endsAt?: number;
   /** Absent for enrage, which is not an attack. */
   threat?: Threat;
+  severity?: Severity;
 }
 
 /** The kind of harm an attack does, which picks its icon. */
@@ -58,7 +59,8 @@ export function upcomingEvents(
         break;
       }
       const threat = threatOf(encounter, entry);
-      const event = { key: `${entry.id}-${turn}`, name: entry.name, at, threat };
+      const { name, severity } = entry;
+      const event = { key: `${entry.id}-${turn}`, name, at, threat, severity };
       events.push(
         entry.burst
           ? { ...event, kind: 'burst', endsAt: at + lastsMs }

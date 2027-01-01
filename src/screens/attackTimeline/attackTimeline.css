@@ -18,6 +18,22 @@
   fill: #1f1f1f;
 }
 
+.threat-icon[class*='severity-'] circle {
+  stroke-width: 3px;
+}
+
+.threat-icon.severity-light circle {
+  stroke: #e0b000;
+}
+
+.threat-icon.severity-medium circle {
+  stroke: #ef6c00;
+}
+
+.threat-icon.severity-hard circle {
+  stroke: #c62828;
+}
+
 .threat-tank path {
   fill: #1f5fbf;
 }
@@ -31,7 +47,7 @@
 }
 
 .threat-everyone path {
-  fill: #c62828;
+  fill: #3a3a3a;
 }
 
 .threat-overTime path {

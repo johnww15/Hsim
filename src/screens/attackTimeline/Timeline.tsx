@@ -56,7 +56,12 @@ export function Timeline({ encounter, now }: { encounter: Encounter; now: number
             style={{ '--away': away } as CSSProperties}
           >
             <span>
-              {event.threat && <ThreatIcon threat={event.threat} />}
+              {event.threat && (
+                <ThreatIcon
+                  threat={event.threat}
+                  severity={event.severity}
+                />
+              )}
               {event.name}
             </span>
             <span>{secondsUntil(event.at)}s</span>
