@@ -12,13 +12,14 @@ body {
 }
 
 .app {
+  zoom: var(--fit, 1);
   display: flex;
   flex-direction: column;
   align-items: center;
   /* Centred in a tall window. "safe" keeps the top in reach in a short one. */
   justify-content: safe center;
   box-sizing: border-box;
-  min-height: 100vh;
+  min-height: calc(100vh / var(--fit, 1));
   /*
    * The smallest window the game fits in is 1088 by 720: the action bar and the
    * page's padding across, and the tallest screen down. In a smaller one the
