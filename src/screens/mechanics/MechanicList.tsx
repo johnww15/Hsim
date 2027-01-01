@@ -49,6 +49,7 @@ export function MechanicList({ mechanics, noGrid, gridPicker, ...row }: Mechanic
         {groups.map(({ id, title, unavailable, entries }) => (
           <AccordionItem
             key={id}
+            className="switch-group"
             value={id}
             disabled={unavailable}
           >

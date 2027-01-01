@@ -46,7 +46,7 @@ export function BossCarousel({ bosses, bossId, onBoss, off, grid, children }: Bo
             </div>
             <div className="class-about">
               <h2 id="boss-name">{boss.name}</h2>
-              <p>{boss.description}</p>
+              <p className="boss-description">{boss.description}</p>
               {children}
             </div>
           </article>

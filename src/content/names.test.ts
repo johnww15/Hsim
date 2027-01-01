@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { BOSSES, HEALER_CLASSES } from '.';
-import { ATTACK_NAME_MAX, NAME_MAX } from './names';
+import { ATTACK_NAME_MAX, BOSS_DESCRIPTION_MAX, NAME_MAX } from './names';
 
 describe('class and boss names', () => {
   it('are short enough to fit beside Start', () => {
@@ -31,5 +31,13 @@ describe('boss attack descriptions', () => {
       expect(severity, name).toBeDefined();
       expect(description?.toLowerCase().split(/\W+/), name).toContain(severity);
     }
+  });
+});
+
+describe('boss descriptions', () => {
+  it('fit the two lines a card keeps for them', () => {
+    const long = BOSSES.filter((boss) => boss.description.length > BOSS_DESCRIPTION_MAX);
+
+    expect(long.map((boss) => boss.name)).toEqual([]);
   });
 });
