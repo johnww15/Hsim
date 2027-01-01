@@ -38,6 +38,7 @@ export function App() {
         controller={controller}
         bindingStore={bindingStore}
         countMs={1000}
+        endHoldMs={500}
       />
     </main>
   );

@@ -1,6 +1,19 @@
 .outcome {
   align-items: center;
   justify-content: center;
+  animation: outcome-fade 500ms ease-in;
+}
+
+@keyframes outcome-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .outcome {
+    animation: none;
+  }
 }
 
 .outcome-banner {

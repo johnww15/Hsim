@@ -1,7 +1,9 @@
 // @vitest-environment jsdom
-import { fireEvent, screen } from '@testing-library/react';
-import { describe, expect, it } from 'vitest';
-import { click, setup, tankFrame } from '../testing/testScreen';
+import { act, fireEvent, render, screen } from '@testing-library/react';
+import { describe, expect, it, vi } from 'vitest';
+import { createFightController } from '../controller/fightController';
+import { click, noPools, setup, tankFrame } from '../testing/testScreen';
+import { FightScreen } from './FightScreen';
 
 describe('FightScreen', () => {
   it('heals the clicked tank with the key', () => {
@@ -85,6 +87,16 @@ describe('FightScreen', () => {
     expect(screen.getByRole('button', { name: 'Watch replay' })).toBeInTheDocument();
   });
 
+  it('tints the boss bars once the boss enrages', () => {
+    const { runFor } = setup({ ...noPools, enrage: { afterMs: 2000, damageMultiplier: 3 } });
+    const tinted = () => document.querySelector('.boss-bars-enraged');
+    runFor(1000);
+    expect(tinted()).toBeNull();
+
+    runFor(1500);
+    expect(tinted()).toContainElement(screen.getByRole('meter', { name: 'The Warden health' }));
+  });
+
   it('shows defeat when the tank dies and can restart', () => {
     const { runFor, meter } = setup();
     runFor(21_000);
@@ -98,5 +110,28 @@ describe('FightScreen', () => {
     expect(screen.getByText('Enrage in 75s')).toBeInTheDocument();
 
     expect(meter('Tank health')).toBe(10_000);
+  });
+
+  it('holds the end of a fight for a moment before its result', () => {
+    vi.useFakeTimers();
+    const controller = createFightController(noPools, undefined, () => 1);
+    render(
+      <FightScreen
+        controller={controller}
+        endHoldMs={500}
+      />,
+    );
+    click('Start');
+    act(() => {
+      for (let passed = 0; passed < 30_000; passed += 100) {
+        controller.frame(100);
+      }
+    });
+    expect(screen.queryByRole('heading', { name: 'Defeat' })).not.toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /^Pause/ })).toBeDisabled();
+
+    act(() => vi.advanceTimersByTime(500));
+    expect(screen.getByRole('heading', { name: 'Defeat' })).toBeInTheDocument();
+    vi.useRealTimers();
   });
 });

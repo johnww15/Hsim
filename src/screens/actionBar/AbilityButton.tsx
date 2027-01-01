@@ -1,5 +1,5 @@
 import { Tooltip } from '@fluentui/react-components';
-import type { ReactElement } from 'react';
+import type { CSSProperties, ReactElement } from 'react';
 import type { Ability } from '../../rules/casting';
 import type { Look } from '../../content';
 import { AbilityIcon } from '../shared/AbilityIcon';
@@ -81,7 +81,7 @@ export function AbilityButton(props: AbilityButtonProps) {
       >
         <span
           className="ability-cooldown"
-          style={{ height: `${waiting * 100}%` }}
+          style={{ '--elapsed': `${(1 - waiting) * 100}%` } as CSSProperties}
         />
         <span className="ability-key">{hotkey}</span>
         {look && (
