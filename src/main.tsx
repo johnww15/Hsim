@@ -1,10 +1,15 @@
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 import { App } from './app/App';
-import { createBrowserThemeStore, ThemeProvider } from './browser/themes';
+import {
+  createBrowserBarThemeStore,
+  createBrowserThemeStore,
+  ThemeProvider,
+} from './browser/themes';
 import './styles/index.css';
 
 const themeStore = createBrowserThemeStore(() => window.localStorage);
+const barThemeStore = createBrowserBarThemeStore(() => window.localStorage);
 
 const root = document.getElementById('root');
 if (!root) {
@@ -13,7 +18,10 @@ if (!root) {
 
 createRoot(root).render(
   <StrictMode>
-    <ThemeProvider store={themeStore}>
+    <ThemeProvider
+      store={themeStore}
+      barStore={barThemeStore}
+    >
       <App />
     </ThemeProvider>
   </StrictMode>,

@@ -52,7 +52,7 @@ describe('FightScreen', () => {
     fireEvent.keyDown(window, { code: 'Digit1' });
     // The boss is shown only during a fight, so the two are compared part way.
     const bossHealth = () =>
-      screen.getByRole('meter', { name: 'Boss health' }).getAttribute('aria-valuenow');
+      screen.getByRole('meter', { name: 'The Warden health' }).getAttribute('aria-valuenow');
     runFor(15_000);
     const before = bossHealth();
     runFor(15_000);
@@ -90,7 +90,7 @@ describe('FightScreen', () => {
     runFor(21_000);
     expect(screen.getByRole('heading', { name: 'Defeat' })).toBeInTheDocument();
     expect(screen.getByText('The tank died')).toBeInTheDocument();
-    expect(screen.queryByRole('meter', { name: 'Boss health' })).not.toBeInTheDocument();
+    expect(screen.queryByRole('meter', { name: 'The Warden health' })).not.toBeInTheDocument();
     expect(screen.queryByRole('meter', { name: 'Mana' })).not.toBeInTheDocument();
     expect(screen.queryByRole('heading', { name: /^\d+s$/ })).not.toBeInTheDocument();
 

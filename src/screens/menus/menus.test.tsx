@@ -150,13 +150,13 @@ describe('menus', () => {
     expect(screen.getByRole('article', { name: 'The Classic' })).toBeInTheDocument();
     expect(screen.queryByRole('complementary', { name: 'Timeline' })).not.toBeInTheDocument();
 
-    expect(screen.queryByRole('meter', { name: 'Boss health' })).not.toBeInTheDocument();
+    expect(screen.queryByRole('meter', { name: 'The Warden health' })).not.toBeInTheDocument();
 
     expect(screen.queryByRole('meter', { name: 'Mana' })).not.toBeInTheDocument();
 
     click('Start');
 
-    expect(screen.getByRole('meter', { name: 'Boss health' })).toBeInTheDocument();
+    expect(screen.getByRole('meter', { name: 'The Warden health' })).toBeInTheDocument();
     expect(screen.getByRole('meter', { name: 'Mana' })).toBeInTheDocument();
     expect(screen.queryByRole('region', { name: 'Setup' })).not.toBeInTheDocument();
     expect(screen.getByRole('complementary', { name: 'Timeline' })).toBeInTheDocument();

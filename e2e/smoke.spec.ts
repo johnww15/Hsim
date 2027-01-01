@@ -80,6 +80,7 @@ test('nothing moves as a fight starts and pauses, centred in a tall window', asy
   await expect(page.getByRole('complementary', { name: 'Timeline' })).toBeVisible();
 
   expect((await bar.boundingBox())!.y).toBe(before);
+  await expect(page.locator('.title')).toBeHidden();
 
   const clock = page.locator('.fight-status');
   const clockAt = (await clock.boundingBox())!.y;
@@ -169,10 +170,12 @@ test('a switched-off attack stays off after a reload', async ({ page }) => {
 test('a chosen theme is kept after a reload', async ({ page }) => {
   await page.goto('/');
   await page.getByRole('tab', { name: 'Options' }).click();
-  await page.getByRole('combobox', { name: 'Theme' }).selectOption('minimal');
+  await page.getByRole('combobox', { name: 'Colour theme' }).selectOption('minimal');
+  await page.getByRole('combobox', { name: 'Bar theme' }).selectOption('steel');
   await page.reload();
 
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'minimal');
+  await expect(page.locator('html')).toHaveAttribute('data-bars', 'steel');
 });
 
 test('a window below the smallest size scrolls, and nothing shrinks or wraps', async ({ page }) => {

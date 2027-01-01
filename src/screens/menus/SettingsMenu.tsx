@@ -8,8 +8,8 @@ import {
 } from '@fluentui/react-components';
 import { HEALER_CLASSES } from '../../content';
 import type { GridChoice } from '../../browser/saving/gridStore';
-import { useThemeChoice, type ThemeId } from '../../browser/themes';
-import { gridChoiceOf, GRIDS, SPEEDS, THEME_CHOICES } from './choices';
+import { useThemeChoice, type BarThemeId, type ThemeId } from '../../browser/themes';
+import { gridChoiceOf, GRIDS, SPEEDS, THEME_CHOICES, BAR_THEME_CHOICES } from './choices';
 import { ChoiceSubmenu } from './ChoiceSubmenu';
 import type { DialogName } from './dialogName';
 
@@ -30,7 +30,7 @@ interface SettingsMenuProps {
 /** The settings, behind one button, for a paused fight. */
 export function SettingsMenu(props: SettingsMenuProps) {
   const { classId, onClass, speed, onSpeed, grid, locked, onGrid, onOpen } = props;
-  const { themeId, choose } = useThemeChoice();
+  const { themeId, choose, barThemeId, chooseBars } = useThemeChoice();
 
   return (
     <Menu>
@@ -62,10 +62,16 @@ export function SettingsMenu(props: SettingsMenuProps) {
             onChoose={(value) => onSpeed(Number(value))}
           />
           <ChoiceSubmenu
-            label="Theme"
+            label="Colour theme"
             value={themeId}
             options={THEME_CHOICES}
             onChoose={(value) => choose(value as ThemeId)}
+          />
+          <ChoiceSubmenu
+            label="Bar theme"
+            value={barThemeId}
+            options={BAR_THEME_CHOICES}
+            onChoose={(value) => chooseBars(value as BarThemeId)}
           />
           <MenuItem onClick={() => onOpen('tutorial')}>Tutorial</MenuItem>
         </MenuList>

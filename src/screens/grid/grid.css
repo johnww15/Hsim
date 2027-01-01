@@ -1,6 +1,6 @@
 /* The grid keeps the same overall width, so more squares means smaller ones. */
 .dodge-grid {
-  --square: calc((264px - (var(--grid-size) - 1) * 4px) / var(--grid-size));
+  --square: calc((var(--grid-width, 264px) - (var(--grid-size) - 1) * 4px) / var(--grid-size));
 
   display: grid;
   grid-template-columns: repeat(var(--grid-size), var(--square));

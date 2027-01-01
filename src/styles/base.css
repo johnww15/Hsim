@@ -29,6 +29,33 @@ body {
   padding: var(--spacingVerticalXS);
 }
 
+.title {
+  height: var(--title-height);
+}
+
+.app {
+  --title-height: 52px;
+  --fight-extra: 44px;
+}
+
+/*
+ * A fight has no use for the title. Its room goes mostly to the middle slot, and the rest to the
+ * top one, so that the action bar stays where it was.
+ */
+.app:has(.stage-top) .title {
+  display: none;
+}
+
+.app:has(.stage-top) .stage-top {
+  min-height: calc(
+    var(--stage-top) + var(--title-height) + var(--spacingVerticalXS) - var(--fight-extra)
+  );
+}
+
+.app:has(.stage-top) .stage-centre {
+  min-height: calc(var(--stage-centre) + var(--fight-extra));
+}
+
 .title h1,
 .title p {
   display: block;
