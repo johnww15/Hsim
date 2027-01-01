@@ -41,7 +41,7 @@ export interface Look {
 }
 
 /** A frame has room for this many places beside a name. */
-export const MAX_PLACES = 4;
+const MAX_PLACES = 4;
 
 /** What sets one healer apart from another. */
 export interface ClassProfile {
