@@ -67,13 +67,20 @@ export const classic = defineClass({
     {
       id: 'shield',
       name: 'Shield',
-      description: 'Shields one ally. The shield takes damage before their health does.',
-      tip: 'Cast it before a hit lands.',
+      description: 'Shields one ally against damage, and returns mana if the shield is used up.',
+      tip: 'Cast it before a hit big enough to break it.',
       target: 'ally',
       cost: { mana: 60 },
       castMs: 0,
       cooldownMs: 0,
-      effects: [{ type: 'shield', amount: 2500, durationMs: 8000 }],
+      effects: [
+        {
+          type: 'shield',
+          amount: 2500,
+          durationMs: 8000,
+          refund: { resource: 'mana', amount: 30 },
+        },
+      ],
     },
     {
       id: 'soothe',

@@ -103,7 +103,7 @@ export function createFightController(
       return;
     }
     lastAttempt = {
-      version: 15,
+      version: 16,
       seed,
       encounter: shown,
       actions: [...simulation.recording],

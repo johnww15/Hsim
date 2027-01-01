@@ -4,7 +4,7 @@ import { describe, expect, it } from 'vitest';
 import { firstFight } from '../../content';
 import { createFightController } from '../controller/fightController';
 import { FightScreen } from '../fight/FightScreen';
-import { setup, tankFrame } from '../testing/testScreen';
+import { noPools, setup, tankFrame } from '../testing/testScreen';
 
 describe('action bar', () => {
   const pick = (slot: RegExp, choice: string) => {
@@ -121,7 +121,8 @@ describe('action bar', () => {
   });
 
   it('keeps showing the cost, marked, when mana runs short', () => {
-    const { runFor } = setup();
+    // Nothing attacks, so no shield is used up and pays mana back.
+    const { runFor } = setup({ ...noPools, mechanics: [] });
     fireEvent.click(tankFrame());
     // Shields cost 60, so twenty of them use up most of the mana, even as it regenerates.
     for (let i = 0; i < 20; i++) {

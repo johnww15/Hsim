@@ -8,6 +8,7 @@ export {
   type Modifier,
   type Position,
   type Charge,
+  type Refund,
   type Weave,
   WEAVES,
   type Role,
