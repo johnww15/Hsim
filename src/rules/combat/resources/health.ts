@@ -1,4 +1,4 @@
-import { heal, loseHealth } from '../health/resolve';
+import { heal, loseHealth } from '@/rules/combat/health/resolve';
 import type { ResourceDefinition } from './resource';
 
 /** Paid at once from the caster's health, which cannot be their last. Giving it back heals. */

@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'vitest';
-import { combatLog, fightSeries, summarise } from '../../reports';
-import { firstFight } from '../../../content';
-import { testSpell, spellFight } from '../../fight/testing/testSpellFight';
-import { encounterSchema } from '../../fight/schema';
-import type { Unit } from '../../units';
+import { combatLog, fightSeries, summarise } from '@/rules/reports';
+import { firstFight } from '@/content';
+import { testSpell, spellFight } from '@/rules/fight/testing/testSpellFight';
+import { encounterSchema } from '@/rules/fight/schema';
+import type { Unit } from '@/rules/units';
 
 // Made-up abilities, to show the mechanics belong to no class in particular.
 const abilities = [

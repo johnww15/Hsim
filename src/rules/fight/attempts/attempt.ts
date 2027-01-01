@@ -1,6 +1,6 @@
 import { z } from 'zod';
-import { DIRECTIONS, REJECTION_REASONS, type CombatEvent } from '../../combat';
-import { encounterSchema } from '../schema';
+import { DIRECTIONS, REJECTION_REASONS, type CombatEvent } from '@/rules/combat';
+import { encounterSchema } from '@/rules/fight/schema';
 
 const actionSchema = z.discriminatedUnion('type', [
   z.strictObject({ type: z.literal('cast'), abilityId: z.string(), targetId: z.string() }),

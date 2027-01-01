@@ -1,7 +1,7 @@
-import type { Pool } from '../../../../rules/combat';
+import type { Pool } from '@/rules/combat';
 import type { CSSProperties } from 'react';
-import type { GridSize, Position } from '../../../../rules/units';
-import type { Landing } from '../../../controller/snapshot';
+import type { GridSize, Position } from '@/rules/units';
+import type { Landing } from '@/screens/controller/snapshot';
 import { useMarkerMotion, type Bump } from './useMarkerMotion';
 
 const POOL_WORDS = { soak: 'soak pool', avoid: 'pool to avoid' };

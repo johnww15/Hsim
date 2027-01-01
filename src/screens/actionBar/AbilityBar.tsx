@@ -1,9 +1,9 @@
-import type { Ability } from '../../rules/casting';
-import { shortOf } from '../../rules/combat';
-import type { ClassProfile } from '../../content';
-import type { Unit } from '../../rules/units';
-import type { ActionBar } from '../../browser/saving/barStore';
-import { useChangeMark } from '../shared/changeMark/useChangeMark';
+import type { Ability } from '@/rules/casting';
+import { shortOf } from '@/rules/combat';
+import type { ClassProfile } from '@/content';
+import type { Unit } from '@/rules/units';
+import type { ActionBar } from '@/browser/saving/barStore';
+import { useChangeMark } from '@/screens/shared/changeMark/useChangeMark';
 import { AbilityButton } from './AbilityButton';
 import { SlotPicker } from './SlotPicker';
 

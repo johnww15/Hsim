@@ -1,4 +1,4 @@
-import { isAlive, type Unit } from '../../units';
+import { isAlive, type Unit } from '@/rules/units';
 
 interface DamageResult {
   amount: number;

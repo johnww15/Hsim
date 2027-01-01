@@ -1,6 +1,6 @@
-import { resourceOf, type ResourceId } from '../../../rules/combat';
-import type { Unit } from '../../../rules/units';
-import { Bar } from '../../shared/bars/Bar';
+import { resourceOf, type ResourceId } from '@/rules/combat';
+import type { Unit } from '@/rules/units';
+import { Bar } from '@/screens/shared/bars/Bar';
 
 /** A bar for each resource the healer has. */
 export function ResourceBars({ healer }: { healer: Unit }) {

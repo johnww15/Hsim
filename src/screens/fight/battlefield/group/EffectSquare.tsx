@@ -1,8 +1,8 @@
 import type { CSSProperties } from 'react';
-import { STATUS_KINDS } from '../../../../rules/combat';
-import type { Look } from '../../../../content';
-import type { StatusEffect } from '../../../../rules/units';
-import { AbilityIcon } from '../../../shared/icons/AbilityIcon';
+import { STATUS_KINDS } from '@/rules/combat';
+import type { Look } from '@/content';
+import type { StatusEffect } from '@/rules/units';
+import { AbilityIcon } from '@/screens/shared/icons/AbilityIcon';
 
 interface EffectSquareProps {
   effect: StatusEffect;

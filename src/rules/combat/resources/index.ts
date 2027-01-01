@@ -1,7 +1,7 @@
 import { z } from 'zod';
-import type { ResourceState, Unit } from '../../units';
-import type { Context } from '../../clock';
-import type { CombatState, RejectionReason } from '../state';
+import type { ResourceState, Unit } from '@/rules/units';
+import type { Context } from '@/rules/clock';
+import type { CombatState, RejectionReason } from '@/rules/combat/state';
 import { strain } from './strain';
 import { health } from './health';
 import { RESOURCE_IDS, type ResourceId } from './ids';

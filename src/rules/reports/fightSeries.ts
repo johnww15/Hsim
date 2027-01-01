@@ -1,4 +1,4 @@
-import type { CombatEvent } from '../combat';
+import type { CombatEvent } from '@/rules/combat';
 
 /** Width of each step of the graph. Wide enough to even out attacks a second or two apart. */
 export const BIN_MS = 3000;

@@ -1,4 +1,4 @@
-import { STRAIN_ID, type CombatEvent } from '../combat';
+import { STRAIN_ID, type CombatEvent } from '@/rules/combat';
 
 export interface LogContext {
   unitName: (id: string) => string;

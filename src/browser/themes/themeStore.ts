@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { createBrowserStore, type Store } from '../saving';
+import { createBrowserStore, type Store } from '@/browser/saving';
 import { THEME_IDS, type ThemeId } from './themes';
 
 export type ThemeStore = Store<ThemeId>;

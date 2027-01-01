@@ -1,4 +1,4 @@
-import { performEffect, springCharges, startCast } from '../casting';
+import { performEffect, springCharges, startCast } from '@/rules/casting';
 import {
   applyEffect,
   move,
@@ -6,9 +6,9 @@ import {
   tickResources,
   type CombatState,
   type Direction,
-} from '../combat';
-import { createUnit, isAlive } from '../units';
-import type { Context, Rules } from '../clock';
+} from '@/rules/combat';
+import { createUnit, isAlive } from '@/rules/units';
+import type { Context, Rules } from '@/rules/clock';
 import type { Encounter } from './schema';
 import { startPool } from './mechanics/pools';
 

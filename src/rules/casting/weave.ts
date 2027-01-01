@@ -1,6 +1,6 @@
-import { applyEffect, consume, type CombatState } from '../combat';
-import { isAlive, type Unit, type Weave } from '../units';
-import type { Context } from '../clock';
+import { applyEffect, consume, type CombatState } from '@/rules/combat';
+import { isAlive, type Unit, type Weave } from '@/rules/units';
+import type { Context } from '@/rules/clock';
 import type { Boost } from './abilityEffects/effect';
 import { inParts } from './abilityEffects/effect';
 import { applyHealing } from './abilityEffects/healing/overTime';

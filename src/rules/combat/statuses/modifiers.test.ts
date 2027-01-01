@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest';
-import { createUnit } from '../../units';
-import { Simulation, type Context, type Rules } from '../../clock';
-import { damage, heal } from '../health/resolve';
-import type { CombatState } from '../state';
+import { createUnit } from '@/rules/units';
+import { Simulation, type Context, type Rules } from '@/rules/clock';
+import { damage, heal } from '@/rules/combat/health/resolve';
+import type { CombatState } from '@/rules/combat/state';
 import { applyEffect } from './statusEffects';
 
 const setup = { maxHealth: 1000 };

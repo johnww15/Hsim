@@ -1,7 +1,7 @@
 import { z } from 'zod';
-import { moveHealth } from '../../../combat';
-import type { Unit } from '../../../units';
-import { amount, defineEffect } from '../effect';
+import { moveHealth } from '@/rules/combat';
+import type { Unit } from '@/rules/units';
+import { amount, defineEffect } from '@/rules/casting/abilityEffects/effect';
 
 const share = (unit: Unit) => unit.health / unit.maxHealth;
 

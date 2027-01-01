@@ -1,5 +1,5 @@
-import type { Ability } from '../../rules/casting';
-import type { CombatEvent, CombatState, Pool, RejectionReason } from '../../rules/combat';
+import type { Ability } from '@/rules/casting';
+import type { CombatEvent, CombatState, Pool, RejectionReason } from '@/rules/combat';
 import {
   pressesIn,
   skippedCasts,
@@ -8,11 +8,11 @@ import {
   type FightAction,
   type Press,
   type Refusal,
-} from '../../rules/fight';
-import type { Unit } from '../../rules/units';
-import type { LifecycleState, Simulation } from '../../rules/clock';
-import type { ActionBar } from '../../browser/saving/barStore';
-import type { GridChoice } from '../../browser/saving/gridStore';
+} from '@/rules/fight';
+import type { Unit } from '@/rules/units';
+import type { LifecycleState, Simulation } from '@/rules/clock';
+import type { ActionBar } from '@/browser/saving/barStore';
+import type { GridChoice } from '@/browser/saving/gridStore';
 
 /** A pool that has just landed, and whether the player dealt with it. */
 export type Landing = Extract<CombatEvent, { type: 'pool' }>;

@@ -1,23 +1,19 @@
-import type { Direction } from '../../rules/combat';
+import type { Direction } from '@/rules/combat';
 import {
   createEncounterRules,
   refusalsIn,
   type Attempt,
   type Encounter,
   type FightAction,
-} from '../../rules/fight';
-import { DEFAULT_CLASS, firstBoss, type BossProfile } from '../../content';
-import { isFinished, Simulation } from '../../rules/clock';
-import { createMemoryAttemptStore, type AttemptStore } from '../../browser/saving/attemptStore';
-import { createMemoryBarStore, type BarStores } from '../../browser/saving/barStore';
-import { createMemoryBossStore, type BossStore } from '../../browser/saving/bossStore';
-import { createMemoryClassStore, type ClassStore } from '../../browser/saving/classStore';
-import {
-  createMemoryGridStore,
-  type GridChoice,
-  type GridStore,
-} from '../../browser/saving/gridStore';
-import { createMemorySwitchStore, type SwitchStore } from '../../browser/saving/switchStore';
+} from '@/rules/fight';
+import { DEFAULT_CLASS, firstBoss, type BossProfile } from '@/content';
+import { isFinished, Simulation } from '@/rules/clock';
+import { createMemoryAttemptStore, type AttemptStore } from '@/browser/saving/attemptStore';
+import { createMemoryBarStore, type BarStores } from '@/browser/saving/barStore';
+import { createMemoryBossStore, type BossStore } from '@/browser/saving/bossStore';
+import { createMemoryClassStore, type ClassStore } from '@/browser/saving/classStore';
+import { createMemoryGridStore, type GridChoice, type GridStore } from '@/browser/saving/gridStore';
+import { createMemorySwitchStore, type SwitchStore } from '@/browser/saving/switchStore';
 import { createRoundSetup } from './roundSetup';
 import { takeSnapshot, type FightReport } from './snapshot';
 

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { firstFight } from '../../../content/bosses/firstBoss';
+import { firstFight } from '@/content/bosses/firstBoss';
 import { threatOf, upcomingEvents } from './upcoming';
 
 const at = (now: number) => upcomingEvents(firstFight, now, 20_000).map((e) => [e.name, e.at]);

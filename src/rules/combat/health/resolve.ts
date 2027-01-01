@@ -1,10 +1,10 @@
-import { isAlive, type Unit } from '../../units';
-import type { Context } from '../../clock';
+import { isAlive, type Unit } from '@/rules/units';
+import type { Context } from '@/rules/clock';
 import { applyDamage } from './applyDamage';
-import { modified } from '../statuses/modifiers';
-import { absorb, removeAllEffects } from '../statuses/statusEffects';
+import { modified } from '@/rules/combat/statuses/modifiers';
+import { absorb, removeAllEffects } from '@/rules/combat/statuses/statusEffects';
 import { applyHealing } from './applyHealing';
-import type { CombatState } from '../state';
+import type { CombatState } from '@/rules/combat/state';
 
 export function damage(
   context: Context<CombatState>,

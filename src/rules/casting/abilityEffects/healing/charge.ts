@@ -1,6 +1,6 @@
 import { z } from 'zod';
-import { applyEffect } from '../../../combat';
-import { amount, defineEffect } from '../effect';
+import { applyEffect } from '@/rules/combat';
+import { amount, defineEffect } from '@/rules/casting/abilityEffects/effect';
 
 export const chargeEffect = defineEffect({
   schema: z.strictObject({

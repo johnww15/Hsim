@@ -1,11 +1,11 @@
 // @vitest-environment jsdom
 import { fireEvent, render, screen, within } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
-import { BOSS_METERS, BOSSES, firstBoss, firstFight, type BossProfile } from '../../../../content';
-import { createMemoryBossStore } from '../../../../browser/saving/bossStore';
-import { createMemorySwitchStore } from '../../../../browser/saving/switchStore';
-import { createFightController } from '../../../controller/fightController';
-import { GameScreen } from '../../../GameScreen';
+import { BOSS_METERS, BOSSES, firstBoss, firstFight, type BossProfile } from '@/content';
+import { createMemoryBossStore } from '@/browser/saving/bossStore';
+import { createMemorySwitchStore } from '@/browser/saving/switchStore';
+import { createFightController } from '@/screens/controller/fightController';
+import { GameScreen } from '@/screens/GameScreen';
 
 /** A made-up second boss, to show that choosing between bosses works before there is one. */
 const testBoss: BossProfile = {

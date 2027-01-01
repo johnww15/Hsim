@@ -1,4 +1,4 @@
-import { defineClass } from '../classProfile';
+import { defineClass } from '@/content/classes/classProfile';
 
 /**
  * A healer who sequences: each healing spell readies something for the next.

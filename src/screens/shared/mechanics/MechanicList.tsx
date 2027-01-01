@@ -5,7 +5,7 @@ import {
   AccordionPanel,
 } from '@fluentui/react-components';
 import { useState, type ReactNode } from 'react';
-import { categoryOf, MECHANIC_CATEGORIES, type Encounter } from '../../../rules/fight';
+import { categoryOf, MECHANIC_CATEGORIES, type Encounter } from '@/rules/fight';
 import { CategorySwitch } from './CategorySwitch';
 import { MechanicRow, type MechanicRowProps } from './MechanicRow';
 

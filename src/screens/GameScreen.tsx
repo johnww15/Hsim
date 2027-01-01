@@ -1,6 +1,6 @@
 import { useCallback, useState } from 'react';
-import { classById } from '../content';
-import { createMemoryBindingStore, type BindingStore } from '../browser/controls';
+import { classById } from '@/content';
+import { createMemoryBindingStore, type BindingStore } from '@/browser/controls';
 import type { FightController } from './controller/fightController';
 import { useFight } from './controller/useFight';
 import { useFightKeys } from './controller/useFightKeys';

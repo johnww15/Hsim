@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { summarise } from '../../reports';
-import { GROUP, testSpell, spellFight } from '../../fight/testing/testSpellFight';
+import { summarise } from '@/rules/reports';
+import { GROUP, testSpell, spellFight } from '@/rules/fight/testing/testSpellFight';
 
 const bossHit = testSpell('testBossHit', 'enemy', [{ type: 'damage', amount: 50 }]);
 

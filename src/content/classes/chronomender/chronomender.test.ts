@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { firstFight, HEALER_CLASSES } from '../..';
-import { GROUP, testSpell, spellFight } from '../../../rules/fight/testing/testSpellFight';
+import { firstFight, HEALER_CLASSES } from '@/content';
+import { GROUP, testSpell, spellFight } from '@/rules/fight/testing/testSpellFight';
 
 const chronomender = HEALER_CLASSES.find((profile) => profile.id === 'chronomender')!;
 

@@ -1,9 +1,9 @@
 // @vitest-environment jsdom
 import { fireEvent, render, screen } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
-import { BOSSES } from '../../../../content';
-import { createFightController } from '../../../controller/fightController';
-import { GameScreen } from '../../../GameScreen';
+import { BOSSES } from '@/content';
+import { createFightController } from '@/screens/controller/fightController';
+import { GameScreen } from '@/screens/GameScreen';
 
 const click = (name: string) => fireEvent.click(screen.getByRole('button', { name }));
 const show = () => render(<GameScreen controller={createFightController(BOSSES)} />);

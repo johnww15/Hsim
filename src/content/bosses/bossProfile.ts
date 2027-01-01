@@ -1,4 +1,4 @@
-import type { Encounter, MechanicThreat } from '../../rules/fight';
+import type { Encounter, MechanicThreat } from '@/rules/fight';
 
 /** The large picture of a boss, drawn by the interface. */
 export type BossEmblemName = 'horns' | 'bell';

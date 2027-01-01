@@ -1,6 +1,6 @@
 import { z } from 'zod';
-import { abilitySchema, type Ability } from '../../rules/casting';
-import type { resourceSettingsSchema } from '../../rules/combat';
+import { abilitySchema, type Ability } from '@/rules/casting';
+import type { resourceSettingsSchema } from '@/rules/combat';
 
 /** A picture that tells one ability from another, drawn by the interface. */
 export type IconName =

@@ -20,5 +20,5 @@ export { DIRECTIONS, move, type Direction } from './move';
 export { STRAIN_ID } from './resources/strain';
 export { damage, heal, moveHealth } from './health/resolve';
 export { POOL_KINDS, REJECTION_REASONS } from './state';
-export type { ModifiableStat } from '../units';
+export type { ModifiableStat } from '@/rules/units';
 export type { CombatEvent, CombatState, Pool, RejectionReason } from './state';

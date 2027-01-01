@@ -1,4 +1,4 @@
-import { defineClass } from '../classProfile';
+import { defineClass } from '@/content/classes/classProfile';
 
 /**
  * A healer who prepares: four heals over time worth the same in all, each

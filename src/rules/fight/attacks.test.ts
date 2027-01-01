@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { strike, testEncounter } from './testing/testEncounter';
-import { Simulation } from '../clock';
+import { Simulation } from '@/rules/clock';
 import type { Encounter } from './schema';
 import { createEncounterRules } from './encounterRules';
 import { eventsOf, fight, unit, type Fight } from './testing/testFight';

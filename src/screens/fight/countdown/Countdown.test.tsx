@@ -1,9 +1,9 @@
 // @vitest-environment jsdom
 import { act, fireEvent, render, screen } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { BOSSES } from '../../../content';
-import { createFightController } from '../../controller/fightController';
-import { GameScreen } from '../../GameScreen';
+import { BOSSES } from '@/content';
+import { createFightController } from '@/screens/controller/fightController';
+import { GameScreen } from '@/screens/GameScreen';
 
 describe('the count before a fight', () => {
   beforeEach(() => vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] }));

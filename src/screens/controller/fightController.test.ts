@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from 'vitest';
-import { firstFight } from '../../content';
-import { createMemoryAttemptStore } from '../../browser/saving/attemptStore';
+import { firstFight } from '@/content';
+import { createMemoryAttemptStore } from '@/browser/saving/attemptStore';
 import { createFightController, type FightController } from './fightController';
 
 describe('fight controller', () => {

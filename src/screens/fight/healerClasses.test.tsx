@@ -1,9 +1,9 @@
 // @vitest-environment jsdom
 import { act, fireEvent, render, screen } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
-import { createFightController } from '../controller/fightController';
-import { GameScreen } from '../GameScreen';
-import { click, noPools, tankFrame } from '../testing/testScreen';
+import { createFightController } from '@/screens/controller/fightController';
+import { GameScreen } from '@/screens/GameScreen';
+import { click, noPools, tankFrame } from '@/screens/testing/testScreen';
 
 function chooseChronomender() {
   const controller = createFightController(noPools, undefined, () => 1);

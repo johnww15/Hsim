@@ -1,7 +1,7 @@
-import { applyEffect, type CombatState } from '../../../combat';
-import type { StatusEffect } from '../../../units';
-import type { Context } from '../../../clock';
-import type { EffectTarget } from '../effect';
+import { applyEffect, type CombatState } from '@/rules/combat';
+import type { StatusEffect } from '@/rules/units';
+import type { Context } from '@/rules/clock';
+import type { EffectTarget } from '@/rules/casting/abilityEffects/effect';
 import { healSparing } from './sparing';
 
 /** Healing over time to put on one unit: one amount for each tick, in turn. */

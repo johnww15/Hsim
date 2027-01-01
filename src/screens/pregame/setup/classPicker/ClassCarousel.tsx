@@ -1,8 +1,8 @@
 import { Switch } from '@fluentui/react-components';
 import { useState } from 'react';
-import { HEALER_CLASSES, type ClassProfile } from '../../../../content';
-import { AbilityIcon } from '../../../shared/icons/AbilityIcon';
-import { Carousel } from '../Carousel';
+import { HEALER_CLASSES, type ClassProfile } from '@/content';
+import { AbilityIcon } from '@/screens/shared/icons/AbilityIcon';
+import { Carousel } from '@/screens/pregame/setup/Carousel';
 import { ClassEmblem } from './ClassEmblem';
 
 interface ClassCarouselProps {

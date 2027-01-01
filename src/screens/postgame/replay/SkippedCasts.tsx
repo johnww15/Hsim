@@ -1,4 +1,4 @@
-import type { Refusal } from '../../../rules/fight';
+import type { Refusal } from '@/rules/fight';
 
 interface SkippedCastsProps {
   skipped: Refusal[];

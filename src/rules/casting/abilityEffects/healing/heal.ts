@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { amount, defineEffect, inParts } from '../effect';
+import { amount, defineEffect, inParts } from '@/rules/casting/abilityEffects/effect';
 import { applyHealing } from './overTime';
 import { healSparing } from './sparing';
 

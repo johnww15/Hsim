@@ -1,12 +1,12 @@
 import { Field, Select } from '@fluentui/react-components';
-import type { Ability } from '../../../rules/casting';
-import type { Look } from '../../../content';
-import type { Unit } from '../../../rules/units';
-import type { FightSnapshot } from '../../controller/fightController';
-import { SPEEDS } from '../../shared/choices';
-import { AbilityIcon } from '../../shared/icons/AbilityIcon';
+import type { Ability } from '@/rules/casting';
+import type { Look } from '@/content';
+import type { Unit } from '@/rules/units';
+import type { FightSnapshot } from '@/screens/controller/fightController';
+import { SPEEDS } from '@/screens/shared/choices';
+import { AbilityIcon } from '@/screens/shared/icons/AbilityIcon';
 import { feedDistances } from './feedDistances';
-import { rejectionText } from '../../shared/rejectionText';
+import { rejectionText } from '@/screens/shared/rejectionText';
 
 interface ReplayTimelineProps {
   snapshot: FightSnapshot;

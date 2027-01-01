@@ -1,7 +1,7 @@
-import type { Weave } from '../../units';
-import type { Ability } from '../schema';
-import { seconds } from '../abilityEffects/effect';
-import { BRANCHES, percent, STRONG_SCALE, SWIFT_PACE, THREADED } from '../weave';
+import type { Weave } from '@/rules/units';
+import type { Ability } from '@/rules/casting/schema';
+import { seconds } from '@/rules/casting/abilityEffects/effect';
+import { BRANCHES, percent, STRONG_SCALE, SWIFT_PACE, THREADED } from '@/rules/casting/weave';
 
 const NOTHING = 'Nothing';
 

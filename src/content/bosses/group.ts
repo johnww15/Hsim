@@ -1,4 +1,4 @@
-import { classic } from '../classes/classic/classic';
+import { classic } from '@/content/classes/classic/classic';
 
 /** The group every boss is fought with, and what they do to it. Placeholder numbers. */
 export const groupUnits = [

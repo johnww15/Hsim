@@ -1,6 +1,6 @@
 import { z } from 'zod';
-import { applyEffect, damage } from '../../../combat';
-import { amount, defineEffect, seconds } from '../effect';
+import { applyEffect, damage } from '@/rules/combat';
+import { amount, defineEffect, seconds } from '@/rules/casting/abilityEffects/effect';
 
 export const damageOverTimeEffect = defineEffect({
   schema: z

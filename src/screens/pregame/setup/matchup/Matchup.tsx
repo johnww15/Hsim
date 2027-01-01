@@ -1,9 +1,9 @@
 import type { ReactNode } from 'react';
-import { classById, type BossProfile } from '../../../../content';
-import { BossEmblem, ClassEmblem } from '../classPicker/ClassEmblem';
-import type { TabName } from '../tabs';
-import type { FightSnapshot } from '../../../controller/fightController';
-import { useChangeMark } from '../../../shared/changeMark/useChangeMark';
+import { classById, type BossProfile } from '@/content';
+import { BossEmblem, ClassEmblem } from '@/screens/pregame/setup/classPicker/ClassEmblem';
+import type { TabName } from '@/screens/pregame/setup/tabs';
+import type { FightSnapshot } from '@/screens/controller/fightController';
+import { useChangeMark } from '@/screens/shared/changeMark/useChangeMark';
 
 interface SideProps {
   kind: string;

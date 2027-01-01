@@ -1,6 +1,6 @@
-import { GRID_SIZES, type GridSize } from '../../rules/units';
-import { BAR_THEME_IDS, BAR_THEME_NAMES, THEME_IDS, THEMES } from '../../browser/themes';
-import type { GridChoice } from '../../browser/saving/gridStore';
+import { GRID_SIZES, type GridSize } from '@/rules/units';
+import { BAR_THEME_IDS, BAR_THEME_NAMES, THEME_IDS, THEMES } from '@/browser/themes';
+import type { GridChoice } from '@/browser/saving/gridStore';
 
 export const SPEEDS = [0.5, 1, 1.5].map((speed) => ({ value: String(speed), name: `${speed}×` }));
 

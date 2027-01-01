@@ -1,10 +1,10 @@
 // @vitest-environment jsdom
 import { fireEvent, render, screen } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
-import { firstFight } from '../../../content';
-import { createFightController } from '../../controller/fightController';
-import { GameScreen } from '../../GameScreen';
-import { click, openTab } from '../../testing/testScreen';
+import { firstFight } from '@/content';
+import { createFightController } from '@/screens/controller/fightController';
+import { GameScreen } from '@/screens/GameScreen';
+import { click, openTab } from '@/screens/testing/testScreen';
 import { tourSteps } from './steps';
 
 const steps = tourSteps({

@@ -1,6 +1,6 @@
 import { z } from 'zod';
-import { applyEffect } from '../../../combat';
-import { defineEffect } from '../effect';
+import { applyEffect } from '@/rules/combat';
+import { defineEffect } from '@/rules/casting/abilityEffects/effect';
 
 /**
  * A buff on the caster, held until their next heal over time on a single ally,

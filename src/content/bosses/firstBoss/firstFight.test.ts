@@ -6,7 +6,7 @@ import {
   play,
   worstFirst,
   type Player,
-} from '../../../rules/fight/testing/scriptedPlayer';
+} from '@/rules/fight/testing/scriptedPlayer';
 import { firstFight } from '.';
 
 /** Whether a pool will ask for a step soon, which would cut a channel short. */

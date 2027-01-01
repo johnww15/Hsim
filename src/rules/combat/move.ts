@@ -1,5 +1,5 @@
-import { isAlive } from '../units';
-import type { Context } from '../clock';
+import { isAlive } from '@/rules/units';
+import type { Context } from '@/rules/clock';
 import { cancelCast } from './health/resolve';
 import type { CombatState } from './state';
 

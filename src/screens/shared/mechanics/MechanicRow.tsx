@@ -1,6 +1,6 @@
 import { Checkbox } from '@fluentui/react-components';
-import { threatOf, type Encounter } from '../../../rules/fight';
-import { ThreatIcon } from '../icons/ThreatIcon';
+import { threatOf, type Encounter } from '@/rules/fight';
+import { ThreatIcon } from '@/screens/shared/icons/ThreatIcon';
 
 export interface MechanicRowProps {
   entry: Encounter['mechanics'][number];

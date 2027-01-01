@@ -1,7 +1,7 @@
 import { z } from 'zod';
-import type { CombatState, RejectionReason } from '../../combat';
-import type { Unit } from '../../units';
-import type { Context } from '../../clock';
+import type { CombatState, RejectionReason } from '@/rules/combat';
+import type { Unit } from '@/rules/units';
+import type { Context } from '@/rules/clock';
 
 /** Where one effect of an ability or attack is going. */
 export interface EffectTarget {

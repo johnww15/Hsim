@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { Simulation } from '../clock';
+import { Simulation } from '@/rules/clock';
 import { createEncounterRules } from './encounterRules';
 import { strike, testEncounter } from './testing/testEncounter';
 import { eventsOf, fight, heal, quick, unit } from './testing/testFight';

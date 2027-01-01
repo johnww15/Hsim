@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { loseHealth } from '../health/resolve';
+import { loseHealth } from '@/rules/combat/health/resolve';
 import { recordChange, type ResourceDefinition } from './resource';
 
 /** Names the health strain takes, apart from any ability. */

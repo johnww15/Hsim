@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 import { act, fireEvent, render, screen } from '@testing-library/react';
 import { afterEach, describe, expect, it } from 'vitest';
-import { HEALER_CLASSES } from '../../../content';
+import { HEALER_CLASSES } from '@/content';
 import { AbilityTooltip } from './AbilityTooltip';
 
 const classOf = (id: string) => HEALER_CLASSES.find((profile) => profile.id === id)!;

@@ -1,10 +1,10 @@
 // @vitest-environment jsdom
 import { fireEvent, render, screen } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
-import { firstFight } from '../../../content';
-import { createFightController } from '../../controller/fightController';
-import { GameScreen } from '../../GameScreen';
-import { click, openSetting, openTab, setup, tankFrame } from '../../testing/testScreen';
+import { firstFight } from '@/content';
+import { createFightController } from '@/screens/controller/fightController';
+import { GameScreen } from '@/screens/GameScreen';
+import { click, openSetting, openTab, setup, tankFrame } from '@/screens/testing/testScreen';
 
 describe('dialogs', () => {
   it('pauses for the tutorial, which holds the keys and goes back to the menu', () => {

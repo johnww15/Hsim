@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { amount, defineEffect, seconds } from '../effect';
+import { amount, defineEffect, seconds } from '@/rules/casting/abilityEffects/effect';
 import { applyHealing, WHOLE_TICKS, wholeTicks } from './overTime';
 
 const tickCount = (effect: { durationMs: number; everyMs: number; onCast: boolean }) =>

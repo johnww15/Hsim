@@ -1,4 +1,4 @@
-import { attemptSchema, type Attempt } from '../../rules/fight';
+import { attemptSchema, type Attempt } from '@/rules/fight';
 import { createBrowserStore, createMemoryStore, type Store } from '.';
 
 /** Keeps the last finished attempt. */

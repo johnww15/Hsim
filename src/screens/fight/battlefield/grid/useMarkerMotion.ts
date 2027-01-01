@@ -1,6 +1,6 @@
 import { useState } from 'react';
-import type { Direction } from '../../../../rules/combat';
-import type { Position } from '../../../../rules/units';
+import type { Direction } from '@/rules/combat';
+import type { Position } from '@/rules/units';
 
 /** A push against the edge of the grid. The count tells one push from the next. */
 export interface Bump {

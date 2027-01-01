@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { combatLog, summarise } from '../../../reports';
-import { GROUP, testSpell, spellFight } from '../../../fight/testing/testSpellFight';
+import { combatLog, summarise } from '@/rules/reports';
+import { GROUP, testSpell, spellFight } from '@/rules/fight/testing/testSpellFight';
 
 // Made-up abilities, to show the mechanics belong to no class in particular.
 const abilities = [

@@ -1,4 +1,4 @@
-import type { Encounter } from '../schema';
+import type { Encounter } from '@/rules/fight/schema';
 
 /** Damage from one unit to another at a steady interval. */
 export function strike(sourceId: string, targetId: string, everyMs: number, amount: number) {

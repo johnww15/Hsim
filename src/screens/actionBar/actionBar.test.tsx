@@ -1,10 +1,10 @@
 // @vitest-environment jsdom
 import { fireEvent, render, screen } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
-import { firstFight } from '../../content';
-import { createFightController } from '../controller/fightController';
-import { GameScreen } from '../GameScreen';
-import { noPools, setup, tankFrame } from '../testing/testScreen';
+import { firstFight } from '@/content';
+import { createFightController } from '@/screens/controller/fightController';
+import { GameScreen } from '@/screens/GameScreen';
+import { noPools, setup, tankFrame } from '@/screens/testing/testScreen';
 
 describe('action bar', () => {
   const pick = (slot: RegExp, choice: string) => {

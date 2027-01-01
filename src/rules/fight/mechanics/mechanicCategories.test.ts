@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
-import { firstFight } from '../../../content';
+import { firstFight } from '@/content';
 import { categoryOf } from './mechanicCategories';
-import { encounterSchema } from '../schema';
+import { encounterSchema } from '@/rules/fight/schema';
 
 const named = (id: string) => firstFight.mechanics.find((entry) => entry.id === id)!;
 

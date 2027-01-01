@@ -1,6 +1,6 @@
-import type { CombatState } from '../../combat';
-import { isAlive, type Unit } from '../../units';
-import type { Ability } from '../schema';
+import type { CombatState } from '@/rules/combat';
+import { isAlive, type Unit } from '@/rules/units';
+import type { Ability } from '@/rules/casting/schema';
 
 /** For a group ability the caster stands for the whole team. */
 const aimsAtCaster = (ability: Ability) => ability.target === 'self' || ability.target === 'group';

@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
-import { createEncounterRules, type FightAction } from '../fight';
-import { testEncounter } from '../fight/testing/testEncounter';
-import { Simulation } from '../clock';
+import { createEncounterRules, type FightAction } from '@/rules/fight';
+import { testEncounter } from '@/rules/fight/testing/testEncounter';
+import { Simulation } from '@/rules/clock';
 import { combatLog, fightSeries, summarise } from '.';
 
 /** Unhealed until 1s, then two instant heals, the second during the cooldown. */

@@ -1,4 +1,4 @@
-import type { StatusEffect } from '../../units';
+import type { StatusEffect } from '@/rules/units';
 
 /** How each kind of status effect behaves and should be shown. */
 export const STATUS_KINDS: Record<

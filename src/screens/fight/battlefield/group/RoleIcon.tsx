@@ -1,4 +1,4 @@
-import type { Role } from '../../../../rules/units';
+import type { Role } from '@/rules/units';
 
 /** Drawn in a box 14 across. */
 const ROLES: Record<Role, { label: string; path: string }> = {

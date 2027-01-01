@@ -1,7 +1,7 @@
 import { z } from 'zod';
-import { moveHealth } from '../../../combat';
-import { isAlive, type Unit } from '../../../units';
-import { defineEffect } from '../effect';
+import { moveHealth } from '@/rules/combat';
+import { isAlive, type Unit } from '@/rules/units';
+import { defineEffect } from '@/rules/casting/abilityEffects/effect';
 
 /** Differences smaller than this are not worth a cast. */
 const LEAST = 1;

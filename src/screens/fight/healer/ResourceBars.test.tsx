@@ -1,8 +1,8 @@
 // @vitest-environment jsdom
 import { fireEvent, screen } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
-import { abilitySchema } from '../../../rules/casting';
-import { click, noPools, setup, tankFrame } from '../../testing/testScreen';
+import { abilitySchema } from '@/rules/casting';
+import { click, noPools, setup, tankFrame } from '@/screens/testing/testScreen';
 
 const borrow = abilitySchema.parse({
   id: 'borrow',

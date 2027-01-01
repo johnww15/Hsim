@@ -1,4 +1,4 @@
-import type { Modifier, ModifiableStat, Unit } from '../../units';
+import type { Modifier, ModifiableStat, Unit } from '@/rules/units';
 
 export const MODIFIABLE_STATS = [
   'damageDealt',

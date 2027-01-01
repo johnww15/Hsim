@@ -1,4 +1,4 @@
-import { useShiftHeld } from '../../../browser/controls';
+import { useShiftHeld } from '@/browser/controls';
 import {
   detailGuide,
   seconds,
@@ -7,9 +7,9 @@ import {
   weaveGuide,
   type Ability,
   type Stat,
-} from '../../../rules/casting';
-import { HEALER_CLASSES, type Look } from '../../../content';
-import { AbilityIcon } from '../../shared/icons/AbilityIcon';
+} from '@/rules/casting';
+import { HEALER_CLASSES, type Look } from '@/content';
+import { AbilityIcon } from '@/screens/shared/icons/AbilityIcon';
 import { costText } from './costText';
 
 const TARGETS: Record<Ability['target'], string> = {

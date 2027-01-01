@@ -1,5 +1,5 @@
-import type { ClassProfile } from '../../../content';
-import type { FightSnapshot } from '../../controller/fightController';
+import type { ClassProfile } from '@/content';
+import type { FightSnapshot } from '@/screens/controller/fightController';
 import { DodgeGrid } from './grid/DodgeGrid';
 import type { Bump } from './grid/useMarkerMotion';
 import { Timeline } from './timeline/Timeline';

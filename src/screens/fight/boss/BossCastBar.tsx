@@ -1,6 +1,6 @@
-import { upcomingEvents, type Encounter, type UpcomingEvent } from '../../../rules/fight';
-import { ThreatIcon } from '../../shared/icons/ThreatIcon';
-import { Bar } from '../../shared/bars/Bar';
+import { upcomingEvents, type Encounter, type UpcomingEvent } from '@/rules/fight';
+import { ThreatIcon } from '@/screens/shared/icons/ThreatIcon';
+import { Bar } from '@/screens/shared/bars/Bar';
 
 /** How long before an attack lands the boss is seen casting it. */
 const CAST_MS = 3000;

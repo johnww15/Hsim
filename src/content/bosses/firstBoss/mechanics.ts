@@ -1,4 +1,4 @@
-import { everyone, groupAttacks, hit } from '../group';
+import { everyone, groupAttacks, hit } from '@/content/bosses/group';
 
 /** Damage that never stops, on both sides. It is not warned about. */
 const steady = [

@@ -1,10 +1,10 @@
 import type { ReactNode } from 'react';
-import type { GridChoice } from '../../../../browser/saving/gridStore';
-import type { BossProfile } from '../../../../content';
-import { silencedThreats } from '../../../../rules/fight';
+import type { GridChoice } from '@/browser/saving/gridStore';
+import type { BossProfile } from '@/content';
+import { silencedThreats } from '@/rules/fight';
 import { BossMeters } from './BossMeters';
-import { Carousel } from '../Carousel';
-import { BossEmblem } from '../classPicker/ClassEmblem';
+import { Carousel } from '@/screens/pregame/setup/Carousel';
+import { BossEmblem } from '@/screens/pregame/setup/classPicker/ClassEmblem';
 
 interface BossCarouselProps {
   bosses: readonly BossProfile[];

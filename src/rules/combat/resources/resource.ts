@@ -1,7 +1,7 @@
 import type { z } from 'zod';
-import type { ResourceSettings, Unit } from '../../units';
-import type { Context } from '../../clock';
-import type { CombatState } from '../state';
+import type { ResourceSettings, Unit } from '@/rules/units';
+import type { Context } from '@/rules/clock';
+import type { CombatState } from '@/rules/combat/state';
 
 /** What a bar shows for a resource. */
 export interface Meter {
