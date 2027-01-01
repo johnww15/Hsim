@@ -170,10 +170,12 @@ test('a switched-off attack stays off after a reload', async ({ page }) => {
 test('a chosen theme is kept after a reload', async ({ page }) => {
   await page.goto('/');
   await page.getByRole('tab', { name: 'Options' }).click();
-  await page.getByRole('combobox', { name: 'Theme' }).selectOption('minimal');
+  await page.getByRole('combobox', { name: 'Colour theme' }).selectOption('minimal');
+  await page.getByRole('combobox', { name: 'Bar theme' }).selectOption('steel');
   await page.reload();
 
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'minimal');
+  await expect(page.locator('html')).toHaveAttribute('data-bars', 'steel');
 });
 
 test('a window below the smallest size scrolls, and nothing shrinks or wraps', async ({ page }) => {
