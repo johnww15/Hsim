@@ -12,6 +12,7 @@ body {
 }
 
 .app {
+  position: relative;
   zoom: var(--fit, 1);
   display: flex;
   flex-direction: column;
@@ -51,6 +52,22 @@ body {
 
 .app:has(.stage-top) .stage-centre {
   min-height: calc(var(--stage-centre) + var(--fight-extra));
+}
+
+.crashed {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-top: 20vh;
+}
+
+/* In the corner and out of the flow, so it takes no height from the screens. */
+.version {
+  position: absolute;
+  top: var(--spacingVerticalXS);
+  right: var(--spacingHorizontalS);
+  color: var(--colorNeutralForeground3);
+  font-size: var(--fontSizeBase100);
 }
 
 .arena {

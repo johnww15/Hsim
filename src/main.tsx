@@ -1,6 +1,7 @@
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 import { App } from './app/App';
+import { ErrorBoundary } from './app/ErrorBoundary';
 import {
   createBrowserBarThemeStore,
   createBrowserThemeStore,
@@ -25,7 +26,9 @@ createRoot(root).render(
       store={themeStore}
       barStore={barThemeStore}
     >
-      <App />
+      <ErrorBoundary>
+        <App />
+      </ErrorBoundary>
     </ThemeProvider>
   </StrictMode>,
 );

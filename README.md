@@ -4,7 +4,7 @@ A browser-based combat simulator, starting with healing.
 
 ## Requirements
 
-- Node 24 or newer
+- Node 24
 - pnpm 11 (`npm i -g pnpm@11`)
 
 pnpm 12 is a native program that Windows Smart App Control may block. Use pnpm 11 on such machines.

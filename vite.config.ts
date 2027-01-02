@@ -1,8 +1,11 @@
 import react from '@vitejs/plugin-react';
+import pkg from './package.json' with { type: 'json' };
 import { defineConfig } from 'vitest/config';
 
 export default defineConfig({
   plugins: [react()],
+  // Shown on screen, so a tester can say which build they played.
+  define: { __APP_VERSION__: JSON.stringify(pkg.version) },
   // The @/ alias is written once, in tsconfig.json.
   resolve: { tsconfigPaths: true },
   test: {
