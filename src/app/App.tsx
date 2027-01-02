@@ -31,6 +31,7 @@ export function App() {
   return (
     <main className="app">
       <Title />
+      <span className="version">v{__APP_VERSION__}</span>
       <GameScreen
         controller={controller}
         bindingStore={bindingStore}

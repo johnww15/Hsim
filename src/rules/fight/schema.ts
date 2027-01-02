@@ -52,9 +52,9 @@ const mechanicSchema = z
     pick: z.enum(['all', 'inTurn', 'random', 'randomNoRepeat']),
     /** Where it is listed, when a pool or the lack of one does not say. */
     category: z.enum(CATEGORY_IDS).optional(),
-    /** The player can turn it off before a round. */
     /** What it puts the healer up against, for the boss's ratings. */
     threats: z.array(z.enum(MECHANIC_THREATS)).optional(),
+    /** The player can turn it off before a round. */
     switchable: z.boolean().optional(),
     /**
      * Damage that never stops. It is off the timeline, left out of the log and
