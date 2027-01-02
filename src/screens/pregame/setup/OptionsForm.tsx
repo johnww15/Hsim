@@ -92,6 +92,7 @@ export function OptionsForm({ grid, onGrid, speed, onSpeed, preview }: OptionsFo
       >
         {preview}
       </figure>
+      <small className="version">Version {__APP_VERSION__}</small>
     </div>
   );
 }
