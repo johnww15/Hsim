@@ -1,25 +1,37 @@
-import type { FightController, FightSnapshot } from '@/screens/controller/fightController';
+import { memo } from 'react';
+import type { FightController } from '@/screens/controller/fightController';
 import type { useFightKeys } from '@/screens/controller/useFightKeys';
 import { FightLog } from '@/screens/postgame/fightLog/FightLog';
 import type { DialogName } from './dialogName';
+import type { menuState } from './menuState';
 import { KeyBindings } from '@/screens/shared/keyBindings/KeyBindings';
 import { MechanicSwitches } from '@/screens/shared/mechanics/MechanicSwitches';
 import { PauseMenu } from './PauseMenu';
 import { SettingsMenu } from './settings/SettingsMenu';
 
-interface FightMenusProps {
+type Keys = ReturnType<typeof useFightKeys>;
+
+/**
+ * Only what the dialogs show, not the whole snapshot, and each the same from frame to frame.
+ * That lets all of them be left alone while a fight runs.
+ */
+interface FightMenusProps extends ReturnType<typeof menuState> {
   controller: FightController;
-  snapshot: FightSnapshot;
-  keys: ReturnType<typeof useFightKeys>;
+  switchable: FightController['switchable'];
+  actions: Keys['actions'];
+  bindings: Keys['bindings'];
+  onRebind: Keys['rebind'];
+  onReset: Keys['reset'];
   dialog: DialogName | null;
   onDialog: (dialog: DialogName | null) => void;
   onRestart: () => void;
 }
 
 /** Every dialog over the fight screen. Only one shows at a time. */
-export function FightMenus(props: FightMenusProps) {
-  const { controller, snapshot, keys, dialog, onDialog, onRestart } = props;
-  const { status, encounter, replaying } = snapshot;
+export const FightMenus = memo(function FightMenus(props: FightMenusProps) {
+  const { controller, switchable, dialog, onDialog, onRestart } = props;
+  const { status, encounter, replaying, classId, speed, grid, off } = props;
+  const { actions, bindings, onRebind, onReset } = props;
   const toggle = (name: DialogName) => (open: boolean) => onDialog(open ? name : null);
 
   return (
@@ -32,11 +44,11 @@ export function FightMenus(props: FightMenusProps) {
         onQuit={() => controller.toSetup()}
       >
         <SettingsMenu
-          classId={snapshot.classId}
+          classId={classId}
           onClass={(id) => controller.setClass(id)}
-          speed={snapshot.speed}
+          speed={speed}
           onSpeed={(speed) => controller.setSpeed(speed)}
-          grid={snapshot.grid}
+          grid={grid}
           locked={status === 'paused'}
           onGrid={(choice) => controller.setGrid(choice)}
           onOpen={onDialog}
@@ -48,23 +60,23 @@ export function FightMenus(props: FightMenusProps) {
         onOpenChange={toggle('fightLog')}
       />
       <MechanicSwitches
-        mechanics={controller.switchable}
+        mechanics={switchable}
         encounter={encounter}
-        off={snapshot.off}
-        noGrid={snapshot.grid === 'off'}
+        off={off}
+        noGrid={grid === 'off'}
         locked={status === 'running' || status === 'paused'}
         onSwitch={(id, on) => controller.setMechanic(id, on)}
         open={dialog === 'boss'}
         onOpenChange={toggle('boss')}
       />
       <KeyBindings
-        actions={keys.actions}
-        bindings={keys.bindings}
-        onRebind={keys.rebind}
-        onReset={keys.reset}
+        actions={actions}
+        bindings={bindings}
+        onRebind={onRebind}
+        onReset={onReset}
         open={dialog === 'keys'}
         onOpenChange={toggle('keys')}
       />
     </>
   );
-}
+});

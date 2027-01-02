@@ -21,6 +21,21 @@ const MOVES: Record<Direction, { name: string; chord: Chord }> = {
 const slotAction = (slot: number) => `slot:${slot}`;
 const moveAction = (direction: Direction) => `move:${direction}`;
 
+const SLOTS = Array.from({ length: SLOT_COUNT }, (_, slot) => slot);
+/** Every action with its usual key. Made once, so the bindings only change when a key does. */
+const ACTIONS = [
+  ...SLOTS.map((slot) => ({
+    id: slotAction(slot),
+    name: `Slot ${slot + 1}`,
+    chord: SLOT_CHORDS[slot]!,
+  })),
+  ...DIRECTIONS.map((direction) => ({ id: moveAction(direction), ...MOVES[direction] })),
+  { id: 'targetSelf', name: 'Target yourself', chord: 'F1' },
+  { id: 'pause', name: 'Pause or resume', chord: 'Space' },
+];
+const NAMES = ACTIONS.map(({ id, name }) => ({ id, name }));
+const DEFAULTS: Bindings = Object.fromEntries(ACTIONS.map(({ id, chord }) => [id, chord]));
+
 interface FightKeys {
   store: BindingStore;
   /** Off while a dialog is open, so keys do not act behind it. */
@@ -36,34 +51,26 @@ interface FightKeys {
 /** Everything the keyboard can do in a fight, and the keys that do it. */
 export function useFightKeys(keys: FightKeys) {
   const { store, enabled, pausable, onSlot, onMove, onTargetSelf, onPause } = keys;
-  const slots = Array.from({ length: SLOT_COUNT }, (_, slot) => slot);
-  const list = [
-    ...slots.map((slot) => ({
-      id: slotAction(slot),
-      name: `Slot ${slot + 1}`,
-      chord: SLOT_CHORDS[slot]!,
-      run: () => onSlot(slot),
-    })),
-    ...DIRECTIONS.map((direction) => ({
-      id: moveAction(direction),
-      ...MOVES[direction],
-      run: () => onMove(direction),
-    })),
-    { id: 'targetSelf', name: 'Target yourself', chord: 'F1', run: onTargetSelf },
-    { id: 'pause', name: 'Pause or resume', chord: 'Space', run: onPause },
+  const { bindings, rebind, reset } = useBindings(DEFAULTS, store);
+  const runs: [string, () => void][] = [
+    ...SLOTS.map((slot): [string, () => void] => [slotAction(slot), () => onSlot(slot)]),
+    ...DIRECTIONS.map((direction): [string, () => void] => [
+      moveAction(direction),
+      () => onMove(direction),
+    ]),
+    ['targetSelf', onTargetSelf],
+    ['pause', onPause],
   ];
-  const defaults: Bindings = Object.fromEntries(list.map(({ id, chord }) => [id, chord]));
-  const { bindings, rebind, reset } = useBindings(defaults, store);
 
   // Reversed, so the first action listed wins a shared key.
-  const active = list.filter(({ id }) => pausable || id !== 'pause');
-  const handlers = new Map(active.toReversed().map(({ id, run }) => [bindings[id]!, run] as const));
+  const active = runs.filter(([id]) => pausable || id !== 'pause');
+  const handlers = new Map(active.toReversed().map(([id, run]) => [bindings[id]!, run] as const));
   useKeybinds(enabled ? handlers : NOTHING);
 
   const labelOf = (action: string) => chordLabel(bindings[action]!);
 
   return {
-    actions: list.map(({ id, name }) => ({ id, name })),
+    actions: NAMES,
     bindings,
     rebind,
     reset,
