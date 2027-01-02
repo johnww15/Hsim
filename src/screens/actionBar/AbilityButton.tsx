@@ -1,5 +1,5 @@
 import { Tooltip } from '@fluentui/react-components';
-import type { CSSProperties, ReactElement } from 'react';
+import { memo, type CSSProperties, type ReactElement } from 'react';
 import type { Ability } from '@/rules/casting';
 import type { Look } from '@/content';
 import { AbilityIcon } from '@/screens/shared/icons/AbilityIcon';
@@ -20,12 +20,14 @@ interface AbilityButtonProps {
   queued: boolean;
   /** A change flashes the button. */
   presses: number;
-  onUse?: () => void;
+  slot: number;
+  onUse?: (slot: number) => void;
   /** Wraps the button, to open a menu from it. */
   wrap?: (button: ReactElement) => ReactElement;
 }
 
-export function AbilityButton(props: AbilityButtonProps) {
+/** Memoised, so a button with nothing to count down is left alone from frame to frame. */
+export const AbilityButton = memo(function AbilityButton(props: AbilityButtonProps) {
   const {
     ability,
     look,
@@ -37,6 +39,7 @@ export function AbilityButton(props: AbilityButtonProps) {
     affordable,
     queued,
     presses,
+    slot,
     onUse,
     wrap,
   } = props;
@@ -77,7 +80,7 @@ export function AbilityButton(props: AbilityButtonProps) {
           .filter(Boolean)
           .join(' ')}
         aria-label={`${ability.name}, key ${hotkey}, ${state}`}
-        onClick={onUse}
+        onClick={onUse && (() => onUse(slot))}
       >
         {/* Only while there is a wait, as the mask can leave a hairline when there is none. */}
         {waiting > 0 && (
@@ -106,4 +109,4 @@ export function AbilityButton(props: AbilityButtonProps) {
     </Tooltip>
   );
   return wrap ? wrap(button) : button;
-}
+});

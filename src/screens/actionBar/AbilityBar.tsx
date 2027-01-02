@@ -111,7 +111,8 @@ export function AbilityBar(props: AbilityBarProps) {
               affordable={shortOf(caster, ability.cost) === null}
               queued={inProgress && caster.queued?.abilityId === ability.id}
               presses={presses[slot] ?? 0}
-              onUse={inProgress ? () => onUse(slot) : undefined}
+              slot={slot}
+              onUse={inProgress ? onUse : undefined}
               wrap={wrap}
             />
           </Slot>

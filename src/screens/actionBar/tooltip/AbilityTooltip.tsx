@@ -1,3 +1,4 @@
+import { memo } from 'react';
 import { useShiftHeld } from '@/browser/controls';
 import {
   detailGuide,
@@ -62,8 +63,12 @@ interface AbilityTooltipProps {
   groupSize: number;
 }
 
-/** Laid out in the same order for every ability, so the eye knows where to look. */
-export function AbilityTooltip({ ability, look, abilities, groupSize }: AbilityTooltipProps) {
+/**
+ * Laid out in the same order for every ability, so the eye knows where to look. Memoised, as it
+ * is kept drawn while hidden and its button redraws on every frame of a cooldown.
+ */
+export const AbilityTooltip = memo(function AbilityTooltip(props: AbilityTooltipProps) {
+  const { ability, look, abilities, groupSize } = props;
   const shift = useShiftHeld();
   // A class that weaves says what its weaves do; the others answer a question of their own.
   const weaves = abilities.some((each) => each.weave?.leaves);
@@ -134,7 +139,7 @@ export function AbilityTooltip({ ability, look, abilities, groupSize }: AbilityT
       </div>
     </div>
   );
-}
+});
 
 /** Just enough to choose by: what it does, and what it takes. */
 export function AbilityHint({ ability }: { ability: Ability }) {

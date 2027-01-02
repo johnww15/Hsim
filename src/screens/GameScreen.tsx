@@ -14,6 +14,7 @@ import { useEndHold } from './fight/useEndHold';
 import { useMove } from './fight/battlefield/grid/useMove';
 import type { DialogName } from './overlays/menus/dialogName';
 import { FightMenus } from './overlays/menus/FightMenus';
+import { menuState } from './overlays/menus/menuState';
 import { OutcomePanel } from './postgame/outcome/OutcomePanel';
 import { Matchup } from './pregame/setup/matchup/Matchup';
 import { SetupPanel } from './pregame/setup/SetupPanel';
@@ -22,6 +23,7 @@ import { tourSteps } from './overlays/tutorial/steps';
 import { Tour } from './overlays/tutorial/Tour';
 import { endReason } from './postgame/outcome/endReason';
 import { FightControls } from './shared/FightControls';
+import { useStableCallback } from './shared/useStableCallback';
 import { FightStatus } from './fight/FightStatus';
 import { ReplayTimeline } from './postgame/replay/ReplayTimeline';
 import { ResourceBars } from './fight/healer/ResourceBars';
@@ -86,6 +88,7 @@ export function GameScreen(props: GameScreenProps) {
     }
     castFrom(snapshot.bar[slot] ?? null, onTarget);
   }
+  const useSlot = useStableCallback((slot: number) => pressSlot(slot, targetId));
   const keys = useFightKeys({
     store: bindingStore,
     // Nothing can be done until the count is over.
@@ -104,6 +107,8 @@ export function GameScreen(props: GameScreenProps) {
     setTourAt(0);
     setDialog(name);
   }
+  const changeDialog = useStableCallback(openDialog);
+  const restart = useStableCallback(playAgain);
   const abilityName = (id: string) =>
     [...encounter.abilities, ...encounter.mechanics].find((entry) => entry.id === id)?.name ?? id;
 
@@ -255,7 +260,7 @@ export function GameScreen(props: GameScreenProps) {
             gcdMs={encounter.gcdMs}
             inProgress={inProgress || holding || counting}
             presses={presses}
-            onUse={(slot) => pressSlot(slot, targetId)}
+            onUse={useSlot}
             onAssign={(slot, abilityId) => controller.setSlot(slot, abilityId)}
           />
         )}
@@ -279,11 +284,15 @@ export function GameScreen(props: GameScreenProps) {
 
       <FightMenus
         controller={controller}
-        snapshot={snapshot}
-        keys={keys}
+        {...menuState(snapshot)}
+        switchable={controller.switchable}
+        actions={keys.actions}
+        bindings={keys.bindings}
+        onRebind={keys.rebind}
+        onReset={keys.reset}
         dialog={dialog}
-        onDialog={openDialog}
-        onRestart={playAgain}
+        onDialog={changeDialog}
+        onRestart={restart}
       />
     </div>
   );
