@@ -70,6 +70,7 @@
 }
 
 .options {
+  position: relative;
   display: flex;
   flex-direction: column;
   gap: var(--spacingVerticalM);
@@ -92,6 +93,15 @@
   overflow: hidden;
   border: 1px solid var(--colorNeutralStroke2);
   border-radius: var(--borderRadiusLarge);
+}
+
+/* Over the preview's corner, so it takes no height from it. */
+.version {
+  position: absolute;
+  right: var(--spacingHorizontalS);
+  bottom: var(--spacingVerticalXS);
+  color: var(--colorNeutralForeground3);
+  font-size: var(--fontSizeBase100);
 }
 
 /* The real battlefield, drawn a little smaller. */
